@@ -4,6 +4,9 @@ use cardano/transaction.{OutputReference}
 
 pub const project_token_name = "PROJECT"
 
+// Nombre reservado, distinto de PROJECT y de los hashes de 32 bytes.
+pub const registry_token_name = "REGISTRY"
+
 pub type CommitmentSeed {
   domain: ByteArray,
   root_ref: OutputReference,

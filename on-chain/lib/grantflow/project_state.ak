@@ -1,10 +1,10 @@
-use aiken/collection/dict
 use aiken/collection/list
 use aiken/crypto.{VerificationKeyHash}
 use cardano/address
 use cardano/assets.{PolicyId}
 use cardano/transaction.{InlineDatum, Output, OutputReference, Transaction}
-use grantflow/identity.{project_token_name}
+use grantflow/identity.{project_token_name, registry_token_name}
+use grantflow/registry_state.{valid_empty_registry}
 use grantflow/types.{Open, ProjectState}
 
 pub fn valid_root(
@@ -41,10 +41,11 @@ pub fn validate_opening(
     list.any(tx.inputs, fn(input) { input.output_reference == seed })
   expect True = list.has(tx.extra_signatories, opener)
 
-  // Únicamente se permite emitir una unidad de PROJECT bajo esta política.
-  expect [Pair(name, amount)] =
-    tx.mint |> assets.tokens(policy_id) |> dict.to_pairs()
-  expect True = name == project_token_name && amount == 1
+  // La raíz y el centinela nacen juntos, exactamente una unidad de cada uno.
+  // No se permite ninguna otra emisión o quema bajo esta política.
+  let expected_mint = assets.from_asset(policy_id, project_token_name, 1)
+    |> assets.add(policy_id, registry_token_name, 1)
+  expect True = assets.tokens(tx.mint, policy_id) == assets.tokens(expected_mint, policy_id)
 
   // Una sola salida puede contener el token de identidad de este proyecto.
   expect [root] =
@@ -54,6 +55,14 @@ pub fn validate_opening(
         assets.quantity_of(out.value, policy_id, project_token_name) != 0
       },
     )
+
+  expect [sentinel] = list.filter(
+    tx.outputs,
+    fn(out) {
+      assets.quantity_of(out.value, policy_id, registry_token_name) != 0
+    },
+  )
+  expect True = valid_empty_registry(sentinel, policy_id)
 
   let deposit = assets.lovelace_of(root.value)
   let initial_state: Data =
