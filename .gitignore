@@ -32,3 +32,6 @@ yaci-cli.history
 # Generated Plutus blueprints
 /blueprint/plutus.json
 /on-chain/plutus.json
+
+# Metadatos de seguridad de Windows
+*:Zone.Identifier
