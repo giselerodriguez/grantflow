@@ -19,3 +19,33 @@ pub fn commitment_token_name(root_ref: OutputReference) -> ByteArray {
     |> cbor.serialise
     |> blake2b_256
 }
+
+// La referencia económica estable no contiene importes ni evidencias.
+pub type ObligationIdentity {
+  domain: ByteArray,
+  authority_namespace: ByteArray,
+  obligation_reference: ByteArray,
+}
+
+pub fn obligation_key(namespace: ByteArray, reference: ByteArray) -> ByteArray {
+  ObligationIdentity {
+    domain: "GRANTFLOW/OBLIGATION/V1",
+    authority_namespace: namespace,
+    obligation_reference: reference,
+  } |> cbor.serialise |> blake2b_256
+}
+
+pub type ObligationTokenSeed {
+  domain: ByteArray,
+  key: ByteArray,
+}
+
+pub fn registry_node_token_name(key: ByteArray) -> ByteArray {
+  ObligationTokenSeed { domain: "GRANTFLOW/REGISTRY/V1", key }
+    |> cbor.serialise |> blake2b_256
+}
+
+pub fn need_token_name(key: ByteArray) -> ByteArray {
+  ObligationTokenSeed { domain: "GRANTFLOW/NEED/V1", key }
+    |> cbor.serialise |> blake2b_256
+}

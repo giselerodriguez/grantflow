@@ -159,7 +159,8 @@ test rejects_extra_asset_in_root() fail {
 
 // Un redeemer no reconocido debe fallar incluso tras habilitar el registro.
 test rejects_unknown_spend_action() fail {
-  project.project.spend(test_seed, test_opener, test_agreement, Some(initial_state()), "", test_seed, valid_tx())
+  let raw: Data = initial_state()
+  project.project.spend(test_seed, test_opener, test_agreement, Some(raw), "", test_seed, valid_tx())
 }
 
 // El centinela se emite en la apertura, nunca en un alta posterior.

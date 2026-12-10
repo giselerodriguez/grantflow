@@ -39,11 +39,37 @@ pub type CommitmentState {
   technical_deposit: Int,
 }
 
+// Perfil experimental: una obligación individualizada, un destinatario
+// de clave de pago y una categoría. Los hashes documentales no son políticas.
+pub type NeedTerms {
+  authority_namespace: ByteArray,
+  obligation_reference: ByteArray,
+  category: ByteArray,
+  approved_amount: Int,
+  recipient: VerificationKeyHash,
+  evidence_hash: ByteArray,
+  registry_deposit: Int,
+  technical_deposit: Int,
+}
+
+pub type NeedState {
+  project_policy: PolicyId,
+  obligation_key: ByteArray,
+  category: ByteArray,
+  approved_amount: Int,
+  paid: Int,
+  recipient: VerificationKeyHash,
+  evidence_hash: ByteArray,
+  technical_deposit: Int,
+}
+
 pub type ProjectMintAction {
   OpenProject
   RegisterCommitment(CommitmentTerms)
+  RegisterNeed(NeedTerms)
 }
 
 pub type ProjectSpendAction {
   RegisterCommitmentState
+  InsertRegistryNode(ByteArray)
 }

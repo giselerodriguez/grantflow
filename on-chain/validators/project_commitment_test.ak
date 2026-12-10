@@ -85,7 +85,8 @@ fn run_registration(tx: Transaction, terms: CommitmentTerms) -> Bool {
 
 fn run_registration_spend(tx: Transaction) -> Bool {
   let action: Data = RegisterCommitmentState
-  project.project.spend(test_seed, test_opener, test_agreement, Some(initial_state()), action, test_root_ref, tx)
+  let raw: Data = initial_state()
+  project.project.spend(test_seed, test_opener, test_agreement, Some(raw), action, test_root_ref, tx)
 }
 
 // Se evalúan los dos propósitos por separado. El ledger debe exigir ambos.

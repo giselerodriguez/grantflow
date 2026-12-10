@@ -1,22 +1,19 @@
-use aiken/collection/dict
 use aiken/collection/list
 use aiken/crypto.{VerificationKeyHash}
 use cardano/address.{Script}
 use cardano/assets.{PolicyId}
 use cardano/transaction.{OutputReference, Transaction}
-use grantflow/commitment.{validate_registration}
-use grantflow/identity.{commitment_token_name}
-use grantflow/project_state.{valid_root, validate_opening}
+use grantflow/commitment.{validate_registration, validate_registration_spend}
+use grantflow/need.{valid_need_mint, validate_need_registration}
+use grantflow/project_state.{validate_opening}
+use grantflow/registry_state.{RegistryState, valid_registry_state}
 use grantflow/types.{
-  OpenProject, ProjectMintAction, ProjectState, RegisterCommitment,
-  RegisterCommitmentState,
+  InsertRegistryNode, OpenProject, ProjectMintAction, ProjectSpendAction,
+  RegisterCommitment, RegisterCommitmentState, RegisterNeed,
 }
 
-// Experimento 02: apertura y registro autenticado de compromisos.
-// NO desplegar: no existe liquidación, cierre ni recuperación de fondos.
-// Perfil experimental 1: principal en ADA y una categoría por compromiso.
-// La identidad efectiva del proyecto es la política aplicada + PROJECT.
-// El hash del acuerdo vincula bytes acordados; no demuestra su legitimidad.
+// Experimento 03-C: apertura, compromisos y necesidades autenticadas.
+// NO desplegar con capital real: no existe recuperación ni liquidación.
 validator project(
   seed: OutputReference,
   opener: VerificationKeyHash,
@@ -27,25 +24,28 @@ validator project(
       OpenProject -> validate_opening(seed, opener, agreement_hash, policy_id, tx)
       RegisterCommitment(terms) ->
         validate_registration(opener, agreement_hash, terms, policy_id, tx)
+      RegisterNeed(terms) -> validate_need_registration(opener, agreement_hash, terms, policy_id, tx)
     }
   }
 
-  // Solo la raíz auténtica puede gastarse, y únicamente para registrar.
-  // El mint de la MISMA política valida toda la transición y sus términos.
-  // No basta con una afirmación del cliente ni con un token ajeno.
-  spend(datum: Option<ProjectState>, action: Data, own_ref: OutputReference, tx: Transaction) {
-    let expected_action: Data = RegisterCommitmentState
-    expect True = action == expected_action
-    expect Some(state) = datum
+  // El datum puede corresponder a diferentes estados. Cada rama comprueba
+  // su tipo y su token; ninguna confía únicamente en el redeemer.
+  spend(datum: Option<Data>, action: Data, own_ref: OutputReference, tx: Transaction) {
+    expect spend_action: ProjectSpendAction = action
+    expect Some(raw) = datum
     expect Some(own_input) = list.find(
       tx.inputs,
       fn(input) { input.output_reference == own_ref },
     )
-    expect Script(policy_id) = own_input.output.address.payment_credential
-    expect True = valid_root(own_input.output, state, policy_id, agreement_hash)
-    expect [Pair(name, quantity)] =
-      tx.mint |> assets.tokens(policy_id) |> dict.to_pairs()
-    name == commitment_token_name(own_ref) && quantity == 1
+    when spend_action is {
+      RegisterCommitmentState -> validate_registration_spend(raw, own_input, agreement_hash, tx)
+      InsertRegistryNode(key) -> {
+        expect state: RegistryState = raw
+        expect Script(policy_id) = own_input.output.address.payment_credential
+        expect True = valid_registry_state(own_input.output, state, policy_id)
+        valid_need_mint(policy_id, key, tx)
+      }
+    }
   }
 
   else(_) {

@@ -2,8 +2,9 @@ use aiken/builtin.{length_of_bytearray}
 use aiken/collection/dict
 use aiken/collection/list
 use aiken/crypto.{VerificationKeyHash}
+use cardano/address.{Script}
 use cardano/assets.{PolicyId}
-use cardano/transaction.{InlineDatum, Transaction}
+use cardano/transaction.{InlineDatum, Input, Transaction}
 use grantflow/identity.{commitment_token_name, project_token_name}
 use grantflow/project_state.{valid_root}
 use grantflow/types.{CommitmentState, CommitmentTerms, ProjectState}
@@ -99,4 +100,19 @@ pub fn validate_registration(
     commitment.datum == InlineDatum(expected_state),
     commitment.reference_script == None,
   }
+}
+
+// Autenticación local de la raíz y delegación obligatoria al mint.
+pub fn validate_registration_spend(
+  raw: Data,
+  own_input: Input,
+  agreement_hash: ByteArray,
+  tx: Transaction,
+) -> Bool {
+  expect state: ProjectState = raw
+  expect Script(policy_id) = own_input.output.address.payment_credential
+  expect True = valid_root(own_input.output, state, policy_id, agreement_hash)
+  expect [Pair(name, quantity)] =
+    tx.mint |> assets.tokens(policy_id) |> dict.to_pairs()
+  name == commitment_token_name(own_input.output_reference) && quantity == 1
 }
