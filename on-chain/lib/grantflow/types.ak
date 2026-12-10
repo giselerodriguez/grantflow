@@ -1,0 +1,49 @@
+use aiken/crypto.{VerificationKeyHash}
+use cardano/assets.{PolicyId}
+
+pub type ProjectPhase {
+  Open
+  Closing
+  Closed
+}
+
+pub type ProjectState {
+  profile_version: Int,
+  agreement_hash: ByteArray,
+  phase: ProjectPhase,
+  live_commitments: Int,
+  technical_deposit: Int,
+}
+
+// El financiador firma el registro y es el titular de la devolución futura.
+// La autoridad de apertura también aprueba la admisión en este experimento.
+// El hash es una referencia al acuerdo, no una prueba de sus cláusulas.
+pub type CommitmentTerms {
+  funder: VerificationKeyHash,
+  commitment_agreement_hash: ByteArray,
+  category: ByteArray,
+  principal: Int,
+  technical_deposit: Int,
+}
+
+pub type CommitmentState {
+  project_policy: PolicyId,
+  commitment_id: ByteArray,
+  funder: VerificationKeyHash,
+  commitment_agreement_hash: ByteArray,
+  category: ByteArray,
+  contributed: Int,
+  disbursed: Int,
+  refunded: Int,
+  balance: Int,
+  technical_deposit: Int,
+}
+
+pub type ProjectMintAction {
+  OpenProject
+  RegisterCommitment(CommitmentTerms)
+}
+
+pub type ProjectSpendAction {
+  RegisterCommitmentState
+}
