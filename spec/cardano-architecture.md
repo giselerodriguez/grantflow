@@ -1,0 +1,160 @@
+# GrantFlow — Evaluación de adecuación y arquitectura Cardano
+
+**Versión:** 0.1 · **Fecha:** 10 de diciembre de 2026 · **Estado:** hipótesis de arquitectura para prototipado; no es una auditoría de seguridad concluida ni autorización para operar con fondos reales.
+
+## 1. Base y criterio de aceptación
+
+Se contrastan `allocation-engine.md`, `governance-model.md` y `settlement-protocol.md` v0.2 con `integration-contracts.md` v0.1. El perfil inicial es `max-flow/v1` con elegibilidad por categorías, acuerdos inmutables, un activo por proyecto, financiación parcial/conjunta, sin reservas ni promesas tratadas como saldo. Una asignación manual debe poder liquidarse. Los tres núcleos permanecen independientes de Cardano. Este documento describe exclusivamente el adaptador y su infraestructura.
+
+Fuentes: documentación oficial de Cardano y Aiken, CIP-31/32/33, repositorio público ContractsLibrary y código GiftCard del entorno de referencia. Se distinguen capacidades documentadas, hipótesis de diseño y resultados experimentales. Los tests del scaffold no son evidencia de cumplimiento de GrantFlow. No se ha ejecutado código propio ni medido costo en este análisis.
+
+## 2. Resultado preliminar
+
+El ledger admite consumo exclusivo de salidas, transacciones con múltiples entradas y salidas, activos nativos, scripts, firmas y referencias de lectura. Esto permite explorar una implementación de las invariantes, no demuestra que las satisfaga. Una transacción tiene límites de tamaño, unidades de ejecución y costos; una transacción inválida en fase 2 puede consumir colateral, por lo que la atomicidad del principal debe distinguirse de los costos técnicos. La inclusión no es finalidad irreversible instantánea. No se promete soporte de lotes arbitrarios, cumplimiento jurídico ni pagos fuera del ledger.
+
+## 3. Alternativas de representación
+
+| Variante | Beneficio | Riesgo |
+|---|---|---|
+| UTxO único por proyecto | Comprobación global sencilla | Contención y crecimiento del datum |
+| UTxO por compromiso solamente | Aislamiento de capital | No protege por sí solo el límite de cada necesidad |
+| UTxO por compromiso y necesidad | Conflictos localizados, ambos límites verificables | Más entradas, validaciones y depósitos técnicos |
+| Capacidades preasignadas por necesidad | Mayor paralelismo potencial | Fragmentación, reservas y redistribución; cambia el perfil inicial |
+
+Se propone prototipar la tercera. No se introduce preasignación ni reserva para resolver una limitación del ledger.
+
+## 4. Estados e identidad autenticada
+
+- `ProjectState`: activo, versión de perfil, autoridades y condiciones acordadas, fase Open/Closing/Closed, contador de compromisos vivos. Referencia compartida para liquidar y devolver; se consume para registrar compromisos, iniciar cierre, retirar estados terminales y finalizar.
+- `CommitmentState`: proyecto, identidad, titular/destino de devolución, acuerdo y categoría(s), autoridad, C, D, R, S, principal efectivamente bloqueado y depósito técnico separado.
+- `NeedState`: proyecto, identidad, categoría, destinatario, L, P, aprobación vinculada y depósito técnico. No guarda el historial de líneas. El identificador no representa la autenticidad de una factura externa.
+
+Patrón candidato: tokens de continuidad de estado (STT), bajo una política autenticada por proyecto. Un token no es auténtico por tener el nombre correcto: se comprueban política, nombre, cantidad exacta, dirección completa, tipo de datum, versión e identidad. El origen de confianza es el proyecto acordado por los participantes, no un identificador aportado por el cliente ni una dirección de script sin token. La emisión del proyecto requiere consumir una semilla única y respetar las autoridades de apertura acordadas. Las identidades de entidades pueden derivarse mediante hash con separación de dominios de una referencia de entrada consumida en su registro; la política comprueba esa derivación, tipo, cantidad, salida inicial y autorización, y no permite reemitirlas. No se acepta un ID arbitrario reutilizable como identidad efectiva. Se admite una entidad nueva por registro en el prototipo; la generalización de lotes de registro es posterior.
+
+Hipótesis para evitar dependencias circulares entre hashes: probar un multivalidador Aiken por proyecto, parametrizado por la semilla y configuración de apertura, con propósitos mint/spend/withdraw. Sus ramas pueden compartir identidad criptográfica del script; se deberá demostrar la derivación de credenciales para cada propósito, incluida la dirección, y el rechazo de propósitos no previstos. Alternativa: scripts separados con raíz de autenticidad explícita. No se selecciona definitivamente hasta compilar y probar.
+
+Continuidad: exactamente un sucesor legítimo por estado consumido, salvo retiro terminal expresamente autorizado. No se permite mover el STT a una salida libre, cambiar datos inmutables, duplicarlo, quemarlo anticipadamente, introducir una emisión no prevista ni sustituir el token por un datum imitador. Verificar también estados de referencia. Una salida depositada espontáneamente en la dirección del contrato no se convierte en estado oficial. El manejo de depósitos accidentales no forma parte del principal registrado; se debe informar que podrían quedar inaccesibles.
+
+## 5. Liquidación conjunta y doble satisfacción
+
+Para un lote de k líneas positivas distintas, con m compromisos y n necesidades afectados, consumir sus estados auténticos y leer el proyecto Open. Calcular q_i y p_j a partir de todas las líneas; exigir q_i <= S_i y p_j <= L_j-P_j. Verificar elegibilidad, destino, consentimiento y correspondencia exacta entre estados de entrada, sucesores y pagos. Cada estado financiero consumido debe pertenecer a la operación validada; no se aceptan entradas de protocolo sin contabilizar ni salidas oficiales adicionales no autorizadas.
+
+Los sucesores conservan identidades y campos inmutables. Para compromiso: S'=S-q, D'=D+q; para necesidad: P'=P+p. El valor real bajo custodia debe coincidir con el principal declarado. Las comisiones y depósitos técnicos se financian externamente y se contabilizan aparte; no basta comprobar ecuaciones en datums. Para ADA se debe especificar la descomposición exacta del valor entre principal y depósito técnico; para otros activos verificar el principal del activo correcto y ADA técnico por separado. Las salidas de pago deben satisfacer mínimos del ledger, con complementos técnicos explícitos si corresponden, no recortando principal. El primer experimento puede usar ADA de prueba; no se presupone un valor estable ni se habilita mainnet.
+
+Una salida de 50 a un destinatario común no puede satisfacer dos obligaciones de 50. Candidato: una salida de pago etiquetada por necesidad y orden, con valor principal exactamente igual a p_j, dirección acordada y correspondencia inyectiva con las obligaciones agrupadas. Las entradas/salidas ajenas y los activos adicionales no pueden sustituir obligaciones de GrantFlow. Validar globalmente los agregados por compromiso, necesidad y pago, no solo cada línea. Si otra aplicación compone scripts en la misma transacción, investigar posibles solapamientos de pagos; el MVP puede restringir la composición a una operación de GrantFlow por transacción y excluir otros scripts no previstos. Toda restricción de composición se declara como capacidad del adaptador, no del SP abstracto.
+
+## 6. Validación local frente a validación global
+
+La opción de referencia (A) comprueba las condiciones de la transacción desde cada spend, útil para establecer corrección pero potencialmente repetitiva. Con v=m+n validaciones, l entradas/salidas y k líneas, un recorrido de O(l+k) repetido v veces cuesta O(v(l+k)); no equivale a ExUnits medidas. Las búsquedas internas y la representación de mapas pueden elevar el costo.
+
+Opción B: forwarding validation, usando el propósito withdraw con retiro de cero desde la credencial de script específica (documentado por Aiken). Cada spend comprueba la autenticidad de su estado y exige la ejecución del validador global correcto para la acción; el global debe verificar íntegramente todos los estados, líneas, pagos y autoridades, sin aceptar un subconjunto declarado por el cliente. Prohibir ramas alternativas que eludan esa validación; comprobar credencial, retiro, redeemer y propósito exactos. No se mueve principal por ese retiro. Verificar si el entorno actual exige registro de credencial y cómo construye/evalúa la transacción MeshJS. No dar por hecho soporte del builder. Una validación global no implica complejidad lineal ni evita por sí sola doble satisfacción.
+
+Comparar A y B con la misma semántica, mismos lotes y casos adversariales. Elegir B solo si la reducción de costo y la verificabilidad justifican la complejidad. Los índices de entradas/salidas suministrados por el constructor son pistas, no hechos de confianza; verificar rango, identidad, unicidad y exhaustividad. No implementar un framework de validadores.
+
+## 7. Autorización y vigencia
+
+El GM define autoridades y ámbito; el adaptador materializa evidencia. Los acuerdos autenticados contienen autoridad de cada compromiso, aprobador de necesidades y condición de cierre. Las claves de pago no acreditan identidad legal. Para el prototipo, explorar firmas de transacción por todas las autoridades pertinentes, comprobadas mediante required signers/extra_signatories, con contenido de orden inequívoco vinculado al cuerpo firmado. No confundir firma del pagador de comisiones con consentimiento institucional. El cierre no puede depender de un administrador no acordado.
+
+Existe una diferencia entre firma de una transacción concreta (que cambia al reconstruir inputs, fees o outputs) y consentimiento persistente sobre una intención semántica. La primera es un experimento, no cumplimiento completo de INT-T14. Evaluar evidencia separada con firma de mensaje y verificación on-chain sobre representación canónica de intención, incluida identidad de orden, dominio de protocolo/entorno, proyecto, activo, líneas, destinos, acuerdos y vigencia. Si se usa CIP-8/CIP-30 deben verificarse formato COSE, credencial y bytes exactos, no solo el hash declarado por el cliente. No se decide todavía formato final; comprobar soporte de wallets, Aiken y costo. Si solo se consiguen firmas de transacción, documentar la limitación, no afirmar que la autorización semántica permanece reutilizable sin nueva firma.
+
+## 8. Prevención de repetición
+
+El consumo del compromiso no basta: puede recrearse y recibir una segunda orden idéntica. Candidato: identidad efectiva de orden derivada de una entrada semilla dedicada, única, vinculada en la intención autorizada. La liquidación consume obligatoriamente esa referencia como entrada normal (no solo referencia o colateral). El validador exige que el ID corresponda a esa semilla y al ámbito del proyecto/protocolo; el contenido autorizado incluye ambos. El ledger impide consumirla de nuevo, aun si se reconstruyen los estados financieros. No se genera una nueva semilla para un reintento de resultado desconocido. El consumo ajeno de la semilla puede impedir la operación; no demuestra que hubo pago. Deben probarse colisiones de ámbito, sustitución de semilla, firma de contenido distinto y reutilización tras liquidación. El ID de orden no será un UUID arbitrario independiente de la semilla en este adaptador. Esta es una decisión candidata que requiere concretar la traducción al contrato abstracto.
+
+Opcionalmente emitir un recibo autenticado de ejecución ligado a la misma identidad, si hace falta para reconciliación. Alternativa: historial autenticado/registro de IDs, con costos de prueba y contención. No almacenar una lista ilimitada de órdenes en cada datum. Ausencia de semilla no equivale a pago confirmado: verificar transacción y efectos en cadena, conservar registro de reconciliación y tratar reorganizaciones. Una firma semántica no es una reserva de saldo.
+
+## 9. Cierre: problema de ausencia global
+
+Un validador ve la transacción y sus referencias, no puede enumerar todos los UTxOs del proyecto. La lista que devuelve el indexer no es prueba on-chain de que no queden fondos. Candidato: contador autenticado de compromisos vivos en ProjectState. Al crear un compromiso se incrementa exactamente una vez junto con la emisión de su STT. El contador incluye incluso compromisos agotados hasta su retiro terminal; no representa monto de principal. En Open no se retiran estados. Al comenzar Closing se consume y reemplaza el proyecto, congelando registros y liquidaciones; las transacciones que referenciaban la salida anterior deben revalidarse.
+
+Durante Closing, cada compromiso con saldo positivo puede devolver todo S al titular legítimo sin un veto nuevo. Su sucesor queda con S=0 y conserva STT, sin tocar el contador. Un compromiso agotado ya está listo para retiro. En una operación de mantenimiento, cualquiera puede consumir un lote de estados auténticos con S=0 y retirar exactamente sus STT, actualizando el contador en la misma transacción; no se retira dos veces ni se omite el pago de depósitos técnicos a su destinatario acordado. `finishClosing` exige Closing y contador=0, transiciona a Closed, sin firma discrecional adicional. Las necesidades ya no pueden recibir pagos; su eventual limpieza y destino de depósito técnico requieren un procedimiento explícito que no reabra el proyecto. Conservar prueba histórica de estados retirados y cierre.
+
+Prueba inductiva candidata: inicial N=0; cada registro legítimo añade un estado vivo y aumenta N en uno; liquidación y devolución no cambian N; cada retiro legítimo elimina estados con saldo cero y reduce N por la misma cantidad. Si ningún otro camino modifica N o crea/elimina estados, N=0 implica ausencia de compromisos vivos y por tanto de principal registrado. Auditar esta inducción y las ramas alternativas. No prueba ausencia de depósitos accidentales ajenos.
+
+Costo: registro y mantenimiento serializan el contador por proyecto; desembolsos y devoluciones ordinarias no. La finalización requiere mantenimiento adicional, incluso para compromisos ya agotados: limitación operativa de esta representación, no requisito financiero nuevo del SP. Debe ser permiso abierto, acotable en lotes y financiable sin cooperación de financiadores, aunque su progreso depende de que alguien pague comisiones y la red funcione. Si resulta inaceptable, investigar contadores segmentados o acumuladores autenticados; no introducirlos anticipadamente.
+
+## 10. Matriz de trazabilidad
+
+| Invariante | Mecanismo candidato | Evidencia pendiente |
+|---|---|---|
+| SP-I01 | Datos tipados, importes positivos y límites de estado | Unitarias negativas y estados falsos |
+| SP-I02 | Valores reales, STT y conservación individual | Pruebas de principal, comisión y depósitos |
+| SP-I03 | NeedState único y consumo exclusivo | Dos financiadores concurrentes y exceso agregado |
+| SP-I04 | Acuerdo autenticado, categoría y autoridad | Firmas ausentes, categorías inválidas |
+| SP-I05 | Intención vinculada y evidencia criptográfica | Alteración de contenido, ámbito y vigencia |
+| SP-I06 | Semilla de orden consumida y vinculada | Reenvío con estados recreados, sustitución y reconciliación |
+| SP-I07 | Destino inmutable de devolución | Terceros y devolución sin cooperación adicional |
+| SP-I08 | Transacción conjunta y colateral separado | Fallo de una línea, pagos agregados y costos técnicos |
+| SP-I09 | Proyecto autenticado, fase y contador | Cierre concurrente, omisión y retiro duplicado |
+| SP-I10 | Identidad de proyecto, activo y perfil | Cruces de proyectos y activos |
+
+Todas las filas son diseño pendiente de implementación; ninguna se marca como validada por el scaffold.
+
+## 11. ContractsLibrary
+
+El catálogo y README consultados describen paquetes on-chain y off-chain y pruebas formales de las especificaciones; indican que las versiones son preliminares hasta auditoría y Settings figura en desarrollo. Una prueba del modelo no demuestra automáticamente equivalencia con el binario desplegado ni seguridad de la composición. El ejemplo local usa Settings para pausa administrativa, no para custodia multi-financiador. No convertirlo en autoridad universal ni usar su pausa para bloquear devoluciones legítimas.
+
+Evaluar reutilización de tipos/predicados de autorización o helpers tras inspeccionar el código de las versiones realmente fijadas en aiken.lock y package-lock.json y su correspondencia con el blueprint. No actualizar dependencias automáticamente. No se ha inspeccionado el código exacto instalado de `get_settings_datum`, ni probado las garantías internas de Settings o MeshJS en este análisis. Si no satisface las reglas, se mantiene fuera de las rutas críticas o se reutiliza únicamente la pieza compatible. El uso en GiftCard no es evidencia de cumplimiento del protocolo propio.
+
+## 12. Auditoría de costo y concurrencia
+
+| Criterio | Medición / riesgo |
+|---|---|
+| Fan-out | Llamadas al proveedor por lectura, construcción, evaluación, envío, confirmación; consultas agrupadas cuando exista API; no N+1 por línea |
+| Costo SQL | Inspeccionar planes, índices, cardinalidad y filas examinadas del indexer si se tiene acceso; sin acceso, solo medir API y declarar costo interno desconocido |
+| Latencia | p50/p95/p99 por etapa, separados firma humana, inclusión y política de confirmación; no extrapolar Yaci a preprod/mainnet |
+| Concurrencia | Pares disjuntos, misma necesidad, mismo compromiso, mismo pagador y cierre concurrente; medir conflictos, relecturas, reconstrucción y firmas repetidas |
+| Complejidad | Escalar m,n,k independientemente; distinguir recorridos de datos de ExUnits; evitar historial en datums |
+| Presupuesto ledger | Tamaño CBOR, CPU/memoria por script y total, comisiones, depósitos mínimos, colateral y límites efectivos de red |
+
+Consultar parámetros reales de devnet y preprod antes de fijar límites: maxTxSize, maxTxExecutionUnits, costos, min-ADA y colateral. Medir lotes crecientes 1×1, 2×1, 1×2, 2×2, 4×4, 8×8 y hasta el primer límite razonable; distinguir líneas dispersas de densas y controlar el resto de entradas/salidas. Comparar con implementación tradicional equivalente, no con un CRUD sin verificaciones. Registrar versión, red, parámetros, datos y repeticiones. No afirmar p99 confiable con muestras escasas. El tamaño máximo operativo debe surgir de resultados, no de un número inventado. Si un lote obligatorio excede capacidad atómica, rechazar explícitamente; no dividirlo unilateralmente.
+
+## 13. Casos de prueba tecnológicos propuestos
+
+| ID | Caso esperado |
+|---|---|
+| CA-T01 | Abrir proyecto válido y rechazar semilla repetida |
+| CA-T02 | Rechazar token, datum o dirección de proyecto falsos |
+| CA-T03 | Crear compromiso con principal real; rechazar discrepancia |
+| CA-T04 | Rechazar identidad duplicada, emisión extra o sucesor duplicado |
+| CA-T05 | Registrar necesidad con aprobación correcta; rechazar firma ajena |
+| CA-T06 | Liquidar 2 compromisos a 1 necesidad, comprobar todos los valores |
+| CA-T07 | Rechazar exceso agregado por compromiso y por necesidad |
+| CA-T08 | Rechazar pago insuficiente común a dos obligaciones |
+| CA-T09 | Rechazar estado omitido, salida de continuación ausente y cambio de destinatario |
+| CA-T10 | Rechazar categoría, proyecto, activo, versión y evidencia incorrectos |
+| CA-T11 | Rechazar reenvío tras recrear estados, ID/semilla alterados |
+| CA-T12 | Dos lotes disjuntos con pagadores independientes; observar paralelismo |
+| CA-T13 | Conflictos por compromiso/necesidad compartidos; revalidar |
+| CA-T14 | Cierre concurrente con liquidación y registro |
+| CA-T15 | Refund independiente, destino legítimo y principal íntegro |
+| CA-T16 | Impedir cierre con estado omitido o contador manipulado |
+| CA-T17 | Retirar estados agotados y reembolsados sin permiso discrecional; impedir retiro doble |
+| CA-T18 | Finalizar cierre tras mantenimiento y rechazar reapertura |
+| CA-T19 | Rechazar forwarding con credencial/redeemer erróneos u omisión de estado |
+| CA-T20 | Equivalencia de aceptación A/B; medir ExUnits |
+| CA-T21 | Colateral y comisiones no reducen principal al fallar |
+| CA-T22 | Reconciliar envío incierto y detectar semilla consumida sin pago |
+| CA-T23 | Reconstrucción con saldo suficiente; evaluar consentimiento semántico INT-T14 |
+| CA-T24 | Lote por encima de presupuesto: rechazo explícito sin fragmentación |
+
+No ejecutados. Ejecutar primero pruebas Aiken y después transacciones reales en Yaci, incluyendo negativos que no dependan de que el constructor honesto los filtre; repetir pruebas críticas en preprod. Verificar errores específicos y efectos, no solo excepciones genéricas.
+
+## 14. Orden de experimentación y puertas de decisión
+
+1. Autenticar raíz y estados (emisión, continuidad, rechazo de estados falsos); fijar representación mínima, sin frontend.
+2. Implementar transición de liquidación pequeña, valor real, agregados y firmas; comparar validador directo y forwarding solo después de establecer corrección.
+3. Probar identidad de orden y consentimiento, incluidos reintentos; determinar si el mecanismo satisface INT-T14 sin confundir autorización con firma de transporte.
+4. Implementar cierre, devolución independiente y prueba de ausencia global; comprobar que el costo de mantenimiento no invalida el objetivo operativo.
+5. Medir y comparar con el adaptador tradicional. Dictamen favorable solamente con pruebas de invariantes y costos compatibles con el alcance. Si alguna garantía no resulta viable, registrar la limitación y no debilitar el SP para ocultarla.
+
+No se implementan extensiones de proporcionalidad, planificación dinámica, dependencias, reservas ni revisión presupuestaria en esta etapa. No se ha seleccionado definitivamente la topología de scripts, representación de intención, mecanismo de recibo, pago de costos técnicos ni política de finalidad. No se deben usar activos reales.
+
+## 15. Referencias técnicas
+
+- Aiken, [Common Design Patterns](https://aiken-lang.org/fundamentals/common-design-patterns) (one-shot, state thread tokens, double satisfaction, forwarding).
+- Aiken, [Validators](https://aiken-lang.org/language-tour/validators) y [Hello, World](https://aiken-lang.org/example--hello-world/basics) (propósitos, parámetros, firmas requeridas).
+- Cardano, [CIP-31](https://cips.cardano.org/cip/CIP-31), [CIP-32](https://cips.cardano.org/cip/CIP-32), [CIP-33](https://cips.cardano.org/cip/CIP-33).
+- Cardano, [Protocol parameters reference guide](https://docs.cardano.org/explore-cardano/parameter-guide/), [Collateral mechanism](https://docs.cardano.org/about-cardano/learn/collateral-mechanism), [Transaction costs and determinism](https://docs.cardano.org/about-cardano/learn/transaction-costs-determinism).
+- Cardano, [Time handling](https://docs.cardano.org/about-cardano/explore-more/time).
+- [ContractsLibrary](https://github.com/input-output-hk/contracts-library), README y catálogo públicos; no equivalen a la versión local fijada.
