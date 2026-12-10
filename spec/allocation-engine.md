@@ -1,18 +1,18 @@
 # GrantFlow — Especificación del motor de asignación
 
-**Versión:** 0.1 · **Estado:** propuesta para revisión.
+**Versión:** 0.2 · **Estado:** propuesta para revisión.
 
 ## 1. Propósito y límites
 
 El Allocation Engine (AE) resuelve problemas de asignación de recursos bajo restricciones y objetivos explícitos. No interpreta acuerdos institucionales, autoriza operaciones, reserva recursos ni ejecuta transferencias. No depende del Governance Model (GM), del Settlement Protocol (SP), de una blockchain, de una base de datos ni de un proveedor externo. La aplicación coordina los tres componentes independientes.
 
-El carácter adaptativo comprende dos dimensiones: (a) recalcular ante cambios en recursos y demandas; (b) admitir distintas reglas y criterios de selección. No implica conocer el futuro ni resolver cualquier problema con el mismo algoritmo.
+El carácter adaptativo comprende tres dimensiones: (a) temporal, recalcular y eventualmente planificar ante cambios en recursos, demandas, precios y ventanas; (b) normativa, admitir distintas restricciones y criterios de selección; (c) estructural, representar dependencias, sustituciones y objetivos compuestos. No implica conocer el futuro ni resolver cualquier problema con el mismo algoritmo. La versión documental 0.2 amplía el modelo conceptual, no las capacidades comprometidas para la primera implementación.
 
 ## 2. Modelo abstracto
 
 Sea P = (R, N, E, C, O), donde R es el conjunto finito de fuentes, N el conjunto finito de demandas, E ⊆ R × N las relaciones permitidas, C las restricciones obligatorias y O los objetivos ordenados. X representa cantidades asignadas. Una formulación concreta puede incorporar variables auxiliares; el contrato de resultado distingue dichas variables de los movimientos propuestos.
 
-En la primera versión cada instancia utiliza un recurso homogéneo, divisible en unidades mínimas enteras. Los identificadores son opacos al motor. Se admiten conjuntos vacíos y capacidades nulas. No se mezclan activos ni unidades. Los datos describen una instantánea, no una reserva.
+En la primera versión cada instancia utiliza un recurso homogéneo, divisible en unidades mínimas enteras. Los identificadores son opacos al motor. Se admiten conjuntos vacíos y capacidades nulas. No se mezclan activos ni unidades. Los datos del perfil base describen una instantánea de disponibilidad efectiva, no una reserva ni una previsión. El modelo general admite extensiones temporales y variables auxiliares declaradas; no se exige que toda extensión se represente mediante un único grafo.
 
 Para i ∈ R y j ∈ N, b_i es capacidad residual disponible, c_j es demanda residual y x_ij es asignación propuesta. Las restricciones base son:
 
@@ -39,7 +39,9 @@ Para objetivos lexicográficos se optimiza f_1, luego f_2 restringiendo el espac
 | Flujo de costo mínimo | Costos lineales por unidad y cobertura fijada cuando esta sea prioritaria | Candidato |
 | Optimización lineal/entera | Límites agregados, proporciones, variables auxiliares | Candidato; preservar unidades enteras |
 | Optimización entera mixta | Condiciones, activación de fuentes, cobertura íntegra y costos fijos | Candidato |
-| Optimización temporal | Decisiones sucesivas o escenarios explícitos de demanda futura | Investigación posterior |
+| Optimización temporal | Ventanas y capacidades por período; redes expandidas en el tiempo cuando sean compatibles | Investigación posterior |
+| Planificación estructural | Paquetes funcionales, precedencias, sustituciones y activación discreta | Investigación posterior |
+| Optimización bajo incertidumbre | Escenarios, proyecciones y criterios de riesgo explícitos | Investigación posterior |
 
 Los nombres de perfiles futuros no son contratos de API. Un perfil define semántica verificable, no una lista abierta de funciones ejecutables suministradas por usuarios. No se introducirán plugins, un DSL universal ni un selector automático hasta contar con casos que los justifiquen.
 
@@ -145,11 +147,53 @@ Estos son requisitos y resultados esperados, no evidencia de pruebas ejecutadas.
 
 GM define la semántica de los acuerdos, identifica restricciones obligatorias y objetivos y establece autoridades. La integración traduce esos datos al perfil matemático soportado y vincula una propuesta a la instantánea y versiones de política pertinentes. AE no tiene autoridad sobre los fondos. SP verifica reglas financieras y autorizaciones sobre el estado vigente y ejecuta transiciones válidas. No confía en el resultado del AE ni requiere una prueba de optimalidad por defecto. Una preferencia matemática solo se vuelve exigible en SP si el acuerdo la convierte en condición obligatoria con semántica verificable. El soporte de una restricción en AE no demuestra automáticamente que GM o SP puedan aplicarla.
 
+## 11.1. Extensiones de expresividad: estructura, tiempo y revisión
+
+**Estado de toda esta sección: diseño candidato, no soportado por `max-flow/v1`.** No introduce dependencias de dominio o de infraestructura en el motor. Las extensiones se incorporarán por perfiles con semántica y verificador propios.
+
+### Dependencias y valor funcional
+
+Las demandas pueden tener relaciones distintas de la elegibilidad fuente-demanda: independencia, requisito conjunto (AND), alternativas (OR), precedencia, exclusión, opcionalidad o umbral mínimo. Un grafo de dependencias es una representación posible; las relaciones de grupo pueden necesitar hiper aristas o restricciones explícitas. No se presume que todo ciclo de dependencias sea inválido: una dependencia conjunta mutua puede representar un paquete, mientras un ciclo de precedencia estricta no admite orden temporal.
+
+Ejemplo: hardware 60, software 30, cableado 10, todos indispensables. Si solo pueden cubrirse hardware y cableado, el flujo máximo base es 70. Si el acuerdo exige cobertura íntegra del paquete antes de activarlo, introducimos y ∈ {0,1} y Σ_i x_iH=60y, Σ_i x_iS=30y, Σ_i x_iC=10y. En este caso el paquete no se activa y su asignación es 0. No se prohíbe adquirir hardware por defecto: la restricción depende de la definición del problema. Si existe una sustitución autorizada (p. ej. software libre), debe aparecer con sus requisitos y costos, no ser inferida por el motor.
+
+La financiación íntegra proyectada no equivale a compra, entrega o funcionamiento efectivo. Para paquetes con progreso previo, los importes pendientes y condiciones de activación deben incorporar ese historial; la formulación anterior solo representa un paquete inicialmente no financiado. Un objetivo de valor puede usar Σ_g v_g y_g con valores acordados y variables de activación, en lugar de maximizar únicamente dinero asignado. El orden de objetivos debe ser explícito; no se asigna una utilidad económica arbitraria ni se confunde cobertura monetaria con utilidad funcional.
+
+### Disponibilidad y planificación temporal
+
+Una instancia de planificación distingue flujos disponibles efectivamente de ingresos futuros proyectados. Para períodos discretos t se pueden introducir x_ijt ≥ 0 enteros, con x_ijt=0 fuera de las ventanas aplicables. Sea B_i(t) la capacidad inicial más ingresos admitidos acumulados hasta t, neta de otras salidas no modeladas; en un modelo sin reservas adicionales se exige Σ_(τ≤t,j) x_ijτ ≤ B_i(t). Para cada demanda se limita la asignación acumulada al pendiente válido del escenario. Debe especificarse cuándo se incorpora cada ingreso y el orden de operaciones dentro de un período; no se permite usar capacidad posterior para cubrir un vencimiento anterior.
+
+Ejemplo: capacidad inmediata 70, capacidad adicional de otra fuente 30 en día 90, pago exigido hasta día 30. Cobertura nominal 100, cobertura oportuna máxima 70, si se permite financiación parcial. Si el pago debe ser completo, no hay pago íntegro viable en ese plazo. Si día 30 es solo vencimiento de una cotización, no se infiere que la compra o el pago deban hacerse antes: se requiere una nueva referencia válida o un acuerdo de extensión.
+
+Se distinguen dos clases de problemas: asignación instantánea y planificación dinámica. Una red temporal es candidata para casos con capacidades y ventanas compatibles; dependencias discretas o incertidumbre pueden exigir otra formulación. El motor no asume que un ingreso proyectado será efectivamente recibido.
+
+### Precios, escenarios y replanificación
+
+Una revisión de datos produce una nueva instancia, identificable y vinculada a los parámetros pertinentes. No modifica los resultados históricos ni convierte asignaciones ejecutadas en aristas residuales reversibles. Si una demanda tenía importe 100, ya recibió 60 y pasa a un nuevo importe aprobado de 150, la nueva demanda residual es 90, no 150. Una disminución del límite por debajo de lo ejecutado no se representa con capacidad negativa: requiere un tratamiento de dominio externo.
+
+Las proyecciones pueden comparar escenarios explícitos de precios, disponibilidades y necesidades. No se confunde una solución óptima bajo un escenario con un resultado garantizado en todos ellos. No se asignan probabilidades o valores de riesgo sin datos suministrados. Un plan se reevalúa cuando cambian hechos pertinentes; las decisiones ejecutadas son datos fijos. Los planes no son órdenes de pago ni reservas.
+
+### Costos y verificación de extensiones
+
+Con T períodos, una expansión ingenua puede multiplicar variables por T; con K escenarios puede multiplicarlas nuevamente. Las activaciones discretas pueden introducir búsqueda combinatoria. No se materializarán productos cartesianos innecesarios. Cada perfil documentará tamaño efectivo, complejidad, límites de tiempo/memoria, evidencia de factibilidad y criterio de optimalidad. Un límite alcanzado sin prueba no se reporta como óptimo ni como infactibilidad demostrada.
+
+Casos de aceptación adicionales (futuros; en el perfil base, la solicitud que incluya estas obligaciones debe rechazarse como no soportada):
+
+| ID | Caso | Resultado esperado en perfil compatible |
+|---|---|---|
+| AE-T18 | Paquete indivisible H60,S30,C10, sin capacidad para S | No activar el paquete; asignación nula para él |
+| AE-T19 | Mismas demandas independientes | Cobertura 70, si no existen otros límites |
+| AE-T20 | Sustituto autorizado con condiciones y costo explícitos | Evaluar alternativa; no inventar sustitutos |
+| AE-T21 | A70 inmediato, B30 día 90, pago antes de día 30 | Cobertura parcial máxima 70; no usar B anticipadamente |
+| AE-T22 | Importe revisado 100→150, previo 60 | Pendiente 90; no duplicar desembolsos |
+| AE-T23 | Variación futura de precio o aporte incierto | Resultado condicionado al escenario, no promesa de ejecución |
+| AE-T24 | Paquete no activable y objetivo funcional prioritario | No gastar solo para maximizar importe si contradice el objetivo acordado |
+
 ## 12. Decisiones y cuestiones pendientes
 
 - Aceptar un único perfil inicial de flujo máximo y un recurso homogéneo por instancia.
 - Separar el problema abstracto de sus formulaciones y solucionadores.
 - Mantener separadas factibilidad, optimalidad, equidad y autorización.
-- Posponer la interfaz genérica de restricciones, el selector de solucionadores y los objetivos secundarios hasta contar con requisitos verificables.
+- Posponer la interfaz genérica de restricciones, el selector de solucionadores, objetivos secundarios, dependencias funcionales, planificación temporal y escenarios hasta contar con requisitos y verificadores. No incorporar variables temporales o binarias al perfil de flujo máximo inicial.
 - Definir en GM la proporcionalidad contractual, grupos, historial y prioridades; en integración, el formato versionado y el rechazo estricto de capacidades no soportadas.
 - Revisar la compatibilidad de la implementación concreta con esta especificación, ejecutar las pruebas y establecer presupuestos de rendimiento. No se afirma haber certificado la implementación.
