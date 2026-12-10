@@ -7,13 +7,14 @@ use grantflow/commitment.{validate_registration, validate_registration_spend}
 use grantflow/need.{valid_need_mint, validate_need_registration}
 use grantflow/project_state.{validate_opening}
 use grantflow/registry_state.{RegistryState, valid_registry_state}
+use grantflow/settlement.{validate_batch, validate_follower}
 use grantflow/types.{
-  InsertRegistryNode, OpenProject, ProjectMintAction, ProjectSpendAction,
+  BatchSettlement, FollowSettlement, InsertRegistryNode, OpenProject, ProjectMintAction, ProjectSpendAction,
   RegisterCommitment, RegisterCommitmentState, RegisterNeed,
 }
 
-// Experimento 03-C: apertura, compromisos y necesidades autenticadas.
-// NO desplegar con capital real: no existe recuperación ni liquidación.
+// Experimento 04-B: liquidación conjunta con validación delegada al ancla.
+// NO desplegar con capital real: no existe recuperación de fondos.
 validator project(
   seed: OutputReference,
   opener: VerificationKeyHash,
@@ -39,6 +40,8 @@ validator project(
     )
     when spend_action is {
       RegisterCommitmentState -> validate_registration_spend(raw, own_input, agreement_hash, tx)
+      BatchSettlement(lines) -> validate_batch(own_input, lines, agreement_hash, tx)
+      FollowSettlement(anchor) -> validate_follower(own_input, anchor, tx)
       InsertRegistryNode(key) -> {
         expect state: RegistryState = raw
         expect Script(policy_id) = own_input.output.address.payment_credential
