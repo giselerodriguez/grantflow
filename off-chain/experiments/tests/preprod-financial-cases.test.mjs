@@ -1,0 +1,17 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {defineSettlement} from '../lib/preprod-security-settlement-audit.mjs';
+import {financialCase,verifyFinancialContext} from '../lib/preprod-financial-cases.mjs';
+const f=JSON.parse(readFileSync(new URL('./preprod-security-settlement-audit.fixture.json',import.meta.url)));
+const {control}=JSON.parse(readFileSync(new URL('./preprod-financial-cases.fixture.json',import.meta.url)));
+const d=defineSettlement(f.before,f.previous,f.first,f.multi,f.reference,f.split);
+const scenario=label=>financialCase(d,label);
+test('Control real P8-C-A coincide con definición',()=>assert.ok(verifyFinancialContext(control,control,scenario('positive'))));
+test('Repetición del control exacta',()=>assert.deepEqual(scenario('positive'),scenario('positive_repeat')));
+test('Exceso de compromiso mantiene total 6 y saldo B positivo',()=>{const s=scenario('excess_commitment');assert.equal(s.total,6000000n);assert.equal(s.definition.nextCommitment.fields[8],-1000000n);assert.equal(s.outputs[0][1],4000000n);assert.equal(s.definition.nextSecondCommitment.fields[8],11000000n);assert.notEqual(s.definition.contentHash,d.contentHash);});
+test('Exceso de necesidad conserva capacidades de ambos',()=>{const s=scenario('excess_need');assert.equal(s.total,7000000n);assert.equal(s.definition.nextNeed.fields[3],6000000n);assert.equal(s.definition.nextNeed.fields[4],7000000n);assert.equal(s.definition.nextSecondCommitment.fields[8],7000000n);});
+test('Pago incorrecto no cambia la identidad económica',()=>{const s=scenario('wrong_payment');assert.equal(s.payment,5000000n);assert.equal(s.total,6000000n);assert.equal(s.definition.contentHash,d.contentHash);assert.deepEqual(s.definition.batch,d.batch);});
+test('Orden repetida coincide con recibo histórico, no con UTxO consumido',()=>{const s=scenario('repeated_order');assert.equal(s.definition.orderId,f.first.definition.orderId);assert.equal(s.definition.receiptName,f.first.definition.receiptName);assert.deepEqual(s.definition.anchor,d.anchor);assert.deepEqual(s.definition.predecessor,d.predecessor);});
+test('Control no puede hacerse pasar por ninguna variante',()=>{for(const l of ['excess_commitment','excess_need','wrong_payment','repeated_order'])assert.throws(()=>verifyFinancialContext(control,control,scenario(l)));});
+test('Definición de control no mutada',()=>{assert.deepEqual(d,defineSettlement(f.before,f.previous,f.first,f.multi,f.reference,f.split));assert.throws(()=>scenario('unknown'));});

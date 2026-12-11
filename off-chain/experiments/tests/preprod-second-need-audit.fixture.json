@@ -1,0 +1,148 @@
+{
+  "unsignedCbor": "84aa00d9010282825820072d1b4b37b372367b499499162ce04fdd4ddc7faeaeb759475b65ab32a4d0f6028258209324ecc69b330f034442fe2c942b949f5dcf834dae93dcbea4a603532143ad79010184a300581d7098ea65bfb96b22cad769975767cbe2426d93da243577322c3bec34bc01821a004c4b40a1581c98ea65bfb96b22cad769975767cbe2426d93da243577322c3bec34bca148524547495354525901028201d8185854d8799f581c98ea65bfb96b22cad769975767cbe2426d93da243577322c3bec34bcd8799fd87a80d8799f5820ab21c18b938771128466c77ebf1630615eafb559bc6104c37a26d268a01bef9bffff1a004c4b40ffa300581d7098ea65bfb96b22cad769975767cbe2426d93da243577322c3bec34bc01821a004c4b40a1581c98ea65bfb96b22cad769975767cbe2426d93da243577322c3bec34bca1582014f578acd9f762dff9e4ae7a4e32033914379b1a68b41e3bc44c72ecf9d07c9001028201d8185854d8799f581c98ea65bfb96b22cad769975767cbe2426d93da243577322c3bec34bcd8799fd8799f5820ab21c18b938771128466c77ebf1630615eafb559bc6104c37a26d268a01bef9bffd87a80ff1a004c4b40ffa300581d7098ea65bfb96b22cad769975767cbe2426d93da243577322c3bec34bc01821a004c4b40a1581c98ea65bfb96b22cad769975767cbe2426d93da243577322c3bec34bca15820c6287ca61a9244352074bd1341ae1fb05f0306d9d8a8841b91bc463a1bc48df501028201d8185899d8799f581c98ea65bfb96b22cad769975767cbe2426d93da243577322c3bec34bc5820ab21c18b938771128466c77ebf1630615eafb559bc6104c37a26d268a01bef9b4945515549504d454e541a00b71b0000581ca29cdcae91d1872c3f5835a04aed1627b57cf070154986e6a28a081f58204e7d059c7a39d3832f7624f56a4a5af2a7d6ad5ff606f1d8009f9e771a4a8c1b1a004c4b40ff82583900e5c6468a15ced3a10068e624f1c6f7c15fd1021e119dc8fde3207aa594d0efd103c3a0bea39bd749ce5079fd3a62b949c1139a44b83176571a02e2159b021a0007406409a1581c98ea65bfb96b22cad769975767cbe2426d93da243577322c3bec34bca2582014f578acd9f762dff9e4ae7a4e32033914379b1a68b41e3bc44c72ecf9d07c90015820c6287ca61a9244352074bd1341ae1fb05f0306d9d8a8841b91bc463a1bc48df5010b5820c5510915ddc97d7d6b64dd043d466835ff82f728bd957491a8262c6aa603bc110dd90102818258207bfae219b704241a49912e783ada4ecc68473457354d711b1edddfd4e98dafb8020ed9010281581ce5c6468a15ced3a10068e624f1c6f7c15fd1021e119dc8fde3207aa51082583900e5c6468a15ced3a10068e624f1c6f7c15fd1021e119dc8fde3207aa594d0efd103c3a0bea39bd749ce5079fd3a62b949c1139a44b83176571a008db5ea111a000ae09612d9010282825820072d1b4b37b372367b499499162ce04fdd4ddc7faeaeb759475b65ab32a4d0f6008258205f9c5830b84a17bfe8ceae04f2df0265917ad05197c2620e6d31714735e85a5000a105a282000182d87a9f5820ab21c18b938771128466c77ebf1630615eafb559bc6104c37a26d268a01bef9bff821a00029ff51a044936a082010082d87b9fd8799f514752414e54464c4f572d50524550524f444d45515549504d454e542d3030314945515549504d454e541a00b71b00581ca29cdcae91d1872c3f5835a04aed1627b57cf070154986e6a28a081f58204e7d059c7a39d3832f7624f56a4a5af2a7d6ad5ff606f1d8009f9e771a4a8c1b1a004c4b401a004c4b40ffff821a000cd7461a1373710bf5f6",
+  "fee": "475236",
+  "txHash": "d735e220f7950cda3966b04f7ca3af1a5745d944efae65bd3456300bfeebb03a",
+  "definition": {
+    "address": "addr_test1qrjuv352zh8d8ggqdrnzfuwx7lq4l5gzrcgemj8auvs84fv56rhazq7r5zl28x7hf889q70a8f3tjjwpzwdyfwp3wetsjrjcv9",
+    "opener": "e5c6468a15ced3a10068e624f1c6f7c15fd1021e119dc8fde3207aa5",
+    "policyId": "98ea65bfb96b22cad769975767cbe2426d93da243577322c3bec34bc",
+    "scriptAddress": "addr_test1wzvw5edlh94j9jkhdxt4we7tufpxmy76ys6hwv3v80krf0q2l3ez5",
+    "agreementHash": "ad1a89b26cba884639f45072c978b86a38cef36c94fe880b3974b9f6e2466142",
+    "category": "45515549504d454e54",
+    "approved": "12000000",
+    "deposit": "5000000",
+    "name": "EQUIPMENT-001",
+    "namespace": "4752414e54464c4f572d50524550524f44",
+    "recipient": "a29cdcae91d1872c3f5835a04aed1627b57cf070154986e6a28a081f",
+    "evidenceHash": "4e7d059c7a39d3832f7624f56a4a5af2a7d6ad5ff606f1d8009f9e771a4a8c1b",
+    "root": {
+      "txHash": "072d1b4b37b372367b499499162ce04fdd4ddc7faeaeb759475b65ab32a4d0f6",
+      "outputIndex": 0
+    },
+    "predecessor": {
+      "txHash": "9324ecc69b330f034442fe2c942b949f5dcf834dae93dcbea4a603532143ad79",
+      "outputIndex": 1
+    },
+    "funding": {
+      "txHash": "072d1b4b37b372367b499499162ce04fdd4ddc7faeaeb759475b65ab32a4d0f6",
+      "outputIndex": 2
+    },
+    "fundingLovelace": "58846335",
+    "collateral": {
+      "txHash": "7bfae219b704241a49912e783ada4ecc68473457354d711b1edddfd4e98dafb8",
+      "outputIndex": 2
+    },
+    "reference": {
+      "txHash": "5f9c5830b84a17bfe8ceae04f2df0265917ad05197c2620e6d31714735e85a50",
+      "outputIndex": 0
+    },
+    "vectors": {
+      "obligation": {
+        "cbor": "d8799f574752414e54464c4f572f4f424c49474154494f4e2f5631514752414e54464c4f572d50524550524f444d45515549504d454e542d303031ff",
+        "hash": "ab21c18b938771128466c77ebf1630615eafb559bc6104c37a26d268a01bef9b"
+      },
+      "registry": {
+        "cbor": "d8799f554752414e54464c4f572f52454749535452592f56315820ab21c18b938771128466c77ebf1630615eafb559bc6104c37a26d268a01bef9bff",
+        "hash": "14f578acd9f762dff9e4ae7a4e32033914379b1a68b41e3bc44c72ecf9d07c90"
+      },
+      "need": {
+        "cbor": "d8799f514752414e54464c4f572f4e4545442f56315820ab21c18b938771128466c77ebf1630615eafb559bc6104c37a26d268a01bef9bff",
+        "hash": "c6287ca61a9244352074bd1341ae1fb05f0306d9d8a8841b91bc463a1bc48df5"
+      }
+    },
+    "obligationKey": "ab21c18b938771128466c77ebf1630615eafb559bc6104c37a26d268a01bef9b",
+    "nodeName": "14f578acd9f762dff9e4ae7a4e32033914379b1a68b41e3bc44c72ecf9d07c90",
+    "needName": "c6287ca61a9244352074bd1341ae1fb05f0306d9d8a8841b91bc463a1bc48df5",
+    "nextPred": {
+      "alternative": 0,
+      "fields": [
+        "98ea65bfb96b22cad769975767cbe2426d93da243577322c3bec34bc",
+        {
+          "alternative": 0,
+          "fields": [
+            {
+              "alternative": 1,
+              "fields": []
+            },
+            {
+              "alternative": 0,
+              "fields": [
+                "ab21c18b938771128466c77ebf1630615eafb559bc6104c37a26d268a01bef9b"
+              ]
+            }
+          ]
+        },
+        "5000000"
+      ]
+    },
+    "nextNode": {
+      "alternative": 0,
+      "fields": [
+        "98ea65bfb96b22cad769975767cbe2426d93da243577322c3bec34bc",
+        {
+          "alternative": 0,
+          "fields": [
+            {
+              "alternative": 0,
+              "fields": [
+                "ab21c18b938771128466c77ebf1630615eafb559bc6104c37a26d268a01bef9b"
+              ]
+            },
+            {
+              "alternative": 1,
+              "fields": []
+            }
+          ]
+        },
+        "5000000"
+      ]
+    },
+    "nextNeed": {
+      "alternative": 0,
+      "fields": [
+        "98ea65bfb96b22cad769975767cbe2426d93da243577322c3bec34bc",
+        "ab21c18b938771128466c77ebf1630615eafb559bc6104c37a26d268a01bef9b",
+        "45515549504d454e54",
+        "12000000",
+        0,
+        "a29cdcae91d1872c3f5835a04aed1627b57cf070154986e6a28a081f",
+        "4e7d059c7a39d3832f7624f56a4a5af2a7d6ad5ff606f1d8009f9e771a4a8c1b",
+        "5000000"
+      ]
+    },
+    "spendRedeemer": {
+      "alternative": 1,
+      "fields": [
+        "ab21c18b938771128466c77ebf1630615eafb559bc6104c37a26d268a01bef9b"
+      ]
+    },
+    "mintRedeemer": {
+      "alternative": 2,
+      "fields": [
+        {
+          "alternative": 0,
+          "fields": [
+            "4752414e54464c4f572d50524550524f44",
+            "45515549504d454e542d303031",
+            "45515549504d454e54",
+            "12000000",
+            "a29cdcae91d1872c3f5835a04aed1627b57cf070154986e6a28a081f",
+            "4e7d059c7a39d3832f7624f56a4a5af2a7d6ad5ff606f1d8009f9e771a4a8c1b",
+            "5000000",
+            "5000000"
+          ]
+        }
+      ]
+    },
+    "predecessorName": "5245474953545259"
+  },
+  "parameters": {
+    "collateral_percent": 150,
+    "max_tx_ex_mem": "17500000",
+    "max_tx_ex_steps": "10000000000",
+    "max_tx_size": 16384,
+    "min_fee_ref_script_cost_per_byte": 15,
+    "min_fee_b": 155381,
+    "min_fee_a": 44
+  }
+}

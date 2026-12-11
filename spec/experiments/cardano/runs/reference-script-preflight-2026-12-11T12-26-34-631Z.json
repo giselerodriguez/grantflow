@@ -1,0 +1,101 @@
+{
+  "experiment": "GF-CARDANO-011A-P0",
+  "status": "minimum_measured_pending_publication",
+  "startedAt": "2026-12-11T12:26:34.643Z",
+  "endpoint": "http://localhost:8080/api/v1/",
+  "signed": false,
+  "submitted": false,
+  "faucetRequested": false,
+  "timingsMs": {
+    "fetchProtocolParameters": 12.057,
+    "parameterize": 84.793,
+    "readBefore": 34.765,
+    "minCoinPlain": 3.18,
+    "minCoinReference": 3.957,
+    "readAfter": 9.363
+  },
+  "reads": {
+    "genesis": 1,
+    "epochs/latest/parameters": 1,
+    "blocks/latest": 1,
+    "fetchProtocolParameters": 1,
+    "fetchAddressUTxOs": 8
+  },
+  "baselineSha256": "79a291802c5dcc880795e4e46c22189aa75b5f503e03ff1880d9878cc2dfdb8b",
+  "parameters": {
+    "protocol_major_ver": 11,
+    "protocol_minor_ver": 0,
+    "min_fee_a": 44,
+    "min_fee_b": 155381,
+    "max_tx_size": 16384,
+    "max_tx_ex_mem": "16500000",
+    "max_tx_ex_steps": "10000000000",
+    "coins_per_utxo_size": "4310",
+    "price_mem": 0.0577,
+    "price_step": 0.0000721,
+    "collateral_percent": 150,
+    "max_collateral_inputs": 3,
+    "min_fee_ref_script_cost_per_byte": 15
+  },
+  "network": {
+    "magic": 42,
+    "block": {
+      "hash": "17ea228d57b9eb929ca530b2adcae404b98ecf90fbeff34ab86db10597ff7686",
+      "height": 19842,
+      "slot": 40289,
+      "protocolVersion": "12.0"
+    }
+  },
+  "meshParameters": {
+    "coinsPerUtxoSize": 4310,
+    "maxTxSize": 16384,
+    "minFeeA": 44,
+    "minFeeB": 155381
+  },
+  "appliedScriptCborSha256": "ebd96932a65238a639bbd8b2f59dc02cfe4b9343e252809c38176dc4a4f5d166",
+  "appliedScriptBytes": 11223,
+  "policyId": "7475cde65a1a2baff104c2e2222c236794b2d1d762c7fc32951d9c42",
+  "before": {
+    "hashes": {
+      "project": "5d1c33fab6bd4d7565bfb6f6a521c30126b7a742b457efb242bcb9944fd6f946",
+      "walletA": "7243397b66a230b7a50cc4e8a69ce8d26b45c9b26ea5e04ec9128dbb88b6ceab",
+      "walletB": "4934acb9dc72370abd15042bf64a6b1e64ebebf210d47708f2929a025c33852f",
+      "walletC": "b5e45dfe5dfdeb75974944f94abd9b53fca233bea8b8dd1fe105257e5e053487"
+    },
+    "projectCount": 21,
+    "projectCustody": "137000000"
+  },
+  "template": {
+    "address": "addr_test1qpt02rntp8ke9ffc4azq37s5d4mqh3kpd9859uhyyjmy5lu5767gjp07dntmmz3uef9jxz8hch6f3ecyf9z6vdlgeh7s8puykc",
+    "role": "public_base_address_shape_only",
+    "datum": false,
+    "assets": "lovelace_only"
+  },
+  "plain": {
+    "minimumLovelace": "969750",
+    "rounds": [
+      "969750",
+      "969750"
+    ]
+  },
+  "reference": {
+    "minimumLovelace": "49383980",
+    "rounds": [
+      "49383980",
+      "49383980"
+    ]
+  },
+  "additionalLovelace": "48414230",
+  "after": {
+    "hashes": {
+      "project": "5d1c33fab6bd4d7565bfb6f6a521c30126b7a742b457efb242bcb9944fd6f946",
+      "walletA": "7243397b66a230b7a50cc4e8a69ce8d26b45c9b26ea5e04ec9128dbb88b6ceab",
+      "walletB": "4934acb9dc72370abd15042bf64a6b1e64ebebf210d47708f2929a025c33852f",
+      "walletC": "b5e45dfe5dfdeb75974944f94abd9b53fca233bea8b8dd1fe105257e5e053487"
+    },
+    "projectCount": 21,
+    "projectCustody": "137000000"
+  },
+  "stateUnchanged": true,
+  "finishedAt": "2026-12-11T12:26:34.901Z"
+}

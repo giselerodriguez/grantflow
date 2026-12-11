@@ -1,0 +1,7 @@
+# GF-PREPROD-P9-A2-D–G-B — Registro parametrizado
+
+Cada registro recibe rol D/E/F/G, candidato y predecesor explícitos con SHA-256 auditados. No se selecciona automáticamente el último archivo. No se reconstruye el candidato. Se comprueba continuidad de nueve conjuntos, raíz, contador, parámetros, blueprint, cuerpo, firmas y redeemers. Las dos autoridades firman localmente. Un marcador privado por rol impide reenvíos automáticos. La observación verifica los datos indexados y concilia las salidas, preservando el colateral, otros fondos y pagos históricos. Ante incertidumbre de envío, sólo observar, no borrar el marcador ni repetir el envío. No hay faucet.
+
+D: contador 3→4, 15 estados, 120 ADA comprometidos históricamente, 96 disponibles, 24 desembolsados, 75 depósitos, 171 en custodia. Previsión de comisión 426007 lovelace y dos firmas. Las fases E–G requieren cada una una nueva evaluación y auditoría previa.
+
+Pruebas locales: 11 nuevas, 43 totales con regresión en Node 22.16.0; sustituto Blake2b de Python hashlib sólo en entorno temporal (no incluido). Fixture D real sin firmar; conciliación simulada. Firmas históricas C reales verificadas. E–G probados en argumentos, no estados efectivos. No se ejecutó MeshWallet/Blockfrost en el entorno de desarrollo de este parche. Se conserva la infraestructura REST histórica, aún duplicada; las mediciones no incluyen todas las llamadas internas del SDK. No se modifica Aiken ni los archivos históricos. El plan preserva la secuencia de auditoría y no autoriza múltiples registros en paralelo.

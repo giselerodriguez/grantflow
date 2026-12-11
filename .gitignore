@@ -35,3 +35,11 @@ yaci-cli.history
 
 # Metadatos de seguridad de Windows
 *:Zone.Identifier
+
+# Configuración local y credenciales
+.env
+.env.*
+!.env.example
+
+# Metadatos de archivos descargados desde Windows
+*Zone.Identifier

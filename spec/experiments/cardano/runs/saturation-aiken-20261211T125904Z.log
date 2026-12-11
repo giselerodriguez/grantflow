@@ -1,0 +1,726 @@
+    Compiling grantflow/on-chain 0.0.0 (.)
+    Compiling aiken-lang/stdlib v4.0.0 (./build/packages/aiken-lang-stdlib)
+    Compiling input-output-hk/contracts-library-aiken v0.1.0 (./build/packages/input-output-hk-contracts-library-aiken)
+   Collecting all tests scenarios within module(s): *project_saturation_test*
+      Testing ...
+{
+  "seed": 1765333518,
+  "summary": {
+    "total": 76,
+    "passed": 76,
+    "failed": 0,
+    "kind": {
+      "unit": 76,
+      "property": 0
+    }
+  },
+  "modules": [
+    {
+      "name": "project_saturation_test",
+      "summary": {
+        "total": 76,
+        "passed": 76,
+        "failed": 0,
+        "kind": {
+          "unit": 76,
+          "property": 0
+        }
+      },
+      "tests": [
+        {
+          "title": "sat_fixture_c03_n04_l04",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1836204,
+            "cpu": 687666775
+          }
+        },
+        {
+          "title": "sat_anchor_c03_n04_l04",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 8846463,
+            "cpu": 3562588487
+          }
+        },
+        {
+          "title": "sat_all_c03_n04_l04",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 11433309,
+            "cpu": 4533376036
+          }
+        },
+        {
+          "title": "sat_fixture_c03_n04_l06",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 2140588,
+            "cpu": 813539741
+          }
+        },
+        {
+          "title": "sat_anchor_c03_n04_l06",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 9605993,
+            "cpu": 3930287896
+          }
+        },
+        {
+          "title": "sat_all_c03_n04_l06",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 12755559,
+            "cpu": 5067208069
+          }
+        },
+        {
+          "title": "sat_fixture_c03_n04_l08",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 2444972,
+            "cpu": 939412707
+          }
+        },
+        {
+          "title": "sat_anchor_c03_n04_l08",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 10371547,
+            "cpu": 4301347714
+          }
+        },
+        {
+          "title": "sat_all_c03_n04_l08",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 14083833,
+            "cpu": 5604400511
+          }
+        },
+        {
+          "title": "sat_fixture_c03_n04_l10",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 2749356,
+            "cpu": 1065285673
+          }
+        },
+        {
+          "title": "sat_anchor_c03_n04_l10",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 11150745,
+            "cpu": 4679613339
+          }
+        },
+        {
+          "title": "sat_all_c03_n04_l10",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 15425751,
+            "cpu": 6148798760
+          }
+        },
+        {
+          "title": "sat_fixture_c03_n04_l12",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 3053740,
+            "cpu": 1191158639
+          }
+        },
+        {
+          "title": "sat_anchor_c03_n04_l12",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 11943587,
+            "cpu": 5065084771
+          }
+        },
+        {
+          "title": "sat_all_c03_n04_l12",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 16781313,
+            "cpu": 6700402816
+          }
+        },
+        {
+          "title": "sat_fixture_c04_n04_l04",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1999888,
+            "cpu": 738102321
+          }
+        },
+        {
+          "title": "sat_anchor_c04_n04_l04",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 10078246,
+            "cpu": 4013149417
+          }
+        },
+        {
+          "title": "sat_all_c04_n04_l04",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 13024789,
+            "cpu": 5129793991
+          }
+        },
+        {
+          "title": "sat_fixture_c04_n04_l08",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 2646464,
+            "cpu": 1001181557
+          }
+        },
+        {
+          "title": "sat_anchor_c04_n04_l08",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 11711510,
+            "cpu": 4802582127
+          }
+        },
+        {
+          "title": "sat_all_c04_n04_l08",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 15924173,
+            "cpu": 6293025105
+          }
+        },
+        {
+          "title": "sat_fixture_c04_n04_l12",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 3293040,
+            "cpu": 1264260793
+          }
+        },
+        {
+          "title": "sat_anchor_c04_n04_l12",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 13377554,
+            "cpu": 5609625197
+          }
+        },
+        {
+          "title": "sat_all_c04_n04_l12",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 18856337,
+            "cpu": 7473866579
+          }
+        },
+        {
+          "title": "sat_fixture_c04_n04_l16",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 3939616,
+            "cpu": 1527340029
+          }
+        },
+        {
+          "title": "sat_anchor_c04_n04_l16",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 15076378,
+            "cpu": 6434278627
+          }
+        },
+        {
+          "title": "sat_all_c04_n04_l16",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 21821281,
+            "cpu": 8672318413
+          }
+        },
+        {
+          "title": "sat_fixture_c05_n10_l10",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 4971938,
+            "cpu": 1794308441
+          }
+        },
+        {
+          "title": "sat_anchor_c05_n10_l10",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 26114169,
+            "cpu": 10495573541
+          }
+        },
+        {
+          "title": "sat_all_c05_n10_l10",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 35168383,
+            "cpu": 13773939614
+          }
+        },
+        {
+          "title": "sat_fixture_c05_n10_l12",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 5503418,
+            "cpu": 1988334447
+          }
+        },
+        {
+          "title": "sat_anchor_c05_n10_l12",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 27295099,
+            "cpu": 11043935234
+          }
+        },
+        {
+          "title": "sat_all_c05_n10_l12",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 37474753,
+            "cpu": 14654566555
+          }
+        },
+        {
+          "title": "sat_fixture_c05_n10_l14",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 6034898,
+            "cpu": 2182360453
+          }
+        },
+        {
+          "title": "sat_anchor_c05_n10_l14",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 28504381,
+            "cpu": 11607031867
+          }
+        },
+        {
+          "title": "sat_all_c05_n10_l14",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 39809475,
+            "cpu": 15549928436
+          }
+        },
+        {
+          "title": "sat_fixture_c05_n10_l16",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 6566378,
+            "cpu": 2376386459
+          }
+        },
+        {
+          "title": "sat_anchor_c05_n10_l16",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 29756191,
+            "cpu": 12192230910
+          }
+        },
+        {
+          "title": "sat_all_c05_n10_l16",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 42186725,
+            "cpu": 16467392727
+          }
+        },
+        {
+          "title": "sat_fixture_c10_n10_l10",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 6073918,
+            "cpu": 2131485951
+          }
+        },
+        {
+          "title": "sat_anchor_c10_n10_l10",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 36434314,
+            "cpu": 14243229121
+          }
+        },
+        {
+          "title": "sat_all_c10_n10_l10",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 48723313,
+            "cpu": 18819390739
+          }
+        },
+        {
+          "title": "sat_fixture_c10_n10_l12",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 6699918,
+            "cpu": 2353845217
+          }
+        },
+        {
+          "title": "sat_anchor_c10_n10_l12",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 37884364,
+            "cpu": 14917870364
+          }
+        },
+        {
+          "title": "sat_all_c10_n10_l12",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 51650503,
+            "cpu": 19930130120
+          }
+        },
+        {
+          "title": "sat_fixture_c10_n10_l14",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 7325918,
+            "cpu": 2576204483
+          }
+        },
+        {
+          "title": "sat_anchor_c10_n10_l14",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 39362766,
+            "cpu": 15607246547
+          }
+        },
+        {
+          "title": "sat_all_c10_n10_l14",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 54606045,
+            "cpu": 21055604441
+          }
+        },
+        {
+          "title": "sat_fixture_c10_n10_l16",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 7951918,
+            "cpu": 2798563749
+          }
+        },
+        {
+          "title": "sat_anchor_c10_n10_l16",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 40869520,
+            "cpu": 16311357670
+          }
+        },
+        {
+          "title": "sat_all_c10_n10_l16",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 57589939,
+            "cpu": 22195813702
+          }
+        },
+        {
+          "title": "sat_fixture_c01_n12_l12",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 5197844,
+            "cpu": 1912052331
+          }
+        },
+        {
+          "title": "sat_anchor_c01_n12_l12",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 24235493,
+            "cpu": 10024724855
+          }
+        },
+        {
+          "title": "sat_all_c01_n12_l12",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 33033921,
+            "cpu": 13110686447
+          }
+        },
+        {
+          "title": "sat_fixture_c12_n01_l12",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 4221901,
+            "cpu": 1523592275
+          }
+        },
+        {
+          "title": "sat_anchor_c12_n01_l12",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 20767076,
+            "cpu": 8332992232
+          }
+        },
+        {
+          "title": "sat_all_c12_n01_l12",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 29565504,
+            "cpu": 11418953824
+          }
+        },
+        {
+          "title": "sat_fixture_c12_n12_l12",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 7835544,
+            "cpu": 2717040025
+          }
+        },
+        {
+          "title": "sat_anchor_c12_n12_l12",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 48607526,
+            "cpu": 18937477497
+          }
+        },
+        {
+          "title": "sat_all_c12_n12_l12",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 65380085,
+            "cpu": 25163564231
+          }
+        },
+        {
+          "title": "sat_fixture_c01_n16_l16",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 7800600,
+            "cpu": 2802135599
+          }
+        },
+        {
+          "title": "sat_anchor_c01_n16_l16",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 36963669,
+            "cpu": 15245860251
+          }
+        },
+        {
+          "title": "sat_all_c01_n16_l16",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 51087285,
+            "cpu": 20149319049
+          }
+        },
+        {
+          "title": "sat_fixture_c16_n01_l16",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 6090085,
+            "cpu": 2158260039
+          }
+        },
+        {
+          "title": "sat_anchor_c16_n01_l16",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 30829624,
+            "cpu": 12355771516
+          }
+        },
+        {
+          "title": "sat_all_c16_n01_l16",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 44953240,
+            "cpu": 17259230314
+          }
+        },
+        {
+          "title": "sat_fixture_c16_n16_l16",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 11964220,
+            "cpu": 4069787469
+          }
+        },
+        {
+          "title": "sat_anchor_c16_n16_l16",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 78035734,
+            "cpu": 30252306961
+          }
+        },
+        {
+          "title": "sat_all_c16_n16_l16",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 105829525,
+            "cpu": 40523373079
+          }
+        },
+        {
+          "title": "sat_fixture_shape_011d_c03_n04_l09",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 2597164,
+            "cpu": 1002353368
+          }
+        },
+        {
+          "title": "sat_anchor_shape_011d_c03_n04_l09",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 10795256,
+            "cpu": 4508503400
+          }
+        },
+        {
+          "title": "sat_all_shape_011d_c03_n04_l09",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 14788902,
+            "cpu": 5894622509
+          }
+        },
+        {
+          "title": "sat_fixture_c01_n17_l17",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 8530159,
+            "cpu": 3048335484
+          }
+        },
+        {
+          "title": "sat_reject_c01_n17_l17",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 9137160,
+            "cpu": 3227323333
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = first.commitment_ref == anchor && list.length(lines) <= max_lines"
+          ]
+        },
+        {
+          "title": "sat_fixture_c10_n20_l20",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 13750968,
+            "cpu": 4707033021
+          }
+        },
+        {
+          "title": "sat_reject_c10_n20_l20",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 14372593,
+            "cpu": 4889016762
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = first.commitment_ref == anchor && list.length(lines) <= max_lines"
+          ]
+        }
+      ]
+    }
+  ]
+}
+      Summary 76 checks, 0 errors, 0 warnings

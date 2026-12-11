@@ -1,0 +1,294 @@
+{
+  "experiment": "GF-PREPROD-P1",
+  "network": "preprod",
+  "networkMagic": 1,
+  "startedAt": "2026-12-11T14:17:36.710Z",
+  "status": "observed_and_checked",
+  "signed": true,
+  "submitted": true,
+  "faucetRequested": false,
+  "reads": {
+    "genesis": 1,
+    "epochs": 1,
+    "addresses": 4,
+    "txs": 13
+  },
+  "timingsMs": {
+    "build": 1330.267,
+    "sign": 7.843,
+    "submit": 258.808,
+    "indexerObservation": 270.576,
+    "observationWindow": 270.611
+  },
+  "p0Sha": "8fe3c8dc281beee2895e6e208d69c312d97b512aa0d176722a655d514bd8a5f5",
+  "address": "addr_test1qrjuv352zh8d8ggqdrnzfuwx7lq4l5gzrcgemj8auvs84fv56rhazq7r5zl28x7hf889q70a8f3tjjwpzwdyfwp3wetsjrjcv9",
+  "opener": "e5c6468a15ced3a10068e624f1c6f7c15fd1021e119dc8fde3207aa5",
+  "parameters": {
+    "max_tx_size": 16384,
+    "max_tx_ex_mem": "17500000",
+    "max_tx_ex_steps": "10000000000",
+    "min_fee_a": 44,
+    "min_fee_b": 155381,
+    "price_mem": 0.0577,
+    "price_step": 0.0000721,
+    "coins_per_utxo_size": "4310",
+    "collateral_percent": 150,
+    "min_fee_ref_script_cost_per_byte": 15,
+    "protocol_major_ver": 11,
+    "protocol_minor_ver": 0
+  },
+  "blueprintSha256": "81f7eedbeb58312aed7d36268a3a28e3ee6e75bf889716aca36549a5db23bcd4",
+  "fundingInput": {
+    "address": "addr_test1qrjuv352zh8d8ggqdrnzfuwx7lq4l5gzrcgemj8auvs84fv56rhazq7r5zl28x7hf889q70a8f3tjjwpzwdyfwp3wetsjrjcv9",
+    "tx_hash": "1a9bec8768a98a2a727181a92db75992863ef64783181d652433b45a2d0aca68",
+    "tx_index": 0,
+    "output_index": 0,
+    "amount": [
+      {
+        "unit": "lovelace",
+        "quantity": "10000000000"
+      }
+    ],
+    "block": "e097a9a4490b3588d041363383ecf0acee7b59d3afb6e2c29514f7a6b33345fa",
+    "data_hash": null,
+    "inline_datum": null,
+    "reference_script_hash": null
+  },
+  "txHash": "7bfae219b704241a49912e783ada4ecc68473457354d711b1edddfd4e98dafb8",
+  "unsignedCbor": "84a300d90102818258201a9bec8768a98a2a727181a92db75992863ef64783181d652433b45a2d0aca6800018482583900e5c6468a15ced3a10068e624f1c6f7c15fd1021e119dc8fde3207aa594d0efd103c3a0bea39bd749ce5079fd3a62b949c1139a44b83176571a05f5e10082583900e5c6468a15ced3a10068e624f1c6f7c15fd1021e119dc8fde3207aa594d0efd103c3a0bea39bd749ce5079fd3a62b949c1139a44b83176571a04c4b40082583900e5c6468a15ced3a10068e624f1c6f7c15fd1021e119dc8fde3207aa594d0efd103c3a0bea39bd749ce5079fd3a62b949c1139a44b83176571a0098968082583900e5c6468a15ced3a10068e624f1c6f7c15fd1021e119dc8fde3207aa594d0efd103c3a0bea39bd749ce5079fd3a62b949c1139a44b83176571b0000000248b610ab021a0002a7d5a0f5f6",
+  "fee": "174037",
+  "unsignedCborSha256": "856d9bf943fbba3e6aef68837ca2d8b4ace665143239227f520f532263710783",
+  "unsignedBytes": 318,
+  "signatureVerified": true,
+  "signedCbor": "84a300d90102818258201a9bec8768a98a2a727181a92db75992863ef64783181d652433b45a2d0aca6800018482583900e5c6468a15ced3a10068e624f1c6f7c15fd1021e119dc8fde3207aa594d0efd103c3a0bea39bd749ce5079fd3a62b949c1139a44b83176571a05f5e10082583900e5c6468a15ced3a10068e624f1c6f7c15fd1021e119dc8fde3207aa594d0efd103c3a0bea39bd749ce5079fd3a62b949c1139a44b83176571a04c4b40082583900e5c6468a15ced3a10068e624f1c6f7c15fd1021e119dc8fde3207aa594d0efd103c3a0bea39bd749ce5079fd3a62b949c1139a44b83176571a0098968082583900e5c6468a15ced3a10068e624f1c6f7c15fd1021e119dc8fde3207aa594d0efd103c3a0bea39bd749ce5079fd3a62b949c1139a44b83176571b0000000248b610ab021a0002a7d5a100d9010281825820b9448fad1f84bc23b122ebb356828360c25232b8d80a01f56011d99e43d30bb4584086464467475cd529ace0c3f29e80a0012858ba0c2b2e50cbe5cbe2e85f5d4d7d449a11e1b31fab6d9681ee61d75f1ab48e0d38b3eb34b6dd075847df74365e0df5f6",
+  "signedBytes": 424,
+  "signedCborSha256": "874572232acd344c9811084055f50a6b9a9926fd304ed6b91b871d5c9d6635ed",
+  "cborAudit": {
+    "bodyHex": "a300d90102818258201a9bec8768a98a2a727181a92db75992863ef64783181d652433b45a2d0aca6800018482583900e5c6468a15ced3a10068e624f1c6f7c15fd1021e119dc8fde3207aa594d0efd103c3a0bea39bd749ce5079fd3a62b949c1139a44b83176571a05f5e10082583900e5c6468a15ced3a10068e624f1c6f7c15fd1021e119dc8fde3207aa594d0efd103c3a0bea39bd749ce5079fd3a62b949c1139a44b83176571a04c4b40082583900e5c6468a15ced3a10068e624f1c6f7c15fd1021e119dc8fde3207aa594d0efd103c3a0bea39bd749ce5079fd3a62b949c1139a44b83176571a0098968082583900e5c6468a15ced3a10068e624f1c6f7c15fd1021e119dc8fde3207aa594d0efd103c3a0bea39bd749ce5079fd3a62b949c1139a44b83176571b0000000248b610ab021a0002a7d5",
+    "amounts": [
+      "100000000",
+      "80000000",
+      "10000000",
+      "9809825963"
+    ],
+    "reserve": "9809825963",
+    "bytes": 424
+  },
+  "submitHttpStatus": 200,
+  "indexedTransaction": {
+    "hash": "7bfae219b704241a49912e783ada4ecc68473457354d711b1edddfd4e98dafb8",
+    "block": "22e21463b2bbb7dc8427b5a561043d82906c89579153ed06472c3fa6ad8ca4b3",
+    "block_height": 5516827,
+    "block_time": 1796998681,
+    "slot": 141315481,
+    "index": 5,
+    "output_amount": [
+      {
+        "unit": "lovelace",
+        "quantity": "9999825963"
+      }
+    ],
+    "fees": "174037",
+    "deposit": "0",
+    "size": 423,
+    "invalid_before": null,
+    "invalid_hereafter": null,
+    "utxo_count": 5,
+    "withdrawal_count": 0,
+    "mir_cert_count": 0,
+    "delegation_count": 0,
+    "stake_cert_count": 0,
+    "pool_update_count": 0,
+    "pool_retire_count": 0,
+    "asset_mint_or_burn_count": 0,
+    "redeemer_count": 0,
+    "valid_contract": true,
+    "treasury_donation": "0"
+  },
+  "indexedUtxos": {
+    "hash": "7bfae219b704241a49912e783ada4ecc68473457354d711b1edddfd4e98dafb8",
+    "inputs": [
+      {
+        "address": "addr_test1qrjuv352zh8d8ggqdrnzfuwx7lq4l5gzrcgemj8auvs84fv56rhazq7r5zl28x7hf889q70a8f3tjjwpzwdyfwp3wetsjrjcv9",
+        "amount": [
+          {
+            "unit": "lovelace",
+            "quantity": "10000000000"
+          }
+        ],
+        "tx_hash": "1a9bec8768a98a2a727181a92db75992863ef64783181d652433b45a2d0aca68",
+        "output_index": 0,
+        "data_hash": null,
+        "inline_datum": null,
+        "reference_script_hash": null,
+        "collateral": false,
+        "reference": false
+      }
+    ],
+    "outputs": [
+      {
+        "address": "addr_test1qrjuv352zh8d8ggqdrnzfuwx7lq4l5gzrcgemj8auvs84fv56rhazq7r5zl28x7hf889q70a8f3tjjwpzwdyfwp3wetsjrjcv9",
+        "amount": [
+          {
+            "unit": "lovelace",
+            "quantity": "100000000"
+          }
+        ],
+        "output_index": 0,
+        "data_hash": null,
+        "inline_datum": null,
+        "collateral": false,
+        "reference_script_hash": null,
+        "consumed_by_tx": null
+      },
+      {
+        "address": "addr_test1qrjuv352zh8d8ggqdrnzfuwx7lq4l5gzrcgemj8auvs84fv56rhazq7r5zl28x7hf889q70a8f3tjjwpzwdyfwp3wetsjrjcv9",
+        "amount": [
+          {
+            "unit": "lovelace",
+            "quantity": "80000000"
+          }
+        ],
+        "output_index": 1,
+        "data_hash": null,
+        "inline_datum": null,
+        "collateral": false,
+        "reference_script_hash": null,
+        "consumed_by_tx": null
+      },
+      {
+        "address": "addr_test1qrjuv352zh8d8ggqdrnzfuwx7lq4l5gzrcgemj8auvs84fv56rhazq7r5zl28x7hf889q70a8f3tjjwpzwdyfwp3wetsjrjcv9",
+        "amount": [
+          {
+            "unit": "lovelace",
+            "quantity": "10000000"
+          }
+        ],
+        "output_index": 2,
+        "data_hash": null,
+        "inline_datum": null,
+        "collateral": false,
+        "reference_script_hash": null,
+        "consumed_by_tx": null
+      },
+      {
+        "address": "addr_test1qrjuv352zh8d8ggqdrnzfuwx7lq4l5gzrcgemj8auvs84fv56rhazq7r5zl28x7hf889q70a8f3tjjwpzwdyfwp3wetsjrjcv9",
+        "amount": [
+          {
+            "unit": "lovelace",
+            "quantity": "9809825963"
+          }
+        ],
+        "output_index": 3,
+        "data_hash": null,
+        "inline_datum": null,
+        "collateral": false,
+        "reference_script_hash": null,
+        "consumed_by_tx": null
+      }
+    ]
+  },
+  "liveUtxos": [
+    {
+      "address": "addr_test1qrjuv352zh8d8ggqdrnzfuwx7lq4l5gzrcgemj8auvs84fv56rhazq7r5zl28x7hf889q70a8f3tjjwpzwdyfwp3wetsjrjcv9",
+      "tx_hash": "7bfae219b704241a49912e783ada4ecc68473457354d711b1edddfd4e98dafb8",
+      "tx_index": 0,
+      "output_index": 0,
+      "amount": [
+        {
+          "unit": "lovelace",
+          "quantity": "100000000"
+        }
+      ],
+      "block": "22e21463b2bbb7dc8427b5a561043d82906c89579153ed06472c3fa6ad8ca4b3",
+      "data_hash": null,
+      "inline_datum": null,
+      "reference_script_hash": null
+    },
+    {
+      "address": "addr_test1qrjuv352zh8d8ggqdrnzfuwx7lq4l5gzrcgemj8auvs84fv56rhazq7r5zl28x7hf889q70a8f3tjjwpzwdyfwp3wetsjrjcv9",
+      "tx_hash": "7bfae219b704241a49912e783ada4ecc68473457354d711b1edddfd4e98dafb8",
+      "tx_index": 1,
+      "output_index": 1,
+      "amount": [
+        {
+          "unit": "lovelace",
+          "quantity": "80000000"
+        }
+      ],
+      "block": "22e21463b2bbb7dc8427b5a561043d82906c89579153ed06472c3fa6ad8ca4b3",
+      "data_hash": null,
+      "inline_datum": null,
+      "reference_script_hash": null
+    },
+    {
+      "address": "addr_test1qrjuv352zh8d8ggqdrnzfuwx7lq4l5gzrcgemj8auvs84fv56rhazq7r5zl28x7hf889q70a8f3tjjwpzwdyfwp3wetsjrjcv9",
+      "tx_hash": "7bfae219b704241a49912e783ada4ecc68473457354d711b1edddfd4e98dafb8",
+      "tx_index": 2,
+      "output_index": 2,
+      "amount": [
+        {
+          "unit": "lovelace",
+          "quantity": "10000000"
+        }
+      ],
+      "block": "22e21463b2bbb7dc8427b5a561043d82906c89579153ed06472c3fa6ad8ca4b3",
+      "data_hash": null,
+      "inline_datum": null,
+      "reference_script_hash": null
+    },
+    {
+      "address": "addr_test1qrjuv352zh8d8ggqdrnzfuwx7lq4l5gzrcgemj8auvs84fv56rhazq7r5zl28x7hf889q70a8f3tjjwpzwdyfwp3wetsjrjcv9",
+      "tx_hash": "7bfae219b704241a49912e783ada4ecc68473457354d711b1edddfd4e98dafb8",
+      "tx_index": 3,
+      "output_index": 3,
+      "amount": [
+        {
+          "unit": "lovelace",
+          "quantity": "9809825963"
+        }
+      ],
+      "block": "22e21463b2bbb7dc8427b5a561043d82906c89579153ed06472c3fa6ad8ca4b3",
+      "data_hash": null,
+      "inline_datum": null,
+      "reference_script_hash": null
+    }
+  ],
+  "roles": {
+    "seed": {
+      "txHash": "7bfae219b704241a49912e783ada4ecc68473457354d711b1edddfd4e98dafb8",
+      "outputIndex": 0,
+      "lovelace": "100000000"
+    },
+    "infrastructure": {
+      "txHash": "7bfae219b704241a49912e783ada4ecc68473457354d711b1edddfd4e98dafb8",
+      "outputIndex": 1,
+      "lovelace": "80000000"
+    },
+    "collateral": {
+      "txHash": "7bfae219b704241a49912e783ada4ecc68473457354d711b1edddfd4e98dafb8",
+      "outputIndex": 2,
+      "lovelace": "10000000"
+    },
+    "reserve": {
+      "txHash": "7bfae219b704241a49912e783ada4ecc68473457354d711b1edddfd4e98dafb8",
+      "outputIndex": 3,
+      "lovelace": "9809825963"
+    }
+  },
+  "checks": {
+    "valid": true,
+    "onlyFaucetInput": true,
+    "outputsExact": true,
+    "feeExact": true,
+    "conservation": true,
+    "allOutputsLive": true,
+    "noPlutus": true,
+    "signatureVerified": true
+  },
+  "error": {
+    "stage": "submitted",
+    "message": "Transacción observada requiere conciliación"
+  },
+  "finishedAt": "2026-12-11T14:21:07.590Z"
+}

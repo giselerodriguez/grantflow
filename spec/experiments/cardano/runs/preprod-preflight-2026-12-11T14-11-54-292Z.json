@@ -1,0 +1,42 @@
+{
+  "experiment": "GF-PREPROD-P0",
+  "status": "funding_observed_pending_selection",
+  "network": "preprod",
+  "networkMagic": 1,
+  "blueprintSha256": "81f7eedbeb58312aed7d36268a3a28e3ee6e75bf889716aca36549a5db23bcd4",
+  "unappliedScriptHash": "ccd3d11e16cb133f2abf0b662fd6ebc81532b7eb5cfb35fd2f0a086c",
+  "address": "addr_test1qrjuv352zh8d8ggqdrnzfuwx7lq4l5gzrcgemj8auvs84fv56rhazq7r5zl28x7hf889q70a8f3tjjwpzwdyfwp3wetsjrjcv9",
+  "opener": "e5c6468a15ced3a10068e624f1c6f7c15fd1021e119dc8fde3207aa5",
+  "walletReused": true,
+  "block": {
+    "height": 5516807,
+    "slot": 141315111,
+    "hash": "fe46462d8f7f39fdde60da42e461bcb02fa7286871516a797902433d734350e5"
+  },
+  "parameters": {
+    "max_tx_size": 16384,
+    "max_tx_ex_mem": "17500000",
+    "max_tx_ex_steps": "10000000000",
+    "min_fee_a": 44,
+    "min_fee_b": 155381,
+    "price_mem": 0.0577,
+    "price_step": 0.0000721,
+    "coins_per_utxo_size": "4310",
+    "collateral_percent": 150,
+    "min_fee_ref_script_cost_per_byte": 15,
+    "protocol_major_ver": 11,
+    "protocol_minor_ver": 0
+  },
+  "totalLovelace": "10000000000",
+  "pureAdaUtxos": [
+    {
+      "txHash": "1a9bec8768a98a2a727181a92db75992863ef64783181d652433b45a2d0aca68",
+      "outputIndex": 0,
+      "lovelace": "10000000000"
+    }
+  ],
+  "pureAdaTotalLovelace": "10000000000",
+  "signed": false,
+  "submitted": false,
+  "faucetRequested": false
+}

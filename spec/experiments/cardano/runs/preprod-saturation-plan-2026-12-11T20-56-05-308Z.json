@@ -1,0 +1,4233 @@
+{
+  "experiment": "GF-PREPROD-P9-C-PLAN",
+  "status": "planned_offline",
+  "baselineName": "preprod-saturation-need-10-submit-2026-12-11T20-42-59-289Z.json",
+  "baselineSha": "ec9007b6b8988612f7ee1b647a17897dbe1c5cade09ce4ba7e2ace596c61ed75",
+  "network": "preprod",
+  "policyId": "98ea65bfb96b22cad769975767cbe2426d93da243577322c3bec34bc",
+  "amountPerLine": "2000000",
+  "signed": false,
+  "submitted": false,
+  "root": {
+    "txHash": "48a712ded87499d0b844ea2f5de48870b0bac4d59736d20ad683817f857d085e",
+    "outputIndex": 0
+  },
+  "funding": {
+    "txHash": "a83499336a3aaef1aeb99a6ded96dcb80bfb4cab2585d704ae3bb2e780115f42",
+    "outputIndex": 3
+  },
+  "collateral": {
+    "txHash": "7bfae219b704241a49912e783ada4ecc68473457354d711b1edddfd4e98dafb8",
+    "outputIndex": 2
+  },
+  "reference": {
+    "txHash": "5f9c5830b84a17bfe8ceae04f2df0265917ad05197c2620e6d31714735e85a50",
+    "outputIndex": 0
+  },
+  "order": {
+    "name": "ORDER-SAT-P9C",
+    "id": "a7398dbd96f3403b5c1d3551a288ae77f4514cb911f86b346836bbed32cb7eb2",
+    "receiptName": "f25775e563610834ae225378f946f22de5a0bbd6a1f06849147bca8d30ee50d7",
+    "predecessor": {
+      "txHash": "ccf604717b2f9f4d2cf390a2908e409623a8980424059b4ca8110a551ca8a0dd",
+      "outputIndex": 3
+    }
+  },
+  "commitments": [
+    {
+      "label": "C",
+      "id": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+      "owner": "82768678a91417aacf4fc6949bade1bf6bc1222296036139f59e583a",
+      "available": "40000000",
+      "ref": {
+        "txHash": "057be52617f93fa744ef6e54a9f1f68f92b0f47a317f771915eeadc22aa337da",
+        "outputIndex": 1
+      }
+    },
+    {
+      "label": "D",
+      "id": "35ef6cbc978fa1d491436ee723badeb83b1a4fa7bf1fc8e1c083c3d9968a7876",
+      "owner": "b201ade2a188d3dadc32a9e85975fc78f40d3e150f00969c2982e7d5",
+      "available": "40000000",
+      "ref": {
+        "txHash": "833595a5a5605d9221f051576e86345e6dae6a95842214d0e46d345fbe43ddbd",
+        "outputIndex": 1
+      }
+    },
+    {
+      "label": "E",
+      "id": "de7d901e660903a62e3cab23d02d9371102e83f136946512e937b075a984c67f",
+      "owner": "ee5b2a4a19aa1ef9fdfdb34144ccec5302b0a585f3e6e7c5801fd63b",
+      "available": "40000000",
+      "ref": {
+        "txHash": "3c7a624aee2c1f9b31f66cc61be98472d8915804d99f6f4f4e5fcebfd3ed115d",
+        "outputIndex": 1
+      }
+    },
+    {
+      "label": "F",
+      "id": "1ec051decc16095227f7b3bb9f7486b6ee1694148f48450e0927a5d85d29b60e",
+      "owner": "1fb27ca59bc8f39ce5c9bd935fd7ca15cd2b6fbce4dae9a939c481ca",
+      "available": "40000000",
+      "ref": {
+        "txHash": "5a04f3614dedeaccbc8426b8536929c6b9616bf41e419b17c5892e3878519aa4",
+        "outputIndex": 1
+      }
+    },
+    {
+      "label": "G",
+      "id": "e3a3f8c5f49f2f45a3feeda07d6b4bc3cdcea582b97296d1046a3a860d710c62",
+      "owner": "7cffac6fd2d789c00bbb02584d275870751ff41173523eb75fa4d7eb",
+      "available": "40000000",
+      "ref": {
+        "txHash": "48a712ded87499d0b844ea2f5de48870b0bac4d59736d20ad683817f857d085e",
+        "outputIndex": 1
+      }
+    },
+    {
+      "label": "B",
+      "id": "db9bdce8616f9f9beae952c31498cdee49f86801595eb88957c45e094817564e",
+      "owner": "87d73b5064590f59633d642a86b7863b14207e8c6469337aac452b29",
+      "available": "12000000",
+      "ref": {
+        "txHash": "6770c31c8ac85eb603d7389d4c7b621606322c7af961f1bb20a3180680809eb9",
+        "outputIndex": 1
+      }
+    },
+    {
+      "label": "A",
+      "id": "25f223aa53cefb9aa9270ed3fc3d36cb8165a1ea306f45910355fba63b07bac7",
+      "owner": "e5c6468a15ced3a10068e624f1c6f7c15fd1021e119dc8fde3207aa5",
+      "available": "4000000",
+      "ref": {
+        "txHash": "6770c31c8ac85eb603d7389d4c7b621606322c7af961f1bb20a3180680809eb9",
+        "outputIndex": 0
+      }
+    }
+  ],
+  "needs": [
+    {
+      "name": "EQUIPMENT-004",
+      "id": "8f606d9950fcc284d277392042ec02778a1e259a6a70f5292bb63b34b39b48fd",
+      "pending": "10000000",
+      "ref": {
+        "txHash": "3dfa92eb02b54625ee1f5e709a6416f00877b47cf41c4fa2b4a789b57e8057bd",
+        "outputIndex": 2
+      }
+    },
+    {
+      "name": "EQUIPMENT-005",
+      "id": "6c9d2afce24618a0c42b671d535588e8ae53d1d85a57decafd7a5ff3f82c0ded",
+      "pending": "10000000",
+      "ref": {
+        "txHash": "581aa58bb3e5e03865f3f567a7047fd92f73dc28cb84dcecc536e5acb8d9222f",
+        "outputIndex": 2
+      }
+    },
+    {
+      "name": "EQUIPMENT-006",
+      "id": "deb53cc72f30528a4f190d840173441f156e894abcfee48cc0207df146ba206c",
+      "pending": "10000000",
+      "ref": {
+        "txHash": "6b1644e6dabb02d95c99c1d51cea6d829eaaec0f2b1d60c2b2a683b5d6e75595",
+        "outputIndex": 2
+      }
+    },
+    {
+      "name": "EQUIPMENT-007",
+      "id": "b25e5faaa07807231633bc74d5528aac4d4072a86809d6f903c223bc2a575dfa",
+      "pending": "10000000",
+      "ref": {
+        "txHash": "d8f00f8b0b61f214252e4fa0b5cadded4c5d5910a87d423ee0e51ce8305e4cc9",
+        "outputIndex": 2
+      }
+    },
+    {
+      "name": "EQUIPMENT-008",
+      "id": "dd109b2d5be2f8773a55722a9038b779d0ad5e76744218d70501474960f916b3",
+      "pending": "10000000",
+      "ref": {
+        "txHash": "2266fe4acca5a9bf668d1c7f43713567e19c90195c437d39c0dfd623ebdc1dee",
+        "outputIndex": 2
+      }
+    },
+    {
+      "name": "EQUIPMENT-009",
+      "id": "faf393afa8979e0bef21eb8babb011f474ec78c987aa94afaab0db73288166ef",
+      "pending": "10000000",
+      "ref": {
+        "txHash": "79c054317fa0655afcdd6862fde64aadff2f807faadf43a0b3513943f71c5568",
+        "outputIndex": 2
+      }
+    },
+    {
+      "name": "EQUIPMENT-010",
+      "id": "ca3449b59137009f7679e55a8ac870e35533c0e59e0d4a0fde7abb3dcd5fa0ad",
+      "pending": "10000000",
+      "ref": {
+        "txHash": "64dccdbd0d1ad398b515bdd7f480f6dc9453f98174263efa9dcb00914d498248",
+        "outputIndex": 2
+      }
+    },
+    {
+      "name": "EQUIPMENT-011",
+      "id": "47b9a5dfd2c2c68a374c9997abb924a99ae9e70f9b91ed4a57540cc811f47dec",
+      "pending": "10000000",
+      "ref": {
+        "txHash": "d26a243e32f4bdd190bd11bdeaf5f936c1bf494a4c8763b3146e043816722a88",
+        "outputIndex": 2
+      }
+    },
+    {
+      "name": "EQUIPMENT-012",
+      "id": "e966afe90f96ec63f6e687c8fa33a288c3ddf82359f8a936783bb80a53ef87da",
+      "pending": "10000000",
+      "ref": {
+        "txHash": "da034199e53d07d986a96922eff465060ad03908f22c971eb7c5218c9d9ec272",
+        "outputIndex": 2
+      }
+    },
+    {
+      "name": "EQUIPMENT-028",
+      "id": "182ccfe9525a1266b2c658db8f6818164925e28341053c7db3b5ecdb08868f6a",
+      "pending": "10000000",
+      "ref": {
+        "txHash": "a83499336a3aaef1aeb99a6ded96dcb80bfb4cab2585d704ae3bb2e780115f42",
+        "outputIndex": 2
+      }
+    },
+    {
+      "name": "EQUIPMENT-003",
+      "id": "18cffd6c5894709e355339bf06ad5f75a563afa50a45bc3a03b31e2f78b35045",
+      "pending": "6000000",
+      "ref": {
+        "txHash": "53b09d011ac601d0bdc85b0cae3ad5fa7fbe2c39f04511afd4a443dbe93dc6ce",
+        "outputIndex": 2
+      }
+    }
+  ],
+  "cases": [
+    {
+      "name": "C1-N1-L1",
+      "c": 1,
+      "n": 1,
+      "l": 1,
+      "mode": "balanced",
+      "group": "012D-R2",
+      "commitments": [
+        "C"
+      ],
+      "needs": [
+        "EQUIPMENT-004"
+      ],
+      "matrixAda": [
+        [
+          2
+        ]
+      ],
+      "lines": [
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "8f606d9950fcc284d277392042ec02778a1e259a6a70f5292bb63b34b39b48fd",
+          "lovelace": "2000000"
+        }
+      ],
+      "redeemersExpected": 4,
+      "requiredSignerCount": 2,
+      "paymentLovelace": "2000000"
+    },
+    {
+      "name": "C4-N4-L16",
+      "c": 4,
+      "n": 4,
+      "l": 16,
+      "mode": "balanced",
+      "group": "012D-R2",
+      "commitments": [
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "needs": [
+        "EQUIPMENT-004",
+        "EQUIPMENT-005",
+        "EQUIPMENT-006",
+        "EQUIPMENT-007"
+      ],
+      "matrixAda": [
+        [
+          2,
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2,
+          2
+        ]
+      ],
+      "lines": [
+        {
+          "commitment": "1ec051decc16095227f7b3bb9f7486b6ee1694148f48450e0927a5d85d29b60e",
+          "need": "6c9d2afce24618a0c42b671d535588e8ae53d1d85a57decafd7a5ff3f82c0ded",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "1ec051decc16095227f7b3bb9f7486b6ee1694148f48450e0927a5d85d29b60e",
+          "need": "8f606d9950fcc284d277392042ec02778a1e259a6a70f5292bb63b34b39b48fd",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "1ec051decc16095227f7b3bb9f7486b6ee1694148f48450e0927a5d85d29b60e",
+          "need": "b25e5faaa07807231633bc74d5528aac4d4072a86809d6f903c223bc2a575dfa",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "1ec051decc16095227f7b3bb9f7486b6ee1694148f48450e0927a5d85d29b60e",
+          "need": "deb53cc72f30528a4f190d840173441f156e894abcfee48cc0207df146ba206c",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "35ef6cbc978fa1d491436ee723badeb83b1a4fa7bf1fc8e1c083c3d9968a7876",
+          "need": "6c9d2afce24618a0c42b671d535588e8ae53d1d85a57decafd7a5ff3f82c0ded",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "35ef6cbc978fa1d491436ee723badeb83b1a4fa7bf1fc8e1c083c3d9968a7876",
+          "need": "8f606d9950fcc284d277392042ec02778a1e259a6a70f5292bb63b34b39b48fd",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "35ef6cbc978fa1d491436ee723badeb83b1a4fa7bf1fc8e1c083c3d9968a7876",
+          "need": "b25e5faaa07807231633bc74d5528aac4d4072a86809d6f903c223bc2a575dfa",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "35ef6cbc978fa1d491436ee723badeb83b1a4fa7bf1fc8e1c083c3d9968a7876",
+          "need": "deb53cc72f30528a4f190d840173441f156e894abcfee48cc0207df146ba206c",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "6c9d2afce24618a0c42b671d535588e8ae53d1d85a57decafd7a5ff3f82c0ded",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "8f606d9950fcc284d277392042ec02778a1e259a6a70f5292bb63b34b39b48fd",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "b25e5faaa07807231633bc74d5528aac4d4072a86809d6f903c223bc2a575dfa",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "deb53cc72f30528a4f190d840173441f156e894abcfee48cc0207df146ba206c",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "de7d901e660903a62e3cab23d02d9371102e83f136946512e937b075a984c67f",
+          "need": "6c9d2afce24618a0c42b671d535588e8ae53d1d85a57decafd7a5ff3f82c0ded",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "de7d901e660903a62e3cab23d02d9371102e83f136946512e937b075a984c67f",
+          "need": "8f606d9950fcc284d277392042ec02778a1e259a6a70f5292bb63b34b39b48fd",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "de7d901e660903a62e3cab23d02d9371102e83f136946512e937b075a984c67f",
+          "need": "b25e5faaa07807231633bc74d5528aac4d4072a86809d6f903c223bc2a575dfa",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "de7d901e660903a62e3cab23d02d9371102e83f136946512e937b075a984c67f",
+          "need": "deb53cc72f30528a4f190d840173441f156e894abcfee48cc0207df146ba206c",
+          "lovelace": "2000000"
+        }
+      ],
+      "redeemersExpected": 10,
+      "requiredSignerCount": 5,
+      "paymentLovelace": "32000000"
+    },
+    {
+      "name": "C5-N5-L10",
+      "c": 5,
+      "n": 5,
+      "l": 10,
+      "mode": "balanced",
+      "group": "012D-R2",
+      "commitments": [
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
+      ],
+      "needs": [
+        "EQUIPMENT-004",
+        "EQUIPMENT-005",
+        "EQUIPMENT-006",
+        "EQUIPMENT-007",
+        "EQUIPMENT-008"
+      ],
+      "matrixAda": [
+        [
+          2,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          2,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          2
+        ]
+      ],
+      "lines": [
+        {
+          "commitment": "1ec051decc16095227f7b3bb9f7486b6ee1694148f48450e0927a5d85d29b60e",
+          "need": "b25e5faaa07807231633bc74d5528aac4d4072a86809d6f903c223bc2a575dfa",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "1ec051decc16095227f7b3bb9f7486b6ee1694148f48450e0927a5d85d29b60e",
+          "need": "deb53cc72f30528a4f190d840173441f156e894abcfee48cc0207df146ba206c",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "35ef6cbc978fa1d491436ee723badeb83b1a4fa7bf1fc8e1c083c3d9968a7876",
+          "need": "6c9d2afce24618a0c42b671d535588e8ae53d1d85a57decafd7a5ff3f82c0ded",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "35ef6cbc978fa1d491436ee723badeb83b1a4fa7bf1fc8e1c083c3d9968a7876",
+          "need": "8f606d9950fcc284d277392042ec02778a1e259a6a70f5292bb63b34b39b48fd",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "6c9d2afce24618a0c42b671d535588e8ae53d1d85a57decafd7a5ff3f82c0ded",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "8f606d9950fcc284d277392042ec02778a1e259a6a70f5292bb63b34b39b48fd",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "de7d901e660903a62e3cab23d02d9371102e83f136946512e937b075a984c67f",
+          "need": "b25e5faaa07807231633bc74d5528aac4d4072a86809d6f903c223bc2a575dfa",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "de7d901e660903a62e3cab23d02d9371102e83f136946512e937b075a984c67f",
+          "need": "deb53cc72f30528a4f190d840173441f156e894abcfee48cc0207df146ba206c",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "e3a3f8c5f49f2f45a3feeda07d6b4bc3cdcea582b97296d1046a3a860d710c62",
+          "need": "8f606d9950fcc284d277392042ec02778a1e259a6a70f5292bb63b34b39b48fd",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "e3a3f8c5f49f2f45a3feeda07d6b4bc3cdcea582b97296d1046a3a860d710c62",
+          "need": "dd109b2d5be2f8773a55722a9038b779d0ad5e76744218d70501474960f916b3",
+          "lovelace": "2000000"
+        }
+      ],
+      "redeemersExpected": 12,
+      "requiredSignerCount": 6,
+      "paymentLovelace": "20000000"
+    },
+    {
+      "name": "C5-N5-L11",
+      "c": 5,
+      "n": 5,
+      "l": 11,
+      "mode": "balanced",
+      "group": "012D-R2",
+      "commitments": [
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
+      ],
+      "needs": [
+        "EQUIPMENT-004",
+        "EQUIPMENT-005",
+        "EQUIPMENT-006",
+        "EQUIPMENT-007",
+        "EQUIPMENT-008"
+      ],
+      "matrixAda": [
+        [
+          2,
+          2,
+          0,
+          0,
+          2
+        ],
+        [
+          2,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          2,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          2
+        ]
+      ],
+      "lines": [
+        {
+          "commitment": "1ec051decc16095227f7b3bb9f7486b6ee1694148f48450e0927a5d85d29b60e",
+          "need": "b25e5faaa07807231633bc74d5528aac4d4072a86809d6f903c223bc2a575dfa",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "1ec051decc16095227f7b3bb9f7486b6ee1694148f48450e0927a5d85d29b60e",
+          "need": "deb53cc72f30528a4f190d840173441f156e894abcfee48cc0207df146ba206c",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "35ef6cbc978fa1d491436ee723badeb83b1a4fa7bf1fc8e1c083c3d9968a7876",
+          "need": "6c9d2afce24618a0c42b671d535588e8ae53d1d85a57decafd7a5ff3f82c0ded",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "35ef6cbc978fa1d491436ee723badeb83b1a4fa7bf1fc8e1c083c3d9968a7876",
+          "need": "8f606d9950fcc284d277392042ec02778a1e259a6a70f5292bb63b34b39b48fd",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "6c9d2afce24618a0c42b671d535588e8ae53d1d85a57decafd7a5ff3f82c0ded",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "8f606d9950fcc284d277392042ec02778a1e259a6a70f5292bb63b34b39b48fd",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "dd109b2d5be2f8773a55722a9038b779d0ad5e76744218d70501474960f916b3",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "de7d901e660903a62e3cab23d02d9371102e83f136946512e937b075a984c67f",
+          "need": "b25e5faaa07807231633bc74d5528aac4d4072a86809d6f903c223bc2a575dfa",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "de7d901e660903a62e3cab23d02d9371102e83f136946512e937b075a984c67f",
+          "need": "deb53cc72f30528a4f190d840173441f156e894abcfee48cc0207df146ba206c",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "e3a3f8c5f49f2f45a3feeda07d6b4bc3cdcea582b97296d1046a3a860d710c62",
+          "need": "8f606d9950fcc284d277392042ec02778a1e259a6a70f5292bb63b34b39b48fd",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "e3a3f8c5f49f2f45a3feeda07d6b4bc3cdcea582b97296d1046a3a860d710c62",
+          "need": "dd109b2d5be2f8773a55722a9038b779d0ad5e76744218d70501474960f916b3",
+          "lovelace": "2000000"
+        }
+      ],
+      "redeemersExpected": 12,
+      "requiredSignerCount": 6,
+      "paymentLovelace": "22000000"
+    },
+    {
+      "name": "C5-N5-L12",
+      "c": 5,
+      "n": 5,
+      "l": 12,
+      "mode": "balanced",
+      "group": "012D-R2",
+      "commitments": [
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
+      ],
+      "needs": [
+        "EQUIPMENT-004",
+        "EQUIPMENT-005",
+        "EQUIPMENT-006",
+        "EQUIPMENT-007",
+        "EQUIPMENT-008"
+      ],
+      "matrixAda": [
+        [
+          2,
+          2,
+          0,
+          0,
+          2
+        ],
+        [
+          2,
+          2,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          2,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          2
+        ]
+      ],
+      "lines": [
+        {
+          "commitment": "1ec051decc16095227f7b3bb9f7486b6ee1694148f48450e0927a5d85d29b60e",
+          "need": "b25e5faaa07807231633bc74d5528aac4d4072a86809d6f903c223bc2a575dfa",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "1ec051decc16095227f7b3bb9f7486b6ee1694148f48450e0927a5d85d29b60e",
+          "need": "deb53cc72f30528a4f190d840173441f156e894abcfee48cc0207df146ba206c",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "35ef6cbc978fa1d491436ee723badeb83b1a4fa7bf1fc8e1c083c3d9968a7876",
+          "need": "6c9d2afce24618a0c42b671d535588e8ae53d1d85a57decafd7a5ff3f82c0ded",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "35ef6cbc978fa1d491436ee723badeb83b1a4fa7bf1fc8e1c083c3d9968a7876",
+          "need": "8f606d9950fcc284d277392042ec02778a1e259a6a70f5292bb63b34b39b48fd",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "35ef6cbc978fa1d491436ee723badeb83b1a4fa7bf1fc8e1c083c3d9968a7876",
+          "need": "deb53cc72f30528a4f190d840173441f156e894abcfee48cc0207df146ba206c",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "6c9d2afce24618a0c42b671d535588e8ae53d1d85a57decafd7a5ff3f82c0ded",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "8f606d9950fcc284d277392042ec02778a1e259a6a70f5292bb63b34b39b48fd",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "dd109b2d5be2f8773a55722a9038b779d0ad5e76744218d70501474960f916b3",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "de7d901e660903a62e3cab23d02d9371102e83f136946512e937b075a984c67f",
+          "need": "b25e5faaa07807231633bc74d5528aac4d4072a86809d6f903c223bc2a575dfa",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "de7d901e660903a62e3cab23d02d9371102e83f136946512e937b075a984c67f",
+          "need": "deb53cc72f30528a4f190d840173441f156e894abcfee48cc0207df146ba206c",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "e3a3f8c5f49f2f45a3feeda07d6b4bc3cdcea582b97296d1046a3a860d710c62",
+          "need": "8f606d9950fcc284d277392042ec02778a1e259a6a70f5292bb63b34b39b48fd",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "e3a3f8c5f49f2f45a3feeda07d6b4bc3cdcea582b97296d1046a3a860d710c62",
+          "need": "dd109b2d5be2f8773a55722a9038b779d0ad5e76744218d70501474960f916b3",
+          "lovelace": "2000000"
+        }
+      ],
+      "redeemersExpected": 12,
+      "requiredSignerCount": 6,
+      "paymentLovelace": "24000000"
+    },
+    {
+      "name": "C1-N6-L6",
+      "c": 1,
+      "n": 6,
+      "l": 6,
+      "mode": "balanced",
+      "group": "012D-R2",
+      "commitments": [
+        "C"
+      ],
+      "needs": [
+        "EQUIPMENT-004",
+        "EQUIPMENT-005",
+        "EQUIPMENT-006",
+        "EQUIPMENT-007",
+        "EQUIPMENT-008",
+        "EQUIPMENT-009"
+      ],
+      "matrixAda": [
+        [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      ],
+      "lines": [
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "6c9d2afce24618a0c42b671d535588e8ae53d1d85a57decafd7a5ff3f82c0ded",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "8f606d9950fcc284d277392042ec02778a1e259a6a70f5292bb63b34b39b48fd",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "b25e5faaa07807231633bc74d5528aac4d4072a86809d6f903c223bc2a575dfa",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "dd109b2d5be2f8773a55722a9038b779d0ad5e76744218d70501474960f916b3",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "deb53cc72f30528a4f190d840173441f156e894abcfee48cc0207df146ba206c",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "faf393afa8979e0bef21eb8babb011f474ec78c987aa94afaab0db73288166ef",
+          "lovelace": "2000000"
+        }
+      ],
+      "redeemersExpected": 9,
+      "requiredSignerCount": 2,
+      "paymentLovelace": "12000000"
+    },
+    {
+      "name": "C1-N7-L7",
+      "c": 1,
+      "n": 7,
+      "l": 7,
+      "mode": "balanced",
+      "group": "012D-R2",
+      "commitments": [
+        "C"
+      ],
+      "needs": [
+        "EQUIPMENT-004",
+        "EQUIPMENT-005",
+        "EQUIPMENT-006",
+        "EQUIPMENT-007",
+        "EQUIPMENT-008",
+        "EQUIPMENT-009",
+        "EQUIPMENT-010"
+      ],
+      "matrixAda": [
+        [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      ],
+      "lines": [
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "6c9d2afce24618a0c42b671d535588e8ae53d1d85a57decafd7a5ff3f82c0ded",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "8f606d9950fcc284d277392042ec02778a1e259a6a70f5292bb63b34b39b48fd",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "b25e5faaa07807231633bc74d5528aac4d4072a86809d6f903c223bc2a575dfa",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "ca3449b59137009f7679e55a8ac870e35533c0e59e0d4a0fde7abb3dcd5fa0ad",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "dd109b2d5be2f8773a55722a9038b779d0ad5e76744218d70501474960f916b3",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "deb53cc72f30528a4f190d840173441f156e894abcfee48cc0207df146ba206c",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "faf393afa8979e0bef21eb8babb011f474ec78c987aa94afaab0db73288166ef",
+          "lovelace": "2000000"
+        }
+      ],
+      "redeemersExpected": 10,
+      "requiredSignerCount": 2,
+      "paymentLovelace": "14000000"
+    },
+    {
+      "name": "C1-N8-L8",
+      "c": 1,
+      "n": 8,
+      "l": 8,
+      "mode": "balanced",
+      "group": "012D-R2",
+      "commitments": [
+        "C"
+      ],
+      "needs": [
+        "EQUIPMENT-004",
+        "EQUIPMENT-005",
+        "EQUIPMENT-006",
+        "EQUIPMENT-007",
+        "EQUIPMENT-008",
+        "EQUIPMENT-009",
+        "EQUIPMENT-010",
+        "EQUIPMENT-011"
+      ],
+      "matrixAda": [
+        [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      ],
+      "lines": [
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "47b9a5dfd2c2c68a374c9997abb924a99ae9e70f9b91ed4a57540cc811f47dec",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "6c9d2afce24618a0c42b671d535588e8ae53d1d85a57decafd7a5ff3f82c0ded",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "8f606d9950fcc284d277392042ec02778a1e259a6a70f5292bb63b34b39b48fd",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "b25e5faaa07807231633bc74d5528aac4d4072a86809d6f903c223bc2a575dfa",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "ca3449b59137009f7679e55a8ac870e35533c0e59e0d4a0fde7abb3dcd5fa0ad",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "dd109b2d5be2f8773a55722a9038b779d0ad5e76744218d70501474960f916b3",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "deb53cc72f30528a4f190d840173441f156e894abcfee48cc0207df146ba206c",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "faf393afa8979e0bef21eb8babb011f474ec78c987aa94afaab0db73288166ef",
+          "lovelace": "2000000"
+        }
+      ],
+      "redeemersExpected": 11,
+      "requiredSignerCount": 2,
+      "paymentLovelace": "16000000"
+    },
+    {
+      "name": "C1-N9-L9",
+      "c": 1,
+      "n": 9,
+      "l": 9,
+      "mode": "balanced",
+      "group": "012D-R2",
+      "commitments": [
+        "C"
+      ],
+      "needs": [
+        "EQUIPMENT-004",
+        "EQUIPMENT-005",
+        "EQUIPMENT-006",
+        "EQUIPMENT-007",
+        "EQUIPMENT-008",
+        "EQUIPMENT-009",
+        "EQUIPMENT-010",
+        "EQUIPMENT-011",
+        "EQUIPMENT-012"
+      ],
+      "matrixAda": [
+        [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      ],
+      "lines": [
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "47b9a5dfd2c2c68a374c9997abb924a99ae9e70f9b91ed4a57540cc811f47dec",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "6c9d2afce24618a0c42b671d535588e8ae53d1d85a57decafd7a5ff3f82c0ded",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "8f606d9950fcc284d277392042ec02778a1e259a6a70f5292bb63b34b39b48fd",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "b25e5faaa07807231633bc74d5528aac4d4072a86809d6f903c223bc2a575dfa",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "ca3449b59137009f7679e55a8ac870e35533c0e59e0d4a0fde7abb3dcd5fa0ad",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "dd109b2d5be2f8773a55722a9038b779d0ad5e76744218d70501474960f916b3",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "deb53cc72f30528a4f190d840173441f156e894abcfee48cc0207df146ba206c",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "e966afe90f96ec63f6e687c8fa33a288c3ddf82359f8a936783bb80a53ef87da",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "faf393afa8979e0bef21eb8babb011f474ec78c987aa94afaab0db73288166ef",
+          "lovelace": "2000000"
+        }
+      ],
+      "redeemersExpected": 12,
+      "requiredSignerCount": 2,
+      "paymentLovelace": "18000000"
+    },
+    {
+      "name": "C1-N10-L10",
+      "c": 1,
+      "n": 10,
+      "l": 10,
+      "mode": "balanced",
+      "group": "012D-R2",
+      "commitments": [
+        "C"
+      ],
+      "needs": [
+        "EQUIPMENT-004",
+        "EQUIPMENT-005",
+        "EQUIPMENT-006",
+        "EQUIPMENT-007",
+        "EQUIPMENT-008",
+        "EQUIPMENT-009",
+        "EQUIPMENT-010",
+        "EQUIPMENT-011",
+        "EQUIPMENT-012",
+        "EQUIPMENT-028"
+      ],
+      "matrixAda": [
+        [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      ],
+      "lines": [
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "182ccfe9525a1266b2c658db8f6818164925e28341053c7db3b5ecdb08868f6a",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "47b9a5dfd2c2c68a374c9997abb924a99ae9e70f9b91ed4a57540cc811f47dec",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "6c9d2afce24618a0c42b671d535588e8ae53d1d85a57decafd7a5ff3f82c0ded",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "8f606d9950fcc284d277392042ec02778a1e259a6a70f5292bb63b34b39b48fd",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "b25e5faaa07807231633bc74d5528aac4d4072a86809d6f903c223bc2a575dfa",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "ca3449b59137009f7679e55a8ac870e35533c0e59e0d4a0fde7abb3dcd5fa0ad",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "dd109b2d5be2f8773a55722a9038b779d0ad5e76744218d70501474960f916b3",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "deb53cc72f30528a4f190d840173441f156e894abcfee48cc0207df146ba206c",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "e966afe90f96ec63f6e687c8fa33a288c3ddf82359f8a936783bb80a53ef87da",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "faf393afa8979e0bef21eb8babb011f474ec78c987aa94afaab0db73288166ef",
+          "lovelace": "2000000"
+        }
+      ],
+      "redeemersExpected": 13,
+      "requiredSignerCount": 2,
+      "paymentLovelace": "20000000"
+    },
+    {
+      "name": "C4-N5-L5",
+      "c": 4,
+      "n": 5,
+      "l": 5,
+      "mode": "balanced",
+      "group": "012D-R2",
+      "commitments": [
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "needs": [
+        "EQUIPMENT-004",
+        "EQUIPMENT-005",
+        "EQUIPMENT-006",
+        "EQUIPMENT-007",
+        "EQUIPMENT-008"
+      ],
+      "matrixAda": [
+        [
+          2,
+          0,
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          0
+        ]
+      ],
+      "lines": [
+        {
+          "commitment": "1ec051decc16095227f7b3bb9f7486b6ee1694148f48450e0927a5d85d29b60e",
+          "need": "b25e5faaa07807231633bc74d5528aac4d4072a86809d6f903c223bc2a575dfa",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "35ef6cbc978fa1d491436ee723badeb83b1a4fa7bf1fc8e1c083c3d9968a7876",
+          "need": "6c9d2afce24618a0c42b671d535588e8ae53d1d85a57decafd7a5ff3f82c0ded",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "8f606d9950fcc284d277392042ec02778a1e259a6a70f5292bb63b34b39b48fd",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "dd109b2d5be2f8773a55722a9038b779d0ad5e76744218d70501474960f916b3",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "de7d901e660903a62e3cab23d02d9371102e83f136946512e937b075a984c67f",
+          "need": "deb53cc72f30528a4f190d840173441f156e894abcfee48cc0207df146ba206c",
+          "lovelace": "2000000"
+        }
+      ],
+      "redeemersExpected": 11,
+      "requiredSignerCount": 5,
+      "paymentLovelace": "10000000"
+    },
+    {
+      "name": "C4-N5-L8",
+      "c": 4,
+      "n": 5,
+      "l": 8,
+      "mode": "balanced",
+      "group": "012D-R2",
+      "commitments": [
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "needs": [
+        "EQUIPMENT-004",
+        "EQUIPMENT-005",
+        "EQUIPMENT-006",
+        "EQUIPMENT-007",
+        "EQUIPMENT-008"
+      ],
+      "matrixAda": [
+        [
+          2,
+          0,
+          0,
+          0,
+          2
+        ],
+        [
+          2,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          2,
+          0
+        ]
+      ],
+      "lines": [
+        {
+          "commitment": "1ec051decc16095227f7b3bb9f7486b6ee1694148f48450e0927a5d85d29b60e",
+          "need": "b25e5faaa07807231633bc74d5528aac4d4072a86809d6f903c223bc2a575dfa",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "1ec051decc16095227f7b3bb9f7486b6ee1694148f48450e0927a5d85d29b60e",
+          "need": "deb53cc72f30528a4f190d840173441f156e894abcfee48cc0207df146ba206c",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "35ef6cbc978fa1d491436ee723badeb83b1a4fa7bf1fc8e1c083c3d9968a7876",
+          "need": "6c9d2afce24618a0c42b671d535588e8ae53d1d85a57decafd7a5ff3f82c0ded",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "35ef6cbc978fa1d491436ee723badeb83b1a4fa7bf1fc8e1c083c3d9968a7876",
+          "need": "8f606d9950fcc284d277392042ec02778a1e259a6a70f5292bb63b34b39b48fd",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "8f606d9950fcc284d277392042ec02778a1e259a6a70f5292bb63b34b39b48fd",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "dd109b2d5be2f8773a55722a9038b779d0ad5e76744218d70501474960f916b3",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "de7d901e660903a62e3cab23d02d9371102e83f136946512e937b075a984c67f",
+          "need": "6c9d2afce24618a0c42b671d535588e8ae53d1d85a57decafd7a5ff3f82c0ded",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "de7d901e660903a62e3cab23d02d9371102e83f136946512e937b075a984c67f",
+          "need": "deb53cc72f30528a4f190d840173441f156e894abcfee48cc0207df146ba206c",
+          "lovelace": "2000000"
+        }
+      ],
+      "redeemersExpected": 11,
+      "requiredSignerCount": 5,
+      "paymentLovelace": "16000000"
+    },
+    {
+      "name": "C4-N5-L10",
+      "c": 4,
+      "n": 5,
+      "l": 10,
+      "mode": "balanced",
+      "group": "012D-R2",
+      "commitments": [
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "needs": [
+        "EQUIPMENT-004",
+        "EQUIPMENT-005",
+        "EQUIPMENT-006",
+        "EQUIPMENT-007",
+        "EQUIPMENT-008"
+      ],
+      "matrixAda": [
+        [
+          2,
+          0,
+          0,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          2,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          2,
+          0
+        ]
+      ],
+      "lines": [
+        {
+          "commitment": "1ec051decc16095227f7b3bb9f7486b6ee1694148f48450e0927a5d85d29b60e",
+          "need": "b25e5faaa07807231633bc74d5528aac4d4072a86809d6f903c223bc2a575dfa",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "1ec051decc16095227f7b3bb9f7486b6ee1694148f48450e0927a5d85d29b60e",
+          "need": "deb53cc72f30528a4f190d840173441f156e894abcfee48cc0207df146ba206c",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "35ef6cbc978fa1d491436ee723badeb83b1a4fa7bf1fc8e1c083c3d9968a7876",
+          "need": "6c9d2afce24618a0c42b671d535588e8ae53d1d85a57decafd7a5ff3f82c0ded",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "35ef6cbc978fa1d491436ee723badeb83b1a4fa7bf1fc8e1c083c3d9968a7876",
+          "need": "8f606d9950fcc284d277392042ec02778a1e259a6a70f5292bb63b34b39b48fd",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "35ef6cbc978fa1d491436ee723badeb83b1a4fa7bf1fc8e1c083c3d9968a7876",
+          "need": "dd109b2d5be2f8773a55722a9038b779d0ad5e76744218d70501474960f916b3",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "8f606d9950fcc284d277392042ec02778a1e259a6a70f5292bb63b34b39b48fd",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "b25e5faaa07807231633bc74d5528aac4d4072a86809d6f903c223bc2a575dfa",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "dd109b2d5be2f8773a55722a9038b779d0ad5e76744218d70501474960f916b3",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "de7d901e660903a62e3cab23d02d9371102e83f136946512e937b075a984c67f",
+          "need": "6c9d2afce24618a0c42b671d535588e8ae53d1d85a57decafd7a5ff3f82c0ded",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "de7d901e660903a62e3cab23d02d9371102e83f136946512e937b075a984c67f",
+          "need": "deb53cc72f30528a4f190d840173441f156e894abcfee48cc0207df146ba206c",
+          "lovelace": "2000000"
+        }
+      ],
+      "redeemersExpected": 11,
+      "requiredSignerCount": 5,
+      "paymentLovelace": "20000000"
+    },
+    {
+      "name": "C4-N5-L12",
+      "c": 4,
+      "n": 5,
+      "l": 12,
+      "mode": "balanced",
+      "group": "012D-R2",
+      "commitments": [
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "needs": [
+        "EQUIPMENT-004",
+        "EQUIPMENT-005",
+        "EQUIPMENT-006",
+        "EQUIPMENT-007",
+        "EQUIPMENT-008"
+      ],
+      "matrixAda": [
+        [
+          2,
+          0,
+          0,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          0,
+          0,
+          2
+        ],
+        [
+          2,
+          2,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          2,
+          2,
+          0
+        ]
+      ],
+      "lines": [
+        {
+          "commitment": "1ec051decc16095227f7b3bb9f7486b6ee1694148f48450e0927a5d85d29b60e",
+          "need": "6c9d2afce24618a0c42b671d535588e8ae53d1d85a57decafd7a5ff3f82c0ded",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "1ec051decc16095227f7b3bb9f7486b6ee1694148f48450e0927a5d85d29b60e",
+          "need": "b25e5faaa07807231633bc74d5528aac4d4072a86809d6f903c223bc2a575dfa",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "1ec051decc16095227f7b3bb9f7486b6ee1694148f48450e0927a5d85d29b60e",
+          "need": "deb53cc72f30528a4f190d840173441f156e894abcfee48cc0207df146ba206c",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "35ef6cbc978fa1d491436ee723badeb83b1a4fa7bf1fc8e1c083c3d9968a7876",
+          "need": "6c9d2afce24618a0c42b671d535588e8ae53d1d85a57decafd7a5ff3f82c0ded",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "35ef6cbc978fa1d491436ee723badeb83b1a4fa7bf1fc8e1c083c3d9968a7876",
+          "need": "8f606d9950fcc284d277392042ec02778a1e259a6a70f5292bb63b34b39b48fd",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "35ef6cbc978fa1d491436ee723badeb83b1a4fa7bf1fc8e1c083c3d9968a7876",
+          "need": "dd109b2d5be2f8773a55722a9038b779d0ad5e76744218d70501474960f916b3",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "8f606d9950fcc284d277392042ec02778a1e259a6a70f5292bb63b34b39b48fd",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "b25e5faaa07807231633bc74d5528aac4d4072a86809d6f903c223bc2a575dfa",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "dd109b2d5be2f8773a55722a9038b779d0ad5e76744218d70501474960f916b3",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "de7d901e660903a62e3cab23d02d9371102e83f136946512e937b075a984c67f",
+          "need": "6c9d2afce24618a0c42b671d535588e8ae53d1d85a57decafd7a5ff3f82c0ded",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "de7d901e660903a62e3cab23d02d9371102e83f136946512e937b075a984c67f",
+          "need": "8f606d9950fcc284d277392042ec02778a1e259a6a70f5292bb63b34b39b48fd",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "de7d901e660903a62e3cab23d02d9371102e83f136946512e937b075a984c67f",
+          "need": "deb53cc72f30528a4f190d840173441f156e894abcfee48cc0207df146ba206c",
+          "lovelace": "2000000"
+        }
+      ],
+      "redeemersExpected": 11,
+      "requiredSignerCount": 5,
+      "paymentLovelace": "24000000"
+    },
+    {
+      "name": "C4-N5-L14",
+      "c": 4,
+      "n": 5,
+      "l": 14,
+      "mode": "balanced",
+      "group": "012D-R2",
+      "commitments": [
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "needs": [
+        "EQUIPMENT-004",
+        "EQUIPMENT-005",
+        "EQUIPMENT-006",
+        "EQUIPMENT-007",
+        "EQUIPMENT-008"
+      ],
+      "matrixAda": [
+        [
+          2,
+          0,
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          0,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          2,
+          2,
+          0
+        ]
+      ],
+      "lines": [
+        {
+          "commitment": "1ec051decc16095227f7b3bb9f7486b6ee1694148f48450e0927a5d85d29b60e",
+          "need": "6c9d2afce24618a0c42b671d535588e8ae53d1d85a57decafd7a5ff3f82c0ded",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "1ec051decc16095227f7b3bb9f7486b6ee1694148f48450e0927a5d85d29b60e",
+          "need": "b25e5faaa07807231633bc74d5528aac4d4072a86809d6f903c223bc2a575dfa",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "1ec051decc16095227f7b3bb9f7486b6ee1694148f48450e0927a5d85d29b60e",
+          "need": "deb53cc72f30528a4f190d840173441f156e894abcfee48cc0207df146ba206c",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "35ef6cbc978fa1d491436ee723badeb83b1a4fa7bf1fc8e1c083c3d9968a7876",
+          "need": "6c9d2afce24618a0c42b671d535588e8ae53d1d85a57decafd7a5ff3f82c0ded",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "35ef6cbc978fa1d491436ee723badeb83b1a4fa7bf1fc8e1c083c3d9968a7876",
+          "need": "8f606d9950fcc284d277392042ec02778a1e259a6a70f5292bb63b34b39b48fd",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "35ef6cbc978fa1d491436ee723badeb83b1a4fa7bf1fc8e1c083c3d9968a7876",
+          "need": "b25e5faaa07807231633bc74d5528aac4d4072a86809d6f903c223bc2a575dfa",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "35ef6cbc978fa1d491436ee723badeb83b1a4fa7bf1fc8e1c083c3d9968a7876",
+          "need": "dd109b2d5be2f8773a55722a9038b779d0ad5e76744218d70501474960f916b3",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "8f606d9950fcc284d277392042ec02778a1e259a6a70f5292bb63b34b39b48fd",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "b25e5faaa07807231633bc74d5528aac4d4072a86809d6f903c223bc2a575dfa",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "dd109b2d5be2f8773a55722a9038b779d0ad5e76744218d70501474960f916b3",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "deb53cc72f30528a4f190d840173441f156e894abcfee48cc0207df146ba206c",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "de7d901e660903a62e3cab23d02d9371102e83f136946512e937b075a984c67f",
+          "need": "6c9d2afce24618a0c42b671d535588e8ae53d1d85a57decafd7a5ff3f82c0ded",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "de7d901e660903a62e3cab23d02d9371102e83f136946512e937b075a984c67f",
+          "need": "8f606d9950fcc284d277392042ec02778a1e259a6a70f5292bb63b34b39b48fd",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "de7d901e660903a62e3cab23d02d9371102e83f136946512e937b075a984c67f",
+          "need": "deb53cc72f30528a4f190d840173441f156e894abcfee48cc0207df146ba206c",
+          "lovelace": "2000000"
+        }
+      ],
+      "redeemersExpected": 11,
+      "requiredSignerCount": 5,
+      "paymentLovelace": "28000000"
+    },
+    {
+      "name": "C4-N5-L16",
+      "c": 4,
+      "n": 5,
+      "l": 16,
+      "mode": "balanced",
+      "group": "012D-R2",
+      "commitments": [
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "needs": [
+        "EQUIPMENT-004",
+        "EQUIPMENT-005",
+        "EQUIPMENT-006",
+        "EQUIPMENT-007",
+        "EQUIPMENT-008"
+      ],
+      "matrixAda": [
+        [
+          2,
+          0,
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          0,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2,
+          0,
+          2
+        ],
+        [
+          2,
+          2,
+          2,
+          2,
+          0
+        ]
+      ],
+      "lines": [
+        {
+          "commitment": "1ec051decc16095227f7b3bb9f7486b6ee1694148f48450e0927a5d85d29b60e",
+          "need": "6c9d2afce24618a0c42b671d535588e8ae53d1d85a57decafd7a5ff3f82c0ded",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "1ec051decc16095227f7b3bb9f7486b6ee1694148f48450e0927a5d85d29b60e",
+          "need": "8f606d9950fcc284d277392042ec02778a1e259a6a70f5292bb63b34b39b48fd",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "1ec051decc16095227f7b3bb9f7486b6ee1694148f48450e0927a5d85d29b60e",
+          "need": "b25e5faaa07807231633bc74d5528aac4d4072a86809d6f903c223bc2a575dfa",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "1ec051decc16095227f7b3bb9f7486b6ee1694148f48450e0927a5d85d29b60e",
+          "need": "deb53cc72f30528a4f190d840173441f156e894abcfee48cc0207df146ba206c",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "35ef6cbc978fa1d491436ee723badeb83b1a4fa7bf1fc8e1c083c3d9968a7876",
+          "need": "6c9d2afce24618a0c42b671d535588e8ae53d1d85a57decafd7a5ff3f82c0ded",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "35ef6cbc978fa1d491436ee723badeb83b1a4fa7bf1fc8e1c083c3d9968a7876",
+          "need": "8f606d9950fcc284d277392042ec02778a1e259a6a70f5292bb63b34b39b48fd",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "35ef6cbc978fa1d491436ee723badeb83b1a4fa7bf1fc8e1c083c3d9968a7876",
+          "need": "b25e5faaa07807231633bc74d5528aac4d4072a86809d6f903c223bc2a575dfa",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "35ef6cbc978fa1d491436ee723badeb83b1a4fa7bf1fc8e1c083c3d9968a7876",
+          "need": "dd109b2d5be2f8773a55722a9038b779d0ad5e76744218d70501474960f916b3",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "8f606d9950fcc284d277392042ec02778a1e259a6a70f5292bb63b34b39b48fd",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "b25e5faaa07807231633bc74d5528aac4d4072a86809d6f903c223bc2a575dfa",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "dd109b2d5be2f8773a55722a9038b779d0ad5e76744218d70501474960f916b3",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "deb53cc72f30528a4f190d840173441f156e894abcfee48cc0207df146ba206c",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "de7d901e660903a62e3cab23d02d9371102e83f136946512e937b075a984c67f",
+          "need": "6c9d2afce24618a0c42b671d535588e8ae53d1d85a57decafd7a5ff3f82c0ded",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "de7d901e660903a62e3cab23d02d9371102e83f136946512e937b075a984c67f",
+          "need": "8f606d9950fcc284d277392042ec02778a1e259a6a70f5292bb63b34b39b48fd",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "de7d901e660903a62e3cab23d02d9371102e83f136946512e937b075a984c67f",
+          "need": "dd109b2d5be2f8773a55722a9038b779d0ad5e76744218d70501474960f916b3",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "de7d901e660903a62e3cab23d02d9371102e83f136946512e937b075a984c67f",
+          "need": "deb53cc72f30528a4f190d840173441f156e894abcfee48cc0207df146ba206c",
+          "lovelace": "2000000"
+        }
+      ],
+      "redeemersExpected": 11,
+      "requiredSignerCount": 5,
+      "paymentLovelace": "32000000"
+    },
+    {
+      "name": "C5-N6-L6",
+      "c": 5,
+      "n": 6,
+      "l": 6,
+      "mode": "balanced",
+      "group": "012D-R2",
+      "commitments": [
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
+      ],
+      "needs": [
+        "EQUIPMENT-004",
+        "EQUIPMENT-005",
+        "EQUIPMENT-006",
+        "EQUIPMENT-007",
+        "EQUIPMENT-008",
+        "EQUIPMENT-009"
+      ],
+      "matrixAda": [
+        [
+          2,
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2,
+          0
+        ]
+      ],
+      "lines": [
+        {
+          "commitment": "1ec051decc16095227f7b3bb9f7486b6ee1694148f48450e0927a5d85d29b60e",
+          "need": "b25e5faaa07807231633bc74d5528aac4d4072a86809d6f903c223bc2a575dfa",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "35ef6cbc978fa1d491436ee723badeb83b1a4fa7bf1fc8e1c083c3d9968a7876",
+          "need": "6c9d2afce24618a0c42b671d535588e8ae53d1d85a57decafd7a5ff3f82c0ded",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "8f606d9950fcc284d277392042ec02778a1e259a6a70f5292bb63b34b39b48fd",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "faf393afa8979e0bef21eb8babb011f474ec78c987aa94afaab0db73288166ef",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "de7d901e660903a62e3cab23d02d9371102e83f136946512e937b075a984c67f",
+          "need": "deb53cc72f30528a4f190d840173441f156e894abcfee48cc0207df146ba206c",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "e3a3f8c5f49f2f45a3feeda07d6b4bc3cdcea582b97296d1046a3a860d710c62",
+          "need": "dd109b2d5be2f8773a55722a9038b779d0ad5e76744218d70501474960f916b3",
+          "lovelace": "2000000"
+        }
+      ],
+      "redeemersExpected": 13,
+      "requiredSignerCount": 6,
+      "paymentLovelace": "12000000"
+    },
+    {
+      "name": "C5-N6-L7",
+      "c": 5,
+      "n": 6,
+      "l": 7,
+      "mode": "balanced",
+      "group": "012D-R2",
+      "commitments": [
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
+      ],
+      "needs": [
+        "EQUIPMENT-004",
+        "EQUIPMENT-005",
+        "EQUIPMENT-006",
+        "EQUIPMENT-007",
+        "EQUIPMENT-008",
+        "EQUIPMENT-009"
+      ],
+      "matrixAda": [
+        [
+          2,
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        [
+          2,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2,
+          0
+        ]
+      ],
+      "lines": [
+        {
+          "commitment": "1ec051decc16095227f7b3bb9f7486b6ee1694148f48450e0927a5d85d29b60e",
+          "need": "b25e5faaa07807231633bc74d5528aac4d4072a86809d6f903c223bc2a575dfa",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "35ef6cbc978fa1d491436ee723badeb83b1a4fa7bf1fc8e1c083c3d9968a7876",
+          "need": "6c9d2afce24618a0c42b671d535588e8ae53d1d85a57decafd7a5ff3f82c0ded",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "35ef6cbc978fa1d491436ee723badeb83b1a4fa7bf1fc8e1c083c3d9968a7876",
+          "need": "8f606d9950fcc284d277392042ec02778a1e259a6a70f5292bb63b34b39b48fd",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "8f606d9950fcc284d277392042ec02778a1e259a6a70f5292bb63b34b39b48fd",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "faf393afa8979e0bef21eb8babb011f474ec78c987aa94afaab0db73288166ef",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "de7d901e660903a62e3cab23d02d9371102e83f136946512e937b075a984c67f",
+          "need": "deb53cc72f30528a4f190d840173441f156e894abcfee48cc0207df146ba206c",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "e3a3f8c5f49f2f45a3feeda07d6b4bc3cdcea582b97296d1046a3a860d710c62",
+          "need": "dd109b2d5be2f8773a55722a9038b779d0ad5e76744218d70501474960f916b3",
+          "lovelace": "2000000"
+        }
+      ],
+      "redeemersExpected": 13,
+      "requiredSignerCount": 6,
+      "paymentLovelace": "14000000"
+    },
+    {
+      "name": "C5-N6-L8",
+      "c": 5,
+      "n": 6,
+      "l": 8,
+      "mode": "balanced",
+      "group": "012D-R2",
+      "commitments": [
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
+      ],
+      "needs": [
+        "EQUIPMENT-004",
+        "EQUIPMENT-005",
+        "EQUIPMENT-006",
+        "EQUIPMENT-007",
+        "EQUIPMENT-008",
+        "EQUIPMENT-009"
+      ],
+      "matrixAda": [
+        [
+          2,
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        [
+          2,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2,
+          0
+        ]
+      ],
+      "lines": [
+        {
+          "commitment": "1ec051decc16095227f7b3bb9f7486b6ee1694148f48450e0927a5d85d29b60e",
+          "need": "b25e5faaa07807231633bc74d5528aac4d4072a86809d6f903c223bc2a575dfa",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "35ef6cbc978fa1d491436ee723badeb83b1a4fa7bf1fc8e1c083c3d9968a7876",
+          "need": "6c9d2afce24618a0c42b671d535588e8ae53d1d85a57decafd7a5ff3f82c0ded",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "35ef6cbc978fa1d491436ee723badeb83b1a4fa7bf1fc8e1c083c3d9968a7876",
+          "need": "8f606d9950fcc284d277392042ec02778a1e259a6a70f5292bb63b34b39b48fd",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "8f606d9950fcc284d277392042ec02778a1e259a6a70f5292bb63b34b39b48fd",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "faf393afa8979e0bef21eb8babb011f474ec78c987aa94afaab0db73288166ef",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "de7d901e660903a62e3cab23d02d9371102e83f136946512e937b075a984c67f",
+          "need": "6c9d2afce24618a0c42b671d535588e8ae53d1d85a57decafd7a5ff3f82c0ded",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "de7d901e660903a62e3cab23d02d9371102e83f136946512e937b075a984c67f",
+          "need": "deb53cc72f30528a4f190d840173441f156e894abcfee48cc0207df146ba206c",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "e3a3f8c5f49f2f45a3feeda07d6b4bc3cdcea582b97296d1046a3a860d710c62",
+          "need": "dd109b2d5be2f8773a55722a9038b779d0ad5e76744218d70501474960f916b3",
+          "lovelace": "2000000"
+        }
+      ],
+      "redeemersExpected": 13,
+      "requiredSignerCount": 6,
+      "paymentLovelace": "16000000"
+    },
+    {
+      "name": "C5-N6-L10",
+      "c": 5,
+      "n": 6,
+      "l": 10,
+      "mode": "balanced",
+      "group": "012D-R2",
+      "commitments": [
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
+      ],
+      "needs": [
+        "EQUIPMENT-004",
+        "EQUIPMENT-005",
+        "EQUIPMENT-006",
+        "EQUIPMENT-007",
+        "EQUIPMENT-008",
+        "EQUIPMENT-009"
+      ],
+      "matrixAda": [
+        [
+          2,
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        [
+          2,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          2,
+          0
+        ]
+      ],
+      "lines": [
+        {
+          "commitment": "1ec051decc16095227f7b3bb9f7486b6ee1694148f48450e0927a5d85d29b60e",
+          "need": "b25e5faaa07807231633bc74d5528aac4d4072a86809d6f903c223bc2a575dfa",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "1ec051decc16095227f7b3bb9f7486b6ee1694148f48450e0927a5d85d29b60e",
+          "need": "deb53cc72f30528a4f190d840173441f156e894abcfee48cc0207df146ba206c",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "35ef6cbc978fa1d491436ee723badeb83b1a4fa7bf1fc8e1c083c3d9968a7876",
+          "need": "6c9d2afce24618a0c42b671d535588e8ae53d1d85a57decafd7a5ff3f82c0ded",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "35ef6cbc978fa1d491436ee723badeb83b1a4fa7bf1fc8e1c083c3d9968a7876",
+          "need": "8f606d9950fcc284d277392042ec02778a1e259a6a70f5292bb63b34b39b48fd",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "8f606d9950fcc284d277392042ec02778a1e259a6a70f5292bb63b34b39b48fd",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "faf393afa8979e0bef21eb8babb011f474ec78c987aa94afaab0db73288166ef",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "de7d901e660903a62e3cab23d02d9371102e83f136946512e937b075a984c67f",
+          "need": "6c9d2afce24618a0c42b671d535588e8ae53d1d85a57decafd7a5ff3f82c0ded",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "de7d901e660903a62e3cab23d02d9371102e83f136946512e937b075a984c67f",
+          "need": "deb53cc72f30528a4f190d840173441f156e894abcfee48cc0207df146ba206c",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "e3a3f8c5f49f2f45a3feeda07d6b4bc3cdcea582b97296d1046a3a860d710c62",
+          "need": "b25e5faaa07807231633bc74d5528aac4d4072a86809d6f903c223bc2a575dfa",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "e3a3f8c5f49f2f45a3feeda07d6b4bc3cdcea582b97296d1046a3a860d710c62",
+          "need": "dd109b2d5be2f8773a55722a9038b779d0ad5e76744218d70501474960f916b3",
+          "lovelace": "2000000"
+        }
+      ],
+      "redeemersExpected": 13,
+      "requiredSignerCount": 6,
+      "paymentLovelace": "20000000"
+    },
+    {
+      "name": "C3-N6-L6",
+      "c": 3,
+      "n": 6,
+      "l": 6,
+      "mode": "balanced",
+      "group": "012D-R2",
+      "commitments": [
+        "C",
+        "D",
+        "E"
+      ],
+      "needs": [
+        "EQUIPMENT-004",
+        "EQUIPMENT-005",
+        "EQUIPMENT-006",
+        "EQUIPMENT-007",
+        "EQUIPMENT-008",
+        "EQUIPMENT-009"
+      ],
+      "matrixAda": [
+        [
+          2,
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          0,
+          2
+        ]
+      ],
+      "lines": [
+        {
+          "commitment": "35ef6cbc978fa1d491436ee723badeb83b1a4fa7bf1fc8e1c083c3d9968a7876",
+          "need": "6c9d2afce24618a0c42b671d535588e8ae53d1d85a57decafd7a5ff3f82c0ded",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "35ef6cbc978fa1d491436ee723badeb83b1a4fa7bf1fc8e1c083c3d9968a7876",
+          "need": "dd109b2d5be2f8773a55722a9038b779d0ad5e76744218d70501474960f916b3",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "8f606d9950fcc284d277392042ec02778a1e259a6a70f5292bb63b34b39b48fd",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "b25e5faaa07807231633bc74d5528aac4d4072a86809d6f903c223bc2a575dfa",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "de7d901e660903a62e3cab23d02d9371102e83f136946512e937b075a984c67f",
+          "need": "deb53cc72f30528a4f190d840173441f156e894abcfee48cc0207df146ba206c",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "de7d901e660903a62e3cab23d02d9371102e83f136946512e937b075a984c67f",
+          "need": "faf393afa8979e0bef21eb8babb011f474ec78c987aa94afaab0db73288166ef",
+          "lovelace": "2000000"
+        }
+      ],
+      "redeemersExpected": 11,
+      "requiredSignerCount": 4,
+      "paymentLovelace": "12000000"
+    },
+    {
+      "name": "C3-N6-L9",
+      "c": 3,
+      "n": 6,
+      "l": 9,
+      "mode": "balanced",
+      "group": "012D-R2",
+      "commitments": [
+        "C",
+        "D",
+        "E"
+      ],
+      "needs": [
+        "EQUIPMENT-004",
+        "EQUIPMENT-005",
+        "EQUIPMENT-006",
+        "EQUIPMENT-007",
+        "EQUIPMENT-008",
+        "EQUIPMENT-009"
+      ],
+      "matrixAda": [
+        [
+          2,
+          2,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          2,
+          2,
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          2,
+          0,
+          2
+        ]
+      ],
+      "lines": [
+        {
+          "commitment": "35ef6cbc978fa1d491436ee723badeb83b1a4fa7bf1fc8e1c083c3d9968a7876",
+          "need": "6c9d2afce24618a0c42b671d535588e8ae53d1d85a57decafd7a5ff3f82c0ded",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "35ef6cbc978fa1d491436ee723badeb83b1a4fa7bf1fc8e1c083c3d9968a7876",
+          "need": "8f606d9950fcc284d277392042ec02778a1e259a6a70f5292bb63b34b39b48fd",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "35ef6cbc978fa1d491436ee723badeb83b1a4fa7bf1fc8e1c083c3d9968a7876",
+          "need": "dd109b2d5be2f8773a55722a9038b779d0ad5e76744218d70501474960f916b3",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "6c9d2afce24618a0c42b671d535588e8ae53d1d85a57decafd7a5ff3f82c0ded",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "8f606d9950fcc284d277392042ec02778a1e259a6a70f5292bb63b34b39b48fd",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "b25e5faaa07807231633bc74d5528aac4d4072a86809d6f903c223bc2a575dfa",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "de7d901e660903a62e3cab23d02d9371102e83f136946512e937b075a984c67f",
+          "need": "b25e5faaa07807231633bc74d5528aac4d4072a86809d6f903c223bc2a575dfa",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "de7d901e660903a62e3cab23d02d9371102e83f136946512e937b075a984c67f",
+          "need": "deb53cc72f30528a4f190d840173441f156e894abcfee48cc0207df146ba206c",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "de7d901e660903a62e3cab23d02d9371102e83f136946512e937b075a984c67f",
+          "need": "faf393afa8979e0bef21eb8babb011f474ec78c987aa94afaab0db73288166ef",
+          "lovelace": "2000000"
+        }
+      ],
+      "redeemersExpected": 11,
+      "requiredSignerCount": 4,
+      "paymentLovelace": "18000000"
+    },
+    {
+      "name": "C3-N6-L12",
+      "c": 3,
+      "n": 6,
+      "l": 12,
+      "mode": "balanced",
+      "group": "012D-R2",
+      "commitments": [
+        "C",
+        "D",
+        "E"
+      ],
+      "needs": [
+        "EQUIPMENT-004",
+        "EQUIPMENT-005",
+        "EQUIPMENT-006",
+        "EQUIPMENT-007",
+        "EQUIPMENT-008",
+        "EQUIPMENT-009"
+      ],
+      "matrixAda": [
+        [
+          2,
+          2,
+          2,
+          2,
+          0,
+          0
+        ],
+        [
+          2,
+          2,
+          0,
+          0,
+          2,
+          2
+        ],
+        [
+          0,
+          0,
+          2,
+          2,
+          2,
+          2
+        ]
+      ],
+      "lines": [
+        {
+          "commitment": "35ef6cbc978fa1d491436ee723badeb83b1a4fa7bf1fc8e1c083c3d9968a7876",
+          "need": "6c9d2afce24618a0c42b671d535588e8ae53d1d85a57decafd7a5ff3f82c0ded",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "35ef6cbc978fa1d491436ee723badeb83b1a4fa7bf1fc8e1c083c3d9968a7876",
+          "need": "8f606d9950fcc284d277392042ec02778a1e259a6a70f5292bb63b34b39b48fd",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "35ef6cbc978fa1d491436ee723badeb83b1a4fa7bf1fc8e1c083c3d9968a7876",
+          "need": "dd109b2d5be2f8773a55722a9038b779d0ad5e76744218d70501474960f916b3",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "35ef6cbc978fa1d491436ee723badeb83b1a4fa7bf1fc8e1c083c3d9968a7876",
+          "need": "faf393afa8979e0bef21eb8babb011f474ec78c987aa94afaab0db73288166ef",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "6c9d2afce24618a0c42b671d535588e8ae53d1d85a57decafd7a5ff3f82c0ded",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "8f606d9950fcc284d277392042ec02778a1e259a6a70f5292bb63b34b39b48fd",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "b25e5faaa07807231633bc74d5528aac4d4072a86809d6f903c223bc2a575dfa",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "deb53cc72f30528a4f190d840173441f156e894abcfee48cc0207df146ba206c",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "de7d901e660903a62e3cab23d02d9371102e83f136946512e937b075a984c67f",
+          "need": "b25e5faaa07807231633bc74d5528aac4d4072a86809d6f903c223bc2a575dfa",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "de7d901e660903a62e3cab23d02d9371102e83f136946512e937b075a984c67f",
+          "need": "dd109b2d5be2f8773a55722a9038b779d0ad5e76744218d70501474960f916b3",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "de7d901e660903a62e3cab23d02d9371102e83f136946512e937b075a984c67f",
+          "need": "deb53cc72f30528a4f190d840173441f156e894abcfee48cc0207df146ba206c",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "de7d901e660903a62e3cab23d02d9371102e83f136946512e937b075a984c67f",
+          "need": "faf393afa8979e0bef21eb8babb011f474ec78c987aa94afaab0db73288166ef",
+          "lovelace": "2000000"
+        }
+      ],
+      "redeemersExpected": 11,
+      "requiredSignerCount": 4,
+      "paymentLovelace": "24000000"
+    },
+    {
+      "name": "C5-N5-L10-row",
+      "c": 5,
+      "n": 5,
+      "l": 10,
+      "mode": "row",
+      "group": "012D-R2",
+      "commitments": [
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
+      ],
+      "needs": [
+        "EQUIPMENT-004",
+        "EQUIPMENT-005",
+        "EQUIPMENT-006",
+        "EQUIPMENT-007",
+        "EQUIPMENT-008"
+      ],
+      "matrixAda": [
+        [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2
+        ]
+      ],
+      "lines": [
+        {
+          "commitment": "1ec051decc16095227f7b3bb9f7486b6ee1694148f48450e0927a5d85d29b60e",
+          "need": "b25e5faaa07807231633bc74d5528aac4d4072a86809d6f903c223bc2a575dfa",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "35ef6cbc978fa1d491436ee723badeb83b1a4fa7bf1fc8e1c083c3d9968a7876",
+          "need": "6c9d2afce24618a0c42b671d535588e8ae53d1d85a57decafd7a5ff3f82c0ded",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "35ef6cbc978fa1d491436ee723badeb83b1a4fa7bf1fc8e1c083c3d9968a7876",
+          "need": "8f606d9950fcc284d277392042ec02778a1e259a6a70f5292bb63b34b39b48fd",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "6c9d2afce24618a0c42b671d535588e8ae53d1d85a57decafd7a5ff3f82c0ded",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "8f606d9950fcc284d277392042ec02778a1e259a6a70f5292bb63b34b39b48fd",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "b25e5faaa07807231633bc74d5528aac4d4072a86809d6f903c223bc2a575dfa",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "dd109b2d5be2f8773a55722a9038b779d0ad5e76744218d70501474960f916b3",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "deb53cc72f30528a4f190d840173441f156e894abcfee48cc0207df146ba206c",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "de7d901e660903a62e3cab23d02d9371102e83f136946512e937b075a984c67f",
+          "need": "deb53cc72f30528a4f190d840173441f156e894abcfee48cc0207df146ba206c",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "e3a3f8c5f49f2f45a3feeda07d6b4bc3cdcea582b97296d1046a3a860d710c62",
+          "need": "dd109b2d5be2f8773a55722a9038b779d0ad5e76744218d70501474960f916b3",
+          "lovelace": "2000000"
+        }
+      ],
+      "redeemersExpected": 12,
+      "requiredSignerCount": 6,
+      "paymentLovelace": "20000000"
+    },
+    {
+      "name": "C5-N5-L11-row",
+      "c": 5,
+      "n": 5,
+      "l": 11,
+      "mode": "row",
+      "group": "012D-R2",
+      "commitments": [
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
+      ],
+      "needs": [
+        "EQUIPMENT-004",
+        "EQUIPMENT-005",
+        "EQUIPMENT-006",
+        "EQUIPMENT-007",
+        "EQUIPMENT-008"
+      ],
+      "matrixAda": [
+        [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2
+        ]
+      ],
+      "lines": [
+        {
+          "commitment": "1ec051decc16095227f7b3bb9f7486b6ee1694148f48450e0927a5d85d29b60e",
+          "need": "b25e5faaa07807231633bc74d5528aac4d4072a86809d6f903c223bc2a575dfa",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "35ef6cbc978fa1d491436ee723badeb83b1a4fa7bf1fc8e1c083c3d9968a7876",
+          "need": "6c9d2afce24618a0c42b671d535588e8ae53d1d85a57decafd7a5ff3f82c0ded",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "35ef6cbc978fa1d491436ee723badeb83b1a4fa7bf1fc8e1c083c3d9968a7876",
+          "need": "8f606d9950fcc284d277392042ec02778a1e259a6a70f5292bb63b34b39b48fd",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "35ef6cbc978fa1d491436ee723badeb83b1a4fa7bf1fc8e1c083c3d9968a7876",
+          "need": "deb53cc72f30528a4f190d840173441f156e894abcfee48cc0207df146ba206c",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "6c9d2afce24618a0c42b671d535588e8ae53d1d85a57decafd7a5ff3f82c0ded",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "8f606d9950fcc284d277392042ec02778a1e259a6a70f5292bb63b34b39b48fd",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "b25e5faaa07807231633bc74d5528aac4d4072a86809d6f903c223bc2a575dfa",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "dd109b2d5be2f8773a55722a9038b779d0ad5e76744218d70501474960f916b3",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "deb53cc72f30528a4f190d840173441f156e894abcfee48cc0207df146ba206c",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "de7d901e660903a62e3cab23d02d9371102e83f136946512e937b075a984c67f",
+          "need": "deb53cc72f30528a4f190d840173441f156e894abcfee48cc0207df146ba206c",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "e3a3f8c5f49f2f45a3feeda07d6b4bc3cdcea582b97296d1046a3a860d710c62",
+          "need": "dd109b2d5be2f8773a55722a9038b779d0ad5e76744218d70501474960f916b3",
+          "lovelace": "2000000"
+        }
+      ],
+      "redeemersExpected": 12,
+      "requiredSignerCount": 6,
+      "paymentLovelace": "22000000"
+    },
+    {
+      "name": "C5-N5-L12-row",
+      "c": 5,
+      "n": 5,
+      "l": 12,
+      "mode": "row",
+      "group": "012D-R2",
+      "commitments": [
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
+      ],
+      "needs": [
+        "EQUIPMENT-004",
+        "EQUIPMENT-005",
+        "EQUIPMENT-006",
+        "EQUIPMENT-007",
+        "EQUIPMENT-008"
+      ],
+      "matrixAda": [
+        [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2
+        ]
+      ],
+      "lines": [
+        {
+          "commitment": "1ec051decc16095227f7b3bb9f7486b6ee1694148f48450e0927a5d85d29b60e",
+          "need": "b25e5faaa07807231633bc74d5528aac4d4072a86809d6f903c223bc2a575dfa",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "35ef6cbc978fa1d491436ee723badeb83b1a4fa7bf1fc8e1c083c3d9968a7876",
+          "need": "6c9d2afce24618a0c42b671d535588e8ae53d1d85a57decafd7a5ff3f82c0ded",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "35ef6cbc978fa1d491436ee723badeb83b1a4fa7bf1fc8e1c083c3d9968a7876",
+          "need": "8f606d9950fcc284d277392042ec02778a1e259a6a70f5292bb63b34b39b48fd",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "35ef6cbc978fa1d491436ee723badeb83b1a4fa7bf1fc8e1c083c3d9968a7876",
+          "need": "b25e5faaa07807231633bc74d5528aac4d4072a86809d6f903c223bc2a575dfa",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "35ef6cbc978fa1d491436ee723badeb83b1a4fa7bf1fc8e1c083c3d9968a7876",
+          "need": "deb53cc72f30528a4f190d840173441f156e894abcfee48cc0207df146ba206c",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "6c9d2afce24618a0c42b671d535588e8ae53d1d85a57decafd7a5ff3f82c0ded",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "8f606d9950fcc284d277392042ec02778a1e259a6a70f5292bb63b34b39b48fd",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "b25e5faaa07807231633bc74d5528aac4d4072a86809d6f903c223bc2a575dfa",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "dd109b2d5be2f8773a55722a9038b779d0ad5e76744218d70501474960f916b3",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "deb53cc72f30528a4f190d840173441f156e894abcfee48cc0207df146ba206c",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "de7d901e660903a62e3cab23d02d9371102e83f136946512e937b075a984c67f",
+          "need": "deb53cc72f30528a4f190d840173441f156e894abcfee48cc0207df146ba206c",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "e3a3f8c5f49f2f45a3feeda07d6b4bc3cdcea582b97296d1046a3a860d710c62",
+          "need": "dd109b2d5be2f8773a55722a9038b779d0ad5e76744218d70501474960f916b3",
+          "lovelace": "2000000"
+        }
+      ],
+      "redeemersExpected": 12,
+      "requiredSignerCount": 6,
+      "paymentLovelace": "24000000"
+    },
+    {
+      "name": "C5-N5-L10-column",
+      "c": 5,
+      "n": 5,
+      "l": 10,
+      "mode": "column",
+      "group": "012D-R2",
+      "commitments": [
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
+      ],
+      "needs": [
+        "EQUIPMENT-004",
+        "EQUIPMENT-005",
+        "EQUIPMENT-006",
+        "EQUIPMENT-007",
+        "EQUIPMENT-008"
+      ],
+      "matrixAda": [
+        [
+          2,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          2
+        ]
+      ],
+      "lines": [
+        {
+          "commitment": "1ec051decc16095227f7b3bb9f7486b6ee1694148f48450e0927a5d85d29b60e",
+          "need": "8f606d9950fcc284d277392042ec02778a1e259a6a70f5292bb63b34b39b48fd",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "1ec051decc16095227f7b3bb9f7486b6ee1694148f48450e0927a5d85d29b60e",
+          "need": "b25e5faaa07807231633bc74d5528aac4d4072a86809d6f903c223bc2a575dfa",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "35ef6cbc978fa1d491436ee723badeb83b1a4fa7bf1fc8e1c083c3d9968a7876",
+          "need": "6c9d2afce24618a0c42b671d535588e8ae53d1d85a57decafd7a5ff3f82c0ded",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "35ef6cbc978fa1d491436ee723badeb83b1a4fa7bf1fc8e1c083c3d9968a7876",
+          "need": "8f606d9950fcc284d277392042ec02778a1e259a6a70f5292bb63b34b39b48fd",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "6c9d2afce24618a0c42b671d535588e8ae53d1d85a57decafd7a5ff3f82c0ded",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "8f606d9950fcc284d277392042ec02778a1e259a6a70f5292bb63b34b39b48fd",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "de7d901e660903a62e3cab23d02d9371102e83f136946512e937b075a984c67f",
+          "need": "8f606d9950fcc284d277392042ec02778a1e259a6a70f5292bb63b34b39b48fd",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "de7d901e660903a62e3cab23d02d9371102e83f136946512e937b075a984c67f",
+          "need": "deb53cc72f30528a4f190d840173441f156e894abcfee48cc0207df146ba206c",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "e3a3f8c5f49f2f45a3feeda07d6b4bc3cdcea582b97296d1046a3a860d710c62",
+          "need": "8f606d9950fcc284d277392042ec02778a1e259a6a70f5292bb63b34b39b48fd",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "e3a3f8c5f49f2f45a3feeda07d6b4bc3cdcea582b97296d1046a3a860d710c62",
+          "need": "dd109b2d5be2f8773a55722a9038b779d0ad5e76744218d70501474960f916b3",
+          "lovelace": "2000000"
+        }
+      ],
+      "redeemersExpected": 12,
+      "requiredSignerCount": 6,
+      "paymentLovelace": "20000000"
+    },
+    {
+      "name": "C5-N5-L11-column",
+      "c": 5,
+      "n": 5,
+      "l": 11,
+      "mode": "column",
+      "group": "012D-R2",
+      "commitments": [
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
+      ],
+      "needs": [
+        "EQUIPMENT-004",
+        "EQUIPMENT-005",
+        "EQUIPMENT-006",
+        "EQUIPMENT-007",
+        "EQUIPMENT-008"
+      ],
+      "matrixAda": [
+        [
+          2,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          2,
+          2,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          2
+        ]
+      ],
+      "lines": [
+        {
+          "commitment": "1ec051decc16095227f7b3bb9f7486b6ee1694148f48450e0927a5d85d29b60e",
+          "need": "8f606d9950fcc284d277392042ec02778a1e259a6a70f5292bb63b34b39b48fd",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "1ec051decc16095227f7b3bb9f7486b6ee1694148f48450e0927a5d85d29b60e",
+          "need": "b25e5faaa07807231633bc74d5528aac4d4072a86809d6f903c223bc2a575dfa",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "35ef6cbc978fa1d491436ee723badeb83b1a4fa7bf1fc8e1c083c3d9968a7876",
+          "need": "6c9d2afce24618a0c42b671d535588e8ae53d1d85a57decafd7a5ff3f82c0ded",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "35ef6cbc978fa1d491436ee723badeb83b1a4fa7bf1fc8e1c083c3d9968a7876",
+          "need": "8f606d9950fcc284d277392042ec02778a1e259a6a70f5292bb63b34b39b48fd",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "6c9d2afce24618a0c42b671d535588e8ae53d1d85a57decafd7a5ff3f82c0ded",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "8f606d9950fcc284d277392042ec02778a1e259a6a70f5292bb63b34b39b48fd",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "de7d901e660903a62e3cab23d02d9371102e83f136946512e937b075a984c67f",
+          "need": "6c9d2afce24618a0c42b671d535588e8ae53d1d85a57decafd7a5ff3f82c0ded",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "de7d901e660903a62e3cab23d02d9371102e83f136946512e937b075a984c67f",
+          "need": "8f606d9950fcc284d277392042ec02778a1e259a6a70f5292bb63b34b39b48fd",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "de7d901e660903a62e3cab23d02d9371102e83f136946512e937b075a984c67f",
+          "need": "deb53cc72f30528a4f190d840173441f156e894abcfee48cc0207df146ba206c",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "e3a3f8c5f49f2f45a3feeda07d6b4bc3cdcea582b97296d1046a3a860d710c62",
+          "need": "8f606d9950fcc284d277392042ec02778a1e259a6a70f5292bb63b34b39b48fd",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "e3a3f8c5f49f2f45a3feeda07d6b4bc3cdcea582b97296d1046a3a860d710c62",
+          "need": "dd109b2d5be2f8773a55722a9038b779d0ad5e76744218d70501474960f916b3",
+          "lovelace": "2000000"
+        }
+      ],
+      "redeemersExpected": 12,
+      "requiredSignerCount": 6,
+      "paymentLovelace": "22000000"
+    },
+    {
+      "name": "C5-N5-L12-column",
+      "c": 5,
+      "n": 5,
+      "l": 12,
+      "mode": "column",
+      "group": "012D-R2",
+      "commitments": [
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
+      ],
+      "needs": [
+        "EQUIPMENT-004",
+        "EQUIPMENT-005",
+        "EQUIPMENT-006",
+        "EQUIPMENT-007",
+        "EQUIPMENT-008"
+      ],
+      "matrixAda": [
+        [
+          2,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          2,
+          2,
+          0,
+          0
+        ],
+        [
+          2,
+          2,
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          2
+        ]
+      ],
+      "lines": [
+        {
+          "commitment": "1ec051decc16095227f7b3bb9f7486b6ee1694148f48450e0927a5d85d29b60e",
+          "need": "6c9d2afce24618a0c42b671d535588e8ae53d1d85a57decafd7a5ff3f82c0ded",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "1ec051decc16095227f7b3bb9f7486b6ee1694148f48450e0927a5d85d29b60e",
+          "need": "8f606d9950fcc284d277392042ec02778a1e259a6a70f5292bb63b34b39b48fd",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "1ec051decc16095227f7b3bb9f7486b6ee1694148f48450e0927a5d85d29b60e",
+          "need": "b25e5faaa07807231633bc74d5528aac4d4072a86809d6f903c223bc2a575dfa",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "35ef6cbc978fa1d491436ee723badeb83b1a4fa7bf1fc8e1c083c3d9968a7876",
+          "need": "6c9d2afce24618a0c42b671d535588e8ae53d1d85a57decafd7a5ff3f82c0ded",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "35ef6cbc978fa1d491436ee723badeb83b1a4fa7bf1fc8e1c083c3d9968a7876",
+          "need": "8f606d9950fcc284d277392042ec02778a1e259a6a70f5292bb63b34b39b48fd",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "6c9d2afce24618a0c42b671d535588e8ae53d1d85a57decafd7a5ff3f82c0ded",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "8f606d9950fcc284d277392042ec02778a1e259a6a70f5292bb63b34b39b48fd",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "de7d901e660903a62e3cab23d02d9371102e83f136946512e937b075a984c67f",
+          "need": "6c9d2afce24618a0c42b671d535588e8ae53d1d85a57decafd7a5ff3f82c0ded",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "de7d901e660903a62e3cab23d02d9371102e83f136946512e937b075a984c67f",
+          "need": "8f606d9950fcc284d277392042ec02778a1e259a6a70f5292bb63b34b39b48fd",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "de7d901e660903a62e3cab23d02d9371102e83f136946512e937b075a984c67f",
+          "need": "deb53cc72f30528a4f190d840173441f156e894abcfee48cc0207df146ba206c",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "e3a3f8c5f49f2f45a3feeda07d6b4bc3cdcea582b97296d1046a3a860d710c62",
+          "need": "8f606d9950fcc284d277392042ec02778a1e259a6a70f5292bb63b34b39b48fd",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "e3a3f8c5f49f2f45a3feeda07d6b4bc3cdcea582b97296d1046a3a860d710c62",
+          "need": "dd109b2d5be2f8773a55722a9038b779d0ad5e76744218d70501474960f916b3",
+          "lovelace": "2000000"
+        }
+      ],
+      "redeemersExpected": 12,
+      "requiredSignerCount": 6,
+      "paymentLovelace": "24000000"
+    },
+    {
+      "name": "C1-N11-L11",
+      "c": 1,
+      "n": 11,
+      "l": 11,
+      "mode": "balanced",
+      "group": "preprod-extension",
+      "commitments": [
+        "C"
+      ],
+      "needs": [
+        "EQUIPMENT-004",
+        "EQUIPMENT-005",
+        "EQUIPMENT-006",
+        "EQUIPMENT-007",
+        "EQUIPMENT-008",
+        "EQUIPMENT-009",
+        "EQUIPMENT-010",
+        "EQUIPMENT-011",
+        "EQUIPMENT-012",
+        "EQUIPMENT-028",
+        "EQUIPMENT-003"
+      ],
+      "matrixAda": [
+        [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      ],
+      "lines": [
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "182ccfe9525a1266b2c658db8f6818164925e28341053c7db3b5ecdb08868f6a",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "18cffd6c5894709e355339bf06ad5f75a563afa50a45bc3a03b31e2f78b35045",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "47b9a5dfd2c2c68a374c9997abb924a99ae9e70f9b91ed4a57540cc811f47dec",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "6c9d2afce24618a0c42b671d535588e8ae53d1d85a57decafd7a5ff3f82c0ded",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "8f606d9950fcc284d277392042ec02778a1e259a6a70f5292bb63b34b39b48fd",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "b25e5faaa07807231633bc74d5528aac4d4072a86809d6f903c223bc2a575dfa",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "ca3449b59137009f7679e55a8ac870e35533c0e59e0d4a0fde7abb3dcd5fa0ad",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "dd109b2d5be2f8773a55722a9038b779d0ad5e76744218d70501474960f916b3",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "deb53cc72f30528a4f190d840173441f156e894abcfee48cc0207df146ba206c",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "e966afe90f96ec63f6e687c8fa33a288c3ddf82359f8a936783bb80a53ef87da",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "faf393afa8979e0bef21eb8babb011f474ec78c987aa94afaab0db73288166ef",
+          "lovelace": "2000000"
+        }
+      ],
+      "redeemersExpected": 14,
+      "requiredSignerCount": 2,
+      "paymentLovelace": "22000000"
+    },
+    {
+      "name": "C4-N5-L15",
+      "c": 4,
+      "n": 5,
+      "l": 15,
+      "mode": "balanced",
+      "group": "preprod-extension",
+      "commitments": [
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "needs": [
+        "EQUIPMENT-004",
+        "EQUIPMENT-005",
+        "EQUIPMENT-006",
+        "EQUIPMENT-007",
+        "EQUIPMENT-008"
+      ],
+      "matrixAda": [
+        [
+          2,
+          0,
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          0,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2,
+          0,
+          2
+        ],
+        [
+          0,
+          2,
+          2,
+          2,
+          0
+        ]
+      ],
+      "lines": [
+        {
+          "commitment": "1ec051decc16095227f7b3bb9f7486b6ee1694148f48450e0927a5d85d29b60e",
+          "need": "6c9d2afce24618a0c42b671d535588e8ae53d1d85a57decafd7a5ff3f82c0ded",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "1ec051decc16095227f7b3bb9f7486b6ee1694148f48450e0927a5d85d29b60e",
+          "need": "b25e5faaa07807231633bc74d5528aac4d4072a86809d6f903c223bc2a575dfa",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "1ec051decc16095227f7b3bb9f7486b6ee1694148f48450e0927a5d85d29b60e",
+          "need": "deb53cc72f30528a4f190d840173441f156e894abcfee48cc0207df146ba206c",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "35ef6cbc978fa1d491436ee723badeb83b1a4fa7bf1fc8e1c083c3d9968a7876",
+          "need": "6c9d2afce24618a0c42b671d535588e8ae53d1d85a57decafd7a5ff3f82c0ded",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "35ef6cbc978fa1d491436ee723badeb83b1a4fa7bf1fc8e1c083c3d9968a7876",
+          "need": "8f606d9950fcc284d277392042ec02778a1e259a6a70f5292bb63b34b39b48fd",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "35ef6cbc978fa1d491436ee723badeb83b1a4fa7bf1fc8e1c083c3d9968a7876",
+          "need": "b25e5faaa07807231633bc74d5528aac4d4072a86809d6f903c223bc2a575dfa",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "35ef6cbc978fa1d491436ee723badeb83b1a4fa7bf1fc8e1c083c3d9968a7876",
+          "need": "dd109b2d5be2f8773a55722a9038b779d0ad5e76744218d70501474960f916b3",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "8f606d9950fcc284d277392042ec02778a1e259a6a70f5292bb63b34b39b48fd",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "b25e5faaa07807231633bc74d5528aac4d4072a86809d6f903c223bc2a575dfa",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "dd109b2d5be2f8773a55722a9038b779d0ad5e76744218d70501474960f916b3",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "deb53cc72f30528a4f190d840173441f156e894abcfee48cc0207df146ba206c",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "de7d901e660903a62e3cab23d02d9371102e83f136946512e937b075a984c67f",
+          "need": "6c9d2afce24618a0c42b671d535588e8ae53d1d85a57decafd7a5ff3f82c0ded",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "de7d901e660903a62e3cab23d02d9371102e83f136946512e937b075a984c67f",
+          "need": "8f606d9950fcc284d277392042ec02778a1e259a6a70f5292bb63b34b39b48fd",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "de7d901e660903a62e3cab23d02d9371102e83f136946512e937b075a984c67f",
+          "need": "dd109b2d5be2f8773a55722a9038b779d0ad5e76744218d70501474960f916b3",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "de7d901e660903a62e3cab23d02d9371102e83f136946512e937b075a984c67f",
+          "need": "deb53cc72f30528a4f190d840173441f156e894abcfee48cc0207df146ba206c",
+          "lovelace": "2000000"
+        }
+      ],
+      "redeemersExpected": 11,
+      "requiredSignerCount": 5,
+      "paymentLovelace": "30000000"
+    },
+    {
+      "name": "C5-N6-L9",
+      "c": 5,
+      "n": 6,
+      "l": 9,
+      "mode": "balanced",
+      "group": "preprod-extension",
+      "commitments": [
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
+      ],
+      "needs": [
+        "EQUIPMENT-004",
+        "EQUIPMENT-005",
+        "EQUIPMENT-006",
+        "EQUIPMENT-007",
+        "EQUIPMENT-008",
+        "EQUIPMENT-009"
+      ],
+      "matrixAda": [
+        [
+          2,
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        [
+          2,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2,
+          0
+        ]
+      ],
+      "lines": [
+        {
+          "commitment": "1ec051decc16095227f7b3bb9f7486b6ee1694148f48450e0927a5d85d29b60e",
+          "need": "b25e5faaa07807231633bc74d5528aac4d4072a86809d6f903c223bc2a575dfa",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "1ec051decc16095227f7b3bb9f7486b6ee1694148f48450e0927a5d85d29b60e",
+          "need": "deb53cc72f30528a4f190d840173441f156e894abcfee48cc0207df146ba206c",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "35ef6cbc978fa1d491436ee723badeb83b1a4fa7bf1fc8e1c083c3d9968a7876",
+          "need": "6c9d2afce24618a0c42b671d535588e8ae53d1d85a57decafd7a5ff3f82c0ded",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "35ef6cbc978fa1d491436ee723badeb83b1a4fa7bf1fc8e1c083c3d9968a7876",
+          "need": "8f606d9950fcc284d277392042ec02778a1e259a6a70f5292bb63b34b39b48fd",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "8f606d9950fcc284d277392042ec02778a1e259a6a70f5292bb63b34b39b48fd",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "faf393afa8979e0bef21eb8babb011f474ec78c987aa94afaab0db73288166ef",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "de7d901e660903a62e3cab23d02d9371102e83f136946512e937b075a984c67f",
+          "need": "6c9d2afce24618a0c42b671d535588e8ae53d1d85a57decafd7a5ff3f82c0ded",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "de7d901e660903a62e3cab23d02d9371102e83f136946512e937b075a984c67f",
+          "need": "deb53cc72f30528a4f190d840173441f156e894abcfee48cc0207df146ba206c",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "e3a3f8c5f49f2f45a3feeda07d6b4bc3cdcea582b97296d1046a3a860d710c62",
+          "need": "dd109b2d5be2f8773a55722a9038b779d0ad5e76744218d70501474960f916b3",
+          "lovelace": "2000000"
+        }
+      ],
+      "redeemersExpected": 13,
+      "requiredSignerCount": 6,
+      "paymentLovelace": "18000000"
+    },
+    {
+      "name": "C5-N6-L11",
+      "c": 5,
+      "n": 6,
+      "l": 11,
+      "mode": "balanced",
+      "group": "preprod-extension",
+      "commitments": [
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
+      ],
+      "needs": [
+        "EQUIPMENT-004",
+        "EQUIPMENT-005",
+        "EQUIPMENT-006",
+        "EQUIPMENT-007",
+        "EQUIPMENT-008",
+        "EQUIPMENT-009"
+      ],
+      "matrixAda": [
+        [
+          2,
+          0,
+          0,
+          0,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          2,
+          0
+        ]
+      ],
+      "lines": [
+        {
+          "commitment": "1ec051decc16095227f7b3bb9f7486b6ee1694148f48450e0927a5d85d29b60e",
+          "need": "b25e5faaa07807231633bc74d5528aac4d4072a86809d6f903c223bc2a575dfa",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "1ec051decc16095227f7b3bb9f7486b6ee1694148f48450e0927a5d85d29b60e",
+          "need": "deb53cc72f30528a4f190d840173441f156e894abcfee48cc0207df146ba206c",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "35ef6cbc978fa1d491436ee723badeb83b1a4fa7bf1fc8e1c083c3d9968a7876",
+          "need": "6c9d2afce24618a0c42b671d535588e8ae53d1d85a57decafd7a5ff3f82c0ded",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "35ef6cbc978fa1d491436ee723badeb83b1a4fa7bf1fc8e1c083c3d9968a7876",
+          "need": "8f606d9950fcc284d277392042ec02778a1e259a6a70f5292bb63b34b39b48fd",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "8f606d9950fcc284d277392042ec02778a1e259a6a70f5292bb63b34b39b48fd",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "dd109b2d5be2f8773a55722a9038b779d0ad5e76744218d70501474960f916b3",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "faf393afa8979e0bef21eb8babb011f474ec78c987aa94afaab0db73288166ef",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "de7d901e660903a62e3cab23d02d9371102e83f136946512e937b075a984c67f",
+          "need": "6c9d2afce24618a0c42b671d535588e8ae53d1d85a57decafd7a5ff3f82c0ded",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "de7d901e660903a62e3cab23d02d9371102e83f136946512e937b075a984c67f",
+          "need": "deb53cc72f30528a4f190d840173441f156e894abcfee48cc0207df146ba206c",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "e3a3f8c5f49f2f45a3feeda07d6b4bc3cdcea582b97296d1046a3a860d710c62",
+          "need": "b25e5faaa07807231633bc74d5528aac4d4072a86809d6f903c223bc2a575dfa",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "e3a3f8c5f49f2f45a3feeda07d6b4bc3cdcea582b97296d1046a3a860d710c62",
+          "need": "dd109b2d5be2f8773a55722a9038b779d0ad5e76744218d70501474960f916b3",
+          "lovelace": "2000000"
+        }
+      ],
+      "redeemersExpected": 13,
+      "requiredSignerCount": 6,
+      "paymentLovelace": "22000000"
+    },
+    {
+      "name": "C6-N6-L6",
+      "c": 6,
+      "n": 6,
+      "l": 6,
+      "mode": "balanced",
+      "group": "preprod-extension",
+      "commitments": [
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "B"
+      ],
+      "needs": [
+        "EQUIPMENT-004",
+        "EQUIPMENT-005",
+        "EQUIPMENT-006",
+        "EQUIPMENT-007",
+        "EQUIPMENT-008",
+        "EQUIPMENT-009"
+      ],
+      "matrixAda": [
+        [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          2
+        ]
+      ],
+      "lines": [
+        {
+          "commitment": "1ec051decc16095227f7b3bb9f7486b6ee1694148f48450e0927a5d85d29b60e",
+          "need": "b25e5faaa07807231633bc74d5528aac4d4072a86809d6f903c223bc2a575dfa",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "35ef6cbc978fa1d491436ee723badeb83b1a4fa7bf1fc8e1c083c3d9968a7876",
+          "need": "6c9d2afce24618a0c42b671d535588e8ae53d1d85a57decafd7a5ff3f82c0ded",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "8f606d9950fcc284d277392042ec02778a1e259a6a70f5292bb63b34b39b48fd",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "db9bdce8616f9f9beae952c31498cdee49f86801595eb88957c45e094817564e",
+          "need": "faf393afa8979e0bef21eb8babb011f474ec78c987aa94afaab0db73288166ef",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "de7d901e660903a62e3cab23d02d9371102e83f136946512e937b075a984c67f",
+          "need": "deb53cc72f30528a4f190d840173441f156e894abcfee48cc0207df146ba206c",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "e3a3f8c5f49f2f45a3feeda07d6b4bc3cdcea582b97296d1046a3a860d710c62",
+          "need": "dd109b2d5be2f8773a55722a9038b779d0ad5e76744218d70501474960f916b3",
+          "lovelace": "2000000"
+        }
+      ],
+      "redeemersExpected": 14,
+      "requiredSignerCount": 7,
+      "paymentLovelace": "12000000"
+    },
+    {
+      "name": "C6-N7-L7",
+      "c": 6,
+      "n": 7,
+      "l": 7,
+      "mode": "balanced",
+      "group": "preprod-extension",
+      "commitments": [
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "B"
+      ],
+      "needs": [
+        "EQUIPMENT-004",
+        "EQUIPMENT-005",
+        "EQUIPMENT-006",
+        "EQUIPMENT-007",
+        "EQUIPMENT-008",
+        "EQUIPMENT-009",
+        "EQUIPMENT-010"
+      ],
+      "matrixAda": [
+        [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0
+        ]
+      ],
+      "lines": [
+        {
+          "commitment": "1ec051decc16095227f7b3bb9f7486b6ee1694148f48450e0927a5d85d29b60e",
+          "need": "b25e5faaa07807231633bc74d5528aac4d4072a86809d6f903c223bc2a575dfa",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "35ef6cbc978fa1d491436ee723badeb83b1a4fa7bf1fc8e1c083c3d9968a7876",
+          "need": "6c9d2afce24618a0c42b671d535588e8ae53d1d85a57decafd7a5ff3f82c0ded",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "8f606d9950fcc284d277392042ec02778a1e259a6a70f5292bb63b34b39b48fd",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "ca3449b59137009f7679e55a8ac870e35533c0e59e0d4a0fde7abb3dcd5fa0ad",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "db9bdce8616f9f9beae952c31498cdee49f86801595eb88957c45e094817564e",
+          "need": "faf393afa8979e0bef21eb8babb011f474ec78c987aa94afaab0db73288166ef",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "de7d901e660903a62e3cab23d02d9371102e83f136946512e937b075a984c67f",
+          "need": "deb53cc72f30528a4f190d840173441f156e894abcfee48cc0207df146ba206c",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "e3a3f8c5f49f2f45a3feeda07d6b4bc3cdcea582b97296d1046a3a860d710c62",
+          "need": "dd109b2d5be2f8773a55722a9038b779d0ad5e76744218d70501474960f916b3",
+          "lovelace": "2000000"
+        }
+      ],
+      "redeemersExpected": 15,
+      "requiredSignerCount": 7,
+      "paymentLovelace": "14000000"
+    },
+    {
+      "name": "C7-N7-L7",
+      "c": 7,
+      "n": 7,
+      "l": 7,
+      "mode": "balanced",
+      "group": "preprod-extension",
+      "commitments": [
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "B",
+        "A"
+      ],
+      "needs": [
+        "EQUIPMENT-004",
+        "EQUIPMENT-005",
+        "EQUIPMENT-006",
+        "EQUIPMENT-007",
+        "EQUIPMENT-008",
+        "EQUIPMENT-009",
+        "EQUIPMENT-010"
+      ],
+      "matrixAda": [
+        [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2
+        ]
+      ],
+      "lines": [
+        {
+          "commitment": "1ec051decc16095227f7b3bb9f7486b6ee1694148f48450e0927a5d85d29b60e",
+          "need": "b25e5faaa07807231633bc74d5528aac4d4072a86809d6f903c223bc2a575dfa",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "25f223aa53cefb9aa9270ed3fc3d36cb8165a1ea306f45910355fba63b07bac7",
+          "need": "ca3449b59137009f7679e55a8ac870e35533c0e59e0d4a0fde7abb3dcd5fa0ad",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "35ef6cbc978fa1d491436ee723badeb83b1a4fa7bf1fc8e1c083c3d9968a7876",
+          "need": "6c9d2afce24618a0c42b671d535588e8ae53d1d85a57decafd7a5ff3f82c0ded",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "8f606d9950fcc284d277392042ec02778a1e259a6a70f5292bb63b34b39b48fd",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "db9bdce8616f9f9beae952c31498cdee49f86801595eb88957c45e094817564e",
+          "need": "faf393afa8979e0bef21eb8babb011f474ec78c987aa94afaab0db73288166ef",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "de7d901e660903a62e3cab23d02d9371102e83f136946512e937b075a984c67f",
+          "need": "deb53cc72f30528a4f190d840173441f156e894abcfee48cc0207df146ba206c",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "e3a3f8c5f49f2f45a3feeda07d6b4bc3cdcea582b97296d1046a3a860d710c62",
+          "need": "dd109b2d5be2f8773a55722a9038b779d0ad5e76744218d70501474960f916b3",
+          "lovelace": "2000000"
+        }
+      ],
+      "redeemersExpected": 16,
+      "requiredSignerCount": 7,
+      "paymentLovelace": "14000000"
+    },
+    {
+      "name": "C7-N11-L11",
+      "c": 7,
+      "n": 11,
+      "l": 11,
+      "mode": "balanced",
+      "group": "preprod-extension",
+      "commitments": [
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "B",
+        "A"
+      ],
+      "needs": [
+        "EQUIPMENT-004",
+        "EQUIPMENT-005",
+        "EQUIPMENT-006",
+        "EQUIPMENT-007",
+        "EQUIPMENT-008",
+        "EQUIPMENT-009",
+        "EQUIPMENT-010",
+        "EQUIPMENT-011",
+        "EQUIPMENT-012",
+        "EQUIPMENT-028",
+        "EQUIPMENT-003"
+      ],
+      "matrixAda": [
+        [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "lines": [
+        {
+          "commitment": "1ec051decc16095227f7b3bb9f7486b6ee1694148f48450e0927a5d85d29b60e",
+          "need": "18cffd6c5894709e355339bf06ad5f75a563afa50a45bc3a03b31e2f78b35045",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "1ec051decc16095227f7b3bb9f7486b6ee1694148f48450e0927a5d85d29b60e",
+          "need": "b25e5faaa07807231633bc74d5528aac4d4072a86809d6f903c223bc2a575dfa",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "25f223aa53cefb9aa9270ed3fc3d36cb8165a1ea306f45910355fba63b07bac7",
+          "need": "ca3449b59137009f7679e55a8ac870e35533c0e59e0d4a0fde7abb3dcd5fa0ad",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "35ef6cbc978fa1d491436ee723badeb83b1a4fa7bf1fc8e1c083c3d9968a7876",
+          "need": "6c9d2afce24618a0c42b671d535588e8ae53d1d85a57decafd7a5ff3f82c0ded",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "35ef6cbc978fa1d491436ee723badeb83b1a4fa7bf1fc8e1c083c3d9968a7876",
+          "need": "e966afe90f96ec63f6e687c8fa33a288c3ddf82359f8a936783bb80a53ef87da",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "47b9a5dfd2c2c68a374c9997abb924a99ae9e70f9b91ed4a57540cc811f47dec",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "9618a81f2ee1465ccc3f76d1b89aa25242b812fdbb7c07a13a87c54e83ffc8e0",
+          "need": "8f606d9950fcc284d277392042ec02778a1e259a6a70f5292bb63b34b39b48fd",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "db9bdce8616f9f9beae952c31498cdee49f86801595eb88957c45e094817564e",
+          "need": "faf393afa8979e0bef21eb8babb011f474ec78c987aa94afaab0db73288166ef",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "de7d901e660903a62e3cab23d02d9371102e83f136946512e937b075a984c67f",
+          "need": "182ccfe9525a1266b2c658db8f6818164925e28341053c7db3b5ecdb08868f6a",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "de7d901e660903a62e3cab23d02d9371102e83f136946512e937b075a984c67f",
+          "need": "deb53cc72f30528a4f190d840173441f156e894abcfee48cc0207df146ba206c",
+          "lovelace": "2000000"
+        },
+        {
+          "commitment": "e3a3f8c5f49f2f45a3feeda07d6b4bc3cdcea582b97296d1046a3a860d710c62",
+          "need": "dd109b2d5be2f8773a55722a9038b779d0ad5e76744218d70501474960f916b3",
+          "lovelace": "2000000"
+        }
+      ],
+      "redeemersExpected": 20,
+      "requiredSignerCount": 7,
+      "paymentLovelace": "22000000"
+    }
+  ]
+}

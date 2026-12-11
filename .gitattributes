@@ -1,1 +1,4 @@
 * text=auto eol=lf
+
+# Preservar los bytes originales de la evidencia P9-C
+/spec/experiments/cardano/GF-PREPROD-P9-C-results.csv -text !eol

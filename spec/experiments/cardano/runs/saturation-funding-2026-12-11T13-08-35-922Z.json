@@ -1,0 +1,806 @@
+{
+  "experiment": "GF-CARDANO-012B-P0",
+  "status": "funded_pending_state_registration",
+  "startedAt": "2026-12-11T13:08:35.935Z",
+  "endpoint": "http://localhost:8080/api/v1/",
+  "signed": false,
+  "submitted": false,
+  "faucetRequested": true,
+  "reads": {
+    "genesis": 1,
+    "epochs/latest/parameters": 1,
+    "blocks/latest": 1,
+    "fetchAddressUTxOs": 31
+  },
+  "wallets": [
+    {
+      "label": "E",
+      "role": "funder",
+      "amounts": [
+        "100",
+        "10"
+      ],
+      "futurePrincipalLovelace": "40000000",
+      "walletId": "saturation-012b-E-7475cde65a1a2baff104c2e2222c236794b2d1d762c7fc32951d9c42",
+      "address": "addr_test1qqfky478ntrt5qg462g08r8rpu8qpms5q99rpmqgjqhldsc0ct2avsf9rdkm9cvs8v5ks34sfs4yvjxqezl5e6qw6x8qd8k66r",
+      "keyHash": "136257c79ac6ba0115d290f38ce30f0e00ee14014a30ec08902ff6c3",
+      "requests": [
+        {
+          "amountAda": "100",
+          "status": "observed",
+          "startedAt": "2026-12-11T13:08:36.109Z",
+          "polls": 1,
+          "lastObserved": [
+            {
+              "input": {
+                "outputIndex": 0,
+                "txHash": "3da0d016c15395fa4c51c42d15f795ab82d2aff081c92cd3cad2f292df967776"
+              },
+              "address": "addr_test1qqfky478ntrt5qg462g08r8rpu8qpms5q99rpmqgjqhldsc0ct2avsf9rdkm9cvs8v5ks34sfs4yvjxqezl5e6qw6x8qd8k66r",
+              "amount": [
+                {
+                  "unit": "lovelace",
+                  "quantity": "100000000"
+                }
+              ]
+            }
+          ],
+          "utxo": {
+            "input": {
+              "outputIndex": 0,
+              "txHash": "3da0d016c15395fa4c51c42d15f795ab82d2aff081c92cd3cad2f292df967776"
+            },
+            "address": "addr_test1qqfky478ntrt5qg462g08r8rpu8qpms5q99rpmqgjqhldsc0ct2avsf9rdkm9cvs8v5ks34sfs4yvjxqezl5e6qw6x8qd8k66r",
+            "amount": [
+              {
+                "unit": "lovelace",
+                "quantity": "100000000"
+              }
+            ]
+          },
+          "elapsedMs": 1146.719
+        },
+        {
+          "amountAda": "10",
+          "status": "observed",
+          "startedAt": "2026-12-11T13:08:37.256Z",
+          "polls": 1,
+          "lastObserved": [
+            {
+              "input": {
+                "outputIndex": 0,
+                "txHash": "b2647f4ada84cf0df2503b8418d56d64d9e0ad004a9825cdb636886f9908d441"
+              },
+              "address": "addr_test1qqfky478ntrt5qg462g08r8rpu8qpms5q99rpmqgjqhldsc0ct2avsf9rdkm9cvs8v5ks34sfs4yvjxqezl5e6qw6x8qd8k66r",
+              "amount": [
+                {
+                  "unit": "lovelace",
+                  "quantity": "10000000"
+                }
+              ]
+            },
+            {
+              "input": {
+                "outputIndex": 0,
+                "txHash": "3da0d016c15395fa4c51c42d15f795ab82d2aff081c92cd3cad2f292df967776"
+              },
+              "address": "addr_test1qqfky478ntrt5qg462g08r8rpu8qpms5q99rpmqgjqhldsc0ct2avsf9rdkm9cvs8v5ks34sfs4yvjxqezl5e6qw6x8qd8k66r",
+              "amount": [
+                {
+                  "unit": "lovelace",
+                  "quantity": "100000000"
+                }
+              ]
+            }
+          ],
+          "utxo": {
+            "input": {
+              "outputIndex": 0,
+              "txHash": "b2647f4ada84cf0df2503b8418d56d64d9e0ad004a9825cdb636886f9908d441"
+            },
+            "address": "addr_test1qqfky478ntrt5qg462g08r8rpu8qpms5q99rpmqgjqhldsc0ct2avsf9rdkm9cvs8v5ks34sfs4yvjxqezl5e6qw6x8qd8k66r",
+            "amount": [
+              {
+                "unit": "lovelace",
+                "quantity": "10000000"
+              }
+            ]
+          },
+          "elapsedMs": 1120.92
+        }
+      ],
+      "status": "funded",
+      "utxos": [
+        {
+          "input": {
+            "outputIndex": 0,
+            "txHash": "b2647f4ada84cf0df2503b8418d56d64d9e0ad004a9825cdb636886f9908d441"
+          },
+          "address": "addr_test1qqfky478ntrt5qg462g08r8rpu8qpms5q99rpmqgjqhldsc0ct2avsf9rdkm9cvs8v5ks34sfs4yvjxqezl5e6qw6x8qd8k66r",
+          "amount": [
+            {
+              "unit": "lovelace",
+              "quantity": "10000000"
+            }
+          ]
+        },
+        {
+          "input": {
+            "outputIndex": 0,
+            "txHash": "3da0d016c15395fa4c51c42d15f795ab82d2aff081c92cd3cad2f292df967776"
+          },
+          "address": "addr_test1qqfky478ntrt5qg462g08r8rpu8qpms5q99rpmqgjqhldsc0ct2avsf9rdkm9cvs8v5ks34sfs4yvjxqezl5e6qw6x8qd8k66r",
+          "amount": [
+            {
+              "unit": "lovelace",
+              "quantity": "100000000"
+            }
+          ]
+        }
+      ],
+      "fingerprint": "dd100314130d34279de76da08c87b89dfd726b9001a8305b953200b25bef0f73",
+      "totalLovelace": "110000000",
+      "collateral": {
+        "outputIndex": 0,
+        "txHash": "b2647f4ada84cf0df2503b8418d56d64d9e0ad004a9825cdb636886f9908d441"
+      }
+    },
+    {
+      "label": "F",
+      "role": "funder",
+      "amounts": [
+        "100",
+        "10"
+      ],
+      "futurePrincipalLovelace": "40000000",
+      "walletId": "saturation-012b-F-7475cde65a1a2baff104c2e2222c236794b2d1d762c7fc32951d9c42",
+      "address": "addr_test1qzsmtyydrys2w0c86z8crlw7zshm2yxv2qndvwydmeegw5ru9yzcsccapszj4anlhu57vfce0nnwkm9hfg8w6ratvdkq5vhwfv",
+      "keyHash": "a1b5908d1920a73f07d08f81fdde142fb510cc5026d6388dde728750",
+      "requests": [
+        {
+          "amountAda": "100",
+          "status": "observed",
+          "startedAt": "2026-12-11T13:08:38.387Z",
+          "polls": 1,
+          "lastObserved": [
+            {
+              "input": {
+                "outputIndex": 0,
+                "txHash": "ecfdec5b0208ab637515646aa67fbe7f9d3d4ee8fe9b5b52dffd0b012d4e405b"
+              },
+              "address": "addr_test1qzsmtyydrys2w0c86z8crlw7zshm2yxv2qndvwydmeegw5ru9yzcsccapszj4anlhu57vfce0nnwkm9hfg8w6ratvdkq5vhwfv",
+              "amount": [
+                {
+                  "unit": "lovelace",
+                  "quantity": "100000000"
+                }
+              ]
+            }
+          ],
+          "utxo": {
+            "input": {
+              "outputIndex": 0,
+              "txHash": "ecfdec5b0208ab637515646aa67fbe7f9d3d4ee8fe9b5b52dffd0b012d4e405b"
+            },
+            "address": "addr_test1qzsmtyydrys2w0c86z8crlw7zshm2yxv2qndvwydmeegw5ru9yzcsccapszj4anlhu57vfce0nnwkm9hfg8w6ratvdkq5vhwfv",
+            "amount": [
+              {
+                "unit": "lovelace",
+                "quantity": "100000000"
+              }
+            ]
+          },
+          "elapsedMs": 1127.132
+        },
+        {
+          "amountAda": "10",
+          "status": "observed",
+          "startedAt": "2026-12-11T13:08:39.515Z",
+          "polls": 1,
+          "lastObserved": [
+            {
+              "input": {
+                "outputIndex": 0,
+                "txHash": "59957e22e7c428f32f26b0066204b171698b41c79723cc42f0a096b284f53cb1"
+              },
+              "address": "addr_test1qzsmtyydrys2w0c86z8crlw7zshm2yxv2qndvwydmeegw5ru9yzcsccapszj4anlhu57vfce0nnwkm9hfg8w6ratvdkq5vhwfv",
+              "amount": [
+                {
+                  "unit": "lovelace",
+                  "quantity": "10000000"
+                }
+              ]
+            },
+            {
+              "input": {
+                "outputIndex": 0,
+                "txHash": "ecfdec5b0208ab637515646aa67fbe7f9d3d4ee8fe9b5b52dffd0b012d4e405b"
+              },
+              "address": "addr_test1qzsmtyydrys2w0c86z8crlw7zshm2yxv2qndvwydmeegw5ru9yzcsccapszj4anlhu57vfce0nnwkm9hfg8w6ratvdkq5vhwfv",
+              "amount": [
+                {
+                  "unit": "lovelace",
+                  "quantity": "100000000"
+                }
+              ]
+            }
+          ],
+          "utxo": {
+            "input": {
+              "outputIndex": 0,
+              "txHash": "59957e22e7c428f32f26b0066204b171698b41c79723cc42f0a096b284f53cb1"
+            },
+            "address": "addr_test1qzsmtyydrys2w0c86z8crlw7zshm2yxv2qndvwydmeegw5ru9yzcsccapszj4anlhu57vfce0nnwkm9hfg8w6ratvdkq5vhwfv",
+            "amount": [
+              {
+                "unit": "lovelace",
+                "quantity": "10000000"
+              }
+            ]
+          },
+          "elapsedMs": 1127.042
+        }
+      ],
+      "status": "funded",
+      "utxos": [
+        {
+          "input": {
+            "outputIndex": 0,
+            "txHash": "59957e22e7c428f32f26b0066204b171698b41c79723cc42f0a096b284f53cb1"
+          },
+          "address": "addr_test1qzsmtyydrys2w0c86z8crlw7zshm2yxv2qndvwydmeegw5ru9yzcsccapszj4anlhu57vfce0nnwkm9hfg8w6ratvdkq5vhwfv",
+          "amount": [
+            {
+              "unit": "lovelace",
+              "quantity": "10000000"
+            }
+          ]
+        },
+        {
+          "input": {
+            "outputIndex": 0,
+            "txHash": "ecfdec5b0208ab637515646aa67fbe7f9d3d4ee8fe9b5b52dffd0b012d4e405b"
+          },
+          "address": "addr_test1qzsmtyydrys2w0c86z8crlw7zshm2yxv2qndvwydmeegw5ru9yzcsccapszj4anlhu57vfce0nnwkm9hfg8w6ratvdkq5vhwfv",
+          "amount": [
+            {
+              "unit": "lovelace",
+              "quantity": "100000000"
+            }
+          ]
+        }
+      ],
+      "fingerprint": "54efe9a34336592ab9eb4107da1d8141446ed6b362c016653336feb3ce334281",
+      "totalLovelace": "110000000",
+      "collateral": {
+        "outputIndex": 0,
+        "txHash": "59957e22e7c428f32f26b0066204b171698b41c79723cc42f0a096b284f53cb1"
+      }
+    },
+    {
+      "label": "G",
+      "role": "funder",
+      "amounts": [
+        "100",
+        "10"
+      ],
+      "futurePrincipalLovelace": "40000000",
+      "walletId": "saturation-012b-G-7475cde65a1a2baff104c2e2222c236794b2d1d762c7fc32951d9c42",
+      "address": "addr_test1qqu829jw8gp6900vc9al78uf33gptn3hd689mq9h5ljlrregh344v74qj3a7pxermgf3kqywg9fswdep8hye7mxn9kesjp35le",
+      "keyHash": "3875164e3a03a2bdecc17bff1f898c5015ce376e8e5d80b7a7e5f18f",
+      "requests": [
+        {
+          "amountAda": "100",
+          "status": "observed",
+          "startedAt": "2026-12-11T13:08:40.662Z",
+          "polls": 1,
+          "lastObserved": [
+            {
+              "input": {
+                "outputIndex": 0,
+                "txHash": "12b2c5be193c0b3e74f872e827be28cbccdb8ad25aa6f9f136dfce6ef15bc6cb"
+              },
+              "address": "addr_test1qqu829jw8gp6900vc9al78uf33gptn3hd689mq9h5ljlrregh344v74qj3a7pxermgf3kqywg9fswdep8hye7mxn9kesjp35le",
+              "amount": [
+                {
+                  "unit": "lovelace",
+                  "quantity": "100000000"
+                }
+              ]
+            }
+          ],
+          "utxo": {
+            "input": {
+              "outputIndex": 0,
+              "txHash": "12b2c5be193c0b3e74f872e827be28cbccdb8ad25aa6f9f136dfce6ef15bc6cb"
+            },
+            "address": "addr_test1qqu829jw8gp6900vc9al78uf33gptn3hd689mq9h5ljlrregh344v74qj3a7pxermgf3kqywg9fswdep8hye7mxn9kesjp35le",
+            "amount": [
+              {
+                "unit": "lovelace",
+                "quantity": "100000000"
+              }
+            ]
+          },
+          "elapsedMs": 1135.848
+        },
+        {
+          "amountAda": "10",
+          "status": "observed",
+          "startedAt": "2026-12-11T13:08:41.799Z",
+          "polls": 1,
+          "lastObserved": [
+            {
+              "input": {
+                "outputIndex": 0,
+                "txHash": "45366eae571ac8bce676f3ee49e952fd849b740cdb96900dcde7ac3dfec70644"
+              },
+              "address": "addr_test1qqu829jw8gp6900vc9al78uf33gptn3hd689mq9h5ljlrregh344v74qj3a7pxermgf3kqywg9fswdep8hye7mxn9kesjp35le",
+              "amount": [
+                {
+                  "unit": "lovelace",
+                  "quantity": "10000000"
+                }
+              ]
+            },
+            {
+              "input": {
+                "outputIndex": 0,
+                "txHash": "12b2c5be193c0b3e74f872e827be28cbccdb8ad25aa6f9f136dfce6ef15bc6cb"
+              },
+              "address": "addr_test1qqu829jw8gp6900vc9al78uf33gptn3hd689mq9h5ljlrregh344v74qj3a7pxermgf3kqywg9fswdep8hye7mxn9kesjp35le",
+              "amount": [
+                {
+                  "unit": "lovelace",
+                  "quantity": "100000000"
+                }
+              ]
+            }
+          ],
+          "utxo": {
+            "input": {
+              "outputIndex": 0,
+              "txHash": "45366eae571ac8bce676f3ee49e952fd849b740cdb96900dcde7ac3dfec70644"
+            },
+            "address": "addr_test1qqu829jw8gp6900vc9al78uf33gptn3hd689mq9h5ljlrregh344v74qj3a7pxermgf3kqywg9fswdep8hye7mxn9kesjp35le",
+            "amount": [
+              {
+                "unit": "lovelace",
+                "quantity": "10000000"
+              }
+            ]
+          },
+          "elapsedMs": 1133.923
+        }
+      ],
+      "status": "funded",
+      "utxos": [
+        {
+          "input": {
+            "outputIndex": 0,
+            "txHash": "45366eae571ac8bce676f3ee49e952fd849b740cdb96900dcde7ac3dfec70644"
+          },
+          "address": "addr_test1qqu829jw8gp6900vc9al78uf33gptn3hd689mq9h5ljlrregh344v74qj3a7pxermgf3kqywg9fswdep8hye7mxn9kesjp35le",
+          "amount": [
+            {
+              "unit": "lovelace",
+              "quantity": "10000000"
+            }
+          ]
+        },
+        {
+          "input": {
+            "outputIndex": 0,
+            "txHash": "12b2c5be193c0b3e74f872e827be28cbccdb8ad25aa6f9f136dfce6ef15bc6cb"
+          },
+          "address": "addr_test1qqu829jw8gp6900vc9al78uf33gptn3hd689mq9h5ljlrregh344v74qj3a7pxermgf3kqywg9fswdep8hye7mxn9kesjp35le",
+          "amount": [
+            {
+              "unit": "lovelace",
+              "quantity": "100000000"
+            }
+          ]
+        }
+      ],
+      "fingerprint": "9450894b86c31cdc7a198bbc2ef776d6d1952d195ca28a5e92b2ea12f4cdeb93",
+      "totalLovelace": "110000000",
+      "collateral": {
+        "outputIndex": 0,
+        "txHash": "45366eae571ac8bce676f3ee49e952fd849b740cdb96900dcde7ac3dfec70644"
+      }
+    },
+    {
+      "label": "H",
+      "role": "funder",
+      "amounts": [
+        "100",
+        "10"
+      ],
+      "futurePrincipalLovelace": "40000000",
+      "walletId": "saturation-012b-H-7475cde65a1a2baff104c2e2222c236794b2d1d762c7fc32951d9c42",
+      "address": "addr_test1qr55h7u83tc4vyeqfllz5utlerqjc3h3n4yluqnrmdgm6mkue2thdhnfg6c947wxmekfzce69r6r5x3zqrpuxsx52zjqj8m87l",
+      "keyHash": "e94bfb878af15613204ffe2a717fc8c12c46f19d49fe0263db51bd6e",
+      "requests": [
+        {
+          "amountAda": "100",
+          "status": "observed",
+          "startedAt": "2026-12-11T13:08:42.944Z",
+          "polls": 1,
+          "lastObserved": [
+            {
+              "input": {
+                "outputIndex": 0,
+                "txHash": "af3b4ea8c8ef75681f816705a66de385b9088a19f20efabd96e3d3073f291669"
+              },
+              "address": "addr_test1qr55h7u83tc4vyeqfllz5utlerqjc3h3n4yluqnrmdgm6mkue2thdhnfg6c947wxmekfzce69r6r5x3zqrpuxsx52zjqj8m87l",
+              "amount": [
+                {
+                  "unit": "lovelace",
+                  "quantity": "100000000"
+                }
+              ]
+            }
+          ],
+          "utxo": {
+            "input": {
+              "outputIndex": 0,
+              "txHash": "af3b4ea8c8ef75681f816705a66de385b9088a19f20efabd96e3d3073f291669"
+            },
+            "address": "addr_test1qr55h7u83tc4vyeqfllz5utlerqjc3h3n4yluqnrmdgm6mkue2thdhnfg6c947wxmekfzce69r6r5x3zqrpuxsx52zjqj8m87l",
+            "amount": [
+              {
+                "unit": "lovelace",
+                "quantity": "100000000"
+              }
+            ]
+          },
+          "elapsedMs": 1126.07
+        },
+        {
+          "amountAda": "10",
+          "status": "observed",
+          "startedAt": "2026-12-11T13:08:44.071Z",
+          "polls": 1,
+          "lastObserved": [
+            {
+              "input": {
+                "outputIndex": 0,
+                "txHash": "1853034b711c77249981ff60afca4b37b336ec5b170d8809a411a0cc812d8e5c"
+              },
+              "address": "addr_test1qr55h7u83tc4vyeqfllz5utlerqjc3h3n4yluqnrmdgm6mkue2thdhnfg6c947wxmekfzce69r6r5x3zqrpuxsx52zjqj8m87l",
+              "amount": [
+                {
+                  "unit": "lovelace",
+                  "quantity": "10000000"
+                }
+              ]
+            },
+            {
+              "input": {
+                "outputIndex": 0,
+                "txHash": "af3b4ea8c8ef75681f816705a66de385b9088a19f20efabd96e3d3073f291669"
+              },
+              "address": "addr_test1qr55h7u83tc4vyeqfllz5utlerqjc3h3n4yluqnrmdgm6mkue2thdhnfg6c947wxmekfzce69r6r5x3zqrpuxsx52zjqj8m87l",
+              "amount": [
+                {
+                  "unit": "lovelace",
+                  "quantity": "100000000"
+                }
+              ]
+            }
+          ],
+          "utxo": {
+            "input": {
+              "outputIndex": 0,
+              "txHash": "1853034b711c77249981ff60afca4b37b336ec5b170d8809a411a0cc812d8e5c"
+            },
+            "address": "addr_test1qr55h7u83tc4vyeqfllz5utlerqjc3h3n4yluqnrmdgm6mkue2thdhnfg6c947wxmekfzce69r6r5x3zqrpuxsx52zjqj8m87l",
+            "amount": [
+              {
+                "unit": "lovelace",
+                "quantity": "10000000"
+              }
+            ]
+          },
+          "elapsedMs": 1129.995
+        }
+      ],
+      "status": "funded",
+      "utxos": [
+        {
+          "input": {
+            "outputIndex": 0,
+            "txHash": "1853034b711c77249981ff60afca4b37b336ec5b170d8809a411a0cc812d8e5c"
+          },
+          "address": "addr_test1qr55h7u83tc4vyeqfllz5utlerqjc3h3n4yluqnrmdgm6mkue2thdhnfg6c947wxmekfzce69r6r5x3zqrpuxsx52zjqj8m87l",
+          "amount": [
+            {
+              "unit": "lovelace",
+              "quantity": "10000000"
+            }
+          ]
+        },
+        {
+          "input": {
+            "outputIndex": 0,
+            "txHash": "af3b4ea8c8ef75681f816705a66de385b9088a19f20efabd96e3d3073f291669"
+          },
+          "address": "addr_test1qr55h7u83tc4vyeqfllz5utlerqjc3h3n4yluqnrmdgm6mkue2thdhnfg6c947wxmekfzce69r6r5x3zqrpuxsx52zjqj8m87l",
+          "amount": [
+            {
+              "unit": "lovelace",
+              "quantity": "100000000"
+            }
+          ]
+        }
+      ],
+      "fingerprint": "fe52493a3ad8b81bb11cff5fec5ff1282c7af911a2c91c7327ec0bc1f7e5ad6a",
+      "totalLovelace": "110000000",
+      "collateral": {
+        "outputIndex": 0,
+        "txHash": "1853034b711c77249981ff60afca4b37b336ec5b170d8809a411a0cc812d8e5c"
+      }
+    },
+    {
+      "label": "T",
+      "role": "technical_payer",
+      "amounts": [
+        "100",
+        "90",
+        "10"
+      ],
+      "futurePrincipalLovelace": "0",
+      "walletId": "saturation-012b-T-7475cde65a1a2baff104c2e2222c236794b2d1d762c7fc32951d9c42",
+      "address": "addr_test1qzwvz6u3l824gpcdsjmrp40v8q04e9gavta5gw39ttytgssg4eljjnxn8lpj5zmc6r8q599k3v65dw5whd8g6wl4utkq2gmq2g",
+      "keyHash": "9cc16b91f9d554070d84b630d5ec381f5c951d62fb443a255ac8b442",
+      "requests": [
+        {
+          "amountAda": "100",
+          "status": "observed",
+          "startedAt": "2026-12-11T13:08:45.215Z",
+          "polls": 1,
+          "lastObserved": [
+            {
+              "input": {
+                "outputIndex": 0,
+                "txHash": "07e8e35df7f0b175524570e16d2b5cfeb8e2513eac03366513d9096d9d33a1f8"
+              },
+              "address": "addr_test1qzwvz6u3l824gpcdsjmrp40v8q04e9gavta5gw39ttytgssg4eljjnxn8lpj5zmc6r8q599k3v65dw5whd8g6wl4utkq2gmq2g",
+              "amount": [
+                {
+                  "unit": "lovelace",
+                  "quantity": "100000000"
+                }
+              ]
+            }
+          ],
+          "utxo": {
+            "input": {
+              "outputIndex": 0,
+              "txHash": "07e8e35df7f0b175524570e16d2b5cfeb8e2513eac03366513d9096d9d33a1f8"
+            },
+            "address": "addr_test1qzwvz6u3l824gpcdsjmrp40v8q04e9gavta5gw39ttytgssg4eljjnxn8lpj5zmc6r8q599k3v65dw5whd8g6wl4utkq2gmq2g",
+            "amount": [
+              {
+                "unit": "lovelace",
+                "quantity": "100000000"
+              }
+            ]
+          },
+          "elapsedMs": 1128.35
+        },
+        {
+          "amountAda": "90",
+          "status": "observed",
+          "startedAt": "2026-12-11T13:08:46.345Z",
+          "polls": 1,
+          "lastObserved": [
+            {
+              "input": {
+                "outputIndex": 0,
+                "txHash": "1d0bc84fb4baa5d3ead241368fa972a1acca740d1c7b1b52ee776eb2e4f02ba3"
+              },
+              "address": "addr_test1qzwvz6u3l824gpcdsjmrp40v8q04e9gavta5gw39ttytgssg4eljjnxn8lpj5zmc6r8q599k3v65dw5whd8g6wl4utkq2gmq2g",
+              "amount": [
+                {
+                  "unit": "lovelace",
+                  "quantity": "90000000"
+                }
+              ]
+            },
+            {
+              "input": {
+                "outputIndex": 0,
+                "txHash": "07e8e35df7f0b175524570e16d2b5cfeb8e2513eac03366513d9096d9d33a1f8"
+              },
+              "address": "addr_test1qzwvz6u3l824gpcdsjmrp40v8q04e9gavta5gw39ttytgssg4eljjnxn8lpj5zmc6r8q599k3v65dw5whd8g6wl4utkq2gmq2g",
+              "amount": [
+                {
+                  "unit": "lovelace",
+                  "quantity": "100000000"
+                }
+              ]
+            }
+          ],
+          "utxo": {
+            "input": {
+              "outputIndex": 0,
+              "txHash": "1d0bc84fb4baa5d3ead241368fa972a1acca740d1c7b1b52ee776eb2e4f02ba3"
+            },
+            "address": "addr_test1qzwvz6u3l824gpcdsjmrp40v8q04e9gavta5gw39ttytgssg4eljjnxn8lpj5zmc6r8q599k3v65dw5whd8g6wl4utkq2gmq2g",
+            "amount": [
+              {
+                "unit": "lovelace",
+                "quantity": "90000000"
+              }
+            ]
+          },
+          "elapsedMs": 1133.186
+        },
+        {
+          "amountAda": "10",
+          "status": "observed",
+          "startedAt": "2026-12-11T13:08:47.479Z",
+          "polls": 1,
+          "lastObserved": [
+            {
+              "input": {
+                "outputIndex": 0,
+                "txHash": "51328960c45d71b01a45799e25405305297d6be89ccefd8865bdaca1c8a66bfb"
+              },
+              "address": "addr_test1qzwvz6u3l824gpcdsjmrp40v8q04e9gavta5gw39ttytgssg4eljjnxn8lpj5zmc6r8q599k3v65dw5whd8g6wl4utkq2gmq2g",
+              "amount": [
+                {
+                  "unit": "lovelace",
+                  "quantity": "10000000"
+                }
+              ]
+            },
+            {
+              "input": {
+                "outputIndex": 0,
+                "txHash": "1d0bc84fb4baa5d3ead241368fa972a1acca740d1c7b1b52ee776eb2e4f02ba3"
+              },
+              "address": "addr_test1qzwvz6u3l824gpcdsjmrp40v8q04e9gavta5gw39ttytgssg4eljjnxn8lpj5zmc6r8q599k3v65dw5whd8g6wl4utkq2gmq2g",
+              "amount": [
+                {
+                  "unit": "lovelace",
+                  "quantity": "90000000"
+                }
+              ]
+            },
+            {
+              "input": {
+                "outputIndex": 0,
+                "txHash": "07e8e35df7f0b175524570e16d2b5cfeb8e2513eac03366513d9096d9d33a1f8"
+              },
+              "address": "addr_test1qzwvz6u3l824gpcdsjmrp40v8q04e9gavta5gw39ttytgssg4eljjnxn8lpj5zmc6r8q599k3v65dw5whd8g6wl4utkq2gmq2g",
+              "amount": [
+                {
+                  "unit": "lovelace",
+                  "quantity": "100000000"
+                }
+              ]
+            }
+          ],
+          "utxo": {
+            "input": {
+              "outputIndex": 0,
+              "txHash": "51328960c45d71b01a45799e25405305297d6be89ccefd8865bdaca1c8a66bfb"
+            },
+            "address": "addr_test1qzwvz6u3l824gpcdsjmrp40v8q04e9gavta5gw39ttytgssg4eljjnxn8lpj5zmc6r8q599k3v65dw5whd8g6wl4utkq2gmq2g",
+            "amount": [
+              {
+                "unit": "lovelace",
+                "quantity": "10000000"
+              }
+            ]
+          },
+          "elapsedMs": 1126.345
+        }
+      ],
+      "status": "funded",
+      "utxos": [
+        {
+          "input": {
+            "outputIndex": 0,
+            "txHash": "51328960c45d71b01a45799e25405305297d6be89ccefd8865bdaca1c8a66bfb"
+          },
+          "address": "addr_test1qzwvz6u3l824gpcdsjmrp40v8q04e9gavta5gw39ttytgssg4eljjnxn8lpj5zmc6r8q599k3v65dw5whd8g6wl4utkq2gmq2g",
+          "amount": [
+            {
+              "unit": "lovelace",
+              "quantity": "10000000"
+            }
+          ]
+        },
+        {
+          "input": {
+            "outputIndex": 0,
+            "txHash": "1d0bc84fb4baa5d3ead241368fa972a1acca740d1c7b1b52ee776eb2e4f02ba3"
+          },
+          "address": "addr_test1qzwvz6u3l824gpcdsjmrp40v8q04e9gavta5gw39ttytgssg4eljjnxn8lpj5zmc6r8q599k3v65dw5whd8g6wl4utkq2gmq2g",
+          "amount": [
+            {
+              "unit": "lovelace",
+              "quantity": "90000000"
+            }
+          ]
+        },
+        {
+          "input": {
+            "outputIndex": 0,
+            "txHash": "07e8e35df7f0b175524570e16d2b5cfeb8e2513eac03366513d9096d9d33a1f8"
+          },
+          "address": "addr_test1qzwvz6u3l824gpcdsjmrp40v8q04e9gavta5gw39ttytgssg4eljjnxn8lpj5zmc6r8q599k3v65dw5whd8g6wl4utkq2gmq2g",
+          "amount": [
+            {
+              "unit": "lovelace",
+              "quantity": "100000000"
+            }
+          ]
+        }
+      ],
+      "fingerprint": "fd9a272f237e781b2b39eabdb0efc83564453925e23dac117ddce372c12a108a",
+      "totalLovelace": "200000000",
+      "collateral": {
+        "outputIndex": 0,
+        "txHash": "51328960c45d71b01a45799e25405305297d6be89ccefd8865bdaca1c8a66bfb"
+      }
+    }
+  ],
+  "stateUnchanged": true,
+  "settlementSha256": "ad96deed23cab171bec307088dd4f39aa30d49e6b7af44008eaa4a5906185973",
+  "saturationLogSha256": "1ffb2e9b6e4cbbc5f5a4d9aa0ad4d989d5c4ac8ccb8aa3e1a44455d28ae2392b",
+  "parameters": {
+    "protocol_major_ver": 11,
+    "protocol_minor_ver": 0,
+    "min_fee_a": 44,
+    "min_fee_b": 155381,
+    "max_tx_size": 16384,
+    "max_tx_ex_mem": "16500000",
+    "max_tx_ex_steps": "10000000000",
+    "coins_per_utxo_size": "4310",
+    "price_mem": 0.0577,
+    "price_step": 0.0000721,
+    "collateral_percent": 150,
+    "max_collateral_inputs": 3,
+    "min_fee_ref_script_cost_per_byte": 15
+  },
+  "network": {
+    "magic": 42,
+    "block": {
+      "hash": "9f8093b9ac95c36afa4f2ea4e2d88e8482e86b4aede0a405b21fdbe5addc551c",
+      "height": 22363,
+      "slot": 42810,
+      "protocolVersion": "12.0"
+    }
+  },
+  "before": {
+    "hashes": {
+      "project": "adbaaf655c22a5822e7e04210c3c5a049a7f1b9f002ae3d1649aa0643b0acccb",
+      "walletA": "7243397b66a230b7a50cc4e8a69ce8d26b45c9b26ea5e04ec9128dbb88b6ceab",
+      "walletB": "4934acb9dc72370abd15042bf64a6b1e64ebebf210d47708f2929a025c33852f",
+      "walletC": "b7c01e976458c4966b61aee686e2b8e6b31b70193be5abfc5c3669b4f263b99e",
+      "walletD": "4e049e20687828ecaf12c75ecf9b6395d52f55935648c70e7d9576d3b8214182"
+    },
+    "projectCount": 22,
+    "projectCustody": "124000000"
+  },
+  "plannedFaucetLovelace": "640000000",
+  "policyId": "7475cde65a1a2baff104c2e2222c236794b2d1d762c7fc32951d9c42",
+  "fundingElapsedMs": 12511.469,
+  "after": {
+    "hashes": {
+      "project": "adbaaf655c22a5822e7e04210c3c5a049a7f1b9f002ae3d1649aa0643b0acccb",
+      "walletA": "7243397b66a230b7a50cc4e8a69ce8d26b45c9b26ea5e04ec9128dbb88b6ceab",
+      "walletB": "4934acb9dc72370abd15042bf64a6b1e64ebebf210d47708f2929a025c33852f",
+      "walletC": "b7c01e976458c4966b61aee686e2b8e6b31b70193be5abfc5c3669b4f263b99e",
+      "walletD": "4e049e20687828ecaf12c75ecf9b6395d52f55935648c70e7d9576d3b8214182"
+    },
+    "projectCount": 22,
+    "projectCustody": "124000000"
+  },
+  "observedFaucetLovelace": "640000000",
+  "finishedAt": "2026-12-11T13:08:48.632Z"
+}

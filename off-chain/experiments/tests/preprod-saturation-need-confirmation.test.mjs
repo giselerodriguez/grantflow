@@ -1,0 +1,30 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {auditCandidate,reconcile,verifyIndexed,parseSubmitArgs} from '../lib/preprod-saturation-need-confirmation.mjs';
+import {verifySigned,expectedOutputs} from '../lib/preprod-second-need-confirmation.mjs';
+import {defineNeed} from '../lib/preprod-saturation-need-plan.mjs';
+const load=n=>JSON.parse(readFileSync(new URL(n,import.meta.url),'utf8'));
+const f=load('./preprod-saturation-need-plan.fixture.json'),g=load('./preprod-saturation-need-confirmation.fixture.json'),a=g.candidate;
+const args={id:'01',index:0,previousName:a.previousName,previousSha:a.previousSha};
+const audit=x=>auditCandidate(x,f.opening,f.publication,f.funding,f.base,f.base,args);
+const has=(u,r)=>u.tx_hash===r.txHash&&u.output_index===r.outputIndex;
+const outs=expectedOutputs(a).map(o=>({...o,tx_hash:a.txHash}));
+function after(){const s=structuredClone(a.before);s.wallet=s.wallet.filter(u=>!has(u,a.definition.funding)).concat(outs[3]);s.project=s.project.filter(u=>!has(u,a.definition.predecessor)).concat(outs.slice(0,3));return structuredClone(s);}
+function indexed(){const d=a.definition;const input=(k,r,reference=false,collateral=false)=>({...a.before[k].find(u=>has(u,r)),reference,collateral});return structuredClone({hash:a.txHash,inputs:[input('project',d.predecessor),input('wallet',d.funding),input('project',d.root,true),input('wallet',d.reference,true),input('wallet',d.collateral,false,true)],outputs:[...outs.map(o=>({...o,collateral:false})),{output_index:4,address:d.address,amount:[{unit:'lovelace',quantity:'9276313'}],collateral:true,inline_datum:null,data_hash:null,reference_script_hash:null}]});}
+test('Audita candidato real 01-A y continuidad de G',()=>assert.deepEqual(audit(a),a.cborAudit));
+test('Rechaza definición alterada',()=>{const x=structuredClone(a);x.definition.approved='10000001';assert.throws(()=>audit(x),/Definición/);});
+test('Rechaza serialización alterada',()=>{const x=structuredClone(a);x.serializationCalls[0].sha256='0'.repeat(64);assert.throws(()=>audit(x),/Serialización/);});
+test('Rechaza evaluación divergente',()=>{const x=structuredClone(a);x.evaluatorCalls[1].result['SPEND:0'].mem='1';assert.throws(()=>audit(x),/Evaluación/);});
+test('Rechaza snapshot posterior alterado',()=>{const x=structuredClone(a);x.after.G.pop();assert.throws(()=>audit(x),/Snapshot/);});
+test('Firma Ed25519 real histórica P8-B',()=>assert.equal(verifySigned(g.historical.signed,g.historical.candidate).bytes,1496));
+test('Rechaza firma histórica alterada',()=>{const s=g.historical.signed;const off=2+g.historical.candidate.cborAudit.bodyHex.length+20;assert.throws(()=>verifySigned(s.slice(0,off)+(s[off]==='0'?'1':'0')+s.slice(off+1),g.historical.candidate));});
+test('Concilia nueve conjuntos y veinte estados',()=>{const s=after();assert.equal(s.project.length,20);assert.ok(Object.values(reconcile(a,s)).every(Boolean));});
+test('Rechaza pérdida de nodo o colateral',()=>{const s=after();s.project.pop();s.wallet=s.wallet.filter(u=>!has(u,a.definition.collateral));const c=reconcile(a,s);assert.equal(c.expectedStatesLive,false);assert.equal(c.walletReconciled,false);});
+test('Rechaza cambio en financiador o pago',()=>{const s=after();s.C[0].amount[0].quantity='1';assert.equal(reconcile(a,s).otherSetsPreserved,false);const t=after();t.recipient.pop();assert.equal(reconcile(a,t).otherSetsPreserved,false);});
+test('Rechaza predecesor consumido todavía vivo',()=>{const s=after();s.project.push(a.before.project.find(u=>has(u,a.definition.predecessor)));assert.equal(reconcile(a,s).expectedStatesLive,false);});
+test('Verifica indexación simulada y real histórica P8-B',()=>{assert.equal(verifyIndexed(a,indexed()),true);assert.equal(verifyIndexed(g.historical.candidate,g.historical.indexed),true);});
+test('Rechaza referencia y retorno colateral alterados',()=>{const x=indexed();x.inputs[2].reference=false;assert.throws(()=>verifyIndexed(a,x));const y=indexed();y.outputs.at(-1).amount[0].quantity='1';assert.throws(()=>verifyIndexed(a,y),/colateral/);});
+test('Rechaza salidas duplicadas',()=>{const x=indexed();x.outputs[1]=x.outputs[0];assert.throws(()=>verifyIndexed(a,x),/Salidas/);});
+test('Argumentos 01–10, observación y rutas restringidas',()=>{const c=['--register-preprod','01','--candidate','preprod-saturation-need-01-evaluation-2026-12-11T18-58-42-747Z.json','--candidate-sha','f'.repeat(64),'--previous',a.previousName,'--previous-sha',a.previousSha];assert.equal(parseSubmitArgs(c).index,0);assert.equal(parseSubmitArgs(['--observe-preprod',...c.slice(1)]).mode,'--observe-preprod');assert.throws(()=>parseSubmitArgs(c.map((v,i)=>i===3?'../x.json':v)));const last=[...c];last[1]='10';last[3]=last[3].replace('-01-','-10-');last[7]='preprod-saturation-need-09-submit-2026-12-11T19-00-00-000Z.json';assert.equal(parseSubmitArgs(last).index,9);});
+test('Estado conciliado permite definir paso 02',()=>{const p={experiment:'GF-PREPROD-P9-B-01-B',network:'preprod',networkMagic:1,status:'observed_and_checked',signed:true,submitted:true,submissionObserved:true,policyId:a.definition.policyId,txHash:a.txHash,definition:a.definition,after:after(),checks:{valid:true},roles:{change:{txHash:a.txHash,outputIndex:3,lovelace:a.cborAudit.change}}};assert.equal(defineNeed(p.after,f.opening,f.publication,f.funding,f.base,p,1).name,'EQUIPMENT-005');});

@@ -1,0 +1,17 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { defineCommitment, restoreDefinition, auditCommitment } from '../lib/preprod-saturation-commitment-audit.mjs';
+const f=JSON.parse(readFileSync(new URL('./preprod-saturation-commitment-audit.fixture.json',import.meta.url)));
+const define=(state=f.state,role='C',counter=2)=>defineCommitment(state,f.opening,f.publication,f.funding,role,counter);
+const audit=(d=define())=>auditCommitment(f.synthetic.tx,d,f.params,BigInt(f.synthetic.fee),f.synthetic.hash);
+test('C: identidad, capital y contador de raíz',()=>{const d=define();assert.equal(d.commitmentId,f.expectedId);assert.equal(d.commitment.fields[5],40000000n);assert.equal(d.nextRoot.fields[3],3);});
+test('Audita candidato sintético de 40 ADA',()=>assert.equal(audit().change,String(55000000n-BigInt(f.synthetic.fee))));
+test('Regresión real de B: 20 ADA',()=>{const h=f.historical;assert.equal(auditCommitment(h.unsignedCbor,restoreDefinition(h.definition),f.params,BigInt(h.fee),h.txHash).change,'74573993');});
+test('Rechaza contador incorrecto',()=>assert.throws(()=>define(f.state,'C',3)));
+test('Rechaza raíz duplicada',()=>{const s=structuredClone(f.state);s.project.push(s.project.find(u=>u.amount.some(a=>a.unit.endsWith('50524f4a454354'))));assert.throws(()=>define(s));});
+test('Rechaza fondeo ausente',()=>{const s=structuredClone(f.state);s.C.shift();assert.throws(()=>define(s));});
+test('Rechaza referencia ausente',()=>{const s=structuredClone(f.state);s.wallet=s.wallet.filter(u=>!u.reference_script_hash);assert.throws(()=>define(s));});
+test('Rechaza firmante equivocado',()=>assert.throws(()=>audit({...define(),opener:define().funder})));
+test('Rechaza identidad modificada',()=>assert.throws(()=>audit({...define(),commitmentId:'00'.repeat(32)})));
+test('Rechaza capital modificado',()=>assert.throws(()=>audit({...define(),principal:'20000000'})));

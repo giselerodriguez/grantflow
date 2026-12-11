@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {baselineName,baselineSha,makePlan,matrixFor} from '../lib/preprod-saturation-plan.mjs';
+const bytes=readFileSync(new URL(`../../../spec/experiments/cardano/runs/${baselineName}`,import.meta.url));
+const e=JSON.parse(bytes);
+test('evidencia exacta',()=>assert.equal(createHash('sha256').update(bytes).digest('hex'),baselineSha));
+test('37 alternativas deterministas y financieramente viables',()=>{const p=makePlan(e);assert.equal(p.cases.length,37);assert.deepEqual(makePlan(e),p);assert.equal(p.cases.filter(x=>x.group==='012D-R2').length,29);for(const c of p.cases){assert.equal(c.lines.length,c.l);assert.equal(new Set(c.lines.map(x=>x.commitment+x.need)).size,c.l);assert.equal(c.redeemersExpected,c.c+c.n+2);assert.equal(BigInt(c.paymentLovelace),2000000n*BigInt(c.l));for(let i=0;i<c.c;i++){const cap=BigInt(p.commitments[i].available);assert.ok(c.matrixAda[i].reduce((a,b)=>a+b,0)*1000000<=Number(cap));}for(let j=0;j<c.n;j++){assert.ok(c.matrixAda.reduce((a,r)=>a+r[j],0)*1000000<=Number(p.needs[j].pending));}}});
+test('variantes reproducibles y distintas',()=>{const m=['balanced','row','column'].map(x=>matrixFor(5,5,11,x));assert.equal(new Set(m.map(x=>JSON.stringify(x))).size,3);for(const a of m){assert.equal(a.flat().filter(Boolean).length,11);assert.ok(a.every(r=>r.some(Boolean)));}});
+test('límites inválidos rechazados',()=>{for(const x of [[0,1,1],[1,12,12],[8,8,8],[1,1,2],[4,5,17],[5,5,4],[1,1,1,'bad']])assert.throws(()=>matrixFor(...x));});
+test('estado no conciliado o red distinta rechazados',()=>{for(const k of ['networkMagic','status','submitted']){const x=structuredClone(e);x[k]=false;assert.throws(()=>makePlan(x));}});
+test('estado incompleto o saldo de fondeo distinto rechazados',()=>{const x=structuredClone(e);x.after.project.pop();assert.throws(()=>makePlan(x));const y=structuredClone(e);y.after.wallet.find(u=>u.tx_hash===y.txHash).amount[0].quantity='1';assert.throws(()=>makePlan(y));});
+test('orden alternativa no registrada y predecesor estable',()=>{const p=makePlan(e);assert.equal(p.order.id,'a7398dbd96f3403b5c1d3551a288ae77f4514cb911f86b346836bbed32cb7eb2');assert.equal(p.order.predecessor.outputIndex,3);assert.equal(p.cases.find(x=>x.c===7).requiredSignerCount,7);assert.equal(p.cases.find(x=>x.c===1).requiredSignerCount,2);});

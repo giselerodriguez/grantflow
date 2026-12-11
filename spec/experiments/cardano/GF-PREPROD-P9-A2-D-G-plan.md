@@ -1,0 +1,7 @@
+# P9-A2-D–G — Evaluador secuencial común
+
+Se conserva el código histórico. El evaluador nuevo recibe rol D/E/F/G, nombre de evidencia de registro anterior y SHA-256 auditado. D exige el archivo y hash exactos de C. Para E/F/G no se debe elegir el hash de una evidencia sin auditoría independiente. No se elige automáticamente el archivo más reciente. No se firman ni envían transacciones. El registro efectivo requiere un ejecutable separado y un candidato auditado.
+
+Cada etapa lee nueve conjuntos antes y después, compara por referencia, verifica la raíz previa, contador, fondos originales del rol y de los posteriores, parámetros, script y dos resultados de evaluación. El auditor de compromisos existente valida cuerpo, datums, redeemers, presupuesto y comisión. El escenario D consume PROJECT de C y P9-A1-B#2, usa colateral #3 y referencia P3#0; requiere A y D, 40 ADA de principal y 5 ADA de depósito. La identidad depende de la raíz consumida, por tanto no se pueden preparar E–G antes de registrar los anteriores.
+
+Pruebas locales: 11 nuevas + 21 regresiones = 32/32. Se verificaron las firmas históricas reales de C; el entorno local sustituye Noble por Python hashlib para Blake2b. MeshJS/Blockfrost no ejecutados localmente. Para E/F/G se probó la selección de argumentos, no su integración. Persiste duplicación de transporte REST con scripts históricos; se reserva refactor global para después de P9. No se altera Aiken. Las comparaciones de conjuntos tienen costo esperado lineal con activos acotados por UTxO. No hay medición p95/p99 ni concurrencia real.

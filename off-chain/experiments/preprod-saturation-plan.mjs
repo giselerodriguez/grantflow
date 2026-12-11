@@ -1,0 +1,16 @@
+import {createHash} from 'node:crypto';
+import {readFileSync,writeFileSync} from 'node:fs';
+import {resolve,dirname} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {baselineName,baselineSha,makePlan} from './lib/preprod-saturation-plan.mjs';
+const root=resolve(dirname(fileURLToPath(import.meta.url)),'../..');
+const dir=resolve(root,'spec/experiments/cardano/runs');
+const sha=x=>createHash('sha256').update(x).digest('hex');
+if(process.argv.length!==3||process.argv[2]!=='--plan-offline')throw new Error('Uso: --plan-offline');
+const bytes=readFileSync(resolve(dir,baselineName));
+if(sha(bytes)!==baselineSha)throw new Error('SHA de base distinto');
+const plan=makePlan(JSON.parse(bytes));
+const data=JSON.stringify(plan,null,2)+'\n';
+const file=resolve(dir,`preprod-saturation-plan-${new Date().toISOString().replace(/[:.]/g,'-')}.json`);
+writeFileSync(file,data,{flag:'wx',mode:0o600});
+console.log(JSON.stringify({experiment:plan.experiment,status:plan.status,cases:plan.cases.length,commitments:plan.commitments.length,needs:plan.needs.length,signed:false,submitted:false,sha256:sha(data),evidence:file},null,2));

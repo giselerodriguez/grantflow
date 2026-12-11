@@ -1,0 +1,24 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {blake2b} from '@noble/hashes/blake2b';
+import {baselineName,makePlan} from '../lib/preprod-saturation-plan.mjs';
+import {defineCase,audit} from '../lib/preprod-saturation-settlement.mjs';
+const b=JSON.parse(readFileSync(new URL(`../../../spec/experiments/cardano/runs/${baselineName}`,import.meta.url))),p=makePlan(b),d=defineCase(b,p,'C1-N1-L1');
+const h=x=>Buffer.from(blake2b(x,{dkLen:32})).toString('hex');
+const addr=a=>{const abc='qpzry9x8gf2tvdw0s3jn54khce6mua7l',bits=[...a.split('1')[1].slice(0,-6)].map(c=>abc.indexOf(c).toString(2).padStart(5,'0')).join('');return Buffer.from(bits.match(/.{8}/g).map(x=>parseInt(x,2)));};
+const head=(m,n)=>{n=BigInt(n);return n<24n?Buffer.from([m*32+Number(n)]):n<=255n?Buffer.from([m*32+24,Number(n)]):n<=65535n?Buffer.from([m*32+25,Number(n>>8n),Number(n&255n)]):Buffer.from([m*32+26,...Buffer.from(n.toString(16).padStart(8,'0'),'hex')]);};
+const enc=x=>{if(Buffer.isBuffer(x))return Buffer.concat([head(2,x.length),x]);if(typeof x==='bigint'||typeof x==='number')return head(0,x);if(typeof x==='string')return enc(Buffer.from(x,'hex'));if(x===true)return Buffer.from('f5','hex');if(x===null)return Buffer.from('f6','hex');if(Array.isArray(x))return Buffer.concat([head(4,x.length),...x.map(enc)]);if(x instanceof Map)return Buffer.concat([head(5,x.size),...[...x].flatMap(([k,v])=>[enc(k),enc(v)])]);if(x.tag!==undefined)return Buffer.concat([head(6,x.tag),enc(x.value)]);return Buffer.concat([head(6,121+x.alternative),enc(x.fields)]);};
+const rr=r=>[r.txHash,r.outputIndex];const map=(...pairs)=>new Map(pairs);const asset=n=>map([d.policyId,map([n,1])]);const o=(a,v,datum)=>map([0,addr(a)],[1,v],...(datum?[[2,[1,{tag:24,value:enc(datum)}]]]:[]));
+const params={collateral_percent:150,max_tx_ex_mem:17500000,max_tx_ex_steps:'10000000000',max_tx_size:16384,price_mem:'0.0577',price_step:'0.0000721',min_fee_ref_script_cost_per_byte:15,min_fee_b:155381,min_fee_a:44};
+function synthetic(change=()=>{}){const ins=[...d.participants,d.funding].sort((a,b)=>a.txHash.localeCompare(b.txHash)||a.outputIndex-b.outputIndex);const witness=map([5,map(...ins.flatMap((r,i)=>r===d.funding?[]:[[[0,i],[r===d.anchor||r.txHash===d.anchor.txHash&&r.outputIndex===d.anchor.outputIndex?d.batch:d.follow,[100000,10000000]]]]),[[1,0],[d.follow,[100000,10000000]]])]);let fee=700000n;for(let i=0;i<5;i++){const total=(fee*150n+99n)/100n;const body=map([0,ins.map(rr)],[1,[...d.states.map(s=>o(d.scriptAddress,[s.value,asset(s.name)],s.datum)),...d.payments.map(s=>o(d.paymentAddress,s.value,s.datum)),o(d.address,d.fundingValue-5000000n-fee)]],[2,fee],[9,asset(d.receiptName)],[11,Buffer.alloc(32)],[13,[rr(d.collateral)]],[14,d.signers],[16,o(d.address,10000000n-total)],[17,total],[18,[rr(d.root),rr(d.reference)]]);const tx=enc([body,witness,true,null]);const next=155381n+44n*BigInt(tx.length+207)+168375n+(400000n*577000n+40000000n*721n+9999999n)/10000000n;if(next===fee){change(body,witness);return {tx:enc([body,witness,true,null]).toString('hex'),fee,txHash:h(enc(body))};}fee=next;}throw Error('fee no converge');}
+const verify=x=>audit(x.tx,d,params,x.fee,x.txHash);
+test('37 definiciones, conservación y firmantes',()=>{for(const c of p.cases){const x=defineCase(b,p,c.name);assert.equal(x.states.length,c.c+c.n+2);assert.equal(x.payments.length,c.n);assert.equal(x.signers.length,c.requiredSignerCount);assert.equal(x.participants.length+1,c.redeemersExpected);assert.equal(x.payments.reduce((a,v)=>a+v.value,0n),BigInt(c.paymentLovelace));}});
+test('piloto: identidad económica y saldos exactos',()=>{assert.equal(d.contentHash,'02ddd1bbd996a1faa0a53b0d088c2c515d8535f27f064d7203508aabd353d6d0');assert.equal(d.states[0].value,43000000n);assert.equal(d.payments[0].value,2000000n);assert.equal(d.inputValue,55000000n);assert.equal(d.fundingValue,145183499n);});
+test('rechaza plan alterado o caso no previsto',()=>{const q=structuredClone(p);q.cases[0].lines[0].lovelace='1';assert.throws(()=>defineCase(b,q,d.name));assert.throws(()=>defineCase(b,p,'bad'));});
+test('auditor acepta CBOR sintético del piloto',()=>{const a=verify(synthetic());assert.equal(a.exUnits.mem,'400000');assert.equal(a.estimatedSignedBytes,a.unsignedBytes+207);});
+test('rechaza pago modificado',()=>assert.throws(()=>verify(synthetic(b=>b.get(1)[4].set(1,1))),/Pago/));
+test('rechaza firma requerida ausente',()=>assert.throws(()=>verify(synthetic(b=>b.set(14,[d.signers[0]]))),/Firmantes/));
+test('rechaza mint alterado',()=>assert.throws(()=>verify(synthetic(b=>b.set(9,asset('00')))),/NFT/));
+test('rechaza presupuesto excedido',()=>assert.throws(()=>verify(synthetic((b,w)=>{[...w.get(5).values()][0][1][0]=17500001;})),/Presupuesto/));
+test('rechaza redeemer alterado',()=>assert.throws(()=>verify(synthetic((b,w)=>{[...w.get(5).values()][0][0]={alternative:3,fields:[]};})),/Redeemer/));
