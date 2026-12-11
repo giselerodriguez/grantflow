@@ -1,3 +1,4 @@
+import { createPreprodReader } from './lib/preprod-reader.mjs';
 import { createHash, createPublicKey, verify } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync, lstatSync, renameSync } from 'node:fs';
 import { homedir } from 'node:os';
@@ -32,8 +33,11 @@ let file=resolve(runs,`preprod-split-${new Date().toISOString().replace(/[:.]/g,
 let report={experiment:'GF-PREPROD-P1',network:'preprod',networkMagic:1,startedAt:new Date().toISOString(),status:'preparing',signed:false,submitted:false,faucetRequested:false,reads:{},timingsMs:{}};
 const save=()=>{const tmp=file+'.tmp';writeFileSync(tmp,stringify(report),{mode:0o600});renameSync(tmp,file);};
 async function timed(n,fn){const t=performance.now();try{return await fn();}finally{report.timingsMs[n]=+(performance.now()-t).toFixed(3);}}
-async function get(path,optional=false){const label=path.split('/')[0];report.reads[label]=(report.reads[label]||0)+1;const r=await fetch(base+path,{headers:{project_id:key},redirect:'error',signal:AbortSignal.timeout(15000)});if(optional&&r.status===404)return null;check(r.ok,`GET ${label}: HTTP ${r.status}`);return r.json();}
-async function live(address){const us=[];for(let page=1;page<=10;page++){const b=await get(`addresses/${address}/utxos?count=100&page=${page}`,page===1);if(b===null)break;check(Array.isArray(b),'UTxOs inválidos');us.push(...b);if(b.length<100)break;check(page<10,'Paginación excedida');}check(new Set(us.map(u=>ref(u.tx_hash,u.output_index))).size===us.length,'UTxO duplicado');return us;}
+const { get, live } = createPreprodReader({
+  base,
+  projectId: key,
+  getReads: () => report.reads,
+});
 function load(name,digest){const b=readFileSync(resolve(runs,name));check(sha(b)===digest,`Evidencia distinta: ${name}`);return JSON.parse(b);}
 
 // Decodificador pequeño y deliberadamente limitado a transacciones sin scripts.
