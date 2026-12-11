@@ -1,0 +1,95 @@
+name: CI On-chain
+
+on:
+  push:
+    branches: ['**']
+    paths:
+      - 'on-chain/**'
+      - '.github/workflows/on-chain.yml'
+      - '.gitattributes'
+  pull_request:
+    paths:
+      - 'on-chain/**'
+      - '.github/workflows/on-chain.yml'
+      - '.gitattributes'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Aiken / ${{ matrix.suite }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [functional, cost, saturation]
+    defaults:
+      run:
+        shell: bash
+        working-directory: on-chain
+    steps:
+      - name: Obtener código
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      - name: Instalar Aiken
+        uses: aiken-lang/setup-aiken@1728a4be43be099752e22d8b841706caaa6fdd88 # v1.0.4
+        with:
+          version: v1.1.24
+
+      - name: Verificar versión
+        run: aiken --version
+
+      # Diagnóstico inicial: no reformatear código del hito experimental.
+      - name: Revisar formato Aiken (informativo)
+        if: matrix.suite == 'functional'
+        continue-on-error: true
+        run: aiken fmt --check lib validators
+
+      - name: Ejecutar pruebas de la categoría
+        env:
+          SUITE: ${{ matrix.suite }}
+        run: |
+          # Descubrir módulos con tests; los nuevos módulos funcionales
+          # se incorporan automáticamente. No recorrer dependencias en build/.
+          selectors=()
+          while IFS= read -r -d '' source; do
+            if ! grep -Eq '^[[:space:]]*test([[:space:]]|$)' "$source"; then
+              continue
+            fi
+
+            module=${source#*/}
+            module=${module%.ak}
+            case "$module" in
+              *saturation*) category=saturation ;;
+              *cost*|*scale*) category=cost ;;
+              *) category=functional ;;
+            esac
+
+            if [[ "$category" == "$SUITE" ]]; then
+              echo "Módulo: $module"
+              # .{} identifica un módulo incluso si su nombre no tiene /.
+              selectors+=(-m "${module}.{}")
+            fi
+          done < <(find lib validators -type f -name '*.ak' -print0 | sort -z)
+
+          if (( ${#selectors[@]} == 0 )); then
+            echo "::error::No se encontraron módulos para $SUITE"
+            exit 1
+          fi
+
+          # Mantener salida legible de Aiken en el log no interactivo de CI.
+          # script -e propaga el código de salida de Aiken.
+          printf -v command '%q ' aiken check --deny "${selectors[@]}"
+          script -q -e -c "$command" /dev/null
+
+      - name: Comprobar que no cambió el lockfile
+        run: git diff --exit-code -- aiken.lock
