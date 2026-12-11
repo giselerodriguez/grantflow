@@ -1,0 +1,213 @@
+import { createHash } from 'node:crypto';
+import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { homedir } from 'node:os';
+import { resolve } from 'node:path';
+import { performance } from 'node:perf_hooks';
+import { MeshWallet, YaciProvider, TxBuilder, customNetwork, output, mint, spend, guard, referenceInput, mConStr2, applyParamsToScript, mConStr0, mConStr1, deserializeAddress, resolveScriptHash } from '@meshsdk/core';
+
+// Laboratorio local magic 42: segundo financiador independiente, exclusivamente ADA de prueba.
+const base = 'http://localhost:8080/api/v1/';
+const admin = 'http://localhost:10000';
+const provider = new YaciProvider(base, admin);
+const deposit = 5_000_000n;
+const directory = resolve('../spec/experiments/cardano/runs');
+const paramsFile = resolve('../spec/experiments/cardano/devnet-protocol-parameters.json');
+const stamp = new Date().toISOString().replace(/[:.]/g, '-');
+mkdirSync(directory, { recursive: true });
+const file = resolve(directory, `cofunding-settlement-${stamp}.json`);
+const stringify = (v) => JSON.stringify(v, (_, x) => typeof x === 'bigint' ? x.toString() : x instanceof Map ? Object.fromEntries(x) : x, 2);
+const record = { experiment: 'GF-CARDANO-009B', instrumentationRevision: 1, startedAt: new Date().toISOString(), endpoint: base,
+  scriptMode: 'inline_witness', technicalDeposit: deposit.toString(), amountLovelace: '3000000', roleMode: 'two_distinct_funders', status: 'preparing', timingsMs: {}, submitted: false, signed: false };
+const save = () => writeFileSync(file, stringify(record) + '\n');
+const digest = (s) => createHash('sha256').update(s).digest('hex');
+const check = (ok, message) => { if (!ok) throw new Error(message); };
+async function get(path, optional = false) {
+  const response = await fetch(base + path, { signal: AbortSignal.timeout(10000), redirect: 'error' });
+  if (optional && response.status === 404) return null;
+  if (!response.ok) throw new Error(`GET ${path}: HTTP ${response.status}`);
+  return response.json();
+}
+async function timed(name, fn) {
+  const t = performance.now();
+  try { return await fn(); }
+  finally { record.timingsMs[name] = +(performance.now() - t).toFixed(3); }
+}
+try {
+  save();
+  console.log("009B: verificando evidencia y estado del devnet");
+  check(process.argv.length===3 && process.argv[2]==='--settle-devnet', 'Se requiere --settle-devnet para autorizar una liquidación de prueba');
+  const previousRun=readFileSync(resolve(directory,'authorization-evaluation-2026-12-11T11-04-13-861Z.json'));
+  record.previousRunSha256=digest(previousRun);
+  check(record.previousRunSha256==='d10b571e590dcf9dce68fdb2da7479513afc9c59f4204ea7c3392ef27d12bb5c', 'La evidencia auditada 008 no coincide');
+  const prior=JSON.parse(previousRun);
+  check(prior.experiment==='GF-CARDANO-008' && prior.stateUnchanged===true && !prior.signed && !prior.submitted && prior.cases.positive.status==='built_after_evaluation','008 incompatible');
+  const savedParams = readFileSync(paramsFile);
+  record.savedParametersSha256 = digest(savedParams);
+  const params = await get('epochs/latest/parameters');
+  const previous = JSON.parse(savedParams.toString('utf8'));
+  const fields = ['protocol_major_ver','protocol_minor_ver','min_fee_a','min_fee_b','max_tx_size',
+    'max_tx_ex_mem','max_tx_ex_steps','coins_per_utxo_size','price_mem','price_step',
+    'collateral_percent','max_collateral_inputs','min_fee_ref_script_cost_per_byte'];
+  record.parameters = Object.fromEntries(fields.map(k => [k, params[k]]));
+  record.parameterDifferences = fields.filter(k => String(params[k]) !== String(previous[k]));
+  check(record.parameterDifferences.length === 0, 'Cambiaron los parámetros de referencia');
+  const block = await get('blocks/latest');
+  const genesis = await get('genesis');
+  check(Number(genesis.network_magic) === 42, 'Se requiere el devnet experimental magic 42');
+  const slotLengthMs = Number(genesis.slot_length) * 1000;
+  const epochLength = Number(genesis.epoch_length);
+  check(slotLengthMs > 0 && epochLength > 0 && Number.isFinite(Number(block.time)) && Number.isFinite(Number(block.slot)), 'Reloj de red inválido');
+  const network = customNetwork({ name: 'devnet', magic: 42,
+    systemStart: Number(block.time) * 1000 - Number(block.slot) * slotLengthMs, slotLengthMs, epochLength });
+  record.network = { magic: 42, slotLengthMs, epochLength, initialBlock: { hash: block.hash, height: block.height, slot: block.slot, protocolVersion: block.protocol_version } };
+  const blueprintBytes = readFileSync(resolve('../blueprint/plutus.json'));
+  record.blueprintSha256 = digest(blueprintBytes);
+  check(record.blueprintSha256 === '81f7eedbeb58312aed7d36268a3a28e3ee6e75bf889716aca36549a5db23bcd4', 'Blueprint diferente de la línea base 04-F');
+  const blueprint = JSON.parse(blueprintBytes);
+  const validator = blueprint.validators.find(v => v.title === 'project.project.mint');
+  check(blueprint.preamble.plutusVersion === 'v3' && validator?.parameters?.map(p => p.title).join(',') === 'seed,opener,agreement_hash', 'Esquema inesperado del blueprint');
+  record.unappliedScriptBytes = validator.compiledCode.length / 2;
+  record.unappliedScriptHash = validator.hash;
+  // Se continúa exactamente la apertura exitosa. No se crean nuevas billeteras.
+  const openingPath = resolve(directory, 'project-opening-2026-12-11T02-08-12-311Z.json');
+  const openingBytes = readFileSync(openingPath);
+  const opening = JSON.parse(openingBytes);
+  record.openingEvidenceSha256 = digest(openingBytes);
+  check(opening.status === 'observed_and_checked' && Object.values(opening.checks).every(Boolean), 'Apertura no verificada');
+  check(opening.txHash === 'd7e6ec068b80536221a73bbebe0ec08531e35a4d2cc543360910796ff61131c7' && opening.blueprintSha256 === record.blueprintSha256, 'Apertura distinta de la referencia');
+  const privatePath = resolve(homedir(), '.local/state/grantflow/devnet', `${opening.localWalletId}.json`);
+  const local = JSON.parse(readFileSync(privatePath, 'utf8'));
+  check(local.networkMagic === 42 && local.address === opening.openerAddress, 'Billetera experimental incompatible');
+  const w = new MeshWallet({ networkId: 0, fetcher: provider, submitter: provider, key: { type: 'mnemonic', words: local.words } });
+  await w.init();
+  const address = await w.getChangeAddress();
+  const opener = deserializeAddress(address).pubKeyHash;
+  check(address === opening.openerAddress && opener === opening.opener && address.startsWith('addr_test1'), 'Identidad de la billetera no coincide');
+  record.opener = opener; record.openerAddress = address; record.localWalletId = opening.localWalletId;
+  const agreement = opening.agreementHash;
+  const seed = opening.seed;
+  const code = await timed('parameterize', async () => applyParamsToScript(validator.compiledCode, [mConStr0([seed.txHash, seed.outputIndex]), opener, agreement]));
+  const script = { code, version: 'V3' };
+  const policy = resolveScriptHash(code, 'V3');
+  const builder = new TxBuilder({ network, provider });
+  const scriptAddress = builder.scriptAddress(script);
+  check(policy === opening.policyId && scriptAddress === opening.scriptAddress && digest(Buffer.from(code,'hex')) === opening.appliedScriptCborSha256, 'Script parametrizado diferente');
+  record.policyId = policy; record.scriptAddress = scriptAddress; record.appliedScriptBytes = code.length / 2;
+  record.appliedScriptCborSha256 = digest(Buffer.from(code,'hex'));
+  const hex = n => Buffer.from(n,'utf8').toString('hex');
+  const projectUnit = policy + hex('PROJECT');
+  const registryUnit = policy + hex('REGISTRY');
+  const commitmentPath = resolve(directory, 'project-commitment-2026-12-11T02-14-52-208Z.json');
+  const commitmentBytes = readFileSync(commitmentPath);
+  const commitment = JSON.parse(commitmentBytes);
+  record.commitmentEvidenceSha256 = digest(commitmentBytes);
+  check(commitment.status === 'observed_and_checked' && Object.values(commitment.checks).every(Boolean), 'Compromiso no verificado');
+  check(commitment.txHash === '7ec25b44c790977cf73d5a33f171b54a992112cf52790a20b539aa81f0b09663' && commitment.policyId === policy && commitment.blueprintSha256 === record.blueprintSha256 && commitment.openingEvidenceSha256 === record.openingEvidenceSha256, 'Compromiso fuera de la línea base');
+  const needBytes = readFileSync(resolve(directory, 'project-need-2026-12-11T02-21-50-815Z.json'));
+  const oldNeed = JSON.parse(needBytes);
+  record.needEvidenceSha256 = digest(needBytes);
+  check(oldNeed.status === 'observed_and_checked' && Object.values(oldNeed.checks).every(Boolean) && oldNeed.txHash === 'a197c99774f2110226affad98f4d6c40f6cf7309eea72bb086b0dca3a4302a5b' && oldNeed.policyId === policy && oldNeed.blueprintSha256 === record.blueprintSha256 && oldNeed.commitmentEvidenceSha256 === record.commitmentEvidenceSha256 && oldNeed.openingEvidenceSha256 === record.openingEvidenceSha256, 'Necesidad fuera de la línea base');
+  const settlementBytes = readFileSync(resolve(directory, 'project-settlement-2026-12-11T02-27-04-601Z.json'));
+  const settlement = JSON.parse(settlementBytes);
+  record.settlementEvidenceSha256 = digest(settlementBytes);
+  check(settlement.status === 'observed_and_checked' && Object.values(settlement.checks).every(Boolean) && settlement.txHash === 'd7bd96b00781f29ff8f87a0b332e80283ced288ae240511c35a308e187806fc3' && settlement.policyId === policy && settlement.needEvidenceSha256 === record.needEvidenceSha256 && settlement.commitmentEvidenceSha256 === record.commitmentEvidenceSha256 && settlement.openingEvidenceSha256 === record.openingEvidenceSha256 && settlement.blueprintSha256 === record.blueprintSha256, 'Liquidación anterior no verificada');
+  const setupBytes = readFileSync(resolve(directory, 'replay-setup-2026-12-11T02-40-09-869Z.json'));
+  const need = JSON.parse(setupBytes);
+  record.setupEvidenceSha256 = digest(setupBytes);
+  check(record.setupEvidenceSha256 === '03c2388597e2dba6a456270485f13f5ad1d9eba77329808f432b5d4b1ff1416d' && need.status === 'observed_and_checked' && Object.values(need.checks).every(Boolean) && need.policyId === policy && need.blueprintSha256 === record.blueprintSha256 && need.settlementEvidenceSha256 === record.settlementEvidenceSha256 && need.needEvidenceSha256 === record.needEvidenceSha256 && need.commitmentEvidenceSha256 === record.commitmentEvidenceSha256 && need.openingEvidenceSha256 === record.openingEvidenceSha256, 'Escenario de replay no verificado');
+  const firstBytes = readFileSync(resolve(directory, 'replay-first-payment-2026-12-11T02-44-14-996Z.json'));
+  const first = JSON.parse(firstBytes);
+  record.firstPaymentEvidenceSha256 = digest(firstBytes);
+  check(record.firstPaymentEvidenceSha256 === 'fc3bf204d0f30536b2c149ae297be5affab81a4d442c509f2fe7d5af2731c69a' && first.status==='observed_and_checked' && first.indexedTransaction.invalid===false && Object.values(first.checks).every(Boolean), '007B no coincide con evidencia auditada');
+  for (const key of ['openingEvidenceSha256','commitmentEvidenceSha256','needEvidenceSha256','settlementEvidenceSha256','setupEvidenceSha256','blueprintSha256','policyId','appliedScriptCborSha256']) check(first[key]===record[key], `Cadena de evidencia incompatible: ${key}`);
+  const acceptedBytes=readFileSync(resolve(directory,'cofunding-commitment-2026-12-11T11-31-13-363Z.json'));
+  record.registrationSha256=digest(acceptedBytes);
+  check(record.registrationSha256==='8bcb825e3809c500dc4b637853fd366bb613dd34735a65b1a7a37337c9fc0763','009A no coincide con evidencia auditada');
+  const registered=JSON.parse(acceptedBytes);
+  check(registered.status==='observed_and_checked' && Object.values(registered.checks).every(Boolean) && registered.policyId===policy && registered.previousRunSha256===record.previousRunSha256,'009A incompatible');
+  const refs=registered.stateReferences;
+  const rootRef=refs.PROJECT[0], orderRef=refs.PREVIOUS_RECEIPT[0], aRef=refs.COMMITMENT_A[0], bRef=refs.COMMITMENT_B[0], needRef=refs.NEED[0];
+  const sameRef=(u,r)=>u.input.txHash===r.txHash && u.input.outputIndex===r.outputIndex;
+  const current=await timed('readProject',()=>provider.fetchAddressUTxOs(scriptAddress));
+  const orderUnit=policy+settlement.receiptTokenName, aUnit=policy+commitment.commitmentId, bUnit=policy+registered.commitmentId, needUnit=policy+need.needTokenName;
+  const expected=[['PROJECT',registered,projectUnit,deposit],['REGISTRY',need,registryUnit,deposit],['REGISTRY_NODE',need,policy+need.registryNodeTokenName,deposit],['ORDERS',settlement,policy+hex('ORDERS'),deposit],['PREVIOUS_RECEIPT',first,orderUnit,deposit],['RECEIPT',first,policy+first.receiptTokenName,deposit],['COMMITMENT_A',first,aUnit,10_000_000n],['COMMITMENT_B',registered,bUnit,15_000_000n],['NEED',first,needUnit,deposit],['PREVIOUS_NEED',settlement,policy+oldNeed.needTokenName,deposit],['PREVIOUS_REGISTRY_NODE',oldNeed,policy+oldNeed.registryNodeTokenName,deposit]];
+  check(current.length===expected.length,'Cardinalidad de proyecto distinta de 009A');
+  for(const [label,evidence,unit,ada] of expected){
+    const r=refs[label][0],u=current.find(x=>sameRef(x,r)),o=evidence.indexedUtxos.outputs.find(x=>x.tx_hash===r.txHash&&x.output_index===r.outputIndex);
+    check(u&&o&&u.output.address===scriptAddress&&u.output.amount.length===2&&u.output.amount.some(a=>a.unit===unit&&BigInt(a.quantity)===1n)&&u.output.amount.some(a=>a.unit==='lovelace'&&BigInt(a.quantity)===ada)&&u.output.plutusData===o.inline_datum,`Estado ${label} no coincide`);
+  }
+  const [root,predecessor,debitA,debitB,credit]=[rootRef,orderRef,aRef,bRef,needRef].map(r=>current.find(u=>sameRef(u,r)));
+  const funder=registered.funder,bAddress=registered.funderAddress;
+  check(funder!==opener&&funder!==need.recipient&&commitment.funder===opener&&registered.category===need.category&&commitment.category===need.category,'Roles o categorías incompatibles');
+  const privateDir=resolve(homedir(),'.local/state/grantflow/devnet');
+  const localB=JSON.parse(readFileSync(resolve(privateDir,registered.funderWalletId+'.json'),'utf8'));
+  check(localB.networkMagic===42&&localB.address===bAddress,'Billetera B incompatible');
+  const b=new MeshWallet({networkId:0,fetcher:provider,submitter:provider,key:{type:'mnemonic',words:localB.words}});await b.init();
+  check(await b.getChangeAddress()===bAddress&&deserializeAddress(bAddress).pubKeyHash===funder,'Identidad B no coincide');
+  const attemptPath=resolve(privateDir,'cofunding-009b-'+policy+'.submission.json');
+  check(!existsSync(attemptPath),'Ya existe un intento de envío 009B; conciliar antes de continuar');
+  const fingerprint=utxos=>digest(stringify(utxos.map(u=>({input:u.input,output:{address:u.output.address,amount:[...u.output.amount].sort((a,b)=>a.unit.localeCompare(b.unit)),plutusData:u.output.plutusData??null,scriptRef:u.output.scriptRef??null}})).sort((a,b)=>a.input.txHash.localeCompare(b.input.txHash)||a.input.outputIndex-b.input.outputIndex)));
+  const walletA=await provider.fetchAddressUTxOs(address),walletB=await provider.fetchAddressUTxOs(bAddress);
+  record.snapshots={before:{project:fingerprint(current),walletA:fingerprint(walletA),walletB:fingerprint(walletB)}};
+  check(record.snapshots.before.walletA===prior.snapshots.before.wallet,'Wallet A distinta del cierre 008/009A');
+  const unchanged=async()=>check(fingerprint(await provider.fetchAddressUTxOs(scriptAddress))===record.snapshots.before.project&&fingerprint(await provider.fetchAddressUTxOs(address))===record.snapshots.before.walletA&&fingerprint(await provider.fetchAddressUTxOs(bAddress))===record.snapshots.before.walletB,'Estado inicial cambió');
+  const vectors={"order":{"cbor":"d8799f524752414e54464c4f572f4f524445522f5631d8799f504752414e54464c4f572d4445564e4554494f524445522d303035ffff","hash":"6c6a753ba076f239cb015135ddd032cee2b86ce774b69e7be363ac3962a08f1f"},"receipt":{"cbor":"d8799f581a4752414e54464c4f572f4f524445522d524543454950542f563158206c6a753ba076f239cb015135ddd032cee2b86ce774b69e7be363ac3962a08f1fff","hash":"637bd0464c4ad96b985dd997d54d91b2fa8f3889a01b76a1c2ae25e02085a19e"},"content":{"cbor":"d8799f581a4752414e54464c4f572f4f524445522d434f4e54454e542f5631581c7475cde65a1a2baff104c2e2222c236794b2d1d762c7fc32951d9c42582062a946e161a48cdc536290f658847e1f1e384112683bf8f55528d29f92b1dcde4341444158206c6a753ba076f239cb015135ddd032cee2b86ce774b69e7be363ac3962a08f1f9fd8799f582013d9e3bb5e36608f2229fab66f97531d801682f413057aa9128bccc19342417958202f77f3b0febc5237087d1853bb98636be0c93954b0d4a178efdf576227b35f541a001e8480581cd31c1549956edac59b4bd4d52037fa84248b078fd88e64d0c02b96d0582036852ca212e9f92b1e7f0bce135c6ff90c98a6f1d8c7e6e2dcec1b6a27161ff74945515549504d454e54581caa7f32e6c5d26b483d4dc9d6904e3a41af56dd565c651b4f5a4a2d395820d388eb05e4a8137306915f62ad12fb3472fa9cfa159db33051b408d1d22f06151a005b8d80ffd8799f5820591304bfc2ddfc503923cf8e12f4df7645af5624163e82a85a612d62f9a4a11258202f77f3b0febc5237087d1853bb98636be0c93954b0d4a178efdf576227b35f541a000f4240581c56f50e6b09ed92a538af4408fa146d760bc6c1694f42f2e424b64a7f58207ee38882dc483235c28ddcc66b3524c6ce765c9a652d3e364b923765e810ade64945515549504d454e54581caa7f32e6c5d26b483d4dc9d6904e3a41af56dd565c651b4f5a4a2d395820d388eb05e4a8137306915f62ad12fb3472fa9cfa159db33051b408d1d22f06151a005b8d80ffffff","hash":"70df697886aa60ba4423efb98678681052b37445fd18f6dfa58e0c31472efacf"}};
+  const id=vectors.order.hash,receiptName=vectors.receipt.hash,contentHash=vectors.content.hash;
+  check(settlement.orderId<id&&id<first.orderId&&!current.some(u=>u.output.amount.some(a=>a.unit===policy+receiptName)),'Orden nueva fuera de intervalo');
+  check(registered.commitmentId<commitment.commitmentId,'Orden canónico inesperado');
+  const paymentAddress=first.paymentAddress;
+  check(first.recipient===need.recipient&&deserializeAddress(paymentAddress).pubKeyHash===need.recipient,'Destinatario incompatible');
+  const flat=r=>mConStr0([r.txHash,r.outputIndex]), con3=fields=>({alternative:3,fields}),some=x=>mConStr0([x]);
+  const terms=mConStr0([mConStr0([hex('GRANTFLOW-DEVNET'),hex('ORDER-005')]),flat(orderRef),deposit]);
+  // B es el ancla por el orden canónico de commitment_id; A paga la comisión.
+  const lines=[mConStr0([flat(bRef),flat(needRef),2_000_000n]),mConStr0([flat(aRef),flat(needRef),1_000_000n])];
+  const batch=mConStr2([terms,lines]),follow=con3([flat(bRef)]);
+  const nextA=mConStr0([policy,commitment.commitmentId,opener,commitment.commitmentAgreementHash,commitment.category,20_000_000n,16_000_000n,0,4_000_000n,deposit]);
+  const nextB=mConStr0([policy,registered.commitmentId,funder,registered.commitmentAgreementHash,registered.category,10_000_000n,2_000_000n,0,8_000_000n,deposit]);
+  const nextNeed=mConStr0([policy,need.obligationKey,need.category,6_000_000n,6_000_000n,need.recipient,need.evidenceHash,deposit]);
+  const nextOrder=mConStr0([policy,mConStr0([some(settlement.orderId),some(id)]),some(settlement.contentHash),deposit]);
+  const receipt=mConStr0([policy,mConStr0([some(id),some(first.orderId)]),some(contentHash),deposit]);
+  const payment=mConStr0([hex('GRANTFLOW/PAYMENT/V1'),policy,flat(bRef),id,need.obligationKey]);
+  record.definition={name:'ORDER-005',id,receiptName,contentHash,vectors,rootRef,orderRef,aRef,bRef,needRef,anchor:bRef,funderA:opener,funderB:funder,payer:address,paymentAddress,terms,lines,batch,follow,nextA,nextB,nextNeed,nextOrder,receipt,payment};
+  const stateOutput=(unit,value,data)=>output({address:scriptAddress,value:{lovelace:value,[unit]:1n},datum:{type:'inline',data}});
+  const statesExpected=[[aUnit,9_000_000n,nextA],[bUnit,13_000_000n,nextB],[needUnit,deposit,nextNeed],[orderUnit,deposit,nextOrder],[policy+receiptName,deposit,receipt]];
+  const parts=[referenceInput({utxo:root}),spend.plutus({utxo:debitB,script,redeemer:{data:batch}}),...([debitA,credit,predecessor].map(utxo=>spend.plutus({utxo,script,redeemer:{data:follow}}))),guard.pubKey({keyHash:opener}),guard.pubKey({keyHash:funder}),mint.plutus({script,redeemer:{data:follow},assets:{[receiptName]:1n}}),...statesExpected.map(x=>stateOutput(...x)),output({address:paymentAddress,value:{lovelace:3_000_000n},datum:{type:'inline',data:payment}})];
+  record.status='building';save();console.log('009B: construyendo liquidación conjunta');
+  const built=await timed('build',()=>builder.build(parts,{payer:w,topUpCollateral:false}));
+  const unsigned=built.tx;record.txHash=built.txHash;record.unsignedCbor=unsigned;record.unsignedBytes=unsigned.length/2;record.builderFeeLovelace=String(built.fee);record.builderExUnits=built.exUnits;
+  check(BigInt(built.exUnits.mem)<=BigInt(params.max_tx_ex_mem)&&BigInt(built.exUnits.steps)<=BigInt(params.max_tx_ex_steps),'Presupuesto supera límite');
+  check(record.unsignedBytes<=Number(params.max_tx_size),'Tamaño sin firma excede límite');
+  record.status='signing';save();console.log('009B: firmando con A y B');
+  const wa=await timed('signA',()=>w.signTx(unsigned,true,false)),wb=await timed('signB',()=>b.signTx(unsigned,true,false));
+  check(typeof wa==='string'&&typeof wb==='string'&&wa!==wb,'Testigos parciales no independientes');
+  await timed('mergeWitnesses',()=>built.addWitnesses(wa,wb));
+  const signed=built.signedTx;
+  check(typeof signed==='string'&&/^(?:[0-9a-f]{2})+$/i.test(signed)&&built.tx===unsigned&&built.txHash===record.txHash,'Cuerpo firmado no estable');
+  record.signedBytes=signed.length/2;record.signedCborSha256=digest(Buffer.from(signed,'hex'));record.signed=true;
+  check(record.signedBytes<=Number(params.max_tx_size),'Tamaño firmado excede límite');
+  record.status='signed_not_submitted';save();await unchanged();
+  writeFileSync(attemptPath,stringify({txHash:record.txHash,evidence:file,startedAt:new Date().toISOString()})+'\n',{mode:0o600,flag:'wx'});
+  record.status='submission_started';save();console.log('009B: enviando '+record.txHash);
+  const submitStart=performance.now();await timed('submit',()=>built.submit());record.submitted=true;record.status='submitted';save();
+  const tx=await timed('indexerObservationAfterSubmit',async()=>{const deadline=performance.now()+180000;let polls=0;while(performance.now()<deadline){const t=await get(`txs/${record.txHash}`,true);if(t)return t;if(++polls%10===0)console.log('009B: esperando indexador, consultas '+polls);await new Promise(r=>setTimeout(r,1000));}throw new Error('No observado; conciliar hash antes de repetir');});
+  record.timingsMs.submitToIndexerObservation=+(performance.now()-submitStart).toFixed(3);record.indexedTransaction=tx;record.status='observed';save();
+  const utxos=await get(`txs/${record.txHash}/utxos`);record.indexedUtxos=utxos;
+  const coin=o=>o.amount.filter(a=>a.unit==='lovelace').reduce((n,a)=>n+BigInt(a.quantity),0n);
+  const normalize=d=>'int'in d?{int:String(d.int)}:'bytes'in d?{bytes:d.bytes}:{constructor:d.constructor,fields:d.fields.map(normalize)};
+  const expectedData=d=>typeof d==='bigint'||typeof d==='number'?{int:String(d)}:typeof d==='string'?{bytes:d}:{constructor:d.alternative,fields:d.fields.map(expectedData)};
+  const datumMatches=(o,d)=>!!o?.inline_datum_json&&stringify(normalize(o.inline_datum_json))===stringify(expectedData(d));
+  const matchesRef=(o,r)=>(o.tx_hash??o.txHash??o.input?.txHash)===r.txHash&&(o.output_index??o.outputIndex??o.input?.outputIndex)===r.outputIndex;
+  const consumed=r=>utxos.inputs.some(o=>matchesRef(o,r));const consumedRefs=[aRef,bRef,needRef,orderRef];
+  const states=utxos.outputs.filter(o=>o.address===scriptAddress),payments=utxos.outputs.filter(o=>o.address===paymentAddress),fee=BigInt(tx.fees);
+  const locate=unit=>states.filter(o=>o.amount.some(a=>a.unit===unit&&BigInt(a.quantity)===1n));
+  const after=await provider.fetchAddressUTxOs(scriptAddress),bAfter=await provider.fetchAddressUTxOs(bAddress);
+  const preserved=current.filter(u=>!consumedRefs.some(r=>sameRef(u,r)));
+  record.ledgerFeeLovelace=fee;
+  record.checks={valid:tx.invalid===false,allFourConsumed:consumedRefs.every(consumed),rootReadOnly:(tx.reference_inputs??[]).length===1&&(tx.reference_inputs??[]).some(i=>matchesRef(i,rootRef))&&!consumed(rootRef),exactStates:states.length===5&&statesExpected.every(([unit,value,data])=>{const found=locate(unit);return found.length===1&&found[0].amount.length===2&&coin(found[0])===value&&datumMatches(found[0],data)&&!found[0].script_ref&&!found[0].reference_script_hash;}),paymentExact:payments.length===1&&coin(payments[0])===3_000_000n&&payments[0].amount.length===1&&datumMatches(payments[0],payment)&&!payments[0].script_ref&&!payments[0].reference_script_hash,conservation:utxos.inputs.reduce((n,o)=>n+coin(o),0n)===utxos.outputs.reduce((n,o)=>n+coin(o),0n)+fee,feeMatchesBuilder:fee===BigInt(built.fee),onlyExpectedAddresses:utxos.inputs.every(o=>o.address===address||consumedRefs.some(r=>matchesRef(o,r)))&&utxos.outputs.every(o=>[address,scriptAddress,paymentAddress].includes(o.address)),preservedStates:preserved.every(u=>{const found=after.find(x=>sameRef(x,u.input));return found&&fingerprint([found])===fingerprint([u]);}),projectStateCount:after.length===12,projectCustody:after.reduce((n,u)=>n+coin(u.output),0n)===72_000_000n,funderBWalletUnchanged:fingerprint(bAfter)===record.snapshots.before.walletB};
+  const refOf=o=>({txHash:o.tx_hash,outputIndex:o.output_index});
+  record.stateReferences={...refs,COMMITMENT_A:locate(aUnit).map(refOf),COMMITMENT_B:locate(bUnit).map(refOf),NEED:locate(needUnit).map(refOf),PREVIOUS_RECEIPT:locate(orderUnit).map(refOf),NEW_RECEIPT:locate(policy+receiptName).map(refOf),PAYMENT:payments.map(refOf)};delete record.stateReferences.COMMITMENT;
+  try{record.indexedRedeemers=await get(`txs/${record.txHash}/redeemers`,true);}catch(e){record.redeemerObservationError=e.message;}
+  record.financial={contributed:'30000000',disbursed:'18000000',refunded:'0',balance:'12000000',technicalLocked:'60000000',custody:'72000000',paid:'6000000',approved:'6000000'};
+  check(Object.values(record.checks).every(Boolean),'Liquidación observada requiere auditoría');record.status='observed_and_checked';
+} catch(error){record.error={stage:record.status,name:error?.name,message:error?.message??String(error),code:error?.code??null};record.status='error';process.exitCode=1;}
+finally{record.finishedAt=new Date().toISOString();save();console.log(stringify({experiment:record.experiment,status:record.status,txHash:record.txHash,signed:record.signed,submitted:record.submitted,signedBytes:record.signedBytes,fee:record.builderFeeLovelace,exUnits:record.builderExUnits,checks:record.checks,error:record.error,evidence:file}));}

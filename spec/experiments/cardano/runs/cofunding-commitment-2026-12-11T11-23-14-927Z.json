@@ -1,0 +1,109 @@
+{
+  "experiment": "GF-CARDANO-009A",
+  "instrumentationRevision": 1,
+  "startedAt": "2026-12-11T11:23:14.940Z",
+  "endpoint": "http://localhost:8080/api/v1/",
+  "scriptMode": "inline_witness",
+  "technicalDeposit": "5000000",
+  "principalLovelace": "10000000",
+  "roleMode": "distinct_new_funder",
+  "status": "error",
+  "timingsMs": {
+    "parameterize": 84.468,
+    "readProject": 22.99,
+    "faucetObservation": 180972.86
+  },
+  "submitted": false,
+  "signed": false,
+  "faucet": [
+    {
+      "amountAda": "100",
+      "status": "returned"
+    },
+    {
+      "amountAda": "10",
+      "status": "returned"
+    }
+  ],
+  "previousRunSha256": "d10b571e590dcf9dce68fdb2da7479513afc9c59f4204ea7c3392ef27d12bb5c",
+  "savedParametersSha256": "bd543207ceaaba5a772e685354cea7feacd115a72d3656b3a113f90192cc15be",
+  "parameters": {
+    "protocol_major_ver": 11,
+    "protocol_minor_ver": 0,
+    "min_fee_a": 44,
+    "min_fee_b": 155381,
+    "max_tx_size": 16384,
+    "max_tx_ex_mem": "16500000",
+    "max_tx_ex_steps": "10000000000",
+    "coins_per_utxo_size": "4310",
+    "price_mem": 0.0577,
+    "price_step": 0.0000721,
+    "collateral_percent": 150,
+    "max_collateral_inputs": 3,
+    "min_fee_ref_script_cost_per_byte": 15
+  },
+  "parameterDifferences": [],
+  "network": {
+    "magic": 42,
+    "slotLengthMs": 1000,
+    "epochLength": 600,
+    "initialBlock": {
+      "hash": "784d460e2ea5bfaabecac2cede69c6c29d4742bd776f869fe76b23deb424e5bf",
+      "height": 12948,
+      "slot": 16200,
+      "protocolVersion": "11.0"
+    }
+  },
+  "blueprintSha256": "81f7eedbeb58312aed7d36268a3a28e3ee6e75bf889716aca36549a5db23bcd4",
+  "unappliedScriptBytes": 11103,
+  "unappliedScriptHash": "ccd3d11e16cb133f2abf0b662fd6ebc81532b7eb5cfb35fd2f0a086c",
+  "openingEvidenceSha256": "a8666168f7f94d374ff6a4c166a611cd988a6f4ff36e62878733b0463457059a",
+  "opener": "56f50e6b09ed92a538af4408fa146d760bc6c1694f42f2e424b64a7f",
+  "openerAddress": "addr_test1qpt02rntp8ke9ffc4azq37s5d4mqh3kpd9859uhyyjmy5lu5767gjp07dntmmz3uef9jxz8hch6f3ecyf9z6vdlgeh7s8puykc",
+  "localWalletId": "opening-2026-12-11T02-08-12-311Z",
+  "policyId": "7475cde65a1a2baff104c2e2222c236794b2d1d762c7fc32951d9c42",
+  "scriptAddress": "addr_test1wp68tn0xtgdzhtl3qnpwyg3vydnefvk36a3v0lpjj5wecssn0dea4",
+  "appliedScriptBytes": 11223,
+  "appliedScriptCborSha256": "ebd96932a65238a639bbd8b2f59dc02cfe4b9343e252809c38176dc4a4f5d166",
+  "commitmentEvidenceSha256": "d379baa66d0fdaf82a1bcb9f1173b4c34e0b1ffbf6d0411510bec0cec26a303d",
+  "needEvidenceSha256": "42ccb30dd1cc6cc5e9319d62ddd78bcac34d048be8866343c7c09b3b842312bf",
+  "settlementEvidenceSha256": "cab87c6e009b410b23f9b62968cf3de208d7d52ff370371d5c6a3eb4282ed6d6",
+  "setupEvidenceSha256": "03c2388597e2dba6a456270485f13f5ad1d9eba77329808f432b5d4b1ff1416d",
+  "firstPaymentEvidenceSha256": "fc3bf204d0f30536b2c149ae297be5affab81a4d442c509f2fe7d5af2731c69a",
+  "rootReference": {
+    "txHash": "7ec25b44c790977cf73d5a33f171b54a992112cf52790a20b539aa81f0b09663",
+    "outputIndex": 0
+  },
+  "predecessorBefore": {
+    "txHash": "aa147a77af5eebda4fdf9f3686986896f2f9553b2aac788988be810910ca7e2f",
+    "outputIndex": 2
+  },
+  "commitmentReference": {
+    "txHash": "aa147a77af5eebda4fdf9f3686986896f2f9553b2aac788988be810910ca7e2f",
+    "outputIndex": 0
+  },
+  "needReference": {
+    "txHash": "aa147a77af5eebda4fdf9f3686986896f2f9553b2aac788988be810910ca7e2f",
+    "outputIndex": 1
+  },
+  "snapshots": {
+    "before": {
+      "project": "b716c1902e0e7af4b872b336d71ccbd160656007a71b54e584508c63eb3002f4",
+      "wallet": "b12b143526f4341b19ddae7cb114a70c94dcb8283d25b8a2acac7dd1d5e11082"
+    }
+  },
+  "commitmentSeedCbor": "d8799f574752414e54464c4f572f434f4d4d49544d454e542f5631d8799f58207ec25b44c790977cf73d5a33f171b54a992112cf52790a20b539aa81f0b0966300ffff",
+  "commitmentId": "13d9e3bb5e36608f2229fab66f97531d801682f413057aa9128bccc193424179",
+  "commitmentAgreementHash": "36852ca212e9f92b1e7f0bce135c6ff90c98a6f1d8c7e6e2dcec1b6a27161ff7",
+  "category": "45515549504d454e54",
+  "funderWalletId": "cofunding-009a-7475cde65a1a2baff104c2e2222c236794b2d1d762c7fc32951d9c42",
+  "funder": "d31c1549956edac59b4bd4d52037fa84248b078fd88e64d0c02b96d0",
+  "funderAddress": "addr_test1qrf3c92fj4hd43vmf02d2gphl2zzfzc83lvguexscq4ed5y7dnrukqsw0hk882cksudd07fjq8an9ldkc932zz6flfpssy4pfx",
+  "error": {
+    "stage": "funding",
+    "name": "Error",
+    "message": "Fondeo no observado; no repetir faucet automáticamente",
+    "code": null
+  },
+  "finishedAt": "2026-12-11T11:26:18.545Z"
+}

@@ -1,0 +1,896 @@
+{
+  "experiment": "GF-CARDANO-010C",
+  "instrumentationRevision": 1,
+  "startedAt": "2026-12-11T11:57:50.107Z",
+  "endpoint": "http://localhost:8080/api/v1/",
+  "scriptMode": "inline_witness",
+  "technicalDeposit": "5000000",
+  "roleMode": "three_funders_four_needs",
+  "evaluatorCalls": [],
+  "status": "build_failed_pending_attribution",
+  "timingsMs": {
+    "parameterize": 83.41,
+    "readProject": 24.254,
+    "build": 85.301
+  },
+  "submitted": false,
+  "signed": false,
+  "previousRunSha256": "d10b571e590dcf9dce68fdb2da7479513afc9c59f4204ea7c3392ef27d12bb5c",
+  "savedParametersSha256": "bd543207ceaaba5a772e685354cea7feacd115a72d3656b3a113f90192cc15be",
+  "parameters": {
+    "protocol_major_ver": 11,
+    "protocol_minor_ver": 0,
+    "min_fee_a": 44,
+    "min_fee_b": 155381,
+    "max_tx_size": 16384,
+    "max_tx_ex_mem": "16500000",
+    "max_tx_ex_steps": "10000000000",
+    "coins_per_utxo_size": "4310",
+    "price_mem": 0.0577,
+    "price_step": 0.0000721,
+    "collateral_percent": 150,
+    "max_collateral_inputs": 3,
+    "min_fee_ref_script_cost_per_byte": 15
+  },
+  "parameterDifferences": [],
+  "network": {
+    "magic": 42,
+    "slotLengthMs": 1000,
+    "epochLength": 600,
+    "initialBlock": {
+      "hash": "b048903413d6969d709eae5c730c6d91c5fd593fb44bffd3fc93ea668ac2238c",
+      "height": 18118,
+      "slot": 38565,
+      "protocolVersion": "12.0"
+    }
+  },
+  "blueprintSha256": "81f7eedbeb58312aed7d36268a3a28e3ee6e75bf889716aca36549a5db23bcd4",
+  "unappliedScriptBytes": 11103,
+  "unappliedScriptHash": "ccd3d11e16cb133f2abf0b662fd6ebc81532b7eb5cfb35fd2f0a086c",
+  "openingEvidenceSha256": "a8666168f7f94d374ff6a4c166a611cd988a6f4ff36e62878733b0463457059a",
+  "opener": "56f50e6b09ed92a538af4408fa146d760bc6c1694f42f2e424b64a7f",
+  "openerAddress": "addr_test1qpt02rntp8ke9ffc4azq37s5d4mqh3kpd9859uhyyjmy5lu5767gjp07dntmmz3uef9jxz8hch6f3ecyf9z6vdlgeh7s8puykc",
+  "localWalletId": "opening-2026-12-11T02-08-12-311Z",
+  "policyId": "7475cde65a1a2baff104c2e2222c236794b2d1d762c7fc32951d9c42",
+  "scriptAddress": "addr_test1wp68tn0xtgdzhtl3qnpwyg3vydnefvk36a3v0lpjj5wecssn0dea4",
+  "appliedScriptBytes": 11223,
+  "appliedScriptCborSha256": "ebd96932a65238a639bbd8b2f59dc02cfe4b9343e252809c38176dc4a4f5d166",
+  "commitmentEvidenceSha256": "d379baa66d0fdaf82a1bcb9f1173b4c34e0b1ffbf6d0411510bec0cec26a303d",
+  "needEvidenceSha256": "42ccb30dd1cc6cc5e9319d62ddd78bcac34d048be8866343c7c09b3b842312bf",
+  "settlementEvidenceSha256": "cab87c6e009b410b23f9b62968cf3de208d7d52ff370371d5c6a3eb4282ed6d6",
+  "setupEvidenceSha256": "03c2388597e2dba6a456270485f13f5ad1d9eba77329808f432b5d4b1ff1416d",
+  "firstPaymentEvidenceSha256": "fc3bf204d0f30536b2c149ae297be5affab81a4d442c509f2fe7d5af2731c69a",
+  "registrationSha256": "8bcb825e3809c500dc4b637853fd366bb613dd34735a65b1a7a37337c9fc0763",
+  "cofundingSha256": "3c7efd65a574211fa993490df740ea874ad3d41ea03705cc70d95eb18de10a12",
+  "thirdFunderSha256": "d55023e6a1113638100cbb87f16b23f34812b900a2bf6fc5575dd7f95625ff70",
+  "multipleNeedsSha256": "499065785c317997932296a5cf2e685cf20abb3c6f8bf98eb0dc31bb25c91086",
+  "snapshots": {
+    "before": {
+      "project": "5d1c33fab6bd4d7565bfb6f6a521c30126b7a742b457efb242bcb9944fd6f946",
+      "walletA": "7243397b66a230b7a50cc4e8a69ce8d26b45c9b26ea5e04ec9128dbb88b6ceab",
+      "walletB": "4934acb9dc72370abd15042bf64a6b1e64ebebf210d47708f2929a025c33852f",
+      "walletC": "b5e45dfe5dfdeb75974944f94abd9b53fca233bea8b8dd1fe105257e5e053487"
+    },
+    "after": {
+      "project": "5d1c33fab6bd4d7565bfb6f6a521c30126b7a742b457efb242bcb9944fd6f946",
+      "walletA": "7243397b66a230b7a50cc4e8a69ce8d26b45c9b26ea5e04ec9128dbb88b6ceab",
+      "walletB": "4934acb9dc72370abd15042bf64a6b1e64ebebf210d47708f2929a025c33852f",
+      "walletC": "b5e45dfe5dfdeb75974944f94abd9b53fca233bea8b8dd1fe105257e5e053487"
+    }
+  },
+  "definition": {
+    "matrix": [
+      [
+        1,
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        3,
+        3
+      ],
+      [
+        0,
+        2,
+        2,
+        2
+      ]
+    ],
+    "vectors": {
+      "order": {
+        "cbor": "d8799f524752414e54464c4f572f4f524445522f5631d8799f504752414e54464c4f572d4445564e4554494f524445522d303036ffff",
+        "hash": "82f3f644b35be5e027e138031a3688070ffad5af87c8d0227b6fd90ab7dd854f"
+      },
+      "receipt": {
+        "cbor": "d8799f581a4752414e54464c4f572f4f524445522d524543454950542f5631582082f3f644b35be5e027e138031a3688070ffad5af87c8d0227b6fd90ab7dd854fff",
+        "hash": "cb8bf6e70ebc3edeab693fa32d7ecc932991f164591e41f6fd86fde56277c6bf"
+      },
+      "content": {
+        "cbor": "d8799f581a4752414e54464c4f572f4f524445522d434f4e54454e542f5631581c7475cde65a1a2baff104c2e2222c236794b2d1d762c7fc32951d9c42582062a946e161a48cdc536290f658847e1f1e384112683bf8f55528d29f92b1dcde43414441582082f3f644b35be5e027e138031a3688070ffad5af87c8d0227b6fd90ab7dd854f9fd8799f582006d9d23b66224d629ac281d5eaf9703cb5193ebc3420358793dc1df5ff9328c658204dcaeb1e1915aa8798751454a84b7b8feb489a648142f74828a33258e55753cf1a001e8480581c527f712e7ea7218e7a34fadc42b61ad816533e38f16f838cacf98989582089cd6acb716f5c6e33441005d9c09ac9ace8e84fa2f738d27b49d6a944b9c0ae4945515549504d454e54581caa7f32e6c5d26b483d4dc9d6904e3a41af56dd565c651b4f5a4a2d3958201afc29086bb903f0504804daf23a272288e5d72a4711babb7605ebf08dc105b01a004c4b40ffd8799f582006d9d23b66224d629ac281d5eaf9703cb5193ebc3420358793dc1df5ff9328c658204e0b8f5bc670bc01e4d8aaf3e97c81f0bdc57c5d88a38d9caf963cf47345e8951a001e8480581c527f712e7ea7218e7a34fadc42b61ad816533e38f16f838cacf98989582089cd6acb716f5c6e33441005d9c09ac9ace8e84fa2f738d27b49d6a944b9c0ae4945515549504d454e54581caa7f32e6c5d26b483d4dc9d6904e3a41af56dd565c651b4f5a4a2d395820c57fcc34328a9b9c17b467d2128f8de9534ba72a8d260ae4de1575eb43284b081a003d0900ffd8799f582006d9d23b66224d629ac281d5eaf9703cb5193ebc3420358793dc1df5ff9328c65820b4a106957b4eeea6f10554d8b6bd134e5d74a4b57404315a0e782e4b509b5d771a001e8480581c527f712e7ea7218e7a34fadc42b61ad816533e38f16f838cacf98989582089cd6acb716f5c6e33441005d9c09ac9ace8e84fa2f738d27b49d6a944b9c0ae4945515549504d454e54581caa7f32e6c5d26b483d4dc9d6904e3a41af56dd565c651b4f5a4a2d39582090ae72526481db179df2f6d3c7c47773231875c769ddb2f614570bd29a3bf8331a005b8d80ffd8799f582013d9e3bb5e36608f2229fab66f97531d801682f413057aa9128bccc19342417958200e1da0954f7c189b38e40601d9630fef132c82ba5cdd56096a772e0e8e84ea071a001e8480581cd31c1549956edac59b4bd4d52037fa84248b078fd88e64d0c02b96d0582036852ca212e9f92b1e7f0bce135c6ff90c98a6f1d8c7e6e2dcec1b6a27161ff74945515549504d454e54581caa7f32e6c5d26b483d4dc9d6904e3a41af56dd565c651b4f5a4a2d3958204481264b5c08b7a8563f3f85e0f76210efe0a6c2131fcf93345997d7a5d234271a002dc6c0ffd8799f582013d9e3bb5e36608f2229fab66f97531d801682f413057aa9128bccc19342417958204dcaeb1e1915aa8798751454a84b7b8feb489a648142f74828a33258e55753cf1a002dc6c0581cd31c1549956edac59b4bd4d52037fa84248b078fd88e64d0c02b96d0582036852ca212e9f92b1e7f0bce135c6ff90c98a6f1d8c7e6e2dcec1b6a27161ff74945515549504d454e54581caa7f32e6c5d26b483d4dc9d6904e3a41af56dd565c651b4f5a4a2d3958201afc29086bb903f0504804daf23a272288e5d72a4711babb7605ebf08dc105b01a004c4b40ffd8799f582013d9e3bb5e36608f2229fab66f97531d801682f413057aa9128bccc1934241795820b4a106957b4eeea6f10554d8b6bd134e5d74a4b57404315a0e782e4b509b5d771a002dc6c0581cd31c1549956edac59b4bd4d52037fa84248b078fd88e64d0c02b96d0582036852ca212e9f92b1e7f0bce135c6ff90c98a6f1d8c7e6e2dcec1b6a27161ff74945515549504d454e54581caa7f32e6c5d26b483d4dc9d6904e3a41af56dd565c651b4f5a4a2d39582090ae72526481db179df2f6d3c7c47773231875c769ddb2f614570bd29a3bf8331a005b8d80ffd8799f5820591304bfc2ddfc503923cf8e12f4df7645af5624163e82a85a612d62f9a4a11258200e1da0954f7c189b38e40601d9630fef132c82ba5cdd56096a772e0e8e84ea071a000f4240581c56f50e6b09ed92a538af4408fa146d760bc6c1694f42f2e424b64a7f58207ee38882dc483235c28ddcc66b3524c6ce765c9a652d3e364b923765e810ade64945515549504d454e54581caa7f32e6c5d26b483d4dc9d6904e3a41af56dd565c651b4f5a4a2d3958204481264b5c08b7a8563f3f85e0f76210efe0a6c2131fcf93345997d7a5d234271a002dc6c0ffd8799f5820591304bfc2ddfc503923cf8e12f4df7645af5624163e82a85a612d62f9a4a11258204e0b8f5bc670bc01e4d8aaf3e97c81f0bdc57c5d88a38d9caf963cf47345e8951a001e8480581c56f50e6b09ed92a538af4408fa146d760bc6c1694f42f2e424b64a7f58207ee38882dc483235c28ddcc66b3524c6ce765c9a652d3e364b923765e810ade64945515549504d454e54581caa7f32e6c5d26b483d4dc9d6904e3a41af56dd565c651b4f5a4a2d395820c57fcc34328a9b9c17b467d2128f8de9534ba72a8d260ae4de1575eb43284b081a003d0900ffd8799f5820591304bfc2ddfc503923cf8e12f4df7645af5624163e82a85a612d62f9a4a1125820b4a106957b4eeea6f10554d8b6bd134e5d74a4b57404315a0e782e4b509b5d771a000f4240581c56f50e6b09ed92a538af4408fa146d760bc6c1694f42f2e424b64a7f58207ee38882dc483235c28ddcc66b3524c6ce765c9a652d3e364b923765e810ade64945515549504d454e54581caa7f32e6c5d26b483d4dc9d6904e3a41af56dd565c651b4f5a4a2d39582090ae72526481db179df2f6d3c7c47773231875c769ddb2f614570bd29a3bf8331a005b8d80ffffff",
+        "hash": "f1f6521b89b209b8bbb86619f47e93c88f9ac8bcd76a710639fa3355493517af"
+      }
+    },
+    "id": "82f3f644b35be5e027e138031a3688070ffad5af87c8d0227b6fd90ab7dd854f",
+    "receiptName": "cb8bf6e70ebc3edeab693fa32d7ecc932991f164591e41f6fd86fde56277c6bf",
+    "contentHash": "f1f6521b89b209b8bbb86619f47e93c88f9ac8bcd76a710639fa3355493517af",
+    "anchor": {
+      "outputIndex": 1,
+      "txHash": "68f47cae82afbe6afb9a9d3231fe2abd49ef97b5804c4c5f00f80452dc861606"
+    },
+    "predecessor": {
+      "outputIndex": 4,
+      "txHash": "45e44a918475cab04f82f322262010052b611c5ab896bdc0f3c94b45abac05a6"
+    },
+    "root": {
+      "outputIndex": 0,
+      "txHash": "68f47cae82afbe6afb9a9d3231fe2abd49ef97b5804c4c5f00f80452dc861606"
+    },
+    "funding": {
+      "outputIndex": 3,
+      "txHash": "60c92fef73474fa8e3357714340a637b428cca32cdb1a2ae3d04331116561acb"
+    },
+    "collateral": {
+      "outputIndex": 0,
+      "txHash": "9f787072bd982239863d72b405d51b1dbd1f201ec243b3b5db5dc3dfcf5a920c"
+    },
+    "participants": [
+      {
+        "outputIndex": 0,
+        "txHash": "45e44a918475cab04f82f322262010052b611c5ab896bdc0f3c94b45abac05a6"
+      },
+      {
+        "outputIndex": 1,
+        "txHash": "45e44a918475cab04f82f322262010052b611c5ab896bdc0f3c94b45abac05a6"
+      },
+      {
+        "outputIndex": 1,
+        "txHash": "68f47cae82afbe6afb9a9d3231fe2abd49ef97b5804c4c5f00f80452dc861606"
+      },
+      {
+        "outputIndex": 2,
+        "txHash": "2c05bf1c05d38a3a90fa0e40ed18e8e7e99079aa976698cbee922c108a103fcc"
+      },
+      {
+        "outputIndex": 2,
+        "txHash": "38eed7467619d43dd777d80b00e7686fb4b7aa841e0341ee2116f1bd6e235e6d"
+      },
+      {
+        "outputIndex": 2,
+        "txHash": "ca4e3997a7cfd3da04de780f5f13e5e4ebd98d9b626216608862cb4dbeb1e9ca"
+      },
+      {
+        "outputIndex": 2,
+        "txHash": "60c92fef73474fa8e3357714340a637b428cca32cdb1a2ae3d04331116561acb"
+      },
+      {
+        "outputIndex": 4,
+        "txHash": "45e44a918475cab04f82f322262010052b611c5ab896bdc0f3c94b45abac05a6"
+      }
+    ],
+    "terms": {
+      "alternative": 0,
+      "fields": [
+        {
+          "alternative": 0,
+          "fields": [
+            "4752414e54464c4f572d4445564e4554",
+            "4f524445522d303036"
+          ]
+        },
+        {
+          "alternative": 0,
+          "fields": [
+            "45e44a918475cab04f82f322262010052b611c5ab896bdc0f3c94b45abac05a6",
+            4
+          ]
+        },
+        "5000000"
+      ]
+    },
+    "lines": [
+      {
+        "alternative": 0,
+        "fields": [
+          {
+            "alternative": 0,
+            "fields": [
+              "68f47cae82afbe6afb9a9d3231fe2abd49ef97b5804c4c5f00f80452dc861606",
+              1
+            ]
+          },
+          {
+            "alternative": 0,
+            "fields": [
+              "ca4e3997a7cfd3da04de780f5f13e5e4ebd98d9b626216608862cb4dbeb1e9ca",
+              2
+            ]
+          },
+          "2000000"
+        ]
+      },
+      {
+        "alternative": 0,
+        "fields": [
+          {
+            "alternative": 0,
+            "fields": [
+              "68f47cae82afbe6afb9a9d3231fe2abd49ef97b5804c4c5f00f80452dc861606",
+              1
+            ]
+          },
+          {
+            "alternative": 0,
+            "fields": [
+              "38eed7467619d43dd777d80b00e7686fb4b7aa841e0341ee2116f1bd6e235e6d",
+              2
+            ]
+          },
+          "2000000"
+        ]
+      },
+      {
+        "alternative": 0,
+        "fields": [
+          {
+            "alternative": 0,
+            "fields": [
+              "68f47cae82afbe6afb9a9d3231fe2abd49ef97b5804c4c5f00f80452dc861606",
+              1
+            ]
+          },
+          {
+            "alternative": 0,
+            "fields": [
+              "60c92fef73474fa8e3357714340a637b428cca32cdb1a2ae3d04331116561acb",
+              2
+            ]
+          },
+          "2000000"
+        ]
+      },
+      {
+        "alternative": 0,
+        "fields": [
+          {
+            "alternative": 0,
+            "fields": [
+              "45e44a918475cab04f82f322262010052b611c5ab896bdc0f3c94b45abac05a6",
+              1
+            ]
+          },
+          {
+            "alternative": 0,
+            "fields": [
+              "2c05bf1c05d38a3a90fa0e40ed18e8e7e99079aa976698cbee922c108a103fcc",
+              2
+            ]
+          },
+          "2000000"
+        ]
+      },
+      {
+        "alternative": 0,
+        "fields": [
+          {
+            "alternative": 0,
+            "fields": [
+              "45e44a918475cab04f82f322262010052b611c5ab896bdc0f3c94b45abac05a6",
+              1
+            ]
+          },
+          {
+            "alternative": 0,
+            "fields": [
+              "ca4e3997a7cfd3da04de780f5f13e5e4ebd98d9b626216608862cb4dbeb1e9ca",
+              2
+            ]
+          },
+          "3000000"
+        ]
+      },
+      {
+        "alternative": 0,
+        "fields": [
+          {
+            "alternative": 0,
+            "fields": [
+              "45e44a918475cab04f82f322262010052b611c5ab896bdc0f3c94b45abac05a6",
+              1
+            ]
+          },
+          {
+            "alternative": 0,
+            "fields": [
+              "60c92fef73474fa8e3357714340a637b428cca32cdb1a2ae3d04331116561acb",
+              2
+            ]
+          },
+          "3000000"
+        ]
+      },
+      {
+        "alternative": 0,
+        "fields": [
+          {
+            "alternative": 0,
+            "fields": [
+              "45e44a918475cab04f82f322262010052b611c5ab896bdc0f3c94b45abac05a6",
+              0
+            ]
+          },
+          {
+            "alternative": 0,
+            "fields": [
+              "2c05bf1c05d38a3a90fa0e40ed18e8e7e99079aa976698cbee922c108a103fcc",
+              2
+            ]
+          },
+          "1000000"
+        ]
+      },
+      {
+        "alternative": 0,
+        "fields": [
+          {
+            "alternative": 0,
+            "fields": [
+              "45e44a918475cab04f82f322262010052b611c5ab896bdc0f3c94b45abac05a6",
+              0
+            ]
+          },
+          {
+            "alternative": 0,
+            "fields": [
+              "38eed7467619d43dd777d80b00e7686fb4b7aa841e0341ee2116f1bd6e235e6d",
+              2
+            ]
+          },
+          "2000000"
+        ]
+      },
+      {
+        "alternative": 0,
+        "fields": [
+          {
+            "alternative": 0,
+            "fields": [
+              "45e44a918475cab04f82f322262010052b611c5ab896bdc0f3c94b45abac05a6",
+              0
+            ]
+          },
+          {
+            "alternative": 0,
+            "fields": [
+              "60c92fef73474fa8e3357714340a637b428cca32cdb1a2ae3d04331116561acb",
+              2
+            ]
+          },
+          "1000000"
+        ]
+      }
+    ],
+    "batch": {
+      "alternative": 2,
+      "fields": [
+        {
+          "alternative": 0,
+          "fields": [
+            {
+              "alternative": 0,
+              "fields": [
+                "4752414e54464c4f572d4445564e4554",
+                "4f524445522d303036"
+              ]
+            },
+            {
+              "alternative": 0,
+              "fields": [
+                "45e44a918475cab04f82f322262010052b611c5ab896bdc0f3c94b45abac05a6",
+                4
+              ]
+            },
+            "5000000"
+          ]
+        },
+        [
+          {
+            "alternative": 0,
+            "fields": [
+              {
+                "alternative": 0,
+                "fields": [
+                  "68f47cae82afbe6afb9a9d3231fe2abd49ef97b5804c4c5f00f80452dc861606",
+                  1
+                ]
+              },
+              {
+                "alternative": 0,
+                "fields": [
+                  "ca4e3997a7cfd3da04de780f5f13e5e4ebd98d9b626216608862cb4dbeb1e9ca",
+                  2
+                ]
+              },
+              "2000000"
+            ]
+          },
+          {
+            "alternative": 0,
+            "fields": [
+              {
+                "alternative": 0,
+                "fields": [
+                  "68f47cae82afbe6afb9a9d3231fe2abd49ef97b5804c4c5f00f80452dc861606",
+                  1
+                ]
+              },
+              {
+                "alternative": 0,
+                "fields": [
+                  "38eed7467619d43dd777d80b00e7686fb4b7aa841e0341ee2116f1bd6e235e6d",
+                  2
+                ]
+              },
+              "2000000"
+            ]
+          },
+          {
+            "alternative": 0,
+            "fields": [
+              {
+                "alternative": 0,
+                "fields": [
+                  "68f47cae82afbe6afb9a9d3231fe2abd49ef97b5804c4c5f00f80452dc861606",
+                  1
+                ]
+              },
+              {
+                "alternative": 0,
+                "fields": [
+                  "60c92fef73474fa8e3357714340a637b428cca32cdb1a2ae3d04331116561acb",
+                  2
+                ]
+              },
+              "2000000"
+            ]
+          },
+          {
+            "alternative": 0,
+            "fields": [
+              {
+                "alternative": 0,
+                "fields": [
+                  "45e44a918475cab04f82f322262010052b611c5ab896bdc0f3c94b45abac05a6",
+                  1
+                ]
+              },
+              {
+                "alternative": 0,
+                "fields": [
+                  "2c05bf1c05d38a3a90fa0e40ed18e8e7e99079aa976698cbee922c108a103fcc",
+                  2
+                ]
+              },
+              "2000000"
+            ]
+          },
+          {
+            "alternative": 0,
+            "fields": [
+              {
+                "alternative": 0,
+                "fields": [
+                  "45e44a918475cab04f82f322262010052b611c5ab896bdc0f3c94b45abac05a6",
+                  1
+                ]
+              },
+              {
+                "alternative": 0,
+                "fields": [
+                  "ca4e3997a7cfd3da04de780f5f13e5e4ebd98d9b626216608862cb4dbeb1e9ca",
+                  2
+                ]
+              },
+              "3000000"
+            ]
+          },
+          {
+            "alternative": 0,
+            "fields": [
+              {
+                "alternative": 0,
+                "fields": [
+                  "45e44a918475cab04f82f322262010052b611c5ab896bdc0f3c94b45abac05a6",
+                  1
+                ]
+              },
+              {
+                "alternative": 0,
+                "fields": [
+                  "60c92fef73474fa8e3357714340a637b428cca32cdb1a2ae3d04331116561acb",
+                  2
+                ]
+              },
+              "3000000"
+            ]
+          },
+          {
+            "alternative": 0,
+            "fields": [
+              {
+                "alternative": 0,
+                "fields": [
+                  "45e44a918475cab04f82f322262010052b611c5ab896bdc0f3c94b45abac05a6",
+                  0
+                ]
+              },
+              {
+                "alternative": 0,
+                "fields": [
+                  "2c05bf1c05d38a3a90fa0e40ed18e8e7e99079aa976698cbee922c108a103fcc",
+                  2
+                ]
+              },
+              "1000000"
+            ]
+          },
+          {
+            "alternative": 0,
+            "fields": [
+              {
+                "alternative": 0,
+                "fields": [
+                  "45e44a918475cab04f82f322262010052b611c5ab896bdc0f3c94b45abac05a6",
+                  0
+                ]
+              },
+              {
+                "alternative": 0,
+                "fields": [
+                  "38eed7467619d43dd777d80b00e7686fb4b7aa841e0341ee2116f1bd6e235e6d",
+                  2
+                ]
+              },
+              "2000000"
+            ]
+          },
+          {
+            "alternative": 0,
+            "fields": [
+              {
+                "alternative": 0,
+                "fields": [
+                  "45e44a918475cab04f82f322262010052b611c5ab896bdc0f3c94b45abac05a6",
+                  0
+                ]
+              },
+              {
+                "alternative": 0,
+                "fields": [
+                  "60c92fef73474fa8e3357714340a637b428cca32cdb1a2ae3d04331116561acb",
+                  2
+                ]
+              },
+              "1000000"
+            ]
+          }
+        ]
+      ]
+    },
+    "follow": {
+      "alternative": 3,
+      "fields": [
+        {
+          "alternative": 0,
+          "fields": [
+            "68f47cae82afbe6afb9a9d3231fe2abd49ef97b5804c4c5f00f80452dc861606",
+            1
+          ]
+        }
+      ]
+    },
+    "statesExpected": [
+      [
+        "7475cde65a1a2baff104c2e2222c236794b2d1d762c7fc32951d9c42591304bfc2ddfc503923cf8e12f4df7645af5624163e82a85a612d62f9a4a112",
+        "5000000",
+        {
+          "alternative": 0,
+          "fields": [
+            "7475cde65a1a2baff104c2e2222c236794b2d1d762c7fc32951d9c42",
+            "591304bfc2ddfc503923cf8e12f4df7645af5624163e82a85a612d62f9a4a112",
+            "56f50e6b09ed92a538af4408fa146d760bc6c1694f42f2e424b64a7f",
+            "7ee38882dc483235c28ddcc66b3524c6ce765c9a652d3e364b923765e810ade6",
+            "45515549504d454e54",
+            "20000000",
+            "20000000",
+            0,
+            "0",
+            "5000000"
+          ]
+        }
+      ],
+      [
+        "7475cde65a1a2baff104c2e2222c236794b2d1d762c7fc32951d9c4213d9e3bb5e36608f2229fab66f97531d801682f413057aa9128bccc193424179",
+        "5000000",
+        {
+          "alternative": 0,
+          "fields": [
+            "7475cde65a1a2baff104c2e2222c236794b2d1d762c7fc32951d9c42",
+            "13d9e3bb5e36608f2229fab66f97531d801682f413057aa9128bccc193424179",
+            "d31c1549956edac59b4bd4d52037fa84248b078fd88e64d0c02b96d0",
+            "36852ca212e9f92b1e7f0bce135c6ff90c98a6f1d8c7e6e2dcec1b6a27161ff7",
+            "45515549504d454e54",
+            "10000000",
+            "10000000",
+            0,
+            "0",
+            "5000000"
+          ]
+        }
+      ],
+      [
+        "7475cde65a1a2baff104c2e2222c236794b2d1d762c7fc32951d9c4206d9d23b66224d629ac281d5eaf9703cb5193ebc3420358793dc1df5ff9328c6",
+        "19000000",
+        {
+          "alternative": 0,
+          "fields": [
+            "7475cde65a1a2baff104c2e2222c236794b2d1d762c7fc32951d9c42",
+            "06d9d23b66224d629ac281d5eaf9703cb5193ebc3420358793dc1df5ff9328c6",
+            "527f712e7ea7218e7a34fadc42b61ad816533e38f16f838cacf98989",
+            "89cd6acb716f5c6e33441005d9c09ac9ace8e84fa2f738d27b49d6a944b9c0ae",
+            "45515549504d454e54",
+            "20000000",
+            "6000000",
+            0,
+            "14000000",
+            "5000000"
+          ]
+        }
+      ],
+      [
+        "7475cde65a1a2baff104c2e2222c236794b2d1d762c7fc32951d9c4230e21284abc2705e2f14bcfdf23e4ea1751db985b286975f1742e62c06a838f2",
+        "5000000",
+        {
+          "alternative": 0,
+          "fields": [
+            "7475cde65a1a2baff104c2e2222c236794b2d1d762c7fc32951d9c42",
+            "0e1da0954f7c189b38e40601d9630fef132c82ba5cdd56096a772e0e8e84ea07",
+            "45515549504d454e54",
+            "3000000",
+            "3000000",
+            "aa7f32e6c5d26b483d4dc9d6904e3a41af56dd565c651b4f5a4a2d39",
+            "4481264b5c08b7a8563f3f85e0f76210efe0a6c2131fcf93345997d7a5d23427",
+            "5000000"
+          ]
+        }
+      ],
+      [
+        "7475cde65a1a2baff104c2e2222c236794b2d1d762c7fc32951d9c4202f6709ab0e49eb679f3d87079da2ca890a57f5ad6ccac7542b65fbae79db46d",
+        "5000000",
+        {
+          "alternative": 0,
+          "fields": [
+            "7475cde65a1a2baff104c2e2222c236794b2d1d762c7fc32951d9c42",
+            "4e0b8f5bc670bc01e4d8aaf3e97c81f0bdc57c5d88a38d9caf963cf47345e895",
+            "45515549504d454e54",
+            "4000000",
+            "4000000",
+            "aa7f32e6c5d26b483d4dc9d6904e3a41af56dd565c651b4f5a4a2d39",
+            "c57fcc34328a9b9c17b467d2128f8de9534ba72a8d260ae4de1575eb43284b08",
+            "5000000"
+          ]
+        }
+      ],
+      [
+        "7475cde65a1a2baff104c2e2222c236794b2d1d762c7fc32951d9c42330326a856d7e7b2bc228d6bdd0ebb58e437494bf86d65653452e850349e426c",
+        "5000000",
+        {
+          "alternative": 0,
+          "fields": [
+            "7475cde65a1a2baff104c2e2222c236794b2d1d762c7fc32951d9c42",
+            "4dcaeb1e1915aa8798751454a84b7b8feb489a648142f74828a33258e55753cf",
+            "45515549504d454e54",
+            "5000000",
+            "5000000",
+            "aa7f32e6c5d26b483d4dc9d6904e3a41af56dd565c651b4f5a4a2d39",
+            "1afc29086bb903f0504804daf23a272288e5d72a4711babb7605ebf08dc105b0",
+            "5000000"
+          ]
+        }
+      ],
+      [
+        "7475cde65a1a2baff104c2e2222c236794b2d1d762c7fc32951d9c42dd3b6d3b19c1b5fdf4e57820c8ac4ca506ef16181f17d247e4fd5260d1bebb70",
+        "5000000",
+        {
+          "alternative": 0,
+          "fields": [
+            "7475cde65a1a2baff104c2e2222c236794b2d1d762c7fc32951d9c42",
+            "b4a106957b4eeea6f10554d8b6bd134e5d74a4b57404315a0e782e4b509b5d77",
+            "45515549504d454e54",
+            "6000000",
+            "6000000",
+            "aa7f32e6c5d26b483d4dc9d6904e3a41af56dd565c651b4f5a4a2d39",
+            "90ae72526481db179df2f6d3c7c47773231875c769ddb2f614570bd29a3bf833",
+            "5000000"
+          ]
+        }
+      ],
+      [
+        "7475cde65a1a2baff104c2e2222c236794b2d1d762c7fc32951d9c42637bd0464c4ad96b985dd997d54d91b2fa8f3889a01b76a1c2ae25e02085a19e",
+        "5000000",
+        {
+          "alternative": 0,
+          "fields": [
+            "7475cde65a1a2baff104c2e2222c236794b2d1d762c7fc32951d9c42",
+            {
+              "alternative": 0,
+              "fields": [
+                {
+                  "alternative": 0,
+                  "fields": [
+                    "6c6a753ba076f239cb015135ddd032cee2b86ce774b69e7be363ac3962a08f1f"
+                  ]
+                },
+                {
+                  "alternative": 0,
+                  "fields": [
+                    "82f3f644b35be5e027e138031a3688070ffad5af87c8d0227b6fd90ab7dd854f"
+                  ]
+                }
+              ]
+            },
+            {
+              "alternative": 0,
+              "fields": [
+                "70df697886aa60ba4423efb98678681052b37445fd18f6dfa58e0c31472efacf"
+              ]
+            },
+            "5000000"
+          ]
+        }
+      ],
+      [
+        "7475cde65a1a2baff104c2e2222c236794b2d1d762c7fc32951d9c42cb8bf6e70ebc3edeab693fa32d7ecc932991f164591e41f6fd86fde56277c6bf",
+        "5000000",
+        {
+          "alternative": 0,
+          "fields": [
+            "7475cde65a1a2baff104c2e2222c236794b2d1d762c7fc32951d9c42",
+            {
+              "alternative": 0,
+              "fields": [
+                {
+                  "alternative": 0,
+                  "fields": [
+                    "82f3f644b35be5e027e138031a3688070ffad5af87c8d0227b6fd90ab7dd854f"
+                  ]
+                },
+                {
+                  "alternative": 0,
+                  "fields": [
+                    "ec4866edfaecec85fcfb8266ac0a8e93aa3933eb3b381e26e98410bb817e94cc"
+                  ]
+                }
+              ]
+            },
+            {
+              "alternative": 0,
+              "fields": [
+                "f1f6521b89b209b8bbb86619f47e93c88f9ac8bcd76a710639fa3355493517af"
+              ]
+            },
+            "5000000"
+          ]
+        }
+      ]
+    ],
+    "payments": [
+      {
+        "amount": "3000000",
+        "data": {
+          "alternative": 0,
+          "fields": [
+            "4752414e54464c4f572f5041594d454e542f5631",
+            "7475cde65a1a2baff104c2e2222c236794b2d1d762c7fc32951d9c42",
+            {
+              "alternative": 0,
+              "fields": [
+                "68f47cae82afbe6afb9a9d3231fe2abd49ef97b5804c4c5f00f80452dc861606",
+                1
+              ]
+            },
+            "82f3f644b35be5e027e138031a3688070ffad5af87c8d0227b6fd90ab7dd854f",
+            "0e1da0954f7c189b38e40601d9630fef132c82ba5cdd56096a772e0e8e84ea07"
+          ]
+        }
+      },
+      {
+        "amount": "4000000",
+        "data": {
+          "alternative": 0,
+          "fields": [
+            "4752414e54464c4f572f5041594d454e542f5631",
+            "7475cde65a1a2baff104c2e2222c236794b2d1d762c7fc32951d9c42",
+            {
+              "alternative": 0,
+              "fields": [
+                "68f47cae82afbe6afb9a9d3231fe2abd49ef97b5804c4c5f00f80452dc861606",
+                1
+              ]
+            },
+            "82f3f644b35be5e027e138031a3688070ffad5af87c8d0227b6fd90ab7dd854f",
+            "4e0b8f5bc670bc01e4d8aaf3e97c81f0bdc57c5d88a38d9caf963cf47345e895"
+          ]
+        }
+      },
+      {
+        "amount": "5000000",
+        "data": {
+          "alternative": 0,
+          "fields": [
+            "4752414e54464c4f572f5041594d454e542f5631",
+            "7475cde65a1a2baff104c2e2222c236794b2d1d762c7fc32951d9c42",
+            {
+              "alternative": 0,
+              "fields": [
+                "68f47cae82afbe6afb9a9d3231fe2abd49ef97b5804c4c5f00f80452dc861606",
+                1
+              ]
+            },
+            "82f3f644b35be5e027e138031a3688070ffad5af87c8d0227b6fd90ab7dd854f",
+            "4dcaeb1e1915aa8798751454a84b7b8feb489a648142f74828a33258e55753cf"
+          ]
+        }
+      },
+      {
+        "amount": "6000000",
+        "data": {
+          "alternative": 0,
+          "fields": [
+            "4752414e54464c4f572f5041594d454e542f5631",
+            "7475cde65a1a2baff104c2e2222c236794b2d1d762c7fc32951d9c42",
+            {
+              "alternative": 0,
+              "fields": [
+                "68f47cae82afbe6afb9a9d3231fe2abd49ef97b5804c4c5f00f80452dc861606",
+                1
+              ]
+            },
+            "82f3f644b35be5e027e138031a3688070ffad5af87c8d0227b6fd90ab7dd854f",
+            "b4a106957b4eeea6f10554d8b6bd134e5d74a4b57404315a0e782e4b509b5d77"
+          ]
+        }
+      }
+    ],
+    "requiredSigners": [
+      "56f50e6b09ed92a538af4408fa146d760bc6c1694f42f2e424b64a7f",
+      "d31c1549956edac59b4bd4d52037fa84248b078fd88e64d0c02b96d0",
+      "527f712e7ea7218e7a34fadc42b61ad816533e38f16f838cacf98989"
+    ],
+    "payer": "addr_test1qpf87ufw06njrrn6xnadcs4krtvpv5e78rcklquv4nucnzdgz33yw2dkslc6hhydu8npg2xzqwznh2kkkyhhtg568yrqhk43ev",
+    "paymentAddress": "addr_test1vz487vhxchfxkjpafhyadyzw8fq674ka2ewx2x60tf9z6wgtkwe88"
+  },
+  "expectedFinancial": {
+    "contributed": "50000000",
+    "disbursed": "36000000",
+    "balance": "14000000",
+    "technicalLocked": "110000000",
+    "custody": "124000000"
+  },
+  "buildError": {
+    "name": "TxBuildError",
+    "message": "the transaction takes 16917 bytes, more than the 16384 allowed",
+    "code": "TX_TOO_LARGE",
+    "details": {
+      "size": 16917,
+      "maxTxSize": 16384,
+      "cause": "parts"
+    },
+    "stack": "TxBuildError: the transaction takes 16917 bytes, more than the 16384 allowed\n    at balance (file:///home/gisele/proyectos/grantflow/off-chain/node_modules/@meshsdk/transaction/dist/index.js:5136:24)\n    at balanceRound (file:///home/gisele/proyectos/grantflow/off-chain/node_modules/@meshsdk/transaction/dist/index.js:18433:16)\n    at TxBuilder.buildList (file:///home/gisele/proyectos/grantflow/off-chain/node_modules/@meshsdk/transaction/dist/index.js:18453:30)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TxBuilder.build (file:///home/gisele/proyectos/grantflow/off-chain/node_modules/@meshsdk/transaction/dist/index.js:17820:19)\n    at async timed (file:///home/gisele/proyectos/grantflow/off-chain/experiments/multi-party-evaluation.mjs:32:16)\n    at async file:///home/gisele/proyectos/grantflow/off-chain/experiments/multi-party-evaluation.mjs:194:19",
+    "cause": null
+  },
+  "stateUnchanged": true,
+  "finishedAt": "2026-12-11T11:57:50.487Z"
+}
