@@ -7,13 +7,13 @@ use grantflow/commitment.{validate_registration, validate_registration_spend}
 use grantflow/need.{valid_need_mint, validate_need_registration}
 use grantflow/project_state.{validate_opening}
 use grantflow/registry_state.{RegistryState, valid_registry_state}
-use grantflow/settlement.{validate_batch, validate_follower}
+use grantflow/settlement.{validate_batch, validate_follower, validate_settlement_anchor}
 use grantflow/types.{
   BatchSettlement, FollowSettlement, InsertRegistryNode, OpenProject, ProjectMintAction, ProjectSpendAction,
-  RegisterCommitment, RegisterCommitmentState, RegisterNeed,
+  RegisterCommitment, RegisterCommitmentState, RegisterNeed, RecordSettlement,
 }
 
-// Experimento 04-B: liquidación conjunta con validación delegada al ancla.
+// Experimento 04-C: liquidación conjunta con validación delegada al ancla.
 // NO desplegar con capital real: no existe recuperación de fondos.
 validator project(
   seed: OutputReference,
@@ -26,6 +26,7 @@ validator project(
       RegisterCommitment(terms) ->
         validate_registration(opener, agreement_hash, terms, policy_id, tx)
       RegisterNeed(terms) -> validate_need_registration(opener, agreement_hash, terms, policy_id, tx)
+      RecordSettlement(anchor) -> validate_settlement_anchor(policy_id, anchor, tx)
     }
   }
 
@@ -40,7 +41,7 @@ validator project(
     )
     when spend_action is {
       RegisterCommitmentState -> validate_registration_spend(raw, own_input, agreement_hash, tx)
-      BatchSettlement(lines) -> validate_batch(own_input, lines, agreement_hash, tx)
+      BatchSettlement(terms, lines) -> validate_batch(own_input, terms, lines, agreement_hash, tx)
       FollowSettlement(anchor) -> validate_follower(own_input, anchor, tx)
       InsertRegistryNode(key) -> {
         expect state: RegistryState = raw

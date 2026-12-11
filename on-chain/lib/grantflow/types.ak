@@ -1,6 +1,7 @@
 use aiken/crypto.{VerificationKeyHash}
 use cardano/assets.{PolicyId}
 use cardano/transaction.{OutputReference}
+use grantflow/order_identity.{OrderIdentity}
 
 pub type ProjectPhase {
   Open
@@ -68,6 +69,7 @@ pub type ProjectMintAction {
   OpenProject
   RegisterCommitment(CommitmentTerms)
   RegisterNeed(NeedTerms)
+  RecordSettlement(OutputReference)
 }
 
 // Las referencias consumidas vinculan el consentimiento a esta ejecución.
@@ -77,16 +79,23 @@ pub type SettlementLine {
   amount: Int,
 }
 
+pub type OrderTerms {
+  identity: OrderIdentity,
+  predecessor_ref: OutputReference,
+  technical_deposit: Int,
+}
+
 pub type SettlementPayment {
   domain: ByteArray,
   project_policy: PolicyId,
   order_ref: OutputReference,
+  order_id: ByteArray,
   obligation_key: ByteArray,
 }
 
 pub type ProjectSpendAction {
   RegisterCommitmentState
   InsertRegistryNode(ByteArray)
-  BatchSettlement(List<SettlementLine>)
+  BatchSettlement(OrderTerms, List<SettlementLine>)
   FollowSettlement(OutputReference)
 }
