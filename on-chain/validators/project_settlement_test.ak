@@ -488,3 +488,27 @@ fn run_fresh_batch(before: OrderRegistryState) -> Bool {
 test accepts_fresh_references_for_unexecuted_order() { run_fresh_batch(order_before()) }
 
 test rejects_same_order_with_fresh_references() fail { run_fresh_batch(order_after()) }
+
+// Una entrada de financiación no puede desempeñar simultáneamente ambos roles.
+test rejects_same_input_in_both_financial_roles() fail {
+  let tx = valid_tx()
+  expect [a, b, c, d] = lines()
+  let batch = [a, b, SettlementLine { ..c, need_ref: c1_ref }, d]
+  run_batch(Transaction { ..tx, redeemers: redeemers(batch) }, batch)
+}
+
+// La caché no puede convertir una referencia a una cartera en un estado auténtico.
+test rejects_wallet_reference_as_commitment() fail {
+  let tx = valid_tx()
+  expect [a, b, c, d] = lines()
+  let batch = [a, b, SettlementLine { ..c, commitment_ref: fee_ref }, d]
+  run_batch(Transaction { ..tx, redeemers: redeemers(batch) }, batch)
+}
+
+// El predecesor del registro no es un participante financiero.
+test rejects_order_predecessor_as_need() fail {
+  let tx = valid_tx()
+  expect [first, ..rest] = lines()
+  let batch = [SettlementLine { ..first, need_ref: predecessor_ref }, ..rest]
+  run_batch(Transaction { ..tx, redeemers: redeemers(batch) }, batch)
+}
