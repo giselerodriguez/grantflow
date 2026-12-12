@@ -1,25 +1,21 @@
-# Protocol specification
+# Especificaciones de GrantFlow
 
-This folder holds the **specification** of grantflow: what the protocol
-does and why it is safe, written as plain text (Markdown) for people to read.
-Nothing in it is executed or built.
+Esta carpeta contiene la intención técnica del protocolo, sus invariantes, las decisiones de arquitectura y la evidencia experimental. Los documentos no se ejecutan ni se compilan. Si la implementación contradice una especificación vigente, debe investigarse la discrepancia antes de dar por válido el cambio.
 
-Use it to design a change before writing validators, and to review changes
-against: if the code and the spec disagree, one of them is wrong.
+## Núcleos y contratos
 
-## Conventions
+- [Motor de asignación (AE)](allocation-engine.md): restricciones, objetivos, flujo máximo y verificación independiente.
+- [Modelo de gobernanza (GM)](governance-model.md): acuerdos, autoridades y elegibilidad.
+- [Protocolo de liquidación (SP)](settlement-protocol.md): conservación del capital, autorización, replay y cierre.
+- [Contratos de integración](integration-contracts.md): coordinación de los núcleos sin dependencia entre implementaciones.
+- [Identidad de necesidades](need-identity.md): identificación y unicidad de obligaciones.
+- [Arquitectura Cardano](cardano-architecture.md): realización experimental del SP.
 
-- One document per protocol or feature (e.g. `giftcard.md`). Add new ones next
-  to it and list them below.
-- Each document describes **actors**, **assets**, **validators** (parameters,
-  datum, redeemer, and the rules they enforce), **transactions** (inputs,
-  outputs, mint), and the **invariants** the protocol must keep.
-- Keep the spec in step with the code: a pull request that changes a validator
-  updates its spec in the same change.
-- Formal, machine-checked specifications belong to the formal-methods
-  component, not here. This folder is the human-readable source of intent.
+## Evidencia y evolución
 
-## Documents
+- [Primera implementación del AE](experiments/allocation/GF-AE-001.md).
+- [Experimentos Cardano](experiments/cardano/): planes, mediciones, resultados y archivos de evidencia.
+- [Auditorías](audits/): revisiones y hallazgos.
+- [GiftCard](giftcard.md): ejemplo histórico del scaffold, no forma parte del núcleo financiero GrantFlow.
 
-- [`giftcard.md`](giftcard.md): the gift-card example protocol shipped with the
-  generated project. Replace it with your own protocol's spec.
+Las especificaciones distinguen requisitos, capacidades implementadas, pruebas ejecutadas y trabajo pendiente. Las evidencias históricas no deben reemplazarse ni reinterpretarse como certificación de una versión posterior.

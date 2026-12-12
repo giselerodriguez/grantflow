@@ -57,7 +57,7 @@ jobs:
           while IFS= read -r -d '' source; do
             echo "Sintaxis: $source"
             node --check "$source"
-          done < <(find experiments scripts -type f -name '*.mjs' -print0 | sort -z)
+          done < <(find experiments scripts allocation-engine -type f -name '*.mjs' -print0 | sort -z)
 
       - name: Verificar tipos TypeScript
         # El pretypecheck genera un placeholder si no existe el blueprint.

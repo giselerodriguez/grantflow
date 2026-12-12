@@ -24,7 +24,10 @@ build-off-chain:
     @echo '{{BOLD + CYAN}}▶ off-chain · building · MeshJS{{NORMAL}}'
     @just -f off-chain/Justfile build
 
-test-off-chain:
+test-allocation:
+    @node --test --test-reporter=spec off-chain/experiments/tests/allocation-engine.test.mjs
+
+test-off-chain: test-allocation
     @echo '{{BOLD + CYAN}}▶ off-chain · testing · MeshJS{{NORMAL}}'
     @just -f off-chain/Justfile test
 
