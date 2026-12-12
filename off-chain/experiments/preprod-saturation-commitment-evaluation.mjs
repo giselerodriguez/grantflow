@@ -1,3 +1,4 @@
+import { instrumentBuilder } from './lib/preprod-builder-trace.mjs';
 import {
   formatOutputRef as ref,
   toMeshUtxo as asMesh,
@@ -80,25 +81,11 @@ try {
     const source = { reference: definition.reference };
     const rootUtxo = asMesh(r);
     rootUtxo.output.plutusData = r.inline_datum;
-    const orig = builder.evaluate, ser = builder.serialize;
-    check(typeof orig === 'function' && typeof ser === 'function', 'Instrumentación no disponible');
-    Object.defineProperty(builder, 'serialize', { value: function (...args) { const start = performance.now(), result = ser.apply(this, args); if (typeof result === 'string' && /^(?:[0-9a-f]{2})+$/i.test(result))
-            report.serializationCalls.push({ index: report.serializationCalls.length, bytes: result.length / 2, sha256: sha(Buffer.from(result, 'hex')), elapsedMs: +(performance.now() - start).toFixed(3), cbor: result }); return result; } });
-    Object.defineProperty(builder, 'evaluate', { value: async function (...args) { const start = performance.now(), e = { candidateCbors: [...new Set(args.flatMap(a => typeof a === 'string' ? [a] : a && typeof a === 'object' ? ['tx', 'cbor', 'txHex', 'unsignedCbor'].map(k => a[k]) : []).filter(v => typeof v === 'string' && v.length >= 100 && /^(?:[0-9a-f]{2})+$/i.test(v)))] }; report.evaluatorCalls.push(e); try {
-            const result = await orig.apply(this, args);
-            e.status = 'returned';
-            e.result = JSON.parse(stringify(result));
-            return result;
-        }
-        catch (err) {
-            e.status = 'error';
-            e.error = clean(err);
-            throw err;
-        }
-        finally {
-            e.elapsedMs = +(performance.now() - start).toFixed(3);
-            save();
-        } } });
+    instrumentBuilder(builder, report, {
+      stringify,
+      describeError: clean,
+      afterEvaluation: save,
+    });
     const funding = asMesh(fund), parts = [spend.pubKey({ utxo: funding }), collateral({ utxo: asMesh(col) }), spend.plutus({ utxo: rootUtxo, script: source, redeemer: { data: spendRedeemer } }), guard.pubKey({ keyHash: opener }), guard.pubKey({ keyHash: funder }), mint.plutus({ script: source, policyId, redeemer: { data: mintRedeemer }, assets: { [name]: 1n } }), output({ address: scriptAddress, value: { lovelace: deposit, [policyId + hex('PROJECT')]: 1n }, datum: { type: 'inline', data: nextRoot } }), output({ address: scriptAddress, value: { lovelace: principal + deposit, [policyId + name]: 1n }, datum: { type: 'inline', data: commitment } })];
     report.status = 'building';
     save();

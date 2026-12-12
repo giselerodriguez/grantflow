@@ -1,3 +1,4 @@
+import { instrumentBuilder } from './lib/preprod-builder-trace.mjs';
 import {
   formatOutputRef as ref,
   normalizeSortedAssetSnapshot as normal,
@@ -109,25 +110,11 @@ try {
         report.cases[label] = record;
         save();
         const builder = new TxBuilder({network:'preprod', provider:new BlockfrostProvider(key)});
-        const orig = builder.evaluate, ser = builder.serialize;
-    check(typeof orig === 'function' && typeof ser === 'function', 'Instrumentación no disponible');
-    Object.defineProperty(builder, 'serialize', { value: function (...args) { const start = performance.now(), result = ser.apply(this, args); if (typeof result === 'string' && /^(?:[0-9a-f]{2})+$/i.test(result))
-            record.serializationCalls.push({ index: record.serializationCalls.length, bytes: result.length / 2, sha256: sha(Buffer.from(result, 'hex')), elapsedMs: +(performance.now() - start).toFixed(3), cbor: result }); return result; } });
-    Object.defineProperty(builder, 'evaluate', { value: async function (...args) { const start = performance.now(), e = { candidateCbors: [...new Set(args.flatMap(a => typeof a === 'string' ? [a] : a && typeof a === 'object' ? ['tx', 'cbor', 'txHex', 'unsignedCbor'].map(k => a[k]) : []).filter(v => typeof v === 'string' && v.length >= 100 && /^(?:[0-9a-f]{2})+$/i.test(v)))] }; record.evaluatorCalls.push(e); try {
-            const result = await orig.apply(this, args);
-            e.status = 'returned';
-            e.result = JSON.parse(stringify(result));
-            return result;
-        }
-        catch (err) {
-            e.status = 'error';
-            e.error = diagnostic(err);
-            throw err;
-        }
-        finally {
-            e.elapsedMs = +(performance.now() - start).toFixed(3);
-            save();
-        } } });
+        instrumentBuilder(builder, record, {
+          stringify,
+          describeError: diagnostic,
+          afterEvaluation: save,
+        });
 
         const start = performance.now();
         try {

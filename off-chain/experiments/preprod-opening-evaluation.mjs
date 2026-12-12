@@ -1,3 +1,4 @@
+import { instrumentBuilder } from './lib/preprod-builder-trace.mjs';
 import {
   formatOutputRef as ref,
   pureAdaQuantity as coin,
@@ -105,9 +106,11 @@ try{
  const definition={address,opener,seed:seed.input,collateral:col.input,seedParameter:seedData,agreementHash:agreement,policyId,scriptAddress,names,datums,deposit:String(deposit)};report.definition=definition;report.appliedScriptBytes=code.length/2;report.appliedScriptCborSha256=sha(Buffer.from(code,'hex'));report.appliedScriptCbor=code;
  const beforeProject=await live(scriptAddress);check(beforeProject.length===0,'Ya hay UTxOs en el contrato; conciliar');report.projectBefore=beforeProject;
  // Instrumentación utilizada en los barridos devnet. No altera los resultados del evaluador.
- const orig=builder.evaluate,ser=builder.serialize;check(typeof orig==='function'&&typeof ser==='function','Instrumentación no disponible');
- Object.defineProperty(builder,'serialize',{value:function(...args){const start=performance.now(),result=ser.apply(this,args);if(typeof result==='string'&&/^(?:[0-9a-f]{2})+$/i.test(result))report.serializationCalls.push({index:report.serializationCalls.length,bytes:result.length/2,sha256:sha(Buffer.from(result,'hex')),elapsedMs:+(performance.now()-start).toFixed(3),cbor:result});return result;}});
- Object.defineProperty(builder,'evaluate',{value:async function(...args){const start=performance.now(),e={candidateCbors:[...new Set(args.flatMap(a=>typeof a==='string'?[a]:a&&typeof a==='object'?['tx','cbor','txHex','unsignedCbor'].map(k=>a[k]):[]).filter(v=>typeof v==='string'&&v.length>=100&&/^(?:[0-9a-f]{2})+$/i.test(v)))]};report.evaluatorCalls.push(e);try{const result=await orig.apply(this,args);e.status='returned';e.result=JSON.parse(stringify(result));return result;}catch(err){e.status='error';e.error=clean(err);throw err;}finally{e.elapsedMs=+(performance.now()-start).toFixed(3);save();}}});
+ instrumentBuilder(builder, report, {
+   stringify,
+   describeError: clean,
+   afterEvaluation: save,
+ });
  const parts=[spend.pubKey({utxo:seed}),collateral({utxo:col}),guard.pubKey({keyHash:opener}),mint.plutus({script,redeemer:{data:mConStr0([])},assets:Object.fromEntries(names.map(n=>[hex(n),1n]))}),...names.map((n,i)=>output({address:scriptAddress,value:{lovelace:deposit,[policyId+hex(n)]:1n},datum:{type:'inline',data:datums[i]}}))];
  report.status='building';save();console.log('P2-A: parametrizando y evaluando apertura (sin firma ni envío)');
  const built=await timed('build',()=>builder.build(parts,{payer:{changeAddress:address,utxos:[seed]},topUpCollateral:false}));

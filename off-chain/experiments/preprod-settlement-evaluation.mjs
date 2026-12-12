@@ -1,3 +1,4 @@
+import { instrumentBuilder } from './lib/preprod-builder-trace.mjs';
 import {
   formatOutputRef as ref,
   pureAdaQuantity as coin,
@@ -127,9 +128,11 @@ try{
  const nextCommitment=mConStr0([policyId,c[1],c[2],c[3],c[4],20_000_000n,amount,0,8_000_000n,deposit]),nextNeed=mConStr0([policyId,n[1],n[2],approved,amount,n[5],n[6],deposit]),nextOrder=mConStr0([policyId,mConStr0([none,some(orderId)]),none,deposit]),receipt=mConStr0([policyId,mConStr0([some(orderId),none]),some(contentHash),deposit]),payment=mConStr0([hex('GRANTFLOW/PAYMENT/V1'),policyId,flat(debit),orderId,n[1]]);
  const definition={address,opener,policyId,scriptAddress,agreementHash,namespace,name,amount:String(amount),commitmentId:c[1],needName:p5b.definition.needName,obligationKey:n[1],recipient:n[5],paymentAddress,orderId,receiptName,contentHash,vectors:v,root:refOf(r),anchor:refOf(debit),need:refOf(credit),predecessor:refOf(pred),funding:refOf(fund),fundingLovelace:String(coin(fund)),collateral:refOf(col),reference:refOf(holder),nextCommitment,nextNeed,nextOrder,receipt,payment,batch,follow};report.definition=definition;
  const builder=new TxBuilder({network:'preprod',provider:new BlockfrostProvider(key)}),source={reference:definition.reference};const stateMesh=u=>{const t=asMesh(u);t.output.plutusData=u.inline_datum;return t;};const rootUtxo=stateMesh(r);
- const orig=builder.evaluate,ser=builder.serialize;check(typeof orig==='function'&&typeof ser==='function','Instrumentación no disponible');
- Object.defineProperty(builder,'serialize',{value:function(...args){const start=performance.now(),result=ser.apply(this,args);if(typeof result==='string'&&/^(?:[0-9a-f]{2})+$/i.test(result))report.serializationCalls.push({index:report.serializationCalls.length,bytes:result.length/2,sha256:sha(Buffer.from(result,'hex')),elapsedMs:+(performance.now()-start).toFixed(3),cbor:result});return result;}});
- Object.defineProperty(builder,'evaluate',{value:async function(...args){const start=performance.now(),e={candidateCbors:[...new Set(args.flatMap(a=>typeof a==='string'?[a]:a&&typeof a==='object'?['tx','cbor','txHex','unsignedCbor'].map(k=>a[k]):[]).filter(v=>typeof v==='string'&&v.length>=100&&/^(?:[0-9a-f]{2})+$/i.test(v)))]};report.evaluatorCalls.push(e);try{const result=await orig.apply(this,args);e.status='returned';e.result=JSON.parse(stringify(result));return result;}catch(err){e.status='error';e.error=clean(err);throw err;}finally{e.elapsedMs=+(performance.now()-start).toFixed(3);save();}}});
+ instrumentBuilder(builder, report, {
+   stringify,
+   describeError: clean,
+   afterEvaluation: save,
+ });
  const funding=asMesh(fund),parts=[referenceInput({utxo:rootUtxo}),spend.pubKey({utxo:funding}),collateral({utxo:asMesh(col)}),spend.plutus({utxo:stateMesh(debit),script:source,redeemer:{data:batch}}),... [credit,pred].map(u=>spend.plutus({utxo:stateMesh(u),script:source,redeemer:{data:follow}})),guard.pubKey({keyHash:opener}),mint.plutus({script:source,policyId,redeemer:{data:follow},assets:{[receiptName]:1n}}),...[[c[1],13_000_000n,nextCommitment],[definition.needName,deposit,nextNeed],[hex('ORDERS'),deposit,nextOrder],[receiptName,deposit,receipt]].map(([n,value,data])=>output({address:scriptAddress,value:{lovelace:value,[policyId+n]:1n},datum:{type:'inline',data}})),output({address:paymentAddress,value:{lovelace:amount},datum:{type:'inline',data:payment}})];
  report.status='building';save();console.log('P6-A: evaluando liquidación de 12 ADA (sin firma ni envío)');
  const built=await timed('build',()=>builder.build(parts,{payer:{changeAddress:address,utxos:[funding]},topUpCollateral:false}));report.txHash=built.txHash;report.unsignedCbor=built.tx;report.unsignedCborSha256=sha(Buffer.from(built.tx,'hex'));report.fee=String(built.fee);report.builderExUnits=built.exUnits??null;save();

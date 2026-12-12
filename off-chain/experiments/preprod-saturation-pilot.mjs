@@ -1,3 +1,4 @@
+import { instrumentBuilder } from './lib/preprod-builder-trace.mjs';
 import {
   sha256Hex as sha,
   stringifyMapReport as json,
@@ -55,9 +56,11 @@ try{
  const provider=new BlockfrostProvider(key);
  if(typeof provider.submitTx==='function')Object.defineProperty(provider,'submitTx',{value:()=>{throw new Error('Envío prohibido en piloto');}});
  const builder=new TxBuilder({network:'preprod',provider});
- const ser=builder.serialize,ev=builder.evaluate;check(typeof ser==='function'&&typeof ev==='function','Instrumentación no disponible');
- Object.defineProperty(builder,'serialize',{value:function(...a){const t=performance.now(),v=ser.apply(this,a);if(typeof v==='string'&&/^(?:[0-9a-f]{2})+$/i.test(v))r.serializationCalls.push({index:r.serializationCalls.length,bytes:v.length/2,sha256:sha(Buffer.from(v,'hex')),elapsedMs:+(performance.now()-t).toFixed(3),cbor:v});return v;}});
- Object.defineProperty(builder,'evaluate',{value:async function(...a){const t=performance.now(),e={candidateCbors:[...new Set(a.flatMap(x=>typeof x==='string'?[x]:x&&typeof x==='object'?['tx','cbor','txHex','unsignedCbor'].map(k=>x[k]):[]).filter(v=>typeof v==='string'&&v.length>=100&&/^(?:[0-9a-f]{2})+$/i.test(v)))]};r.evaluatorCalls.push(e);try{const v=await ev.apply(this,a);e.status='returned';e.result=JSON.parse(json(v));return v;}catch(err){e.status='error';e.error=clean(err);throw err;}finally{e.elapsedMs=+(performance.now()-t).toFixed(3);save();}}});
+ instrumentBuilder(builder, r, {
+   stringify: json,
+   describeError: clean,
+   afterEvaluation: save,
+ });
  r.status='building';save();console.log('P9-C: C1-N1-L1 (sólo evaluación)');const t=performance.now();try{const built=await builder.build(parts,{payer:{changeAddress:d.address,utxos:[fund]},topUpCollateral:false});Object.assign(r,{txHash:built.txHash,unsignedCbor:built.tx,unsignedCborSha256:sha(Buffer.from(built.tx,'hex')),fee:String(built.fee),builderExUnits:built.exUnits??null});}finally{r.buildMs=+(performance.now()-t).toFixed(3);save();}
  r.cborAudit=audit(r.unsignedCbor,d,params,BigInt(r.fee),r.txHash);
  check(r.evaluatorCalls.length===2&&json(r.evaluatorCalls[1].candidateCbors)===json([r.unsignedCbor])&&r.evaluatorCalls.every(e=>e.status==='returned'&&Object.keys(e.result).length===d.redeemersExpected&&Object.entries(r.cborAudit.budgets).every(([k,v])=>String(e.result[k]?.mem)===v.mem&&String(e.result[k]?.steps)===v.steps)),'Evaluaciones divergentes');

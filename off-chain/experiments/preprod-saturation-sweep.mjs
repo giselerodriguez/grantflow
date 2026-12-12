@@ -1,3 +1,4 @@
+import { instrumentBuilder } from './lib/preprod-builder-trace.mjs';
 import {
   readPreprodProjectId,
   isPreprodProjectId,
@@ -42,9 +43,10 @@ async function evaluate(t,d,params,before){
  const provider=new BlockfrostProvider(key);
  if(typeof provider.submitTx==='function')Object.defineProperty(provider,'submitTx',{value:()=>{throw new Error('Envío prohibido en P9-C');}});
  const builder=new TxBuilder({network:'preprod',provider});
- const ser=builder.serialize,ev=builder.evaluate;check(typeof ser==='function'&&typeof ev==='function','Instrumentación no disponible');
- Object.defineProperty(builder,'serialize',{value:function(...a){const start=performance.now(),v=ser.apply(this,a);if(typeof v==='string'&&/^(?:[0-9a-f]{2})+$/i.test(v))t.serializationCalls.push({index:t.serializationCalls.length,bytes:v.length/2,sha256:sha(Buffer.from(v,'hex')),elapsedMs:+(performance.now()-start).toFixed(3),cbor:v});return v;}});
- Object.defineProperty(builder,'evaluate',{value:async function(...a){const start=performance.now(),e={candidateCbors:[...new Set(a.flatMap(x=>typeof x==='string'?[x]:x&&typeof x==='object'?['tx','cbor','txHex','unsignedCbor'].map(k=>x[k]):[]).filter(v=>typeof v==='string'&&v.length>=100&&/^(?:[0-9a-f]{2})+$/i.test(v)))]};t.evaluatorCalls.push(e);try{const v=await ev.apply(this,a);e.status='returned';e.result=JSON.parse(json(v));return v;}catch(err){e.status='error';e.error=fail(err);throw err;}finally{e.elapsedMs=+(performance.now()-start).toFixed(3);}}});
+ instrumentBuilder(builder, t, {
+   stringify: json,
+   describeError: fail,
+ });
  t.status='building';console.log('P9-C: '+t.name+' (sólo evaluación)');const start=performance.now();let buildError;
  try{const built=await builder.build(parts,{payer:{changeAddress:d.address,utxos:[fund]},topUpCollateral:false});Object.assign(t,{txHash:built.txHash,unsignedCbor:built.tx,unsignedCborSha256:sha(Buffer.from(built.tx,'hex')),fee:String(built.fee),builderExUnits:built.exUnits??null});}
  catch(e){buildError=e;t.error=fail(e);if(e?.code==='EXUNITS_EXCEEDED')t.error.details={mem:String(e.details?.mem),steps:String(e.details?.steps)};}

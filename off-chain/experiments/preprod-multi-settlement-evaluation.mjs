@@ -1,3 +1,4 @@
+import { instrumentBuilder } from './lib/preprod-builder-trace.mjs';
 import {
   formatOutputRef as ref,
   normalizeSortedAssetSnapshot as normal,
@@ -89,25 +90,11 @@ try {
     const builder = new TxBuilder({ network: 'preprod', provider: new BlockfrostProvider(key) }), source = { reference: definition.reference };
     const stateMesh = u => { const t = asMesh(u); t.output.plutusData = u.inline_datum; return t; };
     const rootUtxo = stateMesh(r);
-    const orig = builder.evaluate, ser = builder.serialize;
-    check(typeof orig === 'function' && typeof ser === 'function', 'Instrumentación no disponible');
-    Object.defineProperty(builder, 'serialize', { value: function (...args) { const start = performance.now(), result = ser.apply(this, args); if (typeof result === 'string' && /^(?:[0-9a-f]{2})+$/i.test(result))
-            report.serializationCalls.push({ index: report.serializationCalls.length, bytes: result.length / 2, sha256: sha(Buffer.from(result, 'hex')), elapsedMs: +(performance.now() - start).toFixed(3), cbor: result }); return result; } });
-    Object.defineProperty(builder, 'evaluate', { value: async function (...args) { const start = performance.now(), e = { candidateCbors: [...new Set(args.flatMap(a => typeof a === 'string' ? [a] : a && typeof a === 'object' ? ['tx', 'cbor', 'txHex', 'unsignedCbor'].map(k => a[k]) : []).filter(v => typeof v === 'string' && v.length >= 100 && /^(?:[0-9a-f]{2})+$/i.test(v)))] }; report.evaluatorCalls.push(e); try {
-            const result = await orig.apply(this, args);
-            e.status = 'returned';
-            e.result = JSON.parse(stringify(result));
-            return result;
-        }
-        catch (err) {
-            e.status = 'error';
-            e.error = clean(err);
-            throw err;
-        }
-        finally {
-            e.elapsedMs = +(performance.now() - start).toFixed(3);
-            save();
-        } } });
+    instrumentBuilder(builder, report, {
+      stringify,
+      describeError: clean,
+      afterEvaluation: save,
+    });
     const funding = asMesh(fund), parts = [referenceInput({ utxo: rootUtxo }), spend.pubKey({ utxo: funding }), collateral({ utxo: asMesh(col) }), spend.plutus({ utxo: stateMesh(debit), script: source, redeemer: { data: batch } }), ...[second, credit, pred].map(u => spend.plutus({ utxo: stateMesh(u), script: source, redeemer: { data: follow } })), guard.pubKey({ keyHash: opener }), guard.pubKey({ keyHash: definition.funder }), mint.plutus({ script: source, policyId, redeemer: { data: follow }, assets: { [receiptName]: 1n } }), ...[[definition.commitmentId, 9000000n, nextCommitment], [definition.secondCommitmentId, 17000000n, nextSecondCommitment], [definition.needName, deposit, nextNeed], [hex('ORDERS'), deposit, nextOrder], [receiptName, deposit, receipt]].map(([n, value, data]) => output({ address: scriptAddress, value: { lovelace: value, [policyId + n]: 1n }, datum: { type: 'inline', data } })), output({ address: paymentAddress, value: { lovelace: amount }, datum: { type: 'inline', data: payment } })];
     report.status = 'building';
     save();
