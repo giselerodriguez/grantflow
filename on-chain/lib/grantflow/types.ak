@@ -112,4 +112,5 @@ pub type ProjectSpendAction {
   Refund(Int)
   RetireCommitment(OutputReference, Int)
   FollowRetirement(OutputReference)
+  FinishClosing
 }

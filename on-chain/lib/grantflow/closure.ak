@@ -8,7 +8,7 @@ use grantflow/identity.{project_token_name}
 use grantflow/project_state.{valid_root, valid_root_in_phase}
 use grantflow/settlement_outputs.{valid_commitment_output}
 use grantflow/settlement_state.{valid_commitment_refund}
-use grantflow/types.{BeginClosing, Closing, ClosurePayment, CommitmentState, ProjectState, Refund}
+use grantflow/types.{BeginClosing, Closed, Closing, ClosurePayment, CommitmentState, FinishClosing, ProjectPhase, ProjectState, Refund}
 
 // Perfil experimental: el opener es autoridad de inicio de cierre.
 // No libera principal ni modifica el contador autenticado.
@@ -28,12 +28,41 @@ pub fn validate_begin_closing(
   let action: Data = BeginClosing
   expect True = isolated_spend(own_input, policy_id, action, tx)
 
-  // Exactamente una salida de esta política: la raíz en Closing.
+  validate_phase_successor(root, state, policy_id, Closing, tx)
+}
+
+// La ausencia de compromisos se prueba mediante el contador autenticado,
+// no mediante una lista de UTxOs suministrada por el operador.
+pub fn validate_finish_closing(
+  raw: Data,
+  own_input: Input,
+  agreement_hash: ByteArray,
+  tx: Transaction,
+) -> Bool {
+  expect state: ProjectState = raw
+  let root = own_input.output
+  expect Script(policy_id) = root.address.payment_credential
+  expect True = valid_root_in_phase(root, state, policy_id, agreement_hash, Closing)
+  expect True = state.live_commitments == 0
+
+  let action: Data = FinishClosing
+  expect True = isolated_spend(own_input, policy_id, action, tx)
+  validate_phase_successor(root, state, policy_id, Closed, tx)
+}
+
+// Ambas transiciones conservan la raíz completa salvo su fase.
+fn validate_phase_successor(
+  root: Output,
+  state: ProjectState,
+  policy_id: PolicyId,
+  phase: ProjectPhase,
+  tx: Transaction,
+) -> Bool {
   expect [successor] = list.filter(
     tx.outputs,
     fn(output) { dict.to_pairs(assets.tokens(output.value, policy_id)) != [] },
   )
-  let next_state: Data = ProjectState { ..state, phase: Closing }
+  let next_state: Data = ProjectState { ..state, phase: phase }
   and {
     successor.address == root.address,
     successor.value == root.value,

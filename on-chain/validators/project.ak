@@ -3,7 +3,7 @@ use aiken/crypto.{VerificationKeyHash}
 use cardano/address.{Script}
 use cardano/assets.{PolicyId}
 use cardano/transaction.{OutputReference, Transaction}
-use grantflow/closure.{validate_begin_closing, validate_refund}
+use grantflow/closure.{validate_begin_closing, validate_finish_closing, validate_refund}
 use grantflow/commitment.{validate_registration, validate_registration_spend}
 use grantflow/need.{valid_need_mint, validate_need_registration}
 use grantflow/project_state.{validate_opening}
@@ -11,12 +11,12 @@ use grantflow/registry_state.{RegistryState, valid_registry_state}
 use grantflow/retirement.{validate_retirement, validate_retirement_burn, validate_retirement_follower}
 use grantflow/settlement.{validate_batch, validate_follower, validate_settlement_anchor}
 use grantflow/types.{
-  BatchSettlement, BeginClosing, BurnCommitment, FollowRetirement, FollowSettlement, InsertRegistryNode, OpenProject, ProjectMintAction, ProjectSpendAction,
+  BatchSettlement, BeginClosing, BurnCommitment, FinishClosing, FollowRetirement, FollowSettlement, InsertRegistryNode, OpenProject, ProjectMintAction, ProjectSpendAction,
   RegisterCommitment, RegisterCommitmentState, RegisterNeed, RecordSettlement, Refund, RetireCommitment,
 }
 
 // Experimento 04-C: liquidación conjunta con validación delegada al ancla.
-// NO desplegar con capital real: ciclo de recuperación aún incompleto.
+// NO desplegar con capital real: cierre experimental pendiente de validación integral.
 validator project(
   seed: OutputReference,
   opener: VerificationKeyHash,
@@ -44,6 +44,7 @@ validator project(
     )
     when spend_action is {
       BeginClosing -> validate_begin_closing(raw, own_input, opener, agreement_hash, tx)
+      FinishClosing -> validate_finish_closing(raw, own_input, agreement_hash, tx)
       Refund(supplement) -> validate_refund(raw, own_input, agreement_hash, supplement, tx)
       RetireCommitment(commitment_ref, supplement) ->
         validate_retirement(raw, own_input, agreement_hash, commitment_ref, supplement, tx)

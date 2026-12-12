@@ -3,7 +3,7 @@ use cardano/assets
 use cardano/transaction.{InlineDatum, Input, Mint, NoDatum, Output, OutputReference, Spend, Transaction, placeholder}
 use grantflow/identity.{project_token_name}
 use grantflow/tests/fixtures.{initial_state, root_output, test_agreement, test_deposit, test_opener, test_policy, test_seed}
-use grantflow/types.{BeginClosing, BurnCommitment, Closed, Closing, ClosurePayment, CommitmentState, FollowRetirement, Open, ProjectState, RetireCommitment}
+use grantflow/types.{BeginClosing, BurnCommitment, Closed, Closing, ClosurePayment, CommitmentState, FinishClosing, FollowRetirement, Open, ProjectState, RetireCommitment}
 use project
 
 const root_ref = OutputReference {
@@ -408,4 +408,28 @@ test rejects_foreign_policy_mint() fail {
   let state = closing_state(1)
   let tx = valid_tx(state, exhausted(), 0)
   run_anchor(Transaction { ..tx, mint: assets.add(tx.mint, sponsor, "OTHER", 1) }, state, 0)
+}
+
+test accepts_finish_after_last_actual_retirement() {
+  let state = closing_state(1)
+  let before = exhausted()
+  let retirement_tx = valid_tx(state, before, 0)
+  expect True = run_all(retirement_tx, state, before, 0)
+  expect [successor, _, change] = retirement_tx.outputs
+  expect InlineDatum(raw) = successor.datum
+  expect next: ProjectState = raw
+  expect True = next.live_commitments == 0
+  // Referencias de una transacción sintética distinta de la anterior.
+  let next_ref = OutputReference { transaction_id: #"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee", output_index: 0 }
+  let next_funding_ref = OutputReference { ..next_ref, output_index: 2 }
+  let action: Data = FinishClosing
+  let tx = Transaction {
+    ..placeholder,
+    inputs: [Input { output_reference: next_ref, output: successor }, Input { output_reference: next_funding_ref, output: change }],
+    outputs: [root(ProjectState { ..next, phase: Closed }), funding(8_000_000)],
+    extra_signatories: [sponsor],
+    redeemers: [Pair(Spend(next_ref), action)],
+    fee: 1_000_000,
+  }
+  project.project.spend(test_seed, test_opener, test_agreement, Some(raw), action, next_ref, tx)
 }
