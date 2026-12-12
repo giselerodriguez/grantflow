@@ -1,0 +1,2710 @@
+{
+  "status": "COMPUTATIONAL_PROFILE_SELECTED",
+  "profile": "dual-budget-paired",
+  "fallback_smaller_profile": "dual-budget-resolved",
+  "base_commit": "89319150b45bd0ebc66487b560039c041b42ef34",
+  "blueprint_sha256": "4ff960134803a44b34a06a702aac74cbfd1d561998d4b7f7a2f1b610c9a746bc",
+  "core": "95cd1d8a51fda8ff6ea360ff335b765be13305fe8318cc77566f899b",
+  "specialist": "cca6e33a32e90a0089a33732107453b250088fa88e4f957a9282cd70",
+  "parameters": {
+    "epoch": "331",
+    "max_tx_size": "16384",
+    "min_fee_a": "44",
+    "min_fee_b": "155381",
+    "coins_per_utxo_size": "4310",
+    "key_deposit": "2000000",
+    "max_tx_ex_mem": "17500000",
+    "max_tx_ex_steps": "10000000000",
+    "max_val_size": "5000",
+    "collateral_percent": "150",
+    "max_collateral_inputs": "3",
+    "price_mem": "0.0577",
+    "price_step": "0.0000721",
+    "min_fee_ref_script_cost_per_byte": "15"
+  },
+  "cost_models": {
+    "rest": {
+      "serialization": "node:v8.serialize",
+      "entries": 3,
+      "bytes": 40106,
+      "sha256": "aed82b37620f820255773fda6cc2372a0cfe2509d01e6d917dfcac5abbecb676"
+    },
+    "mesh": {
+      "serialization": "node:v8.serialize",
+      "entries": 3,
+      "bytes": 6021,
+      "sha256": "602823bba18aa2e2a95a5e142e686419196bced16db485cd77b171e89b5d5b43"
+    },
+    "node": "v24.16.0",
+    "v8": "13.6.233.17-node.49"
+  },
+  "historical_cost_models_verified": false,
+  "candidate_cost_models_match_per_execution": true,
+  "accepted": 10,
+  "rejected_memory": 3,
+  "classified": 13,
+  "reused": 3,
+  "new_evaluations": 10,
+  "promoted": [
+    "full-5",
+    "independent-5"
+  ],
+  "scenarios": [
+    {
+      "scenario": "shared-3",
+      "shape": {
+        "scenario": "shared-3",
+        "lines": 3,
+        "commitments": 3,
+        "agreements": 1,
+        "needs": 1,
+        "recipients": 1,
+        "full": false,
+        "extended": true
+      },
+      "fixture": {
+        "scenario": "shared-3",
+        "profile": "dual-budget-paired",
+        "blueprint_sha256": "4ff960134803a44b34a06a702aac74cbfd1d561998d4b7f7a2f1b610c9a746bc",
+        "core": "95cd1d8a51fda8ff6ea360ff335b765be13305fe8318cc77566f899b",
+        "specialist": "cca6e33a32e90a0089a33732107453b250088fa88e4f957a9282cd70",
+        "slots": {
+          "invalidBefore": 130000000,
+          "invalidHereafter": 130000060
+        },
+        "txWindow": {
+          "validFrom": "1785683200000",
+          "validUntil": "1785683260000"
+        },
+        "principal": "30000000",
+        "recognized": "210000000",
+        "content_hash": "4245232da9a9900e70fadd9c3b00530770b901ccafea4314b60c4d9edf2bee9e",
+        "financial_inputs": 5,
+        "spends": 6,
+        "mint": 1,
+        "withdraw": 1,
+        "outputs": 8,
+        "signers": 3
+      },
+      "reads": {
+        "rest": {
+          "genesis": 1,
+          "epochs": 1
+        },
+        "mesh_chain_calls": 1,
+        "signed": false,
+        "submitted": false,
+        "ledger_phase1": false
+      },
+      "reused": false,
+      "source_log": "spec/experiments/allocation/runs/GF-FIX-003F3C5G-shared-3-20261212T220312Z.txt",
+      "source_sha256": "17291f4b5959e5f99db4993a39a4fde567309c7233292855d5624b1520ee60f8",
+      "historical_source_log": "spec/experiments/allocation/runs/GF-FIX-003F3C4B-shared-3-20261212T191511Z.txt",
+      "historical_source_sha256": "def649e5886132ac51ca132d0834c05c4a2082feee34216eda6dca754e23bc55",
+      "historical_result": "PASS_SYNTHETIC",
+      "historical_mem": 9217491,
+      "historical_steps": 3974936335,
+      "result": "PASS_SYNTHETIC",
+      "budget": {
+        "unsigned_bytes": 6314,
+        "estimated_signed_bytes": 6770,
+        "fee_lovelace": "1626816",
+        "mem": "8986326",
+        "steps": "3903054647",
+        "tx_hash": "cfcf2c245cdfdb445432696f4e57e9cb832a8b1d221f757951362469c4c0b51f",
+        "budgets": [
+          {
+            "id": "0:0",
+            "mem": "184992",
+            "steps": "91954872",
+            "role": "spend-follower",
+            "ref": "0000000000000000000000000000000000000000000000000000000000000028#0"
+          },
+          {
+            "id": "0:2",
+            "mem": "636517",
+            "steps": "234708437",
+            "role": "spend-anchor",
+            "ref": "00000000000000000000000000000000000000000000000000000000000003e8#0"
+          },
+          {
+            "id": "0:3",
+            "mem": "197574",
+            "steps": "101331648",
+            "role": "spend-follower",
+            "ref": "00000000000000000000000000000000000000000000000000000000000003e9#0"
+          },
+          {
+            "id": "0:4",
+            "mem": "201768",
+            "steps": "103957125",
+            "role": "spend-follower",
+            "ref": "00000000000000000000000000000000000000000000000000000000000003ea#0"
+          },
+          {
+            "id": "0:5",
+            "mem": "205962",
+            "steps": "107782878",
+            "role": "spend-follower",
+            "ref": "000000000000000000000000000000000000000000000000000000000000044c#0"
+          },
+          {
+            "id": "0:6",
+            "mem": "210156",
+            "steps": "110708424",
+            "role": "spend-follower",
+            "ref": "00000000000000000000000000000000000000000000000000000000000004b0#0"
+          },
+          {
+            "id": "1:0",
+            "mem": "2444159",
+            "steps": "1082061490",
+            "role": "mint"
+          },
+          {
+            "id": "3:0",
+            "mem": "4905198",
+            "steps": "2070549773",
+            "role": "withdraw"
+          }
+        ]
+      },
+      "measurement": {
+        "scenario": "shared-3",
+        "profile": "dual-budget-paired",
+        "unsigned_bytes": 6314,
+        "estimated_signed_bytes": 6770,
+        "fee_lovelace": "1626816",
+        "mem": "8986326",
+        "steps": "3903054647",
+        "tx_hash": "cfcf2c245cdfdb445432696f4e57e9cb832a8b1d221f757951362469c4c0b51f",
+        "budgets": [
+          {
+            "id": "0:0",
+            "mem": "184992",
+            "steps": "91954872"
+          },
+          {
+            "id": "0:2",
+            "mem": "636517",
+            "steps": "234708437"
+          },
+          {
+            "id": "0:3",
+            "mem": "197574",
+            "steps": "101331648"
+          },
+          {
+            "id": "0:4",
+            "mem": "201768",
+            "steps": "103957125"
+          },
+          {
+            "id": "0:5",
+            "mem": "205962",
+            "steps": "107782878"
+          },
+          {
+            "id": "0:6",
+            "mem": "210156",
+            "steps": "110708424"
+          },
+          {
+            "id": "1:0",
+            "mem": "2444159",
+            "steps": "1082061490"
+          },
+          {
+            "id": "3:0",
+            "mem": "4905198",
+            "steps": "2070549773"
+          }
+        ],
+        "build_ms": 1765,
+        "margin_bytes": 9614,
+        "margin_mem": "8513674",
+        "margin_steps": "6096945353"
+      },
+      "estimated_signed_bytes": 6770,
+      "fee_lovelace": 1626816,
+      "mem": 8986326,
+      "steps": 3903054647,
+      "margin_mem": 8513674,
+      "margin_steps": 6096945353,
+      "mem_saved": 231165,
+      "steps_saved": 71881688,
+      "mem_saved_percent": 2.5078950443238837,
+      "steps_saved_percent": 1.8083733157451942
+    },
+    {
+      "scenario": "shared-5",
+      "shape": {
+        "scenario": "shared-5",
+        "lines": 5,
+        "commitments": 5,
+        "agreements": 1,
+        "needs": 1,
+        "recipients": 1,
+        "full": false,
+        "extended": true
+      },
+      "fixture": {
+        "scenario": "shared-5",
+        "profile": "dual-budget-paired",
+        "blueprint_sha256": "4ff960134803a44b34a06a702aac74cbfd1d561998d4b7f7a2f1b610c9a746bc",
+        "core": "95cd1d8a51fda8ff6ea360ff335b765be13305fe8318cc77566f899b",
+        "specialist": "cca6e33a32e90a0089a33732107453b250088fa88e4f957a9282cd70",
+        "slots": {
+          "invalidBefore": 130000000,
+          "invalidHereafter": 130000060
+        },
+        "txWindow": {
+          "validFrom": "1785683200000",
+          "validUntil": "1785683260000"
+        },
+        "principal": "50000000",
+        "recognized": "350000000",
+        "content_hash": "c3cbeccceb7928ab2380ebc9ba29200e3383c9a6f8266149590db447e3a10886",
+        "financial_inputs": 7,
+        "spends": 8,
+        "mint": 1,
+        "withdraw": 1,
+        "outputs": 10,
+        "signers": 3
+      },
+      "reads": {
+        "rest": {
+          "genesis": 1,
+          "epochs": 1
+        },
+        "mesh_chain_calls": 1,
+        "signed": false,
+        "submitted": false,
+        "ledger_phase1": false
+      },
+      "reused": false,
+      "source_log": "spec/experiments/allocation/runs/GF-FIX-003F3C5G-shared-5-20261212T220329Z.txt",
+      "source_sha256": "21f47a9089b624af4ba64c32acba58b29744dfe035f90ca1aae9f9e5386e37a8",
+      "historical_source_log": "spec/experiments/allocation/runs/GF-FIX-003F3C4B-shared-5-20261212T191705Z.txt",
+      "historical_source_sha256": "d1a028d806d908ebc6921ed83c5149162a3194992d7a9a77510b63a6f403de2a",
+      "historical_result": "PASS_SYNTHETIC",
+      "historical_mem": 12129349,
+      "historical_steps": 5396778244,
+      "result": "PASS_SYNTHETIC",
+      "budget": {
+        "unsigned_bytes": 7882,
+        "estimated_signed_bytes": 8338,
+        "fee_lovelace": "1958495",
+        "mem": "11800378",
+        "steps": "5294409679",
+        "tx_hash": "87715ac11ea27163a3060de9071ac5c3c14fffde2cddb3cd3d3c89b02639977c",
+        "budgets": [
+          {
+            "id": "0:0",
+            "mem": "203296",
+            "steps": "103073338",
+            "role": "spend-follower",
+            "ref": "0000000000000000000000000000000000000000000000000000000000000028#0"
+          },
+          {
+            "id": "0:2",
+            "mem": "746453",
+            "steps": "274177441",
+            "role": "spend-anchor",
+            "ref": "00000000000000000000000000000000000000000000000000000000000003e8#0"
+          },
+          {
+            "id": "0:3",
+            "mem": "215878",
+            "steps": "112450114",
+            "role": "spend-follower",
+            "ref": "00000000000000000000000000000000000000000000000000000000000003e9#0"
+          },
+          {
+            "id": "0:4",
+            "mem": "220072",
+            "steps": "115075591",
+            "role": "spend-follower",
+            "ref": "00000000000000000000000000000000000000000000000000000000000003ea#0"
+          },
+          {
+            "id": "0:5",
+            "mem": "224266",
+            "steps": "117701068",
+            "role": "spend-follower",
+            "ref": "00000000000000000000000000000000000000000000000000000000000003eb#0"
+          },
+          {
+            "id": "0:6",
+            "mem": "228460",
+            "steps": "120326545",
+            "role": "spend-follower",
+            "ref": "00000000000000000000000000000000000000000000000000000000000003ec#0"
+          },
+          {
+            "id": "0:7",
+            "mem": "232654",
+            "steps": "124152298",
+            "role": "spend-follower",
+            "ref": "000000000000000000000000000000000000000000000000000000000000044c#0"
+          },
+          {
+            "id": "0:8",
+            "mem": "236848",
+            "steps": "127077844",
+            "role": "spend-follower",
+            "ref": "00000000000000000000000000000000000000000000000000000000000004b0#0"
+          },
+          {
+            "id": "1:0",
+            "mem": "2888303",
+            "steps": "1305037922",
+            "role": "mint"
+          },
+          {
+            "id": "3:0",
+            "mem": "6604148",
+            "steps": "2895337518",
+            "role": "withdraw"
+          }
+        ]
+      },
+      "measurement": {
+        "scenario": "shared-5",
+        "profile": "dual-budget-paired",
+        "unsigned_bytes": 7882,
+        "estimated_signed_bytes": 8338,
+        "fee_lovelace": "1958495",
+        "mem": "11800378",
+        "steps": "5294409679",
+        "tx_hash": "87715ac11ea27163a3060de9071ac5c3c14fffde2cddb3cd3d3c89b02639977c",
+        "budgets": [
+          {
+            "id": "0:0",
+            "mem": "203296",
+            "steps": "103073338"
+          },
+          {
+            "id": "0:2",
+            "mem": "746453",
+            "steps": "274177441"
+          },
+          {
+            "id": "0:3",
+            "mem": "215878",
+            "steps": "112450114"
+          },
+          {
+            "id": "0:4",
+            "mem": "220072",
+            "steps": "115075591"
+          },
+          {
+            "id": "0:5",
+            "mem": "224266",
+            "steps": "117701068"
+          },
+          {
+            "id": "0:6",
+            "mem": "228460",
+            "steps": "120326545"
+          },
+          {
+            "id": "0:7",
+            "mem": "232654",
+            "steps": "124152298"
+          },
+          {
+            "id": "0:8",
+            "mem": "236848",
+            "steps": "127077844"
+          },
+          {
+            "id": "1:0",
+            "mem": "2888303",
+            "steps": "1305037922"
+          },
+          {
+            "id": "3:0",
+            "mem": "6604148",
+            "steps": "2895337518"
+          }
+        ],
+        "build_ms": 2341,
+        "margin_bytes": 8046,
+        "margin_mem": "5699622",
+        "margin_steps": "4705590321"
+      },
+      "estimated_signed_bytes": 8338,
+      "fee_lovelace": 1958495,
+      "mem": 11800378,
+      "steps": 5294409679,
+      "margin_mem": 5699622,
+      "margin_steps": 4705590321,
+      "mem_saved": 328971,
+      "steps_saved": 102368565,
+      "mem_saved_percent": 2.71219007714264,
+      "steps_saved_percent": 1.8968458656571772
+    },
+    {
+      "scenario": "shared-7",
+      "shape": {
+        "scenario": "shared-7",
+        "lines": 7,
+        "commitments": 7,
+        "agreements": 1,
+        "needs": 1,
+        "recipients": 1,
+        "full": false,
+        "extended": true
+      },
+      "fixture": {
+        "scenario": "shared-7",
+        "profile": "dual-budget-paired",
+        "blueprint_sha256": "c3afa01b085dc745c9114c125f9b4514b1911061948ed8911304f168885ba5a7",
+        "core": "95cd1d8a51fda8ff6ea360ff335b765be13305fe8318cc77566f899b",
+        "specialist": "cca6e33a32e90a0089a33732107453b250088fa88e4f957a9282cd70",
+        "slots": {
+          "invalidBefore": 130000000,
+          "invalidHereafter": 130000060
+        },
+        "txWindow": {
+          "validFrom": "1785683200000",
+          "validUntil": "1785683260000"
+        },
+        "principal": "70000000",
+        "recognized": "490000000",
+        "content_hash": "e023c75c78e4a07fa2636a21336840fd107712a291537fb2790ab9577a606ca4",
+        "financial_inputs": 9,
+        "spends": 10,
+        "mint": 1,
+        "withdraw": 1,
+        "outputs": 12,
+        "signers": 3
+      },
+      "reads": {
+        "rest": {
+          "genesis": 1,
+          "epochs": 1
+        },
+        "mesh_chain_calls": 1,
+        "signed": false,
+        "submitted": false,
+        "ledger_phase1": false
+      },
+      "reused": true,
+      "source_log": "spec/experiments/allocation/runs/GF-FIX-003F3C5E-shared-7-20261212T214359Z.txt",
+      "source_sha256": "88b87f1ffc3a7156f6ca24efd35bf5213f0f48ccee5bb7cb0a8eba69844cadc4",
+      "historical_source_log": "spec/experiments/allocation/runs/GF-FIX-003F3C4B-shared-7-20261212T191828Z.txt",
+      "historical_source_sha256": "74471c725cd7859d21b84820b0cc1b62e3da16e9726c032a654641fe6b592f8e",
+      "historical_result": "PASS_SYNTHETIC",
+      "historical_mem": 15338727,
+      "historical_steps": 7010943503,
+      "result": "PASS_SYNTHETIC",
+      "budget": {
+        "unsigned_bytes": 9450,
+        "estimated_signed_bytes": 9906,
+        "fee_lovelace": "2319498",
+        "mem": "14890934",
+        "steps": "6871181441",
+        "tx_hash": "b3dde3f587edbc535300227a3acd3b56fe8b0590124fa1fcc9b2a8b79614e310",
+        "budgets": [
+          {
+            "id": "0:0",
+            "mem": "221600",
+            "steps": "114191804",
+            "role": "spend-follower",
+            "ref": "0000000000000000000000000000000000000000000000000000000000000028#0"
+          },
+          {
+            "id": "0:2",
+            "mem": "229988",
+            "steps": "120943103",
+            "role": "spend-follower",
+            "ref": "00000000000000000000000000000000000000000000000000000000000003e8#0"
+          },
+          {
+            "id": "0:3",
+            "mem": "234182",
+            "steps": "123568580",
+            "role": "spend-follower",
+            "ref": "00000000000000000000000000000000000000000000000000000000000003e9#0"
+          },
+          {
+            "id": "0:4",
+            "mem": "238376",
+            "steps": "126194057",
+            "role": "spend-follower",
+            "ref": "00000000000000000000000000000000000000000000000000000000000003ea#0"
+          },
+          {
+            "id": "0:5",
+            "mem": "242570",
+            "steps": "128819534",
+            "role": "spend-follower",
+            "ref": "00000000000000000000000000000000000000000000000000000000000003eb#0"
+          },
+          {
+            "id": "0:6",
+            "mem": "246764",
+            "steps": "131445011",
+            "role": "spend-follower",
+            "ref": "00000000000000000000000000000000000000000000000000000000000003ec#0"
+          },
+          {
+            "id": "0:7",
+            "mem": "877359",
+            "steps": "326773830",
+            "role": "spend-anchor",
+            "ref": "00000000000000000000000000000000000000000000000000000000000003ed#0"
+          },
+          {
+            "id": "0:8",
+            "mem": "255152",
+            "steps": "136695965",
+            "role": "spend-follower",
+            "ref": "00000000000000000000000000000000000000000000000000000000000003ee#0"
+          },
+          {
+            "id": "0:9",
+            "mem": "259346",
+            "steps": "140521718",
+            "role": "spend-follower",
+            "ref": "000000000000000000000000000000000000000000000000000000000000044c#0"
+          },
+          {
+            "id": "0:10",
+            "mem": "263540",
+            "steps": "143447264",
+            "role": "spend-follower",
+            "ref": "00000000000000000000000000000000000000000000000000000000000004b0#0"
+          },
+          {
+            "id": "1:0",
+            "mem": "3373739",
+            "steps": "1553901365",
+            "role": "mint"
+          },
+          {
+            "id": "3:0",
+            "mem": "8448318",
+            "steps": "3824679210",
+            "role": "withdraw"
+          }
+        ]
+      },
+      "measurement": {
+        "scenario": "shared-7",
+        "profile": "dual-budget-paired",
+        "unsigned_bytes": 9450,
+        "estimated_signed_bytes": 9906,
+        "fee_lovelace": "2319498",
+        "mem": "14890934",
+        "steps": "6871181441",
+        "tx_hash": "b3dde3f587edbc535300227a3acd3b56fe8b0590124fa1fcc9b2a8b79614e310",
+        "budgets": [
+          {
+            "id": "0:0",
+            "mem": "221600",
+            "steps": "114191804"
+          },
+          {
+            "id": "0:2",
+            "mem": "229988",
+            "steps": "120943103"
+          },
+          {
+            "id": "0:3",
+            "mem": "234182",
+            "steps": "123568580"
+          },
+          {
+            "id": "0:4",
+            "mem": "238376",
+            "steps": "126194057"
+          },
+          {
+            "id": "0:5",
+            "mem": "242570",
+            "steps": "128819534"
+          },
+          {
+            "id": "0:6",
+            "mem": "246764",
+            "steps": "131445011"
+          },
+          {
+            "id": "0:7",
+            "mem": "877359",
+            "steps": "326773830"
+          },
+          {
+            "id": "0:8",
+            "mem": "255152",
+            "steps": "136695965"
+          },
+          {
+            "id": "0:9",
+            "mem": "259346",
+            "steps": "140521718"
+          },
+          {
+            "id": "0:10",
+            "mem": "263540",
+            "steps": "143447264"
+          },
+          {
+            "id": "1:0",
+            "mem": "3373739",
+            "steps": "1553901365"
+          },
+          {
+            "id": "3:0",
+            "mem": "8448318",
+            "steps": "3824679210"
+          }
+        ],
+        "build_ms": 2483,
+        "margin_bytes": 6478,
+        "margin_mem": "2609066",
+        "margin_steps": "3128818559"
+      },
+      "estimated_signed_bytes": 9906,
+      "fee_lovelace": 2319498,
+      "mem": 14890934,
+      "steps": 6871181441,
+      "margin_mem": 2609066,
+      "margin_steps": 3128818559,
+      "mem_saved": 447793,
+      "steps_saved": 139762062,
+      "mem_saved_percent": 2.9193622130441463,
+      "steps_saved_percent": 1.9934843568514775
+    },
+    {
+      "scenario": "shared-8",
+      "shape": {
+        "scenario": "shared-8",
+        "lines": 8,
+        "commitments": 8,
+        "agreements": 1,
+        "needs": 1,
+        "recipients": 1,
+        "full": false,
+        "extended": true
+      },
+      "fixture": {
+        "scenario": "shared-8",
+        "profile": "dual-budget-paired",
+        "blueprint_sha256": "4ff960134803a44b34a06a702aac74cbfd1d561998d4b7f7a2f1b610c9a746bc",
+        "core": "95cd1d8a51fda8ff6ea360ff335b765be13305fe8318cc77566f899b",
+        "specialist": "cca6e33a32e90a0089a33732107453b250088fa88e4f957a9282cd70",
+        "slots": {
+          "invalidBefore": 130000000,
+          "invalidHereafter": 130000060
+        },
+        "txWindow": {
+          "validFrom": "1785683200000",
+          "validUntil": "1785683260000"
+        },
+        "principal": "80000000",
+        "recognized": "560000000",
+        "content_hash": "39dfd33e867df718ca81082cb9873d8aaaebfb59147f21ba9a7da22dc333b8c1",
+        "financial_inputs": 10,
+        "spends": 11,
+        "mint": 1,
+        "withdraw": 1,
+        "outputs": 13,
+        "signers": 3
+      },
+      "reads": {
+        "rest": {
+          "genesis": 1,
+          "epochs": 1
+        },
+        "mesh_chain_calls": 1,
+        "signed": false,
+        "submitted": false,
+        "ledger_phase1": false
+      },
+      "reused": false,
+      "source_log": "spec/experiments/allocation/runs/GF-FIX-003F3C5G-shared-8-20261212T220337Z.txt",
+      "source_sha256": "e75796c8d803e6773538c4df317082d55969b08998c0ba663a4d1d88b6901ecd",
+      "historical_source_log": "spec/experiments/allocation/runs/GF-FIX-003F3C4B-shared-8-20261212T191953Z.txt",
+      "historical_source_sha256": "463e06947341a3430574d3439b29b2a711dbb32a9122ccee0233152f45f1b77a",
+      "historical_result": "PASS_SYNTHETIC",
+      "historical_mem": 17016374,
+      "historical_steps": 7865493502,
+      "result": "PASS_SYNTHETIC",
+      "budget": {
+        "unsigned_bytes": 10238,
+        "estimated_signed_bytes": 10694,
+        "fee_lovelace": "2507165",
+        "mem": "16501289",
+        "steps": "7704444709",
+        "tx_hash": "9680f5f50f5f5bac72b79ba177c7ae12ad9aa058bc6dc04e1c535e820013728f",
+        "budgets": [
+          {
+            "id": "0:0",
+            "mem": "230752",
+            "steps": "119751037",
+            "role": "spend-follower",
+            "ref": "0000000000000000000000000000000000000000000000000000000000000028#0"
+          },
+          {
+            "id": "0:2",
+            "mem": "239140",
+            "steps": "126502336",
+            "role": "spend-follower",
+            "ref": "00000000000000000000000000000000000000000000000000000000000003e8#0"
+          },
+          {
+            "id": "0:3",
+            "mem": "243334",
+            "steps": "129127813",
+            "role": "spend-follower",
+            "ref": "00000000000000000000000000000000000000000000000000000000000003e9#0"
+          },
+          {
+            "id": "0:4",
+            "mem": "247528",
+            "steps": "131753290",
+            "role": "spend-follower",
+            "ref": "00000000000000000000000000000000000000000000000000000000000003ea#0"
+          },
+          {
+            "id": "0:5",
+            "mem": "251722",
+            "steps": "134378767",
+            "role": "spend-follower",
+            "ref": "00000000000000000000000000000000000000000000000000000000000003eb#0"
+          },
+          {
+            "id": "0:6",
+            "mem": "255916",
+            "steps": "137004244",
+            "role": "spend-follower",
+            "ref": "00000000000000000000000000000000000000000000000000000000000003ec#0"
+          },
+          {
+            "id": "0:7",
+            "mem": "932327",
+            "steps": "346508332",
+            "role": "spend-anchor",
+            "ref": "00000000000000000000000000000000000000000000000000000000000003ed#0"
+          },
+          {
+            "id": "0:8",
+            "mem": "264304",
+            "steps": "142255198",
+            "role": "spend-follower",
+            "ref": "00000000000000000000000000000000000000000000000000000000000003ee#0"
+          },
+          {
+            "id": "0:9",
+            "mem": "268498",
+            "steps": "144880675",
+            "role": "spend-follower",
+            "ref": "00000000000000000000000000000000000000000000000000000000000003ef#0"
+          },
+          {
+            "id": "0:10",
+            "mem": "272692",
+            "steps": "148706428",
+            "role": "spend-follower",
+            "ref": "000000000000000000000000000000000000000000000000000000000000044c#0"
+          },
+          {
+            "id": "0:11",
+            "mem": "276886",
+            "steps": "151631974",
+            "role": "spend-follower",
+            "ref": "00000000000000000000000000000000000000000000000000000000000004b0#0"
+          },
+          {
+            "id": "1:0",
+            "mem": "3608278",
+            "steps": "1674367397",
+            "role": "mint"
+          },
+          {
+            "id": "3:0",
+            "mem": "9409912",
+            "steps": "4317577218",
+            "role": "withdraw"
+          }
+        ]
+      },
+      "measurement": {
+        "scenario": "shared-8",
+        "profile": "dual-budget-paired",
+        "unsigned_bytes": 10238,
+        "estimated_signed_bytes": 10694,
+        "fee_lovelace": "2507165",
+        "mem": "16501289",
+        "steps": "7704444709",
+        "tx_hash": "9680f5f50f5f5bac72b79ba177c7ae12ad9aa058bc6dc04e1c535e820013728f",
+        "budgets": [
+          {
+            "id": "0:0",
+            "mem": "230752",
+            "steps": "119751037"
+          },
+          {
+            "id": "0:2",
+            "mem": "239140",
+            "steps": "126502336"
+          },
+          {
+            "id": "0:3",
+            "mem": "243334",
+            "steps": "129127813"
+          },
+          {
+            "id": "0:4",
+            "mem": "247528",
+            "steps": "131753290"
+          },
+          {
+            "id": "0:5",
+            "mem": "251722",
+            "steps": "134378767"
+          },
+          {
+            "id": "0:6",
+            "mem": "255916",
+            "steps": "137004244"
+          },
+          {
+            "id": "0:7",
+            "mem": "932327",
+            "steps": "346508332"
+          },
+          {
+            "id": "0:8",
+            "mem": "264304",
+            "steps": "142255198"
+          },
+          {
+            "id": "0:9",
+            "mem": "268498",
+            "steps": "144880675"
+          },
+          {
+            "id": "0:10",
+            "mem": "272692",
+            "steps": "148706428"
+          },
+          {
+            "id": "0:11",
+            "mem": "276886",
+            "steps": "151631974"
+          },
+          {
+            "id": "1:0",
+            "mem": "3608278",
+            "steps": "1674367397"
+          },
+          {
+            "id": "3:0",
+            "mem": "9409912",
+            "steps": "4317577218"
+          }
+        ],
+        "build_ms": 3149,
+        "margin_bytes": 5690,
+        "margin_mem": "998711",
+        "margin_steps": "2295555291"
+      },
+      "estimated_signed_bytes": 10694,
+      "fee_lovelace": 2507165,
+      "mem": 16501289,
+      "steps": 7704444709,
+      "margin_mem": 998711,
+      "margin_steps": 2295555291,
+      "mem_saved": 515085,
+      "steps_saved": 161048793,
+      "mem_saved_percent": 3.0269962331575457,
+      "steps_saved_percent": 2.0475357707567783
+    },
+    {
+      "scenario": "shared-9",
+      "shape": {
+        "scenario": "shared-9",
+        "lines": 9,
+        "commitments": 9,
+        "agreements": 1,
+        "needs": 1,
+        "recipients": 1,
+        "full": false,
+        "extended": true
+      },
+      "fixture": {
+        "scenario": "shared-9",
+        "profile": "dual-budget-paired",
+        "blueprint_sha256": "4ff960134803a44b34a06a702aac74cbfd1d561998d4b7f7a2f1b610c9a746bc",
+        "core": "95cd1d8a51fda8ff6ea360ff335b765be13305fe8318cc77566f899b",
+        "specialist": "cca6e33a32e90a0089a33732107453b250088fa88e4f957a9282cd70",
+        "slots": {
+          "invalidBefore": 130000000,
+          "invalidHereafter": 130000060
+        },
+        "txWindow": {
+          "validFrom": "1785683200000",
+          "validUntil": "1785683260000"
+        },
+        "principal": "90000000",
+        "recognized": "630000000",
+        "content_hash": "16f3099be746c916ea88450d389ec3e13e83650aa42849418c45f0b9d8cbcf0a",
+        "financial_inputs": 11,
+        "spends": 12,
+        "mint": 1,
+        "withdraw": 1,
+        "outputs": 14,
+        "signers": 3
+      },
+      "reads": {
+        "rest": {
+          "genesis": 1,
+          "epochs": 1
+        },
+        "mesh_chain_calls": 1,
+        "signed": false,
+        "submitted": false,
+        "ledger_phase1": false
+      },
+      "reused": false,
+      "source_log": "spec/experiments/allocation/runs/GF-FIX-003F3C5G-shared-9-20261212T220344Z.txt",
+      "source_sha256": "4788b930e4bee86a204344cebca40c784b1a2d691fcdf1b1f84e4ae4a48eb648",
+      "historical_source_log": "spec/experiments/allocation/runs/GF-FIX-003F3C4B-shared-9-20261212T192054Z.txt",
+      "historical_source_sha256": "2c44286d7733eb2bbeb24f2408dfbbadbce39c9fc8a061ad392e526cf1a011d4",
+      "historical_result": "EXUNITS_EXCEEDED",
+      "historical_mem": 18756181,
+      "historical_steps": 8760628574,
+      "result": "EXUNITS_EXCEEDED",
+      "failure": {
+        "phase": "build/evaluate",
+        "code": "EXUNITS_EXCEEDED",
+        "message": "the scripts need 18168550 memory and 8576566395 steps, more than the 17500000 and 10000000000 a transaction may use"
+      },
+      "estimated_signed_bytes": null,
+      "fee_lovelace": null,
+      "mem": 18168550,
+      "steps": 8576566395,
+      "margin_mem": -668550,
+      "margin_steps": 1423433605,
+      "mem_saved": 587631,
+      "steps_saved": 184062179,
+      "mem_saved_percent": 3.1329991963715855,
+      "steps_saved_percent": 2.1010156685133765
+    },
+    {
+      "scenario": "independent-4",
+      "shape": {
+        "scenario": "independent-4",
+        "lines": 4,
+        "commitments": 4,
+        "agreements": 4,
+        "needs": 1,
+        "recipients": 1,
+        "full": false,
+        "extended": true
+      },
+      "fixture": {
+        "scenario": "independent-4",
+        "profile": "dual-budget-paired",
+        "blueprint_sha256": "4ff960134803a44b34a06a702aac74cbfd1d561998d4b7f7a2f1b610c9a746bc",
+        "core": "95cd1d8a51fda8ff6ea360ff335b765be13305fe8318cc77566f899b",
+        "specialist": "cca6e33a32e90a0089a33732107453b250088fa88e4f957a9282cd70",
+        "slots": {
+          "invalidBefore": 130000000,
+          "invalidHereafter": 130000060
+        },
+        "txWindow": {
+          "validFrom": "1785683200000",
+          "validUntil": "1785683260000"
+        },
+        "principal": "40000000",
+        "recognized": "280000000",
+        "content_hash": "a67b6d37c34c5489fb507abb04ad984e4197f1f9212b135b17565d145b7e6a53",
+        "financial_inputs": 9,
+        "spends": 10,
+        "mint": 1,
+        "withdraw": 1,
+        "outputs": 12,
+        "signers": 6
+      },
+      "reads": {
+        "rest": {
+          "genesis": 1,
+          "epochs": 1
+        },
+        "mesh_chain_calls": 1,
+        "signed": false,
+        "submitted": false,
+        "ledger_phase1": false
+      },
+      "reused": false,
+      "source_log": "spec/experiments/allocation/runs/GF-FIX-003F3C5G-independent-4-20261212T220355Z.txt",
+      "source_sha256": "d714f08e332f7e2d30789d7319b616abdc0ecfaaa6c7db5dc8d7029671f917aa",
+      "historical_source_log": "spec/experiments/allocation/runs/GF-FIX-003F3C4B-independent-4-20261212T192248Z.txt",
+      "historical_source_sha256": "86047cf03ed39d1d76dfc825e1daf81dbc79256435fa974a724c57d277ae47c7",
+      "historical_result": "PASS_SYNTHETIC",
+      "historical_mem": 15037970,
+      "historical_steps": 6820112455,
+      "result": "PASS_SYNTHETIC",
+      "budget": {
+        "unsigned_bytes": 9303,
+        "estimated_signed_bytes": 10089,
+        "fee_lovelace": "2273969",
+        "mem": "14331241",
+        "steps": "6592425007",
+        "tx_hash": "eac2a8c466b6f1e2bb220a69b36518506652c724b595b3d615169ae1ded2ab2d",
+        "budgets": [
+          {
+            "id": "0:0",
+            "mem": "221600",
+            "steps": "114191804",
+            "role": "spend-follower",
+            "ref": "0000000000000000000000000000000000000000000000000000000000000028#0"
+          },
+          {
+            "id": "0:2",
+            "mem": "899439",
+            "steps": "326823081",
+            "role": "spend-anchor",
+            "ref": "00000000000000000000000000000000000000000000000000000000000003e8#0"
+          },
+          {
+            "id": "0:3",
+            "mem": "234182",
+            "steps": "123568580",
+            "role": "spend-follower",
+            "ref": "00000000000000000000000000000000000000000000000000000000000003e9#0"
+          },
+          {
+            "id": "0:4",
+            "mem": "238376",
+            "steps": "126194057",
+            "role": "spend-follower",
+            "ref": "00000000000000000000000000000000000000000000000000000000000003ea#0"
+          },
+          {
+            "id": "0:5",
+            "mem": "242570",
+            "steps": "128819534",
+            "role": "spend-follower",
+            "ref": "00000000000000000000000000000000000000000000000000000000000003eb#0"
+          },
+          {
+            "id": "0:6",
+            "mem": "246764",
+            "steps": "132645287",
+            "role": "spend-follower",
+            "ref": "000000000000000000000000000000000000000000000000000000000000044c#0"
+          },
+          {
+            "id": "0:7",
+            "mem": "250958",
+            "steps": "135270764",
+            "role": "spend-follower",
+            "ref": "000000000000000000000000000000000000000000000000000000000000044d#0"
+          },
+          {
+            "id": "0:8",
+            "mem": "255152",
+            "steps": "137896241",
+            "role": "spend-follower",
+            "ref": "000000000000000000000000000000000000000000000000000000000000044e#0"
+          },
+          {
+            "id": "0:9",
+            "mem": "259346",
+            "steps": "140521718",
+            "role": "spend-follower",
+            "ref": "000000000000000000000000000000000000000000000000000000000000044f#0"
+          },
+          {
+            "id": "0:10",
+            "mem": "263540",
+            "steps": "143447264",
+            "role": "spend-follower",
+            "ref": "00000000000000000000000000000000000000000000000000000000000004b0#0"
+          },
+          {
+            "id": "1:0",
+            "mem": "3285390",
+            "steps": "1480407114",
+            "role": "mint"
+          },
+          {
+            "id": "3:0",
+            "mem": "7933924",
+            "steps": "3602639563",
+            "role": "withdraw"
+          }
+        ]
+      },
+      "measurement": {
+        "scenario": "independent-4",
+        "profile": "dual-budget-paired",
+        "unsigned_bytes": 9303,
+        "estimated_signed_bytes": 10089,
+        "fee_lovelace": "2273969",
+        "mem": "14331241",
+        "steps": "6592425007",
+        "tx_hash": "eac2a8c466b6f1e2bb220a69b36518506652c724b595b3d615169ae1ded2ab2d",
+        "budgets": [
+          {
+            "id": "0:0",
+            "mem": "221600",
+            "steps": "114191804"
+          },
+          {
+            "id": "0:2",
+            "mem": "899439",
+            "steps": "326823081"
+          },
+          {
+            "id": "0:3",
+            "mem": "234182",
+            "steps": "123568580"
+          },
+          {
+            "id": "0:4",
+            "mem": "238376",
+            "steps": "126194057"
+          },
+          {
+            "id": "0:5",
+            "mem": "242570",
+            "steps": "128819534"
+          },
+          {
+            "id": "0:6",
+            "mem": "246764",
+            "steps": "132645287"
+          },
+          {
+            "id": "0:7",
+            "mem": "250958",
+            "steps": "135270764"
+          },
+          {
+            "id": "0:8",
+            "mem": "255152",
+            "steps": "137896241"
+          },
+          {
+            "id": "0:9",
+            "mem": "259346",
+            "steps": "140521718"
+          },
+          {
+            "id": "0:10",
+            "mem": "263540",
+            "steps": "143447264"
+          },
+          {
+            "id": "1:0",
+            "mem": "3285390",
+            "steps": "1480407114"
+          },
+          {
+            "id": "3:0",
+            "mem": "7933924",
+            "steps": "3602639563"
+          }
+        ],
+        "build_ms": 3347,
+        "margin_bytes": 6295,
+        "margin_mem": "3168759",
+        "margin_steps": "3407574993"
+      },
+      "estimated_signed_bytes": 10089,
+      "fee_lovelace": 2273969,
+      "mem": 14331241,
+      "steps": 6592425007,
+      "margin_mem": 3168759,
+      "margin_steps": 3407574993,
+      "mem_saved": 706729,
+      "steps_saved": 227687448,
+      "mem_saved_percent": 4.699630335743454,
+      "steps_saved_percent": 3.3384705824473095
+    },
+    {
+      "scenario": "independent-5",
+      "shape": {
+        "scenario": "independent-5",
+        "lines": 5,
+        "commitments": 5,
+        "agreements": 5,
+        "needs": 1,
+        "recipients": 1,
+        "full": false,
+        "extended": true
+      },
+      "fixture": {
+        "scenario": "independent-5",
+        "profile": "dual-budget-paired",
+        "blueprint_sha256": "4ff960134803a44b34a06a702aac74cbfd1d561998d4b7f7a2f1b610c9a746bc",
+        "core": "95cd1d8a51fda8ff6ea360ff335b765be13305fe8318cc77566f899b",
+        "specialist": "cca6e33a32e90a0089a33732107453b250088fa88e4f957a9282cd70",
+        "slots": {
+          "invalidBefore": 130000000,
+          "invalidHereafter": 130000060
+        },
+        "txWindow": {
+          "validFrom": "1785683200000",
+          "validUntil": "1785683260000"
+        },
+        "principal": "50000000",
+        "recognized": "350000000",
+        "content_hash": "3331e7cd8bda649cfc503cf12d5887dc6fa9393294352413175266568d01493d",
+        "financial_inputs": 11,
+        "spends": 12,
+        "mint": 1,
+        "withdraw": 1,
+        "outputs": 14,
+        "signers": 7
+      },
+      "reads": {
+        "rest": {
+          "genesis": 1,
+          "epochs": 1
+        },
+        "mesh_chain_calls": 1,
+        "signed": false,
+        "submitted": false,
+        "ledger_phase1": false
+      },
+      "reused": false,
+      "source_log": "spec/experiments/allocation/runs/GF-FIX-003F3C5G-independent-5-20261212T220405Z.txt",
+      "source_sha256": "a02e37f77d78bd01c0496d33573535e4c0ffb7bbc13589e8c7776553d21c3b98",
+      "historical_source_log": "spec/experiments/allocation/runs/GF-FIX-003F3C4B-independent-5-20261212T192434Z.txt",
+      "historical_source_sha256": "5fd1076eec548bf14461cbb09f6d030f4d4b98b4721e289d354d5b89cd4742dd",
+      "historical_result": "EXUNITS_EXCEEDED",
+      "historical_mem": 18320257,
+      "historical_steps": 8505150748,
+      "result": "PASS_SYNTHETIC",
+      "budget": {
+        "unsigned_bytes": 10826,
+        "estimated_signed_bytes": 11722,
+        "fee_lovelace": "2638031",
+        "mem": "17388578",
+        "steps": "8204046721",
+        "tx_hash": "aa21f07d5e6828037aeeac266ff8ac19969451bb0ee7c579867f39ad3fdca294",
+        "budgets": [
+          {
+            "id": "0:0",
+            "mem": "239904",
+            "steps": "125310270",
+            "role": "spend-follower",
+            "ref": "0000000000000000000000000000000000000000000000000000000000000028#0"
+          },
+          {
+            "id": "0:2",
+            "mem": "1023725",
+            "steps": "370684297",
+            "role": "spend-anchor",
+            "ref": "00000000000000000000000000000000000000000000000000000000000003e8#0"
+          },
+          {
+            "id": "0:3",
+            "mem": "252486",
+            "steps": "134687046",
+            "role": "spend-follower",
+            "ref": "00000000000000000000000000000000000000000000000000000000000003e9#0"
+          },
+          {
+            "id": "0:4",
+            "mem": "256680",
+            "steps": "137312523",
+            "role": "spend-follower",
+            "ref": "00000000000000000000000000000000000000000000000000000000000003ea#0"
+          },
+          {
+            "id": "0:5",
+            "mem": "260874",
+            "steps": "139938000",
+            "role": "spend-follower",
+            "ref": "00000000000000000000000000000000000000000000000000000000000003eb#0"
+          },
+          {
+            "id": "0:6",
+            "mem": "265068",
+            "steps": "142563477",
+            "role": "spend-follower",
+            "ref": "00000000000000000000000000000000000000000000000000000000000003ec#0"
+          },
+          {
+            "id": "0:7",
+            "mem": "269262",
+            "steps": "146389230",
+            "role": "spend-follower",
+            "ref": "000000000000000000000000000000000000000000000000000000000000044c#0"
+          },
+          {
+            "id": "0:8",
+            "mem": "273456",
+            "steps": "149014707",
+            "role": "spend-follower",
+            "ref": "000000000000000000000000000000000000000000000000000000000000044d#0"
+          },
+          {
+            "id": "0:9",
+            "mem": "277650",
+            "steps": "151640184",
+            "role": "spend-follower",
+            "ref": "000000000000000000000000000000000000000000000000000000000000044e#0"
+          },
+          {
+            "id": "0:10",
+            "mem": "281844",
+            "steps": "154265661",
+            "role": "spend-follower",
+            "ref": "000000000000000000000000000000000000000000000000000000000000044f#0"
+          },
+          {
+            "id": "0:11",
+            "mem": "286038",
+            "steps": "156891138",
+            "role": "spend-follower",
+            "ref": "0000000000000000000000000000000000000000000000000000000000000450#0"
+          },
+          {
+            "id": "0:12",
+            "mem": "290232",
+            "steps": "159816684",
+            "role": "spend-follower",
+            "ref": "00000000000000000000000000000000000000000000000000000000000004b0#0"
+          },
+          {
+            "id": "1:0",
+            "mem": "3742667",
+            "steps": "1705967138",
+            "role": "mint"
+          },
+          {
+            "id": "3:0",
+            "mem": "9668692",
+            "steps": "4529566366",
+            "role": "withdraw"
+          }
+        ]
+      },
+      "measurement": {
+        "scenario": "independent-5",
+        "profile": "dual-budget-paired",
+        "unsigned_bytes": 10826,
+        "estimated_signed_bytes": 11722,
+        "fee_lovelace": "2638031",
+        "mem": "17388578",
+        "steps": "8204046721",
+        "tx_hash": "aa21f07d5e6828037aeeac266ff8ac19969451bb0ee7c579867f39ad3fdca294",
+        "budgets": [
+          {
+            "id": "0:0",
+            "mem": "239904",
+            "steps": "125310270"
+          },
+          {
+            "id": "0:2",
+            "mem": "1023725",
+            "steps": "370684297"
+          },
+          {
+            "id": "0:3",
+            "mem": "252486",
+            "steps": "134687046"
+          },
+          {
+            "id": "0:4",
+            "mem": "256680",
+            "steps": "137312523"
+          },
+          {
+            "id": "0:5",
+            "mem": "260874",
+            "steps": "139938000"
+          },
+          {
+            "id": "0:6",
+            "mem": "265068",
+            "steps": "142563477"
+          },
+          {
+            "id": "0:7",
+            "mem": "269262",
+            "steps": "146389230"
+          },
+          {
+            "id": "0:8",
+            "mem": "273456",
+            "steps": "149014707"
+          },
+          {
+            "id": "0:9",
+            "mem": "277650",
+            "steps": "151640184"
+          },
+          {
+            "id": "0:10",
+            "mem": "281844",
+            "steps": "154265661"
+          },
+          {
+            "id": "0:11",
+            "mem": "286038",
+            "steps": "156891138"
+          },
+          {
+            "id": "0:12",
+            "mem": "290232",
+            "steps": "159816684"
+          },
+          {
+            "id": "1:0",
+            "mem": "3742667",
+            "steps": "1705967138"
+          },
+          {
+            "id": "3:0",
+            "mem": "9668692",
+            "steps": "4529566366"
+          }
+        ],
+        "build_ms": 3800,
+        "margin_bytes": 4662,
+        "margin_mem": "111422",
+        "margin_steps": "1795953279"
+      },
+      "estimated_signed_bytes": 11722,
+      "fee_lovelace": 2638031,
+      "mem": 17388578,
+      "steps": 8204046721,
+      "margin_mem": 111422,
+      "margin_steps": 1795953279,
+      "mem_saved": 931679,
+      "steps_saved": 301104027,
+      "mem_saved_percent": 5.0855127196086825,
+      "steps_saved_percent": 3.540255028058205
+    },
+    {
+      "scenario": "full-4",
+      "shape": {
+        "scenario": "full-4",
+        "lines": 4,
+        "commitments": 4,
+        "agreements": 4,
+        "needs": 1,
+        "recipients": 1,
+        "full": true,
+        "extended": true
+      },
+      "fixture": {
+        "scenario": "full-4",
+        "profile": "dual-budget-paired",
+        "blueprint_sha256": "4ff960134803a44b34a06a702aac74cbfd1d561998d4b7f7a2f1b610c9a746bc",
+        "core": "95cd1d8a51fda8ff6ea360ff335b765be13305fe8318cc77566f899b",
+        "specialist": "cca6e33a32e90a0089a33732107453b250088fa88e4f957a9282cd70",
+        "slots": {
+          "invalidBefore": 130000000,
+          "invalidHereafter": 130000060
+        },
+        "txWindow": {
+          "validFrom": "1785683200000",
+          "validUntil": "1785683260000"
+        },
+        "principal": "40000000",
+        "recognized": "280000000",
+        "content_hash": "cbe8490f988f2872e58a652c4ad27c258f2a74ed938fea46ba611cc618290525",
+        "financial_inputs": 9,
+        "spends": 10,
+        "mint": 1,
+        "withdraw": 1,
+        "outputs": 12,
+        "signers": 6
+      },
+      "reads": {
+        "rest": {
+          "genesis": 1,
+          "epochs": 1
+        },
+        "mesh_chain_calls": 1,
+        "signed": false,
+        "submitted": false,
+        "ledger_phase1": false
+      },
+      "reused": false,
+      "source_log": "spec/experiments/allocation/runs/GF-FIX-003F3C5G-full-4-20261212T220414Z.txt",
+      "source_sha256": "6b9f719505a22213a27b6a19650c58d202791f54c3eed7f61dcfa52758fbe6fd",
+      "historical_source_log": "spec/experiments/allocation/runs/GF-FIX-003F3C4B-full-4-20261212T192540Z.txt",
+      "historical_source_sha256": "effcc32287a2d262b803a10a105d0f058b5f046adf122d3b94b96f437939c07e",
+      "historical_result": "PASS_SYNTHETIC",
+      "historical_mem": 15110388,
+      "historical_steps": 6846145116,
+      "result": "PASS_SYNTHETIC",
+      "budget": {
+        "unsigned_bytes": 9338,
+        "estimated_signed_bytes": 10124,
+        "fee_lovelace": "2281564",
+        "mem": "14403659",
+        "steps": "6618457668",
+        "tx_hash": "b3a8c60c82ca4aca9a32152fc9f9f38b8527c51265aeae1011e071917019d45e",
+        "budgets": [
+          {
+            "id": "0:0",
+            "mem": "221600",
+            "steps": "114191804",
+            "role": "spend-follower",
+            "ref": "0000000000000000000000000000000000000000000000000000000000000028#0"
+          },
+          {
+            "id": "0:2",
+            "mem": "904171",
+            "steps": "328133794",
+            "role": "spend-anchor",
+            "ref": "00000000000000000000000000000000000000000000000000000000000003e8#0"
+          },
+          {
+            "id": "0:3",
+            "mem": "234182",
+            "steps": "123568580",
+            "role": "spend-follower",
+            "ref": "00000000000000000000000000000000000000000000000000000000000003e9#0"
+          },
+          {
+            "id": "0:4",
+            "mem": "238376",
+            "steps": "126194057",
+            "role": "spend-follower",
+            "ref": "00000000000000000000000000000000000000000000000000000000000003ea#0"
+          },
+          {
+            "id": "0:5",
+            "mem": "242570",
+            "steps": "128819534",
+            "role": "spend-follower",
+            "ref": "00000000000000000000000000000000000000000000000000000000000003eb#0"
+          },
+          {
+            "id": "0:6",
+            "mem": "246764",
+            "steps": "132645287",
+            "role": "spend-follower",
+            "ref": "000000000000000000000000000000000000000000000000000000000000044c#0"
+          },
+          {
+            "id": "0:7",
+            "mem": "250958",
+            "steps": "135270764",
+            "role": "spend-follower",
+            "ref": "000000000000000000000000000000000000000000000000000000000000044d#0"
+          },
+          {
+            "id": "0:8",
+            "mem": "255152",
+            "steps": "137896241",
+            "role": "spend-follower",
+            "ref": "000000000000000000000000000000000000000000000000000000000000044e#0"
+          },
+          {
+            "id": "0:9",
+            "mem": "259346",
+            "steps": "140521718",
+            "role": "spend-follower",
+            "ref": "000000000000000000000000000000000000000000000000000000000000044f#0"
+          },
+          {
+            "id": "0:10",
+            "mem": "263540",
+            "steps": "143447264",
+            "role": "spend-follower",
+            "ref": "00000000000000000000000000000000000000000000000000000000000004b0#0"
+          },
+          {
+            "id": "1:0",
+            "mem": "3290138",
+            "steps": "1483457747",
+            "role": "mint"
+          },
+          {
+            "id": "3:0",
+            "mem": "7996862",
+            "steps": "3624310878",
+            "role": "withdraw"
+          }
+        ]
+      },
+      "measurement": {
+        "scenario": "full-4",
+        "profile": "dual-budget-paired",
+        "unsigned_bytes": 9338,
+        "estimated_signed_bytes": 10124,
+        "fee_lovelace": "2281564",
+        "mem": "14403659",
+        "steps": "6618457668",
+        "tx_hash": "b3a8c60c82ca4aca9a32152fc9f9f38b8527c51265aeae1011e071917019d45e",
+        "budgets": [
+          {
+            "id": "0:0",
+            "mem": "221600",
+            "steps": "114191804"
+          },
+          {
+            "id": "0:2",
+            "mem": "904171",
+            "steps": "328133794"
+          },
+          {
+            "id": "0:3",
+            "mem": "234182",
+            "steps": "123568580"
+          },
+          {
+            "id": "0:4",
+            "mem": "238376",
+            "steps": "126194057"
+          },
+          {
+            "id": "0:5",
+            "mem": "242570",
+            "steps": "128819534"
+          },
+          {
+            "id": "0:6",
+            "mem": "246764",
+            "steps": "132645287"
+          },
+          {
+            "id": "0:7",
+            "mem": "250958",
+            "steps": "135270764"
+          },
+          {
+            "id": "0:8",
+            "mem": "255152",
+            "steps": "137896241"
+          },
+          {
+            "id": "0:9",
+            "mem": "259346",
+            "steps": "140521718"
+          },
+          {
+            "id": "0:10",
+            "mem": "263540",
+            "steps": "143447264"
+          },
+          {
+            "id": "1:0",
+            "mem": "3290138",
+            "steps": "1483457747"
+          },
+          {
+            "id": "3:0",
+            "mem": "7996862",
+            "steps": "3624310878"
+          }
+        ],
+        "build_ms": 3013,
+        "margin_bytes": 6260,
+        "margin_mem": "3096341",
+        "margin_steps": "3381542332"
+      },
+      "estimated_signed_bytes": 10124,
+      "fee_lovelace": 2281564,
+      "mem": 14403659,
+      "steps": 6618457668,
+      "margin_mem": 3096341,
+      "margin_steps": 3381542332,
+      "mem_saved": 706729,
+      "steps_saved": 227687448,
+      "mem_saved_percent": 4.677106901556731,
+      "steps_saved_percent": 3.3257759533591518
+    },
+    {
+      "scenario": "full-5",
+      "shape": {
+        "scenario": "full-5",
+        "lines": 5,
+        "commitments": 5,
+        "agreements": 5,
+        "needs": 1,
+        "recipients": 1,
+        "full": true,
+        "extended": true
+      },
+      "fixture": {
+        "scenario": "full-5",
+        "profile": "dual-budget-paired",
+        "blueprint_sha256": "4ff960134803a44b34a06a702aac74cbfd1d561998d4b7f7a2f1b610c9a746bc",
+        "core": "95cd1d8a51fda8ff6ea360ff335b765be13305fe8318cc77566f899b",
+        "specialist": "cca6e33a32e90a0089a33732107453b250088fa88e4f957a9282cd70",
+        "slots": {
+          "invalidBefore": 130000000,
+          "invalidHereafter": 130000060
+        },
+        "txWindow": {
+          "validFrom": "1785683200000",
+          "validUntil": "1785683260000"
+        },
+        "principal": "50000000",
+        "recognized": "350000000",
+        "content_hash": "d995f8403b255f341d37a7f0dd413fff3ae12aa9c030e70e5f763e4705e78eae",
+        "financial_inputs": 11,
+        "spends": 12,
+        "mint": 1,
+        "withdraw": 1,
+        "outputs": 14,
+        "signers": 7
+      },
+      "reads": {
+        "rest": {
+          "genesis": 1,
+          "epochs": 1
+        },
+        "mesh_chain_calls": 1,
+        "signed": false,
+        "submitted": false,
+        "ledger_phase1": false
+      },
+      "reused": false,
+      "source_log": "spec/experiments/allocation/runs/GF-FIX-003F3C5G-full-5-20261212T220422Z.txt",
+      "source_sha256": "40bc668c67aea5e845263d37193a0527b067c230cea9c05ec9a9e0a303e69c3e",
+      "historical_source_log": "spec/experiments/allocation/runs/GF-FIX-003F3C4B-full-5-20261212T192631Z.txt",
+      "historical_source_sha256": "32f2111f2fa9b06261ac786d606508e89ade6f7add5fbe73b94df62238e4b79a",
+      "historical_result": "EXUNITS_EXCEEDED",
+      "historical_mem": 18400553,
+      "historical_steps": 8533809975,
+      "result": "PASS_SYNTHETIC",
+      "budget": {
+        "unsigned_bytes": 10861,
+        "estimated_signed_bytes": 11757,
+        "fee_lovelace": "2646271",
+        "mem": "17468874",
+        "steps": "8232705948",
+        "tx_hash": "e4d62c7f86a185bbeddba2cc774d0d72baba51bc32242240e8fce81e4c4be15a",
+        "budgets": [
+          {
+            "id": "0:0",
+            "mem": "239904",
+            "steps": "125310270",
+            "role": "spend-follower",
+            "ref": "0000000000000000000000000000000000000000000000000000000000000028#0"
+          },
+          {
+            "id": "0:2",
+            "mem": "1028457",
+            "steps": "371995010",
+            "role": "spend-anchor",
+            "ref": "00000000000000000000000000000000000000000000000000000000000003e8#0"
+          },
+          {
+            "id": "0:3",
+            "mem": "252486",
+            "steps": "134687046",
+            "role": "spend-follower",
+            "ref": "00000000000000000000000000000000000000000000000000000000000003e9#0"
+          },
+          {
+            "id": "0:4",
+            "mem": "256680",
+            "steps": "137312523",
+            "role": "spend-follower",
+            "ref": "00000000000000000000000000000000000000000000000000000000000003ea#0"
+          },
+          {
+            "id": "0:5",
+            "mem": "260874",
+            "steps": "139938000",
+            "role": "spend-follower",
+            "ref": "00000000000000000000000000000000000000000000000000000000000003eb#0"
+          },
+          {
+            "id": "0:6",
+            "mem": "265068",
+            "steps": "142563477",
+            "role": "spend-follower",
+            "ref": "00000000000000000000000000000000000000000000000000000000000003ec#0"
+          },
+          {
+            "id": "0:7",
+            "mem": "269262",
+            "steps": "146389230",
+            "role": "spend-follower",
+            "ref": "000000000000000000000000000000000000000000000000000000000000044c#0"
+          },
+          {
+            "id": "0:8",
+            "mem": "273456",
+            "steps": "149014707",
+            "role": "spend-follower",
+            "ref": "000000000000000000000000000000000000000000000000000000000000044d#0"
+          },
+          {
+            "id": "0:9",
+            "mem": "277650",
+            "steps": "151640184",
+            "role": "spend-follower",
+            "ref": "000000000000000000000000000000000000000000000000000000000000044e#0"
+          },
+          {
+            "id": "0:10",
+            "mem": "281844",
+            "steps": "154265661",
+            "role": "spend-follower",
+            "ref": "000000000000000000000000000000000000000000000000000000000000044f#0"
+          },
+          {
+            "id": "0:11",
+            "mem": "286038",
+            "steps": "156891138",
+            "role": "spend-follower",
+            "ref": "0000000000000000000000000000000000000000000000000000000000000450#0"
+          },
+          {
+            "id": "0:12",
+            "mem": "290232",
+            "steps": "159816684",
+            "role": "spend-follower",
+            "ref": "00000000000000000000000000000000000000000000000000000000000004b0#0"
+          },
+          {
+            "id": "1:0",
+            "mem": "3747415",
+            "steps": "1709017771",
+            "role": "mint"
+          },
+          {
+            "id": "3:0",
+            "mem": "9739508",
+            "steps": "4553864247",
+            "role": "withdraw"
+          }
+        ]
+      },
+      "measurement": {
+        "scenario": "full-5",
+        "profile": "dual-budget-paired",
+        "unsigned_bytes": 10861,
+        "estimated_signed_bytes": 11757,
+        "fee_lovelace": "2646271",
+        "mem": "17468874",
+        "steps": "8232705948",
+        "tx_hash": "e4d62c7f86a185bbeddba2cc774d0d72baba51bc32242240e8fce81e4c4be15a",
+        "budgets": [
+          {
+            "id": "0:0",
+            "mem": "239904",
+            "steps": "125310270"
+          },
+          {
+            "id": "0:2",
+            "mem": "1028457",
+            "steps": "371995010"
+          },
+          {
+            "id": "0:3",
+            "mem": "252486",
+            "steps": "134687046"
+          },
+          {
+            "id": "0:4",
+            "mem": "256680",
+            "steps": "137312523"
+          },
+          {
+            "id": "0:5",
+            "mem": "260874",
+            "steps": "139938000"
+          },
+          {
+            "id": "0:6",
+            "mem": "265068",
+            "steps": "142563477"
+          },
+          {
+            "id": "0:7",
+            "mem": "269262",
+            "steps": "146389230"
+          },
+          {
+            "id": "0:8",
+            "mem": "273456",
+            "steps": "149014707"
+          },
+          {
+            "id": "0:9",
+            "mem": "277650",
+            "steps": "151640184"
+          },
+          {
+            "id": "0:10",
+            "mem": "281844",
+            "steps": "154265661"
+          },
+          {
+            "id": "0:11",
+            "mem": "286038",
+            "steps": "156891138"
+          },
+          {
+            "id": "0:12",
+            "mem": "290232",
+            "steps": "159816684"
+          },
+          {
+            "id": "1:0",
+            "mem": "3747415",
+            "steps": "1709017771"
+          },
+          {
+            "id": "3:0",
+            "mem": "9739508",
+            "steps": "4553864247"
+          }
+        ],
+        "build_ms": 3499,
+        "margin_bytes": 4627,
+        "margin_mem": "31126",
+        "margin_steps": "1767294052"
+      },
+      "estimated_signed_bytes": 11757,
+      "fee_lovelace": 2646271,
+      "mem": 17468874,
+      "steps": 8232705948,
+      "margin_mem": 31126,
+      "margin_steps": 1767294052,
+      "mem_saved": 931679,
+      "steps_saved": 301104027,
+      "mem_saved_percent": 5.063320651286948,
+      "steps_saved_percent": 3.528365734438562
+    },
+    {
+      "scenario": "distributed-7",
+      "shape": {
+        "scenario": "distributed-7",
+        "lines": 7,
+        "commitments": 1,
+        "agreements": 1,
+        "needs": 7,
+        "recipients": 1,
+        "full": false,
+        "extended": true
+      },
+      "fixture": {
+        "scenario": "distributed-7",
+        "profile": "dual-budget-paired",
+        "blueprint_sha256": "4ff960134803a44b34a06a702aac74cbfd1d561998d4b7f7a2f1b610c9a746bc",
+        "core": "95cd1d8a51fda8ff6ea360ff335b765be13305fe8318cc77566f899b",
+        "specialist": "cca6e33a32e90a0089a33732107453b250088fa88e4f957a9282cd70",
+        "slots": {
+          "invalidBefore": 130000000,
+          "invalidHereafter": 130000060
+        },
+        "txWindow": {
+          "validFrom": "1785683200000",
+          "validUntil": "1785683260000"
+        },
+        "principal": "70000000",
+        "recognized": "490000000",
+        "content_hash": "4b2d7f6b53a298d3cf30ac3dd601b7606ec4b64bceef105183cea20d61e0decc",
+        "financial_inputs": 9,
+        "spends": 10,
+        "mint": 1,
+        "withdraw": 1,
+        "outputs": 12,
+        "signers": 3
+      },
+      "reads": {
+        "rest": {
+          "genesis": 1,
+          "epochs": 1
+        },
+        "mesh_chain_calls": 1,
+        "signed": false,
+        "submitted": false,
+        "ledger_phase1": false
+      },
+      "reused": false,
+      "source_log": "spec/experiments/allocation/runs/GF-FIX-003F3C5G-distributed-7-20261212T220430Z.txt",
+      "source_sha256": "0056eb287a8ece31b8ea8a237022b79737228b6e139471cc4c9d8f80cbc1e203",
+      "historical_source_log": "spec/experiments/allocation/runs/GF-FIX-003F3C4B-distributed-7-20261212T192726Z.txt",
+      "historical_source_sha256": "552b58c89dfc238402af1b491383aeef2ac32cfa7171dcfb44dc140fd4803134",
+      "historical_result": "EXUNITS_EXCEEDED",
+      "historical_mem": 19802693,
+      "historical_steps": 8569320387,
+      "result": "EXUNITS_EXCEEDED",
+      "failure": {
+        "phase": "build/evaluate",
+        "code": "EXUNITS_EXCEEDED",
+        "message": "the scripts need 18993988 memory and 8306109522 steps, more than the 17500000 and 10000000000 a transaction may use"
+      },
+      "estimated_signed_bytes": null,
+      "fee_lovelace": null,
+      "mem": 18993988,
+      "steps": 8306109522,
+      "margin_mem": -1493988,
+      "margin_steps": 1693890478,
+      "mem_saved": 808705,
+      "steps_saved": 263210865,
+      "mem_saved_percent": 4.083813247016454,
+      "steps_saved_percent": 3.071548887345855
+    },
+    {
+      "scenario": "distributed-6",
+      "shape": {
+        "scenario": "distributed-6",
+        "lines": 6,
+        "commitments": 1,
+        "agreements": 1,
+        "needs": 6,
+        "recipients": 1,
+        "full": false,
+        "extended": true
+      },
+      "fixture": {
+        "scenario": "distributed-6",
+        "profile": "dual-budget-paired",
+        "blueprint_sha256": "c3afa01b085dc745c9114c125f9b4514b1911061948ed8911304f168885ba5a7",
+        "core": "95cd1d8a51fda8ff6ea360ff335b765be13305fe8318cc77566f899b",
+        "specialist": "cca6e33a32e90a0089a33732107453b250088fa88e4f957a9282cd70",
+        "slots": {
+          "invalidBefore": 130000000,
+          "invalidHereafter": 130000060
+        },
+        "txWindow": {
+          "validFrom": "1785683200000",
+          "validUntil": "1785683260000"
+        },
+        "principal": "60000000",
+        "recognized": "420000000",
+        "content_hash": "3771972ad9c03cdc4415b213fffcfcef0b03cbac37804bb24dbf47212b8cb8ae",
+        "financial_inputs": 8,
+        "spends": 9,
+        "mint": 1,
+        "withdraw": 1,
+        "outputs": 11,
+        "signers": 3
+      },
+      "reads": {
+        "rest": {
+          "genesis": 1,
+          "epochs": 1
+        },
+        "mesh_chain_calls": 1,
+        "signed": false,
+        "submitted": false,
+        "ledger_phase1": false
+      },
+      "reused": true,
+      "source_log": "spec/experiments/allocation/runs/GF-FIX-003F3C5E-distributed-6-20261212T214350Z.txt",
+      "source_sha256": "a727d5b3b115575d4310bcc57feb588031071ee8cbbe9c57cf9ab60d95011191",
+      "historical_source_log": "spec/experiments/allocation/runs/GF-FIX-003F3C4B-distributed-6-20261212T192833Z.txt",
+      "historical_source_sha256": "8b57f0f7c2b5c43f5d6c5449f34e566aaeafe09d4f3530fc6dfaa9d4de33ac70",
+      "historical_result": "PASS_SYNTHETIC",
+      "historical_mem": 17363553,
+      "historical_steps": 7457800092,
+      "result": "PASS_SYNTHETIC",
+      "budget": {
+        "unsigned_bytes": 11515,
+        "estimated_signed_bytes": 11971,
+        "fee_lovelace": "2541359",
+        "mem": "16697723",
+        "steps": "7242186021",
+        "tx_hash": "45682bc1e806b84f6ce403f22ef2dfa62597ff9cd0d45e49503a88c661979430",
+        "budgets": [
+          {
+            "id": "0:0",
+            "mem": "212448",
+            "steps": "108632571",
+            "role": "spend-follower",
+            "ref": "0000000000000000000000000000000000000000000000000000000000000028#0"
+          },
+          {
+            "id": "0:2",
+            "mem": "1141421",
+            "steps": "404642448",
+            "role": "spend-anchor",
+            "ref": "00000000000000000000000000000000000000000000000000000000000003e8#0"
+          },
+          {
+            "id": "0:3",
+            "mem": "225030",
+            "steps": "122892288",
+            "role": "spend-follower",
+            "ref": "000000000000000000000000000000000000000000000000000000000000044c#0"
+          },
+          {
+            "id": "0:4",
+            "mem": "229224",
+            "steps": "122135169",
+            "role": "spend-follower",
+            "ref": "00000000000000000000000000000000000000000000000000000000000004b0#0"
+          },
+          {
+            "id": "0:5",
+            "mem": "233418",
+            "steps": "124760646",
+            "role": "spend-follower",
+            "ref": "00000000000000000000000000000000000000000000000000000000000004b1#0"
+          },
+          {
+            "id": "0:6",
+            "mem": "237612",
+            "steps": "127386123",
+            "role": "spend-follower",
+            "ref": "00000000000000000000000000000000000000000000000000000000000004b2#0"
+          },
+          {
+            "id": "0:7",
+            "mem": "241806",
+            "steps": "130011600",
+            "role": "spend-follower",
+            "ref": "00000000000000000000000000000000000000000000000000000000000004b3#0"
+          },
+          {
+            "id": "0:8",
+            "mem": "246000",
+            "steps": "132637077",
+            "role": "spend-follower",
+            "ref": "00000000000000000000000000000000000000000000000000000000000004b4#0"
+          },
+          {
+            "id": "0:9",
+            "mem": "250194",
+            "steps": "135262554",
+            "role": "spend-follower",
+            "ref": "00000000000000000000000000000000000000000000000000000000000004b5#0"
+          },
+          {
+            "id": "1:0",
+            "mem": "3356837",
+            "steps": "1499631362",
+            "role": "mint"
+          },
+          {
+            "id": "3:0",
+            "mem": "10323733",
+            "steps": "4334194183",
+            "role": "withdraw"
+          }
+        ]
+      },
+      "measurement": {
+        "scenario": "distributed-6",
+        "profile": "dual-budget-paired",
+        "unsigned_bytes": 11515,
+        "estimated_signed_bytes": 11971,
+        "fee_lovelace": "2541359",
+        "mem": "16697723",
+        "steps": "7242186021",
+        "tx_hash": "45682bc1e806b84f6ce403f22ef2dfa62597ff9cd0d45e49503a88c661979430",
+        "budgets": [
+          {
+            "id": "0:0",
+            "mem": "212448",
+            "steps": "108632571"
+          },
+          {
+            "id": "0:2",
+            "mem": "1141421",
+            "steps": "404642448"
+          },
+          {
+            "id": "0:3",
+            "mem": "225030",
+            "steps": "122892288"
+          },
+          {
+            "id": "0:4",
+            "mem": "229224",
+            "steps": "122135169"
+          },
+          {
+            "id": "0:5",
+            "mem": "233418",
+            "steps": "124760646"
+          },
+          {
+            "id": "0:6",
+            "mem": "237612",
+            "steps": "127386123"
+          },
+          {
+            "id": "0:7",
+            "mem": "241806",
+            "steps": "130011600"
+          },
+          {
+            "id": "0:8",
+            "mem": "246000",
+            "steps": "132637077"
+          },
+          {
+            "id": "0:9",
+            "mem": "250194",
+            "steps": "135262554"
+          },
+          {
+            "id": "1:0",
+            "mem": "3356837",
+            "steps": "1499631362"
+          },
+          {
+            "id": "3:0",
+            "mem": "10323733",
+            "steps": "4334194183"
+          }
+        ],
+        "build_ms": 5031,
+        "margin_bytes": 4413,
+        "margin_mem": "802277",
+        "margin_steps": "2757813979"
+      },
+      "estimated_signed_bytes": 11971,
+      "fee_lovelace": 2541359,
+      "mem": 16697723,
+      "steps": 7242186021,
+      "margin_mem": 802277,
+      "margin_steps": 2757813979,
+      "mem_saved": 665830,
+      "steps_saved": 215614071,
+      "mem_saved_percent": 3.8346414469434915,
+      "steps_saved_percent": 2.891121622196467
+    },
+    {
+      "scenario": "recipients-6",
+      "shape": {
+        "scenario": "recipients-6",
+        "lines": 6,
+        "commitments": 1,
+        "agreements": 1,
+        "needs": 6,
+        "recipients": 6,
+        "full": false,
+        "extended": true
+      },
+      "fixture": {
+        "scenario": "recipients-6",
+        "profile": "dual-budget-paired",
+        "blueprint_sha256": "4ff960134803a44b34a06a702aac74cbfd1d561998d4b7f7a2f1b610c9a746bc",
+        "core": "95cd1d8a51fda8ff6ea360ff335b765be13305fe8318cc77566f899b",
+        "specialist": "cca6e33a32e90a0089a33732107453b250088fa88e4f957a9282cd70",
+        "slots": {
+          "invalidBefore": 130000000,
+          "invalidHereafter": 130000060
+        },
+        "txWindow": {
+          "validFrom": "1785683200000",
+          "validUntil": "1785683260000"
+        },
+        "principal": "60000000",
+        "recognized": "420000000",
+        "content_hash": "ef0b397a711a3bbeec833553504a026a7b3384e24fde50daa8d3f28976d15f28",
+        "financial_inputs": 8,
+        "spends": 9,
+        "mint": 1,
+        "withdraw": 1,
+        "outputs": 16,
+        "signers": 3
+      },
+      "reads": {
+        "rest": {
+          "genesis": 1,
+          "epochs": 1
+        },
+        "mesh_chain_calls": 1,
+        "signed": false,
+        "submitted": false,
+        "ledger_phase1": false
+      },
+      "reused": false,
+      "source_log": "spec/experiments/allocation/runs/GF-FIX-003F3C5G-recipients-6-20261212T220439Z.txt",
+      "source_sha256": "a19c73e4de5c7bf9e5add741db0cb00cd58efc59c8a2d6a3e5bd7a85497261c8",
+      "historical_source_log": "spec/experiments/allocation/runs/GF-FIX-003F3C4B-recipients-6-20261212T192933Z.txt",
+      "historical_source_sha256": "4788d0dc85727bc258114bcccccc2ad8493bf47f4ab17af00b1fecded1317ab3",
+      "historical_result": "EXUNITS_EXCEEDED",
+      "historical_mem": 18579733,
+      "historical_steps": 8029024937,
+      "result": "EXUNITS_EXCEEDED",
+      "failure": {
+        "phase": "build/evaluate",
+        "code": "EXUNITS_EXCEEDED",
+        "message": "the scripts need 17913903 memory and 7813410866 steps, more than the 17500000 and 10000000000 a transaction may use"
+      },
+      "estimated_signed_bytes": null,
+      "fee_lovelace": null,
+      "mem": 17913903,
+      "steps": 7813410866,
+      "margin_mem": -413903,
+      "margin_steps": 2186589134,
+      "mem_saved": 665830,
+      "steps_saved": 215614071,
+      "mem_saved_percent": 3.5836359973525993,
+      "steps_saved_percent": 2.685432822687969
+    },
+    {
+      "scenario": "recipients-5",
+      "shape": {
+        "scenario": "recipients-5",
+        "lines": 5,
+        "commitments": 1,
+        "agreements": 1,
+        "needs": 5,
+        "recipients": 5,
+        "full": false,
+        "extended": true
+      },
+      "fixture": {
+        "scenario": "recipients-5",
+        "profile": "dual-budget-paired",
+        "blueprint_sha256": "4ff960134803a44b34a06a702aac74cbfd1d561998d4b7f7a2f1b610c9a746bc",
+        "core": "95cd1d8a51fda8ff6ea360ff335b765be13305fe8318cc77566f899b",
+        "specialist": "cca6e33a32e90a0089a33732107453b250088fa88e4f957a9282cd70",
+        "slots": {
+          "invalidBefore": 130000000,
+          "invalidHereafter": 130000060
+        },
+        "txWindow": {
+          "validFrom": "1785683200000",
+          "validUntil": "1785683260000"
+        },
+        "principal": "50000000",
+        "recognized": "350000000",
+        "content_hash": "02aa5ff559ae3a401fe008f047f546b38abb4e7ea9962bb5e5c9d5b0e919500b",
+        "financial_inputs": 7,
+        "spends": 8,
+        "mint": 1,
+        "withdraw": 1,
+        "outputs": 14,
+        "signers": 3
+      },
+      "reads": {
+        "rest": {
+          "genesis": 1,
+          "epochs": 1
+        },
+        "mesh_chain_calls": 1,
+        "signed": false,
+        "submitted": false,
+        "ledger_phase1": false
+      },
+      "reused": true,
+      "source_log": "spec/experiments/allocation/runs/GF-FIX-003F3C5F-recipients-5-control-C5E-20261212T215626Z.txt",
+      "source_sha256": "389aa65ce96254d4ec450b84fd380a5ea8bc61fefcd3b519a318cd08aa8f60a1",
+      "historical_source_log": "spec/experiments/allocation/runs/GF-FIX-003F3C4B-recipients-5-20261212T193101Z.txt",
+      "historical_source_sha256": "49fb8f9cecd6ddb2db10374d92bd12b5186ba0435df9835e480ff6b3065c4af5",
+      "historical_result": "PASS_SYNTHETIC",
+      "historical_mem": 15920393,
+      "historical_steps": 6819513530,
+      "result": "PASS_SYNTHETIC",
+      "budget": {
+        "unsigned_bytes": 10842,
+        "estimated_signed_bytes": 11298,
+        "fee_lovelace": "2393011",
+        "mem": "15383910",
+        "steps": "6646784831",
+        "tx_hash": "cdd437ef62a0ec6603b9a3c512c0fb71ef8ad1f0c8591db9d2e66d87d28e452c",
+        "budgets": [
+          {
+            "id": "0:0",
+            "mem": "203296",
+            "steps": "103073338",
+            "role": "spend-follower",
+            "ref": "0000000000000000000000000000000000000000000000000000000000000028#0"
+          },
+          {
+            "id": "0:2",
+            "mem": "1018453",
+            "steps": "362761845",
+            "role": "spend-anchor",
+            "ref": "00000000000000000000000000000000000000000000000000000000000003e8#0"
+          },
+          {
+            "id": "0:3",
+            "mem": "215878",
+            "steps": "116596522",
+            "role": "spend-follower",
+            "ref": "000000000000000000000000000000000000000000000000000000000000044c#0"
+          },
+          {
+            "id": "0:4",
+            "mem": "220072",
+            "steps": "116575936",
+            "role": "spend-follower",
+            "ref": "00000000000000000000000000000000000000000000000000000000000004b0#0"
+          },
+          {
+            "id": "0:5",
+            "mem": "224266",
+            "steps": "119201413",
+            "role": "spend-follower",
+            "ref": "00000000000000000000000000000000000000000000000000000000000004b1#0"
+          },
+          {
+            "id": "0:6",
+            "mem": "228460",
+            "steps": "121826890",
+            "role": "spend-follower",
+            "ref": "00000000000000000000000000000000000000000000000000000000000004b2#0"
+          },
+          {
+            "id": "0:7",
+            "mem": "232654",
+            "steps": "124452367",
+            "role": "spend-follower",
+            "ref": "00000000000000000000000000000000000000000000000000000000000004b3#0"
+          },
+          {
+            "id": "0:8",
+            "mem": "236848",
+            "steps": "127077844",
+            "role": "spend-follower",
+            "ref": "00000000000000000000000000000000000000000000000000000000000004b4#0"
+          },
+          {
+            "id": "1:0",
+            "mem": "3794231",
+            "steps": "1725919688",
+            "role": "mint"
+          },
+          {
+            "id": "3:0",
+            "mem": "9009752",
+            "steps": "3729298988",
+            "role": "withdraw"
+          }
+        ]
+      },
+      "measurement": {
+        "scenario": "recipients-5",
+        "profile": "dual-budget-paired",
+        "unsigned_bytes": 10842,
+        "estimated_signed_bytes": 11298,
+        "fee_lovelace": "2393011",
+        "mem": "15383910",
+        "steps": "6646784831",
+        "tx_hash": "cdd437ef62a0ec6603b9a3c512c0fb71ef8ad1f0c8591db9d2e66d87d28e452c",
+        "budgets": [
+          {
+            "id": "0:0",
+            "mem": "203296",
+            "steps": "103073338"
+          },
+          {
+            "id": "0:2",
+            "mem": "1018453",
+            "steps": "362761845"
+          },
+          {
+            "id": "0:3",
+            "mem": "215878",
+            "steps": "116596522"
+          },
+          {
+            "id": "0:4",
+            "mem": "220072",
+            "steps": "116575936"
+          },
+          {
+            "id": "0:5",
+            "mem": "224266",
+            "steps": "119201413"
+          },
+          {
+            "id": "0:6",
+            "mem": "228460",
+            "steps": "121826890"
+          },
+          {
+            "id": "0:7",
+            "mem": "232654",
+            "steps": "124452367"
+          },
+          {
+            "id": "0:8",
+            "mem": "236848",
+            "steps": "127077844"
+          },
+          {
+            "id": "1:0",
+            "mem": "3794231",
+            "steps": "1725919688"
+          },
+          {
+            "id": "3:0",
+            "mem": "9009752",
+            "steps": "3729298988"
+          }
+        ],
+        "build_ms": 3409,
+        "margin_bytes": 5086,
+        "margin_mem": "2116090",
+        "margin_steps": "3353215169"
+      },
+      "estimated_signed_bytes": 11298,
+      "fee_lovelace": 2393011,
+      "mem": 15383910,
+      "steps": 6646784831,
+      "margin_mem": 2116090,
+      "margin_steps": 3353215169,
+      "mem_saved": 536483,
+      "steps_saved": 172728699,
+      "mem_saved_percent": 3.369784904179187,
+      "steps_saved_percent": 2.5328595396158704
+    }
+  ],
+  "frontiers": {
+    "shared": {
+      "max_observed_pass": 8,
+      "min_observed_rejection": 9,
+      "universal_limit": false
+    },
+    "independent": {
+      "max_observed_pass": 5,
+      "min_observed_rejection": null,
+      "universal_limit": false
+    },
+    "full": {
+      "max_observed_pass": 5,
+      "min_observed_rejection": null,
+      "universal_limit": false
+    },
+    "distributed": {
+      "max_observed_pass": 6,
+      "min_observed_rejection": 7,
+      "universal_limit": false
+    },
+    "recipients": {
+      "max_observed_pass": 5,
+      "min_observed_rejection": 6,
+      "universal_limit": false
+    }
+  },
+  "frontiers_are_observed_not_universal": true,
+  "publication": {
+    "core": {
+      "script_hash": "95cd1d8a51fda8ff6ea360ff335b765be13305fe8318cc77566f899b",
+      "script_bytes": 9405,
+      "ledger_script_bytes": 9402,
+      "transport_bytes": 9405,
+      "transport_overhead_bytes": 3,
+      "unsigned_bytes": 9543,
+      "estimated_signed_upper_bytes": 9669,
+      "margin_bytes": 6715,
+      "fee_lovelace": "579937",
+      "tx_hash": "439ac201bfa2ab701d22b9c6b5b4c971513d900668f6af7bde2f63774a0997f3",
+      "deposit_lovelace": "41427720",
+      "change_lovelace": "457992343",
+      "extra_over_plain_lovelace": "40578650",
+      "occupancy_percent": "59.01"
+    },
+    "specialist": {
+      "script_hash": "cca6e33a32e90a0089a33732107453b250088fa88e4f957a9282cd70",
+      "script_bytes": 15934,
+      "ledger_script_bytes": 15931,
+      "transport_bytes": 15934,
+      "transport_overhead_bytes": 3,
+      "unsigned_bytes": 16072,
+      "estimated_signed_upper_bytes": 16198,
+      "margin_bytes": 186,
+      "fee_lovelace": "867213",
+      "tx_hash": "0a6c70928880549fa5901efcdc594bdcdc765104702cb791d703a1a9849a7c1c",
+      "deposit_lovelace": "69567710",
+      "change_lovelace": "429565077",
+      "extra_over_plain_lovelace": "68718640",
+      "occupancy_percent": "98.86"
+    },
+    "inline_registration": {
+      "reward_address": "stake_test17rx2dce6xt5s5qyf5vmnyyr52we9qzy04z8yl9t6j2pv6uqhgawjl",
+      "unsigned_bytes": 16212,
+      "estimated_signed_upper_bytes": 16338,
+      "margin_bytes": 46,
+      "fee_lovelace": "874663",
+      "tx_hash": "4b9a01e2d784aa5ee356edca92405b9ae6befb881c7d0867bb34c79b88291bc6",
+      "stake_deposit_lovelace": "2000000",
+      "collateral_lovelace": "1311995",
+      "mem": "16313",
+      "steps": "4833499",
+      "change_lovelace": "497125337"
+    },
+    "total": {
+      "blueprint_sha256": "c3afa01b085dc745c9114c125f9b4514b1911061948ed8911304f168885ba5a7",
+      "profile": "dual-budget-paired",
+      "reference_deposits_lovelace": "110995430",
+      "stake_deposit_lovelace": "2000000",
+      "fees_lovelace": "2321813",
+      "rest_reads": {
+        "genesis": 1,
+        "epochs": 1
+      },
+      "mesh_chain_calls": 1,
+      "signed": false,
+      "submitted": false
+    }
+  },
+  "reference_registration_pending": true,
+  "operational_admission_gate_pending": true,
+  "latency_percentiles_pending": true,
+  "concurrency_pending": true,
+  "recovery_pending": true,
+  "financial_closing_pending": true,
+  "signed": false,
+  "submitted": false,
+  "ledger_phase1": false,
+  "deployable": false,
+  "logs": {
+    "shared-3": {
+      "path": "spec/experiments/allocation/runs/GF-FIX-003F3C5G-shared-3-20261212T220312Z.txt",
+      "sha256": "17291f4b5959e5f99db4993a39a4fde567309c7233292855d5624b1520ee60f8",
+      "bytes": 3626
+    },
+    "shared-5": {
+      "path": "spec/experiments/allocation/runs/GF-FIX-003F3C5G-shared-5-20261212T220329Z.txt",
+      "sha256": "21f47a9089b624af4ba64c32acba58b29744dfe035f90ca1aae9f9e5386e37a8",
+      "bytes": 4021
+    },
+    "shared-8": {
+      "path": "spec/experiments/allocation/runs/GF-FIX-003F3C5G-shared-8-20261212T220337Z.txt",
+      "sha256": "e75796c8d803e6773538c4df317082d55969b08998c0ba663a4d1d88b6901ecd",
+      "bytes": 4615
+    },
+    "shared-9": {
+      "path": "spec/experiments/allocation/runs/GF-FIX-003F3C5G-shared-9-20261212T220344Z.txt",
+      "sha256": "4788b930e4bee86a204344cebca40c784b1a2d691fcdf1b1f84e4ae4a48eb648",
+      "bytes": 1828
+    },
+    "independent-4": {
+      "path": "spec/experiments/allocation/runs/GF-FIX-003F3C5G-independent-4-20261212T220355Z.txt",
+      "sha256": "d714f08e332f7e2d30789d7319b616abdc0ecfaaa6c7db5dc8d7029671f917aa",
+      "bytes": 4431
+    },
+    "independent-5": {
+      "path": "spec/experiments/allocation/runs/GF-FIX-003F3C5G-independent-5-20261212T220405Z.txt",
+      "sha256": "a02e37f77d78bd01c0496d33573535e4c0ffb7bbc13589e8c7776553d21c3b98",
+      "bytes": 4829
+    },
+    "full-4": {
+      "path": "spec/experiments/allocation/runs/GF-FIX-003F3C5G-full-4-20261212T220414Z.txt",
+      "sha256": "6b9f719505a22213a27b6a19650c58d202791f54c3eed7f61dcfa52758fbe6fd",
+      "bytes": 4409
+    },
+    "full-5": {
+      "path": "spec/experiments/allocation/runs/GF-FIX-003F3C5G-full-5-20261212T220422Z.txt",
+      "sha256": "40bc668c67aea5e845263d37193a0527b067c230cea9c05ec9a9e0a303e69c3e",
+      "bytes": 4806
+    },
+    "distributed-7": {
+      "path": "spec/experiments/allocation/runs/GF-FIX-003F3C5G-distributed-7-20261212T220430Z.txt",
+      "sha256": "0056eb287a8ece31b8ea8a237022b79737228b6e139471cc4c9d8f80cbc1e203",
+      "bytes": 1837
+    },
+    "recipients-6": {
+      "path": "spec/experiments/allocation/runs/GF-FIX-003F3C5G-recipients-6-20261212T220439Z.txt",
+      "sha256": "a19c73e4de5c7bf9e5add741db0cb00cd58efc59c8a2d6a3e5bd7a85497261c8",
+      "bytes": 1834
+    }
+  }
+}
