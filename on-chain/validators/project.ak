@@ -6,13 +6,14 @@ use cardano/transaction.{OutputReference, Transaction}
 use grantflow/agreement.{validate_agreement_registration, validate_agreement_registry_spend}
 use grantflow/closure.{validate_begin_closing, validate_finish_closing, validate_refund}
 use grantflow/commitment.{validate_registration, validate_registration_spend}
+use grantflow/linked_settlement.{validate_linked_batch}
 use grantflow/need.{valid_need_mint, validate_need_registration}
 use grantflow/project_state.{validate_opening}
 use grantflow/registry_state.{RegistryState, valid_registry_state}
 use grantflow/retirement.{validate_retirement, validate_retirement_burn, validate_retirement_follower}
 use grantflow/settlement.{validate_batch, validate_follower, validate_settlement_anchor}
 use grantflow/types.{
-  BatchSettlement, BeginClosing, BurnCommitment, FinishClosing, FollowRetirement, FollowSettlement, InsertRegistryNode, OpenProject, ProjectMintAction, ProjectSpendAction,
+  BatchSettlement, LinkedBatchSettlement, BeginClosing, BurnCommitment, FinishClosing, FollowRetirement, FollowSettlement, InsertRegistryNode, OpenProject, ProjectMintAction, ProjectSpendAction,
   RegisterCommitment, RegisterCommitmentState, RegisterNeed, RecordSettlement, Refund, RetireCommitment, RegisterAgreement, InsertAgreementNode,
 }
 
@@ -55,6 +56,7 @@ validator project(
         validate_retirement_follower(raw, own_input, anchor, agreement_hash, tx)
       RegisterCommitmentState -> validate_registration_spend(raw, own_input, agreement_hash, tx)
       BatchSettlement(terms, lines) -> validate_batch(own_input, terms, lines, agreement_hash, tx)
+      LinkedBatchSettlement(terms, lines) -> validate_linked_batch(own_input, terms, lines, agreement_hash, tx)
       FollowSettlement(anchor) -> validate_follower(own_input, anchor, tx)
       InsertAgreementNode(key) -> validate_agreement_registry_spend(raw, own_input, key, tx)
       InsertRegistryNode(key) -> {

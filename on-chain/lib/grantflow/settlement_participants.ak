@@ -76,7 +76,7 @@ fn debit(before: CommitmentState, delta: Int, policy: PolicyId, tx: Transaction)
   }
 }
 
-fn credit(before: NeedState, delta: Int, policy: PolicyId, anchor: OutputReference, id: ByteArray, tx: Transaction) -> Bool {
+pub fn credit(before: NeedState, delta: Int, policy: PolicyId, anchor: OutputReference, id: ByteArray, tx: Transaction) -> Bool {
   let name = need_token_name(before.obligation_key)
   expect [successor] = list.filter(tx.outputs, fn(out) {
     assets.quantity_of(out.value, policy, name) != 0

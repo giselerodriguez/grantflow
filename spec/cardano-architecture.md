@@ -182,3 +182,7 @@ El [contrato y evidencia de preparación](experiments/cardano/GF-FIX-002B.md) de
 ### FIX-002D1 — Contadores acumulados preparatorios
 
 [Contrato y evidencia de preparación](experiments/cardano/GF-FIX-002D1.md): `AgreementState` formato 3 autentica un presupuesto nominal con contadores coherentes total, por categoría y por necesidad. Las relaciones no declaradas no admiten cargos. El alta exige consumos cero; `valid_agreement_debit` comprueba el sucesor exacto de datos, no una transacción válida por sí sola. Sin nuevos handlers, ni emisión cooperativa habilitada. Cotas pendientes de medir, ABI provisional modificado y compilación Aiken pendiente. No desplegar esta versión intermedia.
+
+### FIX-002D2 — Ancla de liquidación cooperativa nominal
+
+[Contrato y pruebas preparadas](experiments/cardano/GF-FIX-002D2.md): `LinkedBatchSettlement` (spend índice 10) comparte el registro antirreplay y los seguidores del perfil histórico. Exige consumir cada acuerdo utilizado y preservar un sucesor exacto con cargos derivados de las líneas autenticadas. Se mantiene el perfil nominal en lovelace y la emisión de compromisos vinculados deshabilitada. Compilación, costos, alta y recuperación pendientes. No desplegar esta versión intermedia.

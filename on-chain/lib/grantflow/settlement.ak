@@ -10,7 +10,7 @@ use grantflow/order_identity.{canonical_lines, content_hash, order_id, valid_ord
 use grantflow/order_registry.{validate_receipt}
 use grantflow/project_state.{valid_root}
 use grantflow/settlement_participants.{authenticate_participant, economic_line, validate_participant}
-use grantflow/types.{BatchSettlement, FollowSettlement, OrderTerms, ProjectSpendAction, ProjectState, RecordSettlement, SettlementLine}
+use grantflow/types.{BatchSettlement, LinkedBatchSettlement, FollowSettlement, OrderTerms, ProjectSpendAction, ProjectState, RecordSettlement, SettlementLine}
 
 // Límite experimental de complejidad, no límite definitivo del protocolo.
 pub const max_lines = 16
@@ -76,6 +76,10 @@ pub fn validate_settlement_anchor(policy: PolicyId, anchor: OutputReference, tx:
   expect action: ProjectSpendAction = raw
   when action is {
     BatchSettlement(_, lines) -> {
+      expect Some(first) = list.head(lines)
+      first.commitment_ref == anchor
+    }
+    LinkedBatchSettlement(_, lines) -> {
       expect Some(first) = list.head(lines)
       first.commitment_ref == anchor
     }

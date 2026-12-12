@@ -152,3 +152,5 @@ Seguir el roadmap de [GF-ECON-001](spec/GF-ECON-001.md): correcciones verticales
 [GF-FIX-002C](spec/experiments/cardano/GF-FIX-002C.md) incorpora categorías explícitas y canónicas al registro autenticado de acuerdos y predicados preparatorios para compromisos vinculados. Pendiente de compilación Aiken; la emisión y liquidación de compromisos cooperativos siguen deshabilitadas hasta completar sus transiciones y límites. No desplegar esta versión intermedia.
 
 [GF-FIX-002D1](spec/experiments/cardano/GF-FIX-002D1.md) incorpora contadores nominales acumulados por acuerdo, categoría y necesidad, y predicados de sucesor exacto. Pendiente de compilación Aiken, integración de transiciones financieras y medición de costos; la custodia cooperativa sigue deshabilitada. No desplegar.
+
+[GF-FIX-002D2](spec/experiments/cardano/GF-FIX-002D2.md) incorpora una ruta de liquidación cooperativa nominal que consume el acuerdo autenticado y deriva sus cargos de las líneas financieras. La emisión de compromisos vinculados permanece deshabilitada; compilación Aiken, recuperación, constructores y evidencia de ledger pendientes. No desplegar.

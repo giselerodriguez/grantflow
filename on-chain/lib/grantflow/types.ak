@@ -184,4 +184,5 @@ pub type ProjectSpendAction {
   FollowRetirement(OutputReference)
   FinishClosing
   InsertAgreementNode(ByteArray)
+  LinkedBatchSettlement(OrderTerms, List<SettlementLine>)
 }
