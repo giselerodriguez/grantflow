@@ -1,0 +1,23 @@
+✔ single: estados, principales, reconocimientos y depósito (12.185236ms)
+✔ single: una única orden, mint y withdraw obligatorios (6.571701ms)
+✔ single: mismos datos y referencias canónicas (11.120242ms)
+✔ shared: estados, principales, reconocimientos y depósito (9.916572ms)
+✔ shared: una única orden, mint y withdraw obligatorios (3.254237ms)
+✔ shared: mismos datos y referencias canónicas (4.431805ms)
+✔ cooperative: estados, principales, reconocimientos y depósito (1.986484ms)
+✔ cooperative: una única orden, mint y withdraw obligatorios (1.700493ms)
+✔ cooperative: mismos datos y referencias canónicas (3.383513ms)
+✔ selección íntegra y dos acuerdos independientes (2.182387ms)
+✔ acuerdo compartido no duplica presupuesto (2.099651ms)
+✔ cambio de política o intervalo cambia hash de orden (4.855393ms)
+✔ preimagen: constructores y listas vacías, no JSON (0.162572ms)
+✔ preimagen rechaza constructor no previsto, negativos y exceso de uint64 (5.157348ms)
+✔ rechazo de escenario, política o ventana inválidos (0.771458ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 190.366865

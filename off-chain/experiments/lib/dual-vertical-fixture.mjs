@@ -1,18 +1,13 @@
 // FIX-003F3C4A: laboratorio sintético cerrado, no constructor productivo.
 import assert from 'node:assert/strict';
 import {con,hex,dataRef,hashPreimage} from '../../coordination/linked-settlement-builder.mjs';
+import {encodeDualCommitment as commitment,encodeDualAgreementPosition as agreement,encodeDualNeed,encodeDualAuthorizedNeed,encodeDualProject,encodeDualOrderNode,encodeDualFinancialDatum,encodeDualLine as line} from '../../coordination/dual-ledger-data.mjs';
 import {projectDual} from '../../coordination/dual-projection.mjs';
 import {composeAuthorizedSettlement} from '../../coordination/dual-authorization.mjs';
 import {ref,ada} from './linked-settlement-fixture.mjs';
 const id=n=>ref(n).txHash, rs=n=>`${id(n)}#0`, parse=s=>({txHash:s.split('#')[0],outputIndex:Number(s.split('#')[1])});
 const record=(...fields)=>con(0,fields);
 const win=w=>record(w.validFrom,w.validUntil);
-const fields=(o,ks)=>ks.map(k=>o[k]);
-const commitment=c=>record(c.id,...fields(c,['projectPolicy','agreementId','funder','contributed','disbursed','refunded','balance','technicalDeposit']),win(c.window));
-const agreement=a=>{const {identity:i,terms:t,budget:b}=a.state;return record(record(record(...fields(i,['projectPolicy','agreementId','funder'])),record(...fields(t,['version','evidenceHash','validFrom','validUntil'])),record(b.totalLimit,b.spent,b.categories.map(c=>record(c.category,c.limit,c.spent)),b.needs.map(n=>record(n.obligationKey,n.category,n.limit,n.spent)))),a.technicalDeposit);};
-const need=n=>{const {identity:i,valuation:v,paid}=n.state;return record(record(...fields(i,['projectPolicy','obligationKey','category','recipient','valuationAuthority']),con(i.mode==='FULL_REQUIRED'?1:0)),record(...fields(v,['version','amount','evidenceHash','validFrom','validUntil'])),paid);};
-const authorization=a=>record(...fields(a,['projectPolicy','obligationKey','version','limit','evidenceHash']),win(a.window));
-const line=l=>record(...fields(l,['commitmentId','agreementId','agreementVersion','needId','valuationVersion','recipient','lovelace','quanta']));
 // Aiken cbor.serialise: empty list definite, nonempty list indefinite. This
 // restricted codec handles only this lab's preimages (uint64, <=64-byte strings,
 // constructors 0..1). Never use it for arbitrary financial data.
@@ -58,22 +53,22 @@ export function dualFixture(policy,scenario,txWindow,blake){
  const proposal={contextHash:projectDual(s).contextHash,rateRef:s.rate.ref,rateVersion:1n,authorizationRef:s.authorization.ref,authorizationVersion:1n,k,lines,nominalTotal:total,recognizedTotal:total*k,mathematicalStatus:'Feasible'};
  const {plan,authorizedNeeds}=composeAuthorizedSettlement(s,proposal,authorizations);
  const w=win(window), ctx=record(policy,10n,7n,10n,win(txWindow),w,w,w,w,w), common=record(1n,id(7),w);
- const root=record(policy,con(0),1n,'55'.repeat(32),BigInt(count),hex('ARS'),10n,7n,10n,1n,id(4),authority,id(8),id(9),w,w,w,w,deposit);
- const batch=record(ctx,commitments.map(commitment),agreements.map(agreement),needs.map(n=>record(need(n),deposit,n.authorizedResidual)),s.selectedFull,lines.map(line),total,total*k);
- const auth=n=>record(need(n),n.technicalDeposit,authorization(authorizations.find(a=>a.obligationKey===n.state.identity.obligationKey)));
+ const root=encodeDualProject({projectPolicy:policy,phase:'Open',version:1n,agreementHash:'55'.repeat(32),liveCommitments:BigInt(count),currency:hex('ARS'),Q:10n,p:7n,q:10n,rateVersion:1n,rateEvidence:id(4),orderAuthority:authority,authorityEvidence:id(8),rulesEvidence:id(9),projectWindow:window,rateWindow:window,authorityWindow:window,rulesWindow:window,technicalDeposit:deposit});
+ const batch=record(ctx,commitments.map(commitment),agreements.map(agreement),needs.map(n=>record(encodeDualNeed(n.state),deposit,n.authorizedResidual)),s.selectedFull,lines.map(line),total,total*k);
+ const auth=n=>encodeDualAuthorizedNeed({...n,authorization:authorizations.find(a=>a.obligationKey===n.state.identity.obligationKey)});
  const predecessor=ref(40),orderId=id(50),request=record(dataRef(predecessor),orderId,deposit,payer);
  const financialRefs=[...commitments.map(c=>c.ref),...agreements.map(a=>a.ref),...needs.map(n=>n.ref)].sort().map(parse);
  const content=h(record(hex('GRANTFLOW/DUAL/RECEIPTED-ORDER/V1'),orderId,h(record(hex('GRANTFLOW/DUAL/ORDER/V1'),policy,dataRef(ref(1)),financialRefs.map(dataRef),ctx,common,s.selectedFull,lines.map(line)))));
  const order=record(root,batch,common,needs.map(auth),commitments.map(c=>dataRef(seeds.get(c.id))),request);
  const anchor=parse(commitments[0].ref),follow=con(1,[dataRef(anchor)]),receiptToken=named('RECEIPT',orderId);
- const some=x=>con(0,[x]),none=()=>con(1),node=(key,next,c)=>record(policy,record(key,next),c,deposit,payer);
+ const node=(key,nextKey,receipt)=>encodeDualOrderNode({projectPolicy:policy,key,nextKey,receipt,technicalDeposit:deposit,depositOwner:payer});
  const st=(r,coin,token,data)=>({ref:r,coin,token,data});
  const before=[],after=[];
- for(const c of commitments){const seed=dataRef(seeds.get(c.id)),next=plan.commitments.find(x=>x.state.id===c.id).state;before.push(st(parse(c.ref),c.balance+deposit,c.id,con(0,[seed,commitment(c)])));after.push(st(null,next.balance+deposit,c.id,con(0,[seed,commitment(next)])));}
- for(const ag of agreements){const token=named('AGREEMENT',ag.state.identity.agreementId),next=plan.agreements.find(x=>x.inputRef===ag.ref);before.push(st(parse(ag.ref),deposit,token,con(1,[agreement(ag)])));after.push(st(null,deposit,token,con(1,[agreement(next)])));}
- for(const n of needs){const key=n.state.identity.obligationKey,nt=named('NEED',key),next=authorizedNeeds.find(x=>x.state.identity.obligationKey===key);before.push(st(parse(n.ref),deposit,nt,con(2,[auth(n)])));after.push(st(null,deposit,nt,con(2,[auth(next)])));}
- before.push(st(predecessor,deposit,hex('DUAL_ORDERS'),node(none(),none(),none())));
- after.push(st(null,deposit,hex('DUAL_ORDERS'),node(none(),some(orderId),none())),st(null,deposit,receiptToken,node(some(orderId),none(),some(record(content,total,total*k)))));
+ for(const c of commitments){const seed=seeds.get(c.id),next=plan.commitments.find(x=>x.state.id===c.id).state;before.push(st(parse(c.ref),c.balance+deposit,c.id,encodeDualFinancialDatum({kind:"commitment",seed,commitment:c})));after.push(st(null,next.balance+deposit,c.id,encodeDualFinancialDatum({kind:"commitment",seed,commitment:next})));}
+ for(const ag of agreements){const token=named('AGREEMENT',ag.state.identity.agreementId),next=plan.agreements.find(x=>x.inputRef===ag.ref);before.push(st(parse(ag.ref),deposit,token,encodeDualFinancialDatum({kind:"agreement",agreement:ag})));after.push(st(null,deposit,token,encodeDualFinancialDatum({kind:"agreement",agreement:next})));}
+ for(const n of needs){const key=n.state.identity.obligationKey,nt=named('NEED',key),next=authorizedNeeds.find(x=>x.state.identity.obligationKey===key);before.push(st(parse(n.ref),deposit,nt,encodeDualFinancialDatum({kind:"need",need:{...n,authorization:authorizations.find(a=>a.obligationKey===n.state.identity.obligationKey)}})));after.push(st(null,deposit,nt,encodeDualFinancialDatum({kind:"need",need:next})));}
+ before.push(st(predecessor,deposit,hex('DUAL_ORDERS'),node(null,null,null)));
+ after.push(st(null,deposit,hex('DUAL_ORDERS'),node(null,orderId,null)),st(null,deposit,receiptToken,node(orderId,null,{contentHash:content,nominalTotal:total,recognizedTotal:total*k})));
  const payments=plan.payments.map(p=>({...p,data:record(hex('GRANTFLOW/DUAL/PAYMENT/V1'),policy,content,p.recipient)}));
  return {scenario,root:st(ref(1),deposit,hex('PROJECT'),root),before,after,payments,anchor,order,follow,receiptToken,receiptDeposit:deposit,content,orderId,total,recognized:total*k,signers:[...new Set([payer,authority,...plan.requiredFunderSigners])].sort(),payer,forward:record(policy,dataRef(anchor),dataRef(ref(100)),'55'.repeat(32)),mintRedeemer:record(dataRef(anchor)),financialRefs};
 }

@@ -1,0 +1,62 @@
+{
+  "status": "CANONICAL_DATA_CONTRACT_VALIDATED",
+  "base_commit": "ef94393b4b9b0dc38094e11bfbb3baab0e53114b",
+  "selected_profile": "dual-budget-paired",
+  "blueprint_sha256": "4ff960134803a44b34a06a702aac74cbfd1d561998d4b7f7a2f1b610c9a746bc",
+  "blueprint_unchanged": true,
+  "on_chain_changed": false,
+  "dependencies_changed": false,
+  "tests": {
+    "codecs": 94,
+    "fixture": 15,
+    "saturation": 85,
+    "total_passed": 194,
+    "failed": 0
+  },
+  "historical_fixtures_preserved": 83,
+  "fixture_identity_method": "deterministic_json_sha256_with_hash_double",
+  "raw_cbor_compatibility_verified": false,
+  "external_queries": 0,
+  "sql_queries": 0,
+  "utxo_authentication_pending": true,
+  "physical_logical_reference_adapter_pending": true,
+  "financial_successor_integration_pending": true,
+  "operational_admission_pending": true,
+  "concurrency_pending": true,
+  "experimental_variants_cleanup_pending": true,
+  "signed": false,
+  "submitted": false,
+  "ledger_phase1": false,
+  "deployable": false,
+  "sources": {
+    "Justfile": "4df5a89a56ee3cc19d4ddb1590a1098998aa5f2f201818eecbaea6ed23ed480d",
+    "off-chain/coordination/dual-ledger-data.mjs": "c2b1c8fde23bcfafa95f6e435155c59208b5f9b3d47ad77649b4180e89a36476",
+    "off-chain/experiments/lib/dual-vertical-fixture.mjs": "9ab83ce32c5a5af267e37765eec7cb08e6cd2f93eb6aa6278544939e1bd740bd",
+    "off-chain/experiments/tests/dual-ledger-data.test.mjs": "c1058451795ce47f60830d22e0675401d8fb3b7c9299c17f79c205df53dd69c2",
+    "off-chain/experiments/fixtures/dual-ledger-data-c5h.json": "2d536610bb487219abfb26ab407515747c7a89d0f9519548e07ecbcd87d86f9e",
+    "spec/experiments/allocation/GF-FIX-003F4A.md": "66ddf77fc0cd7446724a0e3cd7014399d697d9b5fd27cabf48a70a3fb5248dc7"
+  },
+  "logs": {
+    "codecs": {
+      "path": "spec/experiments/allocation/runs/GF-FIX-003F4A-codecs-20261212T223102Z.txt",
+      "sha256": "fa52308928c2fd767e33a6ebe4f5fc60a106848d2faa8a88c18779978f74464b",
+      "bytes": 4931,
+      "passed": 94,
+      "failed": 0
+    },
+    "fixture": {
+      "path": "spec/experiments/allocation/runs/GF-FIX-003F4A-fixture-20261212T223111Z.txt",
+      "sha256": "47bf44c3685dd9937652c7ba61f16e4cb4bb5e7c8d45ac958183ad71ec1f0a5e",
+      "bytes": 1187,
+      "passed": 15,
+      "failed": 0
+    },
+    "saturation": {
+      "path": "spec/experiments/allocation/runs/GF-FIX-003F4A-saturation-20261212T223120Z.txt",
+      "sha256": "ea2f3b3fe77cbc107e9650146be172daf03bf154343bcc5b896e27c0fddceca8",
+      "bytes": 6521,
+      "passed": 85,
+      "failed": 0
+    }
+  }
+}
