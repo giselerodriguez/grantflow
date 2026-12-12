@@ -1,8 +1,10 @@
 use aiken/builtin.{less_than_bytearray}
 use aiken/collection/list
+use aiken/collection/pairs
 use cardano/address
+use cardano/address.{Credential, Script, VerificationKey}
 use cardano/assets
-use cardano/transaction.{InlineDatum, Input, Mint, NoDatum, Output, OutputReference, Spend, Transaction, placeholder}
+use cardano/transaction.{InlineDatum, Input, Mint, NoDatum, Output, OutputReference, Spend, Transaction, Withdraw, placeholder}
 use grantflow/agreement.{initial_agreement}
 use grantflow/identity.{agreement_key, agreement_token_name, need_token_name}
 use grantflow/linked_commitment.{initial_linked_commitment}
@@ -11,8 +13,11 @@ use grantflow/obligation_registry.{RegistryNode}
 use grantflow/order_identity.{EconomicLine, OrderIdentity, order_id}
 use grantflow/order_registry.{OrderRegistryState, initial_order_registry, order_node_token_name, receipt_token_name}
 use grantflow/tests/fixtures.{initial_state, root_output, test_agreement, test_deposit, test_opener, test_policy, test_seed}
-use grantflow/types.{AgreementBudget, AgreementState, AgreementTerms, BatchSettlement, CategoryBudget, Closing, FollowSettlement, LinkedBatchSettlement, LinkedCommitmentState, NeedBudget, NeedState, OrderTerms, ProjectState, RecordSettlement, SettlementLine, SettlementPayment}
+use grantflow/settlement_forwarding.{SettlementForward}
+use grantflow/types.{AgreementBudget, AgreementState, AgreementTerms, BatchSettlement, CategoryBudget, Closing, FollowSettlement, LinkedBatchSettlement, LinkedCommitmentState, NeedBudget, NeedState, OrderTerms, ProjectSpendAction, ProjectState, RecordSettlement, SettlementLine, SettlementPayment}
 use project
+use project_modular_probe
+use settlement_modular_probe
 
 const c1_ref = OutputReference { transaction_id: #"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", output_index: 0 }
 const c2_ref = OutputReference { transaction_id: #"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", output_index: 1 }
@@ -278,4 +283,154 @@ test rejects_cross_agreement_debit() fail {
   let tx = independent_agreements_tx()
   let a = agreement()
   run(replace_agreement_output(tx, a_output(AgreementState { ..a, budget: budget(100_000_000, 30_000_000) })))
+}
+
+
+// FIX-002F4A: misma fixture financiera y contrato de delegación nuevo.
+const specialist_hash = #"88888888888888888888888888888888888888888888888888888888"
+const foreign_hash = #"99999999999999999999999999999999999999999999999999999999"
+const anchor = OutputReference { transaction_id: #"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", output_index: 0 }
+const probe_follower_ref = OutputReference { transaction_id: #"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", output_index: 1 }
+
+fn probe_request() -> SettlementForward {
+  SettlementForward { policy: test_policy, anchor, agreement_hash: test_agreement }
+}
+
+fn probe_forward_as(tx: Transaction, account: Credential, amount: Int, forward: SettlementForward) -> Transaction {
+  let raw: Data = forward
+  Transaction { ..tx, withdrawals: [Pair(account, amount)], redeemers: list.concat(tx.redeemers, [Pair(Withdraw(account), raw)]) }
+}
+
+fn probe_forwarded() -> Transaction {
+  probe_forward_as(valid_tx(), Script(specialist_hash), 0, probe_request())
+}
+
+fn probe_spend(tx: Transaction, ref: OutputReference) -> Bool {
+  expect Some(input) = list.find(tx.inputs, fn(i) { i.output_reference == ref })
+  expect InlineDatum(raw) = input.output.datum
+  expect Some(action) = pairs.get_first(tx.redeemers, Spend(ref))
+  project_modular_probe.project_modular_probe.spend(test_seed, test_opener, test_agreement, specialist_hash, Some(raw), action, ref, tx)
+}
+
+fn probe_mint(tx: Transaction) -> Bool {
+  project_modular_probe.project_modular_probe.mint(test_seed, test_opener, test_agreement, specialist_hash, RecordSettlement(anchor), test_policy, tx)
+}
+
+fn probe_settle(tx: Transaction) -> Bool {
+  settlement_modular_probe.settlement_modular_probe.withdraw(probe_request(), Script(specialist_hash), tx)
+}
+
+fn probe_replace_action(tx: Transaction, ref: OutputReference, action: Data) -> Transaction {
+  Transaction { ..tx, redeemers: list.map(tx.redeemers, fn(p) { if p.1st == Spend(ref) { Pair(Spend(ref), action) } else { p } }) }
+}
+
+test modular_accepts_complete_delegation() {
+  let tx = probe_forwarded()
+  and {
+    probe_mint(tx),
+    list.all(tx.inputs, fn(i) {
+      if i.output.address == address.from_script(test_policy) { probe_spend(tx, i.output_reference) } else { True }
+    }),
+    probe_settle(tx),
+  }
+}
+
+test modular_rejects_missing_withdrawal_anchor() fail { probe_spend(valid_tx(), anchor) }
+test modular_rejects_missing_withdrawal_follower() fail { probe_spend(valid_tx(), probe_follower_ref) }
+test modular_rejects_missing_withdrawal_mint() fail { probe_mint(valid_tx()) }
+test modular_rejects_redeemer_without_withdrawal() fail {
+  let tx = probe_forwarded()
+  probe_spend(Transaction { ..tx, withdrawals: [] }, anchor)
+}
+test modular_rejects_withdrawal_without_redeemer() fail {
+  let tx = valid_tx()
+  probe_mint(Transaction { ..tx, withdrawals: [Pair(Script(specialist_hash), 0)] })
+}
+test modular_rejects_nonzero_withdrawal() fail { probe_mint(probe_forward_as(valid_tx(), Script(specialist_hash), 1, probe_request())) }
+test modular_rejects_wrong_specialist() fail { probe_spend(probe_forward_as(valid_tx(), Script(foreign_hash), 0, probe_request()), anchor) }
+test modular_rejects_key_instead_of_script() fail { probe_mint(probe_forward_as(valid_tx(), VerificationKey(specialist_hash), 0, probe_request())) }
+test modular_rejects_other_project() fail {
+  let f = probe_request()
+  probe_mint(probe_forward_as(valid_tx(), Script(specialist_hash), 0, SettlementForward { ..f, policy: foreign_hash }))
+}
+test modular_rejects_other_anchor() fail {
+  let f = probe_request()
+  probe_spend(probe_forward_as(valid_tx(), Script(specialist_hash), 0, SettlementForward { ..f, anchor: probe_follower_ref }), anchor)
+}
+test modular_rejects_other_agreement() fail {
+  let f = probe_request()
+  probe_spend(probe_forward_as(valid_tx(), Script(specialist_hash), 0, SettlementForward { ..f, agreement_hash: #"0000000000000000000000000000000000000000000000000000000000000000" }), probe_follower_ref)
+}
+test modular_rejects_anchor_missing_from_inputs() fail {
+  let tx = probe_forwarded()
+  probe_mint(Transaction { ..tx, inputs: list.filter(tx.inputs, fn(i) { i.output_reference != anchor }) })
+}
+test modular_rejects_foreign_anchor_address() fail {
+  let tx = probe_forwarded()
+  probe_mint(Transaction { ..tx, inputs: list.map(tx.inputs, fn(i) {
+    if i.output_reference == anchor { Input { ..i, output: Output { ..i.output, address: address.from_script(foreign_hash) } } } else { i }
+  }) })
+}
+test modular_rejects_historical_anchor() fail {
+  let tx = probe_forwarded()
+  expect Some(raw) = pairs.get_first(tx.redeemers, Spend(anchor))
+  expect action: ProjectSpendAction = raw
+  expect LinkedBatchSettlement(terms, lines) = action
+  let legacy: Data = BatchSettlement(terms, lines)
+  probe_mint(probe_replace_action(tx, anchor, legacy))
+}
+test modular_rejects_historical_spend() fail {
+  let tx = probe_forwarded()
+  expect Some(raw) = pairs.get_first(tx.redeemers, Spend(anchor))
+  expect action: ProjectSpendAction = raw
+  expect LinkedBatchSettlement(terms, lines) = action
+  let legacy: Data = BatchSettlement(terms, lines)
+  probe_spend(probe_replace_action(tx, anchor, legacy), anchor)
+}
+test modular_rejects_self_follow() fail {
+  let action: Data = FollowSettlement(probe_follower_ref)
+  probe_spend(probe_replace_action(probe_forwarded(), probe_follower_ref, action), probe_follower_ref)
+}
+test modular_specialist_rejects_missing_withdrawal() fail { probe_settle(valid_tx()) }
+test modular_specialist_rejects_nonzero_withdrawal() fail { probe_settle(probe_forward_as(valid_tx(), Script(specialist_hash), 1, probe_request())) }
+test modular_specialist_rejects_missing_signature() fail {
+  let tx = probe_forwarded()
+  probe_settle(Transaction { ..tx, extra_signatories: [] })
+}
+test modular_specialist_rejects_missing_root() fail {
+  let tx = probe_forwarded()
+  probe_settle(Transaction { ..tx, reference_inputs: [] })
+}
+test modular_specialist_rejects_missing_payment_or_successor() fail {
+  let tx = probe_forwarded()
+  probe_settle(Transaction { ..tx, outputs: [] })
+}
+test modular_specialist_rejects_missing_mint_redeemer() fail {
+  let tx = probe_forwarded()
+  probe_settle(Transaction { ..tx, redeemers: list.filter(tx.redeemers, fn(p) { p.1st != Mint(test_policy) }) })
+}
+test modular_specialist_rejects_missing_follower_redeemer() fail {
+  let tx = probe_forwarded()
+  probe_settle(Transaction { ..tx, redeemers: list.filter(tx.redeemers, fn(p) { p.1st != Spend(probe_follower_ref) }) })
+}
+
+
+test modular_accepts_two_independent_agreements() {
+  let tx = probe_forward_as(independent_agreements_tx(), Script(specialist_hash), 0, probe_request())
+  and {
+    probe_mint(tx),
+    list.all(tx.inputs, fn(i) {
+      if i.output.address == address.from_script(test_policy) { probe_spend(tx, i.output_reference) } else { True }
+    }),
+    probe_settle(tx),
+  }
+}
+
+test modular_specialist_rejects_agreement_reset() fail {
+  probe_settle(replace_agreement_output(probe_forwarded(), a_output(agreement())))
+}
+
+test modular_specialist_rejects_wrong_payment() fail {
+  let tx = probe_forwarded()
+  probe_settle(Transaction { ..tx, outputs: list.filter(tx.outputs, fn(o) { o != payment(n1_key, 100_000_000) }) })
 }
