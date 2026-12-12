@@ -176,3 +176,7 @@ Seguir el roadmap de [GF-ECON-001](spec/GF-ECON-001.md): correcciones verticales
 **Estado vigente FIX-003C:** la operadora reportó aprobadas las pruebas JS/Aiken y el gate de publicación de B y C; no se recibió la salida cruda en este turno. Los módulos son preparatorios.
 
 [GF-FIX-003D](spec/experiments/allocation/GF-FIX-003D.md) añade máximos adaptativos con versión, ámbitos e historia preservados, débitos derivados en cuantos y evaluadores separados de obligaciones y autorizaciones (fijo, porcentaje y porcentaje con tope). 77 pruebas JS nuevas aprobadas, 61 Aiken preparadas. No autentica bases, autoridades ni vigencias y no conecta handlers. No desplegar.
+
+**Estado vigente FIX-003D:** la operadora informó aprobadas todas las comprobaciones locales de D (JS, Aiken y gate de publicación); se conserva como reporte local, no como nueva ejecución independiente.
+
+[GF-FIX-003E](spec/experiments/allocation/GF-FIX-003E.md) incorpora predicados de vigencias independientes, intersección y contención de intervalos semiabiertos POSIX ms, adaptador Aiken de extremos de Plutus V3 y condición temporal separada de recuperación. 79 pruebas JS aprobadas y 75 Aiken preparadas. Las ventanas deben obtenerse de estados, reglas y autoridades auténticos, no de datos libres de un redeemer. Pendientes integración, admisión de plazos realizables en ledger, consentimiento de prórrogas y recuperación efectiva. Sin cambio de ABI. **No desplegar.**
