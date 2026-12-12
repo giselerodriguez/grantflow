@@ -1,0 +1,48 @@
+✔ composición vinculada: single (4.484045ms)
+✔ composición vinculada: shared_agreement (1.06191ms)
+✔ composición vinculada: full_cooperative (1.914753ms)
+✔ composición vinculada: distinct_recipients (1.086984ms)
+✔ composición vinculada: historical_rate (0.900965ms)
+✔ composición vinculada: exact_time_boundaries (0.895496ms)
+✔ composición vinculada: exact_agreement_limit (1.498816ms)
+✔ composición vinculada: maximum_line (0.777019ms)
+✔ composición vinculada: aggregate_above_u64 (0.729522ms)
+✔ composición vinculada: sixteen_lines (1.404687ms)
+✔ rechaza autorización adulterada: proyecto (19.030217ms)
+✔ rechaza autorización adulterada: necesidad (12.664931ms)
+✔ rechaza autorización adulterada: versión (12.525945ms)
+✔ rechaza autorización adulterada: evidencia (12.748146ms)
+✔ rechaza autorización adulterada: ventana (11.689435ms)
+✔ rechaza autorización adulterada: límite aumentado (11.125501ms)
+✔ rechaza autorización adulterada: límite reducido (11.3942ms)
+✔ rechaza autorización adulterada: límite negativo (12.800392ms)
+✔ rechaza autorización adulterada: límite Number (11.516283ms)
+✔ rechaza autorización adulterada: límite fuera de cota (10.380584ms)
+✔ rechaza autorización adulterada: campo extra (10.529519ms)
+✔ rechaza autorización adulterada: campo oculto (13.479804ms)
+✔ rechaza lista omitida (12.323964ms)
+✔ rechaza lista duplicada (8.421092ms)
+✔ rechaza lista extra (9.842999ms)
+✔ rechaza lista hueca (10.008699ms)
+✔ rechaza lista índice oculto (10.044695ms)
+✔ no lee getter de autorización (12.55541ms)
+✔ orden de autorizaciones no altera efectos off-chain (10.927601ms)
+✔ residual adulterado aun con contexto recalculado se rechaza (10.821088ms)
+✔ residual histórico después de pago y revisión (9.309756ms)
+✔ revisión rechaza misma versión (9.594651ms)
+✔ revisión rechaza salto (9.166848ms)
+✔ revisión rechaza otra identidad (9.747744ms)
+✔ revisión rechaza otro proyecto (9.853034ms)
+✔ agotamiento de versiones no permite reset (10.345497ms)
+✔ máximo aritmético y residual agotado (11.613553ms)
+✔ segunda orden con el residual anterior no puede renovar capacidad (12.969452ms)
+✔ vinculación del contexto común rechaza versión y evidencia antigua (13.100501ms)
+✔ oráculo de límites acumulados, revisión y crédito: 4096 instancias (27.043801ms)
+ℹ tests 40
+ℹ suites 0
+ℹ pass 40
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 495.722885

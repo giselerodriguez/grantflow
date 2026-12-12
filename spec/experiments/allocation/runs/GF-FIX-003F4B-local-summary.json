@@ -1,0 +1,84 @@
+{
+  "status": "CANONICAL_ORDER_INTENT_VALIDATED",
+  "base_commit": "06984f6ea913d4cb3bbf9691a2a27923c0474953",
+  "selected_profile": "dual-budget-paired",
+  "blueprint_sha256": "4ff960134803a44b34a06a702aac74cbfd1d561998d4b7f7a2f1b610c9a746bc",
+  "blueprint_unchanged": true,
+  "on_chain_changed": false,
+  "dependencies_changed": false,
+  "snapshot_contract": "dual-snapshot/root-bound-v2",
+  "legacy_snapshot_preserved": true,
+  "tests": {
+    "order": 124,
+    "projection": 68,
+    "settlement": 83,
+    "authorization": 40,
+    "codecs": 94,
+    "total_passed": 409,
+    "failed": 0
+  },
+  "historical_fixture_equivalences": 83,
+  "normalized_state_correspondence_validated": true,
+  "financial_successor_derivation_validated": true,
+  "transaction_intent_validated": true,
+  "real_utxo_provenance_verified": false,
+  "real_utxo_availability_verified": false,
+  "real_cbor_hash_verified": false,
+  "hash_test_double_used": true,
+  "external_queries": 0,
+  "sql_queries": 0,
+  "operational_admission_pending": true,
+  "mesh_integration_pending": true,
+  "concurrency_pending": true,
+  "recovery_pending": true,
+  "financial_closing_pending": true,
+  "experimental_variants_cleanup_pending": true,
+  "signed": false,
+  "submitted": false,
+  "ledger_phase1": false,
+  "deployable": false,
+  "sources": {
+    "Justfile": "3730f67a0110cf3edf9f17df6fca89f92411bd58efe4516f2d5494d99cb6937d",
+    "off-chain/coordination/dual-projection.mjs": "49f7f045afa3f99f3dae991fff64a2bc78fbddafd022d92c0d9507a676af7545",
+    "off-chain/coordination/dual-ledger-order.mjs": "c852e62f8607ba69c83d4e8d4f8a2ffa146786c1ed53c48202e4e3311056769c",
+    "off-chain/experiments/tests/dual-ledger-order.test.mjs": "15f3cf91f04438387a4bca81d6da02dd768ca679c19fb7de0408a29d21365f42",
+    "spec/experiments/allocation/GF-FIX-003F4B.md": "819b5d2e133f0214e3960d292bfae8c72e11f212259256d3368cb88a4214ba52"
+  },
+  "logs": {
+    "order": {
+      "path": "spec/experiments/allocation/runs/GF-FIX-003F4B-order-20261212T224134Z.txt",
+      "sha256": "f7b557cf1fe5fd2d48b1f5798218358c4b7cd6dcdc3c200b7cddb595b2624dec",
+      "bytes": 7716,
+      "passed": 124,
+      "failed": 0
+    },
+    "projection": {
+      "path": "spec/experiments/allocation/runs/GF-FIX-003F4B-projection-20261212T224142Z.txt",
+      "sha256": "676a9bb0747eb2ab8ff291dd2394b9ea48c51d447fbea21290a83eac0ba208d3",
+      "bytes": 4582,
+      "passed": 68,
+      "failed": 0
+    },
+    "settlement": {
+      "path": "spec/experiments/allocation/runs/GF-FIX-003F4B-settlement-20261212T224150Z.txt",
+      "sha256": "4071a6c274e9101ebabca6222441e23c8cd45df2f320e2176b0892a0528bf1a3",
+      "bytes": 5988,
+      "passed": 83,
+      "failed": 0
+    },
+    "authorization": {
+      "path": "spec/experiments/allocation/runs/GF-FIX-003F4B-authorization-20261212T224157Z.txt",
+      "sha256": "e5f2f9886a4680a95a2798ef16625e8cc0c4c65c4fd1c32ccad50a85b248ebe7",
+      "bytes": 2509,
+      "passed": 40,
+      "failed": 0
+    },
+    "codecs": {
+      "path": "spec/experiments/allocation/runs/GF-FIX-003F4B-codecs-20261212T224204Z.txt",
+      "sha256": "bd73297c4a05eaf532f26e9ce6394aa58f7f8786574e202655da4185767ab288",
+      "bytes": 4937,
+      "passed": 94,
+      "failed": 0
+    }
+  }
+}

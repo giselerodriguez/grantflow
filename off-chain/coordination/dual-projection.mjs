@@ -37,14 +37,19 @@ const canonProblem=p=>decodeProblem(encodeProblem(p));
 
 export function projectDual(s){
   shape(s,['profile','project','rate','authorization','txWindow','agreements','commitments','needs','selectedFull']);
-  require(s.profile==='dual-snapshot/v1','perfil no soportado');
+  // v2: raíz física compartida por proyecto/tasa; referencia común de autorización
+  // es el ancla de identificación de una necesidad, no un UTxO adicional.
+  const rootBound=s.profile==='dual-snapshot/root-bound-v2';
+  require(rootBound||s.profile==='dual-snapshot/v1','perfil no soportado');
   const p=s.project,r=s.rate,a=s.authorization,t=s.txWindow,refs=new Set();
   shape(p,['policy','ref','phase','currency','Q','window']);
   require(hex(p.policy,28)&&p.phase==='Open'&&typeof p.currency==='string'&&p.currency.length===3&&/^[A-Z]{3}$/.test(p.currency)&&validWindow(p.window),'proyecto inválido');reference(p.ref,refs);
-  shape(r,['ref','version','p','q','evidenceHash','window']);reference(r.ref,refs);
+  shape(r,['ref','version','p','q','evidenceHash','window']);
+  if(rootBound)require(r.ref===p.ref,'tasa no ligada a raíz');else reference(r.ref,refs);
   require(version(r.version)&&hex(r.evidenceHash,32)&&validWindow(r.window),'cotización inválida');
   const k=deriveRate(p.Q,r.p,r.q);require(k!==null,'cotización no representable');
-  shape(a,['ref','version','evidenceHash','window','authorityWindow','rulesWindow']);reference(a.ref,refs);
+  shape(a,['ref','version','evidenceHash','window','authorityWindow','rulesWindow']);
+  if(!rootBound)reference(a.ref,refs);
   require(version(a.version)&&hex(a.evidenceHash,32)&&[a.window,a.authorityWindow,a.rulesWindow].every(validWindow),'autorización inválida');
   require(validWindow(t)&&[p.window,r.window,a.window,a.authorityWindow,a.rulesWindow].every(w=>withinWindow(t,w)),'contexto común fuera de vigencia');
   const agreements=new Map(), sources=new Map(), needs=new Map(), reported=new Map();
@@ -54,6 +59,11 @@ export function projectDual(s){
     shape(n,['ref','state','technicalDeposit','authorizedResidual']);reference(n.ref,refs);
     require(validDualNeed(n.state)&&n.state.identity.projectPolicy===p.policy&&uint(n.technicalDeposit,MAX_U64)&&n.technicalDeposit>0n&&uint(n.authorizedResidual,MAX_QUANTA),'necesidad inválida');
     put(needs,n.state.identity.obligationKey,n);
+  }
+  if(rootBound){
+    let anchor=null;
+    for(const n of needs.values())if(anchor===null||n.ref<anchor)anchor=n.ref;
+    require(anchor!==null&&a.ref===anchor,'ancla de autorización no ligada a necesidad');
   }
   let relations=0,categories=0;
   for(const e of list(s.agreements,L.sources)){
