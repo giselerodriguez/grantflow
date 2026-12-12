@@ -2,6 +2,8 @@
 
 **Versión:** 0.2 · **Estado:** propuesta para revisión.
 
+> Evolución acordada: [GF-ECON-001](GF-ECON-001.md) define los requisitos objetivo del perfil cooperativo adaptativo. Este documento conserva su versión de línea base hasta la corrección correspondiente. No implica que las capacidades nuevas estén implementadas.
+
 ## 1. Propósito, independencia y límites
 
 El Governance Model (GM) expresa acuerdos de financiación mediante reglas inequívocas, determina la admisibilidad de las operaciones y define las autoridades y evidencias requeridas. No calcula asignaciones óptimas, custodia capital, firma por terceros ni ejecuta transferencias. No depende del Allocation Engine (AE), del Settlement Protocol (SP), de una blockchain, de una base de datos o de un proveedor de identidad concreto. La capa de aplicación traduce los contratos de cada componente y coordina su uso.

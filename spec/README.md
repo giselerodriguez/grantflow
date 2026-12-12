@@ -4,6 +4,8 @@ Esta carpeta contiene la intención técnica del protocolo, sus invariantes, las
 
 ## Núcleos y contratos
 
+- [GF-ECON-001: modelo económico cooperativo y contratos transversales](GF-ECON-001.md): alcance objetivo acordado y roadmap de correcciones. Los contratos siguientes conservan la línea base hasta su actualización vertical; no acreditan las nuevas capacidades.
+
 - [Motor de asignación (AE)](allocation-engine.md): restricciones, objetivos, flujo máximo y verificación independiente.
 - [Modelo de gobernanza (GM)](governance-model.md): acuerdos, autoridades y elegibilidad.
 - [Protocolo de liquidación (SP)](settlement-protocol.md): conservación del capital, autorización, replay y cierre.

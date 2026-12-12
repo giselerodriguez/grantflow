@@ -2,6 +2,8 @@
 
 **Versión:** 0.2 · **Estado:** propuesta para revisión.
 
+> Evolución acordada: [GF-ECON-001](GF-ECON-001.md) define los requisitos objetivo del perfil cooperativo adaptativo. Este documento conserva su versión de línea base hasta la corrección correspondiente. No implica que las capacidades nuevas estén implementadas.
+
 ## 1. Propósito y límites
 
 El Allocation Engine (AE) resuelve problemas de asignación de recursos bajo restricciones y objetivos explícitos. No interpreta acuerdos institucionales, autoriza operaciones, reserva recursos ni ejecuta transferencias. No depende del Governance Model (GM), del Settlement Protocol (SP), de una blockchain, de una base de datos ni de un proveedor externo. La aplicación coordina los tres componentes independientes.

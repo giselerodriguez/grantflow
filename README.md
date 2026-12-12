@@ -1,8 +1,14 @@
-# GrantFlow — Protocolo adaptativo de financiación con múltiples financiadores
+# GrantFlow — Protocolo adaptativo de financiación cooperativa
 
-GrantFlow permite coordinar aportes de distintos financiadores para cubrir necesidades de un proyecto, respetando la disponibilidad de cada aporte, sus restricciones de elegibilidad y las autorizaciones requeridas. Separa el problema matemático de decidir **qué se puede financiar** del problema institucional de determinar **qué está permitido** y del problema financiero de **ejecutar y auditar los desembolsos**.
+**Adaptive Cooperative Financing Protocol**
 
-El protocolo está pensado para proyectos de investigación, extensión, cooperación y desarrollo que combinan fuentes de financiación con condiciones diferentes. Cardano es la primera infraestructura experimental de liquidación; no es una dependencia del motor matemático.
+*Cooperar no significa renunciar a la autonomía.*
+
+GrantFlow está diseñado para que organizaciones autónomas coordinen, asignen y liquiden recursos destinados a objetivos compartidos, se adapten a cambios económicos y preserven los acuerdos, restricciones y derechos de cada participante, sin delegar completamente la custodia y la aplicación de las reglas a una sola organización.
+
+No presupone que todos los participantes desempeñen roles excluyentes ni que la máxima cobertura matemática equivalga a equidad. Puede utilizarse en proyectos de investigación, extensión, cooperación y desarrollo, sin exigir una forma jurídica cooperativa. Cardano es la primera infraestructura experimental de liquidación, no una dependencia conceptual de AE o GM.
+
+El [modelo económico cooperativo GF-ECON-001](spec/GF-ECON-001.md) establece el alcance objetivo acordado. Las capacidades adaptativas, la contabilidad dual y las nuevas garantías son requisitos pendientes de implementación y validación; los estados y experimentos descritos a continuación corresponden a la línea base existente.
 
 ## Arquitectura
 
@@ -29,7 +35,7 @@ Una propuesta del AE no reserva fondos ni constituye autorización de gasto. SP 
 
 Un proyecto dispone de dos aportes de 70 y 60 unidades. La fuente A admite equipamiento y software; la fuente B sólo admite equipamiento. Se necesitan 100 unidades de equipamiento y 30 de software. Distribuir proporcionalmente cada gasto de manera aislada puede impedir cubrir todas las necesidades aunque el capital total alcance.
 
-El motor propone esta asignación óptima:
+El motor propone esta asignación óptima. Es un ejemplo matemático del AE: el SP actual aún exige una categoría única por compromiso, por lo que no ejecuta directamente esta distribución con un único compromiso de A. FIX-002 corrige esa incompatibilidad.
 
 | Fuente | Equipamiento | Software | Total |
 |---|---:|---:|---:|
@@ -135,4 +141,4 @@ spec/                         Especificaciones, informes y evidencias
 
 ## Próximos pasos
 
-Medir rendimiento del AE; implementar GM e integración; incorporar ContractsLibrary al flujo principal; integrar las pruebas de extremo a extremo en Devnet; desplegar y verificar la versión final en Preprod; completar frontend, configuración y reproducción de la entrega. El motor no implementa todavía proporcionalidad, planificación temporal ni financiación bajo incertidumbre.
+Seguir el roadmap de [GF-ECON-001](spec/GF-ECON-001.md): correcciones verticales de elegibilidad y límites, adaptación, recuperación, cierre, ejecutabilidad y concurrencia; auditoría de regresión; GM e integración. Investigar ContractsLibrary desde el comienzo y completar Devnet, Preprod, frontend y entrega. El AE inicial ya cuenta con benchmark y auditoría; los nuevos perfiles y la integración no están implementados.

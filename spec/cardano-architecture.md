@@ -2,6 +2,8 @@
 
 **Versión:** 0.1 · **Fecha:** 10 de diciembre de 2026 · **Estado:** hipótesis de arquitectura para prototipado; no es una auditoría de seguridad concluida ni autorización para operar con fondos reales.
 
+> Evolución acordada: [GF-ECON-001](GF-ECON-001.md) define los requisitos objetivo del perfil cooperativo adaptativo. Este documento conserva su versión de línea base hasta la corrección correspondiente. No implica que las capacidades nuevas estén implementadas.
+
 ## 1. Base y criterio de aceptación
 
 Se contrastan `allocation-engine.md`, `governance-model.md` y `settlement-protocol.md` v0.2 con `integration-contracts.md` v0.1. El perfil inicial es `max-flow/v1` con elegibilidad por categorías, acuerdos inmutables, un activo por proyecto, financiación parcial/conjunta, sin reservas ni promesas tratadas como saldo. Una asignación manual debe poder liquidarse. Los tres núcleos permanecen independientes de Cardano. Este documento describe exclusivamente el adaptador y su infraestructura.

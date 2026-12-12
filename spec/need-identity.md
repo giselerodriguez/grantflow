@@ -2,6 +2,8 @@
 
 Versión 0.1 — propuesta de diseño para la implementación 03. No implementada ni verificada en ledger.
 
+> Evolución acordada: [GF-ECON-001](GF-ECON-001.md) define los requisitos objetivo del perfil cooperativo adaptativo. Este documento conserva su versión de línea base hasta la corrección correspondiente. No implica que las capacidades nuevas estén implementadas.
+
 ## 1. Alcance y relación con especificaciones existentes
 
 Este documento complementa AE/GM/SP v0.2, los contratos de integración y la arquitectura Cardano v0.1. Trata GF-A08 de la auditoría 02. No modifica la independencia de los tres núcleos. El perfil experimental continúa limitado a ADA, categorías explícitas, acuerdos y necesidades aprobadas inmutables, y no habilita reservas ni pagos futuros condicionados. La ampliación de identidad no autoriza liquidaciones. Las revisiones, agrupaciones, sustituciones y pagos de obligaciones compartidas entre proyectos siguen siendo extensiones.

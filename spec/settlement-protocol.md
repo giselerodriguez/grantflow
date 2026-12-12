@@ -2,6 +2,8 @@
 
 **Versión:** 0.2 · **Fecha:** 10 de diciembre de 2026 · **Estado:** borrador para revisión; extensiones conceptuales no implementadas.
 
+> Evolución acordada: [GF-ECON-001](GF-ECON-001.md) define los requisitos objetivo del perfil cooperativo adaptativo. Este documento conserva su versión de línea base hasta la corrección correspondiente. No implica que las capacidades nuevas estén implementadas.
+
 ## 1. Propósito y límites
 
 El Settlement Protocol (SP) define las transiciones financieras válidas de capital bajo custodia, con independencia del mecanismo de persistencia, ejecución o liquidación. No calcula asignaciones óptimas ni determina las políticas institucionales. El Allocation Engine (AE) propone distribuciones; el Governance Model (GM) define reglas, elegibilidad y autoridades. La aplicación coordina las tres partes mediante contratos explícitos. Ningún componente requiere importar las implementaciones de los otros dos.

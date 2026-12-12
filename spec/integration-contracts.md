@@ -2,6 +2,8 @@
 
 **Versión:** 0.1 · **Estado:** borrador para revisión. Compatible conceptualmente con AE, GM y SP documentales v0.2. No constituye una API implementada ni un formato criptográfico definitivo.
 
+> Evolución acordada: [GF-ECON-001](GF-ECON-001.md) define los requisitos objetivo del perfil cooperativo adaptativo. Este documento conserva su versión de línea base hasta la corrección correspondiente. No implica que las capacidades nuevas estén implementadas.
+
 ## 1. Propósito y límites
 
 La aplicación coordina el Allocation Engine (AE), el Governance Model (GM) y el Settlement Protocol (SP), preservando la independencia de cada núcleo. Los contratos definen semántica, datos, garantías, responsabilidades y errores observables. No fijan un lenguaje de programación común, infraestructura, persistencia ni blockchain. Una aplicación puede usar cualquiera de los núcleos por separado; el SP admite órdenes manuales sin AE y verifica sus condiciones sin confiar en la decisión de un GM externo.
