@@ -3,18 +3,19 @@ use aiken/crypto.{VerificationKeyHash}
 use cardano/address.{Script}
 use cardano/assets.{PolicyId}
 use cardano/transaction.{OutputReference, Transaction}
+use grantflow/closure.{validate_begin_closing}
 use grantflow/commitment.{validate_registration, validate_registration_spend}
 use grantflow/need.{valid_need_mint, validate_need_registration}
 use grantflow/project_state.{validate_opening}
 use grantflow/registry_state.{RegistryState, valid_registry_state}
 use grantflow/settlement.{validate_batch, validate_follower, validate_settlement_anchor}
 use grantflow/types.{
-  BatchSettlement, FollowSettlement, InsertRegistryNode, OpenProject, ProjectMintAction, ProjectSpendAction,
+  BatchSettlement, BeginClosing, FollowSettlement, InsertRegistryNode, OpenProject, ProjectMintAction, ProjectSpendAction,
   RegisterCommitment, RegisterCommitmentState, RegisterNeed, RecordSettlement,
 }
 
 // Experimento 04-C: liquidación conjunta con validación delegada al ancla.
-// NO desplegar con capital real: no existe recuperación de fondos.
+// NO desplegar con capital real: ciclo de recuperación aún incompleto.
 validator project(
   seed: OutputReference,
   opener: VerificationKeyHash,
@@ -40,6 +41,7 @@ validator project(
       fn(input) { input.output_reference == own_ref },
     )
     when spend_action is {
+      BeginClosing -> validate_begin_closing(raw, own_input, opener, agreement_hash, tx)
       RegisterCommitmentState -> validate_registration_spend(raw, own_input, agreement_hash, tx)
       BatchSettlement(terms, lines) -> validate_batch(own_input, terms, lines, agreement_hash, tx)
       FollowSettlement(anchor) -> validate_follower(own_input, anchor, tx)

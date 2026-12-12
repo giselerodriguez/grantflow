@@ -73,6 +73,10 @@ Prueba inductiva candidata: inicial N=0; cada registro legítimo añade un estad
 
 Costo: registro y mantenimiento serializan el contador por proyecto; desembolsos y devoluciones ordinarias no. La finalización requiere mantenimiento adicional, incluso para compromisos ya agotados: limitación operativa de esta representación, no requisito financiero nuevo del SP. Debe ser permiso abierto, acotable en lotes y financiable sin cooperación de financiadores, aunque su progreso depende de que alguien pague comisiones y la red funcione. Si resulta inaceptable, investigar contadores segmentados o acumuladores autenticados; no introducirlos anticipadamente.
 
+### Perfil experimental de cierre (CLOSE-002)
+
+El inicio de cierre usa `BeginClosing` en el spend de PROJECT, con autoridad `opener` pactada desde la apertura de proyectos nuevos bajo esta versión del script. Consume una raíz Open auténtica y produce exactamente una raíz Closing con valor, acuerdo, versión, contador y depósito idénticos. No admite otros spends de script, activos de la política en otras entradas o salidas, mint, retiros de recompensas, certificados ni otras acciones de script. El fondeo ordinario permanece permitido. El predicado de raíz Open no cambia. Véanse [CLOSE-001](experiments/cardano/GF-CLOSE-001.md) y [CLOSE-002](experiments/cardano/GF-CLOSE-002.md). La implementación no está desplegada; la recuperación aún no está completa.
+
 ## 10. Matriz de trazabilidad
 
 | Invariante | Mecanismo candidato | Evidencia pendiente |

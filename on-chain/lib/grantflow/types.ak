@@ -98,4 +98,5 @@ pub type ProjectSpendAction {
   InsertRegistryNode(ByteArray)
   BatchSettlement(OrderTerms, List<SettlementLine>)
   FollowSettlement(OutputReference)
+  BeginClosing
 }
