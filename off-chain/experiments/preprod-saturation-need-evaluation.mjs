@@ -1,4 +1,9 @@
 import {
+  formatOutputRef as ref,
+  toMeshUtxo as asMesh,
+  matchesOutputRef as hasRef,
+} from './lib/preprod-utxo.mjs';
+import {
   sha256Hex as sha,
   stringifyMapReport as stringify,
 } from './lib/experiment-serialization.mjs';
@@ -23,7 +28,6 @@ const {id,index,previousName,previousSha}=parseArgs(process.argv.slice(2));
 const key = readPreprodProjectId();
 const blueprintSha = '81f7eedbeb58312aed7d36268a3a28e3ee6e75bf889716aca36549a5db23bcd4';
 const same = (a, b) => stringify(a) === stringify(b);
-const ref = (h, i) => `${h}#${i}`;
 const deposit = 5000000n;
 const file = resolve(runs, `preprod-saturation-need-${id}-evaluation-${new Date().toISOString().replace(/[:.]/g, '-')}.json`);
 const report = { experiment: `GF-PREPROD-P9-B-${id}-A`, network: 'preprod', networkMagic: 1, scriptMode: 'reference_only', startedAt: new Date().toISOString(), status: 'preparing', signed: false, submitted: false, faucetRequested: false, reads: {}, timingsMs: {}, serializationCalls: [], evaluatorCalls: [] };
@@ -39,7 +43,6 @@ const { get, live } = createPreprodReader({
   projectId: key,
   getReads: () => report.reads,
 });
-const asMesh = u => ({ input: { txHash: u.tx_hash, outputIndex: u.output_index }, output: { address: u.address, amount: u.amount } });
 const clean = e => redactProjectId(String(e?.message ?? 'error'), key);
 const p3Name = 'preprod-reference-publication-2026-12-11T14-45-25-768Z.json';
 const p3Sha = '0e943ef656cac175c13ddc8c73fa8f0df529521da263ef5bb9575aa61deaf040';
@@ -48,7 +51,6 @@ const p2Sha = '57d99200994c9ba9a755a69cf143d516c07a9d270532fac3f7cf524308960cca'
 const fundingName='preprod-saturation-funding-submit-2026-12-11T17-52-26-859Z.json';
 const fundingSha='849d2a6281d14f88f210e0c4cf3c52363dfd30f11625c10300863a8acaad5290';
 function load(name,h){const bytes=readFileSync(resolve(runs,name));check(sha(bytes)===h,`Evidencia distinta: ${name}`);return JSON.parse(bytes);}
-const hasRef=(u,r)=>u.tx_hash===r.txHash&&u.output_index===r.outputIndex;
 try {
     mkdirSync(runs,{recursive:true});
     check(isPreprodProjectId(key),'Configurar BLOCKFROST_PROJECT_ID de preprod');

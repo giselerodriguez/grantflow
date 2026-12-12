@@ -1,4 +1,11 @@
 import {
+  formatOutputRef as ref,
+  pureAdaQuantity as coin,
+  hasNoDatumOrReferenceScript as pure,
+  normalizeOriginalAssetSnapshot as normal,
+  toMeshUtxo as asMesh,
+} from './lib/preprod-utxo.mjs';
+import {
   sha256Hex as sha,
   stringifyMapReport as stringify,
   utf8Hex as hex,
@@ -26,7 +33,6 @@ const blueprintSha='81f7eedbeb58312aed7d36268a3a28e3ee6e75bf889716aca36549a5db23
 const hash=(b,n)=>Buffer.from(blake2b(b,{dkLen:n})).toString('hex');
 const check=(ok,msg)=>{if(!ok)throw new Error(msg);};
 const same=(a,b)=>stringify(a)===stringify(b);
-const ref=(h,i)=>`${h}#${i}`;
 const deposit=5_000_000n;
 const file=resolve(runs,`preprod-opening-evaluation-${new Date().toISOString().replace(/[:.]/g,'-')}.json`);
 const report={experiment:'GF-PREPROD-P2-A',network:'preprod',networkMagic:1,scriptMode:'inline_witness',startedAt:new Date().toISOString(),status:'preparing',signed:false,submitted:false,faucetRequested:false,reads:{},timingsMs:{},serializationCalls:[],evaluatorCalls:[]};
@@ -37,10 +43,6 @@ const { get, live } = createPreprodReader({
   projectId: key,
   getReads: () => report.reads,
 });
-const coin=o=>{check(o.amount?.length===1&&o.amount[0].unit==='lovelace'&&/^\d+$/.test(o.amount[0].quantity),'Se esperaba ADA puro');return BigInt(o.amount[0].quantity);};
-const pure=o=>!o.data_hash&&!o.inline_datum&&!o.reference_script_hash;
-const normal=us=>us.map(u=>({txHash:u.tx_hash,outputIndex:u.output_index,address:u.address,amount:u.amount,inlineDatum:u.inline_datum??null,referenceScriptHash:u.reference_script_hash??null,dataHash:u.data_hash??null})).sort((a,b)=>ref(a.txHash,a.outputIndex).localeCompare(ref(b.txHash,b.outputIndex)));
-const asMesh=u=>({input:{txHash:u.tx_hash,outputIndex:u.output_index},output:{address:u.address,amount:u.amount}});
 const clean=e=>redactProjectId(String(e?.message??'error'), key);
 function decode(hex, dataOnly=false){
   check(typeof hex==='string'&&/^(?:[0-9a-f]{2})+$/i.test(hex),'CBOR inválido');const b=Buffer.from(hex,'hex');let p=0;

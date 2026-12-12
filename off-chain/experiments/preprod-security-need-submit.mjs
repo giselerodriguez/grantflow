@@ -1,4 +1,8 @@
 import {
+  formatOutputRef as ref,
+  matchesOutputRef as hasRef,
+} from './lib/preprod-utxo.mjs';
+import {
   sha256Hex as sha,
   stringifyMapReport as stringify,
 } from './lib/experiment-serialization.mjs';
@@ -24,7 +28,6 @@ const key = readPreprodProjectId();
 const p1Name = 'preprod-split-2026-12-11T14-17-36-700Z.json';
 const p1Sha = '4191dd336abafbb30b3dde3a05c7cfde905ff3172561b5c365154491e3aac50a';
 const blueprintSha = '81f7eedbeb58312aed7d36268a3a28e3ee6e75bf889716aca36549a5db23bcd4';
-const ref = (h, i) => `${h}#${i}`;
 let file = resolve(runs, `preprod-security-need-submit-${new Date().toISOString().replace(/[:.]/g, '-')}.json`);
 let report = { experiment: 'GF-PREPROD-P8-B', network: 'preprod', networkMagic: 1, scriptMode: 'reference_only', startedAt: new Date().toISOString(), status: 'preparing', signed: false, submitted: false, faucetRequested: false, reads: {}, timingsMs: {}, observationAttempts: [] };
 function save() {
@@ -51,7 +54,6 @@ const p2bName = 'preprod-opening-submit-2026-12-11T14-38-43-631Z.json', p2bSha =
 const p2Name = 'preprod-opening-evaluation-2026-12-11T14-31-06-926Z.json', p2Sha = '57d99200994c9ba9a755a69cf143d516c07a9d270532fac3f7cf524308960cca';
 function load(name, h) { const b = readFileSync(resolve(runs, name)); check(sha(b) === h, `Evidencia distinta: ${name}`); return JSON.parse(b); }
 const equal = (a, b) => stringify(a) === stringify(b);
-const hasRef = (u, r) => u.tx_hash === r.txHash && u.output_index === r.outputIndex;
 const p7eName = 'preprod-multi-settlement-submit-2026-12-11T16-58-00-665Z.json', p7eSha = 'b32593f80e9262398c5d44243c8f5611dc138e2dd958bbfda622f9b4ea5e0e77';
 const p7dName = 'preprod-multi-settlement-evaluation-2026-12-11T16-49-30-503Z.json', p7dSha = '3289d2b8a90e4cdbff9f79756e83bacd93f660c9e28b7910f7de7f0b31b44e6e';
 const p5aName = 'preprod-need-evaluation-2026-12-11T15-28-08-038Z.json', p5aSha = '8c05e77578b30997d1e8f5e41085382d28484ab1b975569f2731d0f792dd71e8';

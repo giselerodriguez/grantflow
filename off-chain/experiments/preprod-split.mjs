@@ -1,4 +1,9 @@
 import {
+  formatOutputRef as ref,
+  pureAdaQuantity as coin,
+  hasNoDatumScriptOrSpecialFlags as pure,
+} from './lib/preprod-utxo.mjs';
+import {
   sha256Hex as sha,
   stringifyMapReport as stringify,
 } from './lib/experiment-serialization.mjs';
@@ -30,9 +35,6 @@ const hash=(b,n)=>Buffer.from(blake2b(b,{dkLen:n})).toString('hex');
 const check=(ok,msg)=>{if(!ok)throw new Error(msg);};
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-const ref=(h,i)=>`${h}#${i}`;
-const coin=o=>{check(o.amount?.length===1&&o.amount[0].unit==='lovelace'&&/^\d+$/.test(o.amount[0].quantity),'Se esperaba ADA puro');return BigInt(o.amount[0].quantity);};
-const pure=o=>!o.data_hash&&!o.inline_datum&&!o.reference_script_hash&&!o.collateral&&!o.reference;
 const fixed={seed:100_000_000n,infrastructure:80_000_000n,collateral:10_000_000n};
 const initial=10_000_000_000n;
 let file=resolve(runs,`preprod-split-${new Date().toISOString().replace(/[:.]/g,'-')}.json`);

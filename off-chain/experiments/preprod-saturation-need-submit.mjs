@@ -1,4 +1,7 @@
 import {
+  formatOutputRef as ref,
+} from './lib/preprod-utxo.mjs';
+import {
   sha256Hex as sha,
   stringifyMapReport as stringify,
 } from './lib/experiment-serialization.mjs';
@@ -25,7 +28,6 @@ const args=parseSubmitArgs(process.argv.slice(2));
 const {id,mode,candidateName,candidateSha,previousName,previousSha}=args;
 const key = readPreprodProjectId();
 const blueprintSha = '81f7eedbeb58312aed7d36268a3a28e3ee6e75bf889716aca36549a5db23bcd4';
-const ref = (h, i) => `${h}#${i}`;
 let file = resolve(runs, `preprod-saturation-need-${id}-submit-${new Date().toISOString().replace(/[:.]/g, '-')}.json`);
 let report = { experiment: `GF-PREPROD-P9-B-${id}-B`, network: 'preprod', networkMagic: 1, scriptMode: 'reference_only', startedAt: new Date().toISOString(), status: 'preparing', signed: false, submitted: false, faucetRequested: false, reads: {}, timingsMs: {}, observationAttempts: [] };
 function save() {

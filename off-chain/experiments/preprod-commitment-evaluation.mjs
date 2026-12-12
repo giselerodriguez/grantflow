@@ -1,4 +1,14 @@
 import {
+  formatOutputRef as ref,
+  pureAdaQuantity as coin,
+  hasNoDatumOrReferenceScript as pure,
+  normalizeSortedAssetSnapshot as normal,
+  toMeshUtxo as asMesh,
+  outputRefOf as refOf,
+  matchesOutputRef as hasRef,
+  matchesDecodedOutputRef as isRef,
+} from './lib/preprod-utxo.mjs';
+import {
   sha256Hex as sha,
   stringifyMapReport as stringify,
   utf8Hex as hex,
@@ -27,7 +37,6 @@ const blueprintSha='81f7eedbeb58312aed7d36268a3a28e3ee6e75bf889716aca36549a5db23
 const hash=(b,n)=>Buffer.from(blake2b(b,{dkLen:n})).toString('hex');
 const check=(ok,msg)=>{if(!ok)throw new Error(msg);};
 const same=(a,b)=>stringify(a)===stringify(b);
-const ref=(h,i)=>`${h}#${i}`;
 const deposit=5_000_000n;
 const file=resolve(runs,`preprod-commitment-evaluation-${new Date().toISOString().replace(/[:.]/g,'-')}.json`);
 const report={experiment:'GF-PREPROD-P4-A',network:'preprod',networkMagic:1,scriptMode:'reference_only',startedAt:new Date().toISOString(),status:'preparing',signed:false,submitted:false,faucetRequested:false,reads:{},timingsMs:{},serializationCalls:[],evaluatorCalls:[]};
@@ -38,10 +47,6 @@ const { get, live } = createPreprodReader({
   projectId: key,
   getReads: () => report.reads,
 });
-const coin=o=>{check(o.amount?.length===1&&o.amount[0].unit==='lovelace'&&/^\d+$/.test(o.amount[0].quantity),'Se esperaba ADA puro');return BigInt(o.amount[0].quantity);};
-const pure=o=>!o.data_hash&&!o.inline_datum&&!o.reference_script_hash;
-const normal=us=>us.map(u=>({txHash:u.tx_hash,outputIndex:u.output_index,address:u.address,amount:[...u.amount].sort((a,b)=>a.unit.localeCompare(b.unit)),inlineDatum:u.inline_datum??null,referenceScriptHash:u.reference_script_hash??null,dataHash:u.data_hash??null})).sort((a,b)=>ref(a.txHash,a.outputIndex).localeCompare(ref(b.txHash,b.outputIndex)));
-const asMesh=u=>({input:{txHash:u.tx_hash,outputIndex:u.output_index},output:{address:u.address,amount:u.amount}});
 const clean=e=>redactProjectId(String(e?.message??'error'), key);
 function decode(hex, dataOnly=false){
   check(typeof hex==='string'&&/^(?:[0-9a-f]{2})+$/i.test(hex),'CBOR inválido');const b=Buffer.from(hex,'hex');let p=0;
@@ -63,9 +68,6 @@ const p2Name='preprod-opening-evaluation-2026-12-11T14-31-06-926Z.json',p2Sha='5
 const principal=20_000_000n;
 function load(name,h){const b=readFileSync(resolve(runs,name));check(sha(b)===h,`Evidencia distinta: ${name}`);return JSON.parse(b);}
 const equal=(a,b)=>stringify(a)===stringify(b);
-const refOf=u=>({txHash:u.tx_hash,outputIndex:u.output_index});
-const hasRef=(u,r)=>u.tx_hash===r.txHash&&u.output_index===r.outputIndex;
-const isRef=(a,r)=>Array.isArray(a)&&a.length===2&&Buffer.isBuffer(a[0])&&a[0].toString('hex')===r.txHash&&a[1]===BigInt(r.outputIndex);
 const cdata=x=>typeof x==='bigint'||typeof x==='number'?BigInt(x):typeof x==='string'?Buffer.from(x,'hex'):{tag:121n+BigInt(x.alternative),value:x.fields.map(cdata)};
 function vector(r){check(/^[0-9a-f]{64}$/.test(r.txHash)&&r.outputIndex===0,'Referencia raíz no prevista');const cbor='d8799f57'+hex('GRANTFLOW/COMMITMENT/V1')+'d8799f5820'+r.txHash+'00ffff';return {cbor,hash:hash(Buffer.from(cbor,'hex'),32)};}
 function audit(tx,d,params,fee,txHash){

@@ -1,4 +1,9 @@
 import {
+  formatOutputRef as ref,
+  pureAdaQuantity as coin,
+  hasNoDatumScriptOrSpecialFlags as pure,
+} from './lib/preprod-utxo.mjs';
+import {
   sha256Hex as sha,
   stringifyMapReport as stringify,
 } from './lib/experiment-serialization.mjs';
@@ -27,9 +32,6 @@ const hash=(b,n)=>Buffer.from(blake2b(b,{dkLen:n})).toString('hex');
 const check=(ok,msg)=>{if(!ok)throw new Error(msg);};
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-const ref=(h,i)=>`${h}#${i}`;
-const coin=o=>{check(o.amount?.length===1&&o.amount[0].unit==='lovelace'&&/^\d+$/.test(o.amount[0].quantity),'Se esperaba ADA puro');return BigInt(o.amount[0].quantity);};
-const pure=o=>!o.data_hash&&!o.inline_datum&&!o.reference_script_hash&&!o.collateral&&!o.reference;
 const p6Name='preprod-settlement-submit-2026-12-11T15-56-19-042Z.json',p6Sha='758393e5535df50e4c07421f21b9dfcd17c788741a33d9d3c5e2fe167d9f3cf8';
 const p6aName='preprod-settlement-evaluation-2026-12-11T15-46-57-964Z.json',p6aSha='93dce29b7bbd1ad2fa348c3f492632d225748edb76d4171ab683ea7729efff56';
 const reserveRef='7bfae219b704241a49912e783ada4ecc68473457354d711b1edddfd4e98dafb8#3';

@@ -1,4 +1,10 @@
 import {
+  formatOutputRef as ref,
+  normalizeSortedAssetSnapshot as normal,
+  toMeshUtxo as asMesh,
+  matchesOutputRef as hasRef,
+} from './lib/preprod-utxo.mjs';
+import {
   sha256Hex as sha,
   stringifyMapReport as stringify,
   utf8Hex as hex,
@@ -25,7 +31,6 @@ const p1Sha = '4191dd336abafbb30b3dde3a05c7cfde905ff3172561b5c365154491e3aac50a'
 const blueprintSha = '81f7eedbeb58312aed7d36268a3a28e3ee6e75bf889716aca36549a5db23bcd4';
 const check = (ok, msg) => { if (!ok)
     throw new Error(msg); };
-const ref = (h, i) => `${h}#${i}`;
 const deposit = 5000000n;
 const file = resolve(runs, `preprod-security-financial-${new Date().toISOString().replace(/[:.]/g, '-')}.json`);
 const report = { experiment: 'GF-PREPROD-P8-C-B', network: 'preprod', networkMagic: 1, scriptMode: 'reference_only', startedAt: new Date().toISOString(), status: 'preparing', signed: false, submitted: false, faucetRequested: false, reads: {}, timingsMs: {}, serializationCalls: [], evaluatorCalls: [] };
@@ -41,8 +46,6 @@ const { get, live } = createPreprodReader({
   projectId: key,
   getReads: () => report.reads,
 });
-const normal = us => us.map(u => ({ txHash: u.tx_hash, outputIndex: u.output_index, address: u.address, amount: [...u.amount].sort((a, b) => a.unit.localeCompare(b.unit)), inlineDatum: u.inline_datum ?? null, referenceScriptHash: u.reference_script_hash ?? null, dataHash: u.data_hash ?? null })).sort((a, b) => ref(a.txHash, a.outputIndex).localeCompare(ref(b.txHash, b.outputIndex)));
-const asMesh = u => ({ input: { txHash: u.tx_hash, outputIndex: u.output_index }, output: { address: u.address, amount: u.amount } });
 const clean = e => redactProjectId(String(e?.message ?? 'error'), key);
 // Registrar campos diagnósticos acotados, nunca headers ni configuración del proveedor.
 function diagnostic(error, depth = 0) {
@@ -65,7 +68,6 @@ const p7eName = 'preprod-multi-settlement-submit-2026-12-11T16-58-00-665Z.json',
 const p6Name = 'preprod-settlement-submit-2026-12-11T15-56-19-042Z.json', p6Sha = '758393e5535df50e4c07421f21b9dfcd17c788741a33d9d3c5e2fe167d9f3cf8';
 function load(name, h) { const b = readFileSync(resolve(runs, name)); check(sha(b) === h, `Evidencia distinta: ${name}`); return JSON.parse(b); }
 const equal = (a, b) => stringify(a) === stringify(b);
-const hasRef = (u, r) => u.tx_hash === r.txHash && u.output_index === r.outputIndex;
 try {
     mkdirSync(runs, { recursive: true });
     check(process.argv.slice(2).join(' ') === '--evaluate-preprod', 'Usar --evaluate-preprod');

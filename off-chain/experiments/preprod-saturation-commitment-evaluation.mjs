@@ -1,4 +1,9 @@
 import {
+  formatOutputRef as ref,
+  toMeshUtxo as asMesh,
+  matchesOutputRef as hasRef,
+} from './lib/preprod-utxo.mjs';
+import {
   sha256Hex as sha,
   stringifyMapReport as stringify,
 } from './lib/experiment-serialization.mjs';
@@ -24,7 +29,6 @@ const securitySha='e0194efec5c63234b55ddbe0bcc90efb74592424efd5250a62b69bbf424ad
 const options = parseEvaluationArgs(process.argv.slice(2));
 const {role,previousName,previousSha}=options;
 const blueprintSha = '81f7eedbeb58312aed7d36268a3a28e3ee6e75bf889716aca36549a5db23bcd4';
-const ref = (h, i) => `${h}#${i}`;
 const deposit = 5000000n;
 const file = resolve(runs, `preprod-saturation-commitment-${role.toLowerCase()}-evaluation-${new Date().toISOString().replace(/[:.]/g, '-')}.json`);
 const report = { experiment: `GF-PREPROD-P9-A2-${role}-A`, network: 'preprod', networkMagic: 1, scriptMode: 'reference_only', startedAt: new Date().toISOString(), status: 'preparing', signed: false, submitted: false, faucetRequested: false, reads: {}, timingsMs: {}, serializationCalls: [], evaluatorCalls: [] };
@@ -41,14 +45,12 @@ const { get, live } = createPreprodReader({
   getReads: () => report.reads,
   requireMatchingAddress: true,
 });
-const asMesh = u => ({ input: { txHash: u.tx_hash, outputIndex: u.output_index }, output: { address: u.address, amount: u.amount } });
 const clean = e => redactProjectId(String(e?.message ?? 'error'), key);
 const p3Name = 'preprod-reference-publication-2026-12-11T14-45-25-768Z.json', p3Sha = '0e943ef656cac175c13ddc8c73fa8f0df529521da263ef5bb9575aa61deaf040';
 const p2Name = 'preprod-opening-evaluation-2026-12-11T14-31-06-926Z.json', p2Sha = '57d99200994c9ba9a755a69cf143d516c07a9d270532fac3f7cf524308960cca';
 const principal = 40000000n;
 function load(name, h) { const b = readFileSync(resolve(runs, name)); check(sha(b) === h, `Evidencia distinta: ${name}`); return JSON.parse(b); }
 const equal = (a, b) => stringify(a) === stringify(b);
-const hasRef = (u, r) => u.tx_hash === r.txHash && u.output_index === r.outputIndex;
 try {
     mkdirSync(runs, { recursive: true });
 
