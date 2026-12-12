@@ -66,3 +66,19 @@ pub fn valid_need_credit(before: NeedState, after: NeedState, delta: Int) -> Boo
     after == NeedState { ..before, paid: before.paid + delta },
   }
 }
+
+// Devuelve todo el principal remanente, sin cambiar el depósito ni el titular.
+pub fn valid_commitment_refund(
+  before: CommitmentState,
+  after: CommitmentState,
+) -> Bool {
+  and {
+    valid_commitment(before),
+    before.balance > 0,
+    after == CommitmentState {
+      ..before,
+      refunded: before.refunded + before.balance,
+      balance: 0,
+    },
+  }
+}

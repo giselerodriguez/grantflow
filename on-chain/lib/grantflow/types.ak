@@ -93,10 +93,20 @@ pub type SettlementPayment {
   obligation_key: ByteArray,
 }
 
+// Etiqueta de pago de cierre: identifica la obligación, no el suplemento.
+pub type ClosurePayment {
+  domain: ByteArray,
+  project_policy: PolicyId,
+  commitment_ref: OutputReference,
+  commitment_id: ByteArray,
+  amount: Int,
+}
+
 pub type ProjectSpendAction {
   RegisterCommitmentState
   InsertRegistryNode(ByteArray)
   BatchSettlement(OrderTerms, List<SettlementLine>)
   FollowSettlement(OutputReference)
   BeginClosing
+  Refund(Int)
 }

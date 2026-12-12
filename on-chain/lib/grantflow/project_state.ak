@@ -6,7 +6,7 @@ use cardano/transaction.{InlineDatum, Output, OutputReference, Transaction}
 use grantflow/identity.{project_token_name, registry_token_name}
 use grantflow/registry_state.{valid_empty_registry}
 use grantflow/order_registry.{order_registry_token_name, valid_empty_order_registry}
-use grantflow/types.{Open, ProjectState}
+use grantflow/types.{Open, ProjectPhase, ProjectState}
 
 pub fn valid_root(
   root: Output,
@@ -14,13 +14,24 @@ pub fn valid_root(
   policy_id: PolicyId,
   agreement_hash: ByteArray,
 ) -> Bool {
+  valid_root_in_phase(root, state, policy_id, agreement_hash, Open)
+}
+
+// La autenticación es común; cada operación exige su fase explícita.
+pub fn valid_root_in_phase(
+  root: Output,
+  state: ProjectState,
+  policy_id: PolicyId,
+  agreement_hash: ByteArray,
+  phase: ProjectPhase,
+) -> Bool {
   let datum: Data = state
   and {
     root.address == address.from_script(policy_id),
     assets.has_nft_strict(root.value, policy_id, project_token_name),
     state.profile_version == 1,
     state.agreement_hash == agreement_hash,
-    state.phase == Open,
+    state.phase == phase,
     state.live_commitments >= 0,
     state.technical_deposit > 0,
     assets.lovelace_of(root.value) == state.technical_deposit,
