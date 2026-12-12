@@ -159,3 +159,22 @@ fn evaluate(formula: FundingFormula, base: Int, rounding: Rounding) -> Option<In
 }
 pub fn evaluate_authorization(formula: FundingFormula, base: Int) -> Option<Int> { evaluate(formula,base,Floor) }
 pub fn evaluate_obligation(formula: FundingFormula, base: Int, rounding: Rounding) -> Option<Int> { evaluate(formula,base,rounding) }
+
+// C5A: debit_budget valida exactamente las mismas cotas, orden, cantidades
+// y consistencia que valid_dual_budget. Mantener cotas tempranas ANTES
+// de mapear categorías: no recorrer listas maliciosas sin límite.
+pub fn debit_dual_agreement_once(before: DualAgreement, expected_version: Int, k: Int, lines: List<DualAgreementLine>) -> Option<DualAgreement> {
+  if !valid_identity(before.identity) || !valid_terms(before.terms) || before.terms.version != expected_version || !positive(k,max_rate) || lines == [] ||
+    !within_count(before.budget.categories, agreement_budget.max_budget_categories) ||
+    !within_count(before.budget.needs, agreement_budget.max_budget_needs) {
+    None
+  } else {
+    when charges(lines,k,agreement_budget.max_budget_charges) is {
+      None -> None
+      Some(cs) -> when agreement_budget.debit_budget(before.budget,list.map(before.budget.categories,fn(c) { c.category }),cs) is {
+        None -> None
+        Some(budget) -> Some(DualAgreement { ..before, budget: budget })
+      }
+    }
+  }
+}

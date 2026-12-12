@@ -61,7 +61,7 @@ return {blueprintSha256: expected, ...(original ? {original: {script: original.s
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
 const [path, expected, ...rest] = process.argv.slice(2);
-assert.ok(path && expected, 'Uso: node experiments/modular-size-check.mjs BLUEPRINT SHA256 [--dual|--dual-split|--dual-context|--dual-payment|--dual-lean]');
+assert.ok(path && expected, 'Uso: node experiments/modular-size-check.mjs BLUEPRINT SHA256 [--dual|--dual-split|--dual-context|--dual-payment|--dual-lean|--dual-budget-once]');
 const profile = modularProfileFromArgs(rest);
 const {original, core, specialist} = modularScripts(readFileSync(path), expected, profile);
 console.log('PASS hash especialista: CIP-57, BLAKE2b-224 y Mesh coinciden');

@@ -74,6 +74,10 @@ check-dual-payment-publication: build-on-chain
 check-dual-lean-publication: build-on-chain
     @cd off-chain && node experiments/modular-publication-check.mjs ../blueprint/plutus.json "$(sha256sum ../blueprint/plutus.json | cut -d ' ' -f1)" --dual-lean
 
+# C5A: presupuesto validado una vez; candidato de comparación.
+check-dual-budget-once-publication: build-on-chain
+    @cd off-chain && node experiments/modular-publication-check.mjs ../blueprint/plutus.json "$(sha256sum ../blueprint/plutus.json | cut -d' ' -f1)" --dual-budget-once
+
 test-off-chain: test-allocation
     @echo '{{BOLD + CYAN}}▶ off-chain · testing · MeshJS{{NORMAL}}'
     @just -f off-chain/Justfile test

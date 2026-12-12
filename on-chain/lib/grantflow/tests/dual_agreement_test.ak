@@ -1,6 +1,7 @@
+use aiken/collection/list
 use grantflow/dual_arithmetic.{max_u64, max_rate, max_quanta}
 use grantflow/types.{AgreementBudget, CategoryBudget, NeedBudget}
-use grantflow/dual_agreement.{DualAgreementIdentity, DualAgreementTerms, DualAgreement, DualAgreementLine, Fixed, Percentage, CappedPercentage, Floor, Ceil, valid_dual_budget, valid_dual_agreement, initial_dual_agreement, revise_agreement, valid_agreement_revision, debit_dual_agreement, valid_dual_agreement_debit, evaluate_authorization, evaluate_obligation}
+use grantflow/dual_agreement.{DualAgreementIdentity, DualAgreementTerms, DualAgreement, DualAgreementLine, Fixed, Percentage, CappedPercentage, Floor, Ceil, valid_dual_budget, valid_dual_agreement, initial_dual_agreement, revise_agreement, valid_agreement_revision, debit_dual_agreement, debit_dual_agreement_once, valid_dual_agreement_debit, evaluate_authorization, evaluate_obligation}
 
 const a = #"0101010101010101010101010101010101010101010101010101010101010101"
 const b = #"0202020202020202020202020202020202020202020202020202020202020202"
@@ -318,4 +319,128 @@ test depleted_category_does_not_block_other_category() {
   expect Some(n) = revise_agreement(s,1,next_terms(),down)
   expect Some(paid) = debit_dual_agreement(n,2,1,[line(c,#"02",1)])
   debit_dual_agreement(n,2,1,single()) == None && paid.budget.spent == 31
+}
+
+// C5A: prueba de equivalencia de aceptación y sucesor, no sólo booleanos.
+fn once_same(s: DualAgreement, version: Int, k: Int, lines: List<DualAgreementLine>, accepted: Bool) -> Bool {
+  let reference = debit_dual_agreement(s, version, k, lines)
+  let candidate = debit_dual_agreement_once(s, version, k, lines)
+  reference == candidate && (candidate != None) == accepted
+}
+test once_budget_multiscope() { once_same(state(), 1, 7, [line(a,#"01",2),line(b,#"01",3),line(c,#"02",1)], True) }
+test once_budget_sixteen_charges() { once_same(state(), 1, 1, repeat_line(16), True) }
+test once_budget_seventeen_charges() { once_same(state(), 1, 1, repeat_line(17), False) }
+test once_budget_empty_charges() { once_same(state(), 1, 1, [], False) }
+test once_budget_wrong_version() { once_same(state(), 2, 1, single(), False) }
+test once_budget_wrong_rate() { once_same(state(), 1, max_rate + 1, single(), False) }
+test once_budget_zero_charge() { once_same(state(), 1, 1, [line(a,#"01",0)], False) }
+test once_budget_negative_charge() { once_same(state(), 1, 1, [line(a,#"01",-1)], False) }
+test once_budget_charge_overflow() { once_same(state(), 1, 1, [line(a,#"01",max_u64 + 1)], False) }
+test once_budget_wrong_category() { once_same(state(), 1, 1, [line(a,#"02",1)], False) }
+test once_budget_unknown_need() { once_same(state(), 1, 1, [line(#"ff",#"01",1)], False) }
+test once_budget_need_cap() { once_same(state(), 1, 7, [line(a,#"01",2),line(a,#"01",1)], False) }
+test once_budget_category_cap() { once_same(state(), 1, 1, [line(a,#"01",20),line(b,#"01",31)], False) }
+test once_budget_total_cap() { once_same(state(), 1, 1, [line(b,#"01",40),line(c,#"02",31)], False) }
+test once_budget_invalid_identity() {
+  let s = state()
+  let i = s.identity
+  once_same(DualAgreement { ..s, identity: DualAgreementIdentity { ..i, funder: #"00" } }, 1, 1, single(), False)
+}
+test once_budget_invalid_terms() {
+  let s = state()
+  let t = s.terms
+  once_same(DualAgreement { ..s, terms: DualAgreementTerms { ..t, valid_until: t.valid_from } }, 1, 1, single(), False)
+}
+test once_budget_invalid_total() {
+  let s = state()
+  let x = s.budget
+  once_same(DualAgreement { ..s, budget: AgreementBudget { ..x, spent: 31 } }, 1, 1, single(), False)
+}
+test once_budget_duplicate_need() {
+  let s = state()
+  let x = s.budget
+  let e = NeedBudget { obligation_key: a, category: #"01", limit: 40, spent: 0 }
+  once_same(DualAgreement { ..s, budget: AgreementBudget { ..x, needs: [e, e] } }, 1, 1, single(), False)
+}
+test once_budget_empty_categories() {
+  let s = state()
+  let x = s.budget
+  once_same(DualAgreement { ..s, budget: AgreementBudget { ..x, categories: [] } }, 1, 1, single(), False)
+}
+test once_budget_preserve_depleted_unrelated_category() {
+  let s = state()
+  let x = s.budget
+  let down = AgreementBudget { ..x, categories: [CategoryBudget { category: #"01", limit: 0, spent: 20 }, CategoryBudget { category: #"02", limit: 50, spent: 10 }] }
+  expect Some(n) = revise_agreement(s,1,next_terms(),down)
+  once_same(n,2,1,[line(c,#"02",1)],True) && once_same(n,2,1,single(),False)
+}
+test once_budget_preserve_historical_rate() {
+  expect Some(x) = debit_dual_agreement_once(state(),1,7,single())
+  once_same(x,1,9,single(),True)
+}
+
+// Límites exactos con identidades únicas y estructura válida.
+fn once_categories() -> List<CategoryBudget> {
+  list.map([#"01", #"02", #"03", #"04", #"05", #"06", #"07", #"08", #"09", #"0a", #"0b", #"0c", #"0d", #"0e", #"0f", #"10"], fn(id) { CategoryBudget { category: id, limit: 100, spent: 0 } })
+}
+fn once_needs() -> List<NeedBudget> {
+  list.map([
+    #"0000000000000000000000000000000000000000000000000000000000000001",
+    #"0000000000000000000000000000000000000000000000000000000000000002",
+    #"0000000000000000000000000000000000000000000000000000000000000003",
+    #"0000000000000000000000000000000000000000000000000000000000000004",
+    #"0000000000000000000000000000000000000000000000000000000000000005",
+    #"0000000000000000000000000000000000000000000000000000000000000006",
+    #"0000000000000000000000000000000000000000000000000000000000000007",
+    #"0000000000000000000000000000000000000000000000000000000000000008",
+    #"0000000000000000000000000000000000000000000000000000000000000009",
+    #"000000000000000000000000000000000000000000000000000000000000000a",
+    #"000000000000000000000000000000000000000000000000000000000000000b",
+    #"000000000000000000000000000000000000000000000000000000000000000c",
+    #"000000000000000000000000000000000000000000000000000000000000000d",
+    #"000000000000000000000000000000000000000000000000000000000000000e",
+    #"000000000000000000000000000000000000000000000000000000000000000f",
+    #"0000000000000000000000000000000000000000000000000000000000000010",
+    #"0000000000000000000000000000000000000000000000000000000000000011",
+    #"0000000000000000000000000000000000000000000000000000000000000012",
+    #"0000000000000000000000000000000000000000000000000000000000000013",
+    #"0000000000000000000000000000000000000000000000000000000000000014",
+    #"0000000000000000000000000000000000000000000000000000000000000015",
+    #"0000000000000000000000000000000000000000000000000000000000000016",
+    #"0000000000000000000000000000000000000000000000000000000000000017",
+    #"0000000000000000000000000000000000000000000000000000000000000018",
+    #"0000000000000000000000000000000000000000000000000000000000000019",
+    #"000000000000000000000000000000000000000000000000000000000000001a",
+    #"000000000000000000000000000000000000000000000000000000000000001b",
+    #"000000000000000000000000000000000000000000000000000000000000001c",
+    #"000000000000000000000000000000000000000000000000000000000000001d",
+    #"000000000000000000000000000000000000000000000000000000000000001e",
+    #"000000000000000000000000000000000000000000000000000000000000001f",
+    #"0000000000000000000000000000000000000000000000000000000000000020"
+  ], fn(id) { NeedBudget { obligation_key: id, category: #"01", limit: 100, spent: 0 } })
+}
+test once_budget_category_bound() {
+  let s = state()
+  let b = zero_budget()
+  let cats = once_categories()
+  let valid = AgreementBudget { ..b, categories: cats }
+  let excess = AgreementBudget { ..valid, categories: list.concat(cats, [CategoryBudget { category: #"11", limit: 100, spent: 0 }]) }
+  once_same(DualAgreement { ..s, budget: valid },1,1,single(),True) &&
+    once_same(DualAgreement { ..s, budget: excess },1,1,single(),False)
+}
+test once_budget_need_bound() {
+  let s = state()
+  let b = zero_budget()
+  let needs = once_needs()
+  let valid = AgreementBudget { ..b, needs: needs }
+  let excess = AgreementBudget { ..valid, needs: list.concat(needs, [NeedBudget { obligation_key: a, category: #"01", limit: 100, spent: 0 }]) }
+  let key = #"0000000000000000000000000000000000000000000000000000000000000001"
+  once_same(DualAgreement { ..s, budget: valid },1,1,[line(key,#"01",1)],True) &&
+    once_same(DualAgreement { ..s, budget: excess },1,1,[line(key,#"01",1)],False)
+}
+test once_budget_wrong_category_history() {
+  let s = state()
+  let x = s.budget
+  let changed = AgreementBudget { ..x, categories: [CategoryBudget { category: #"01", limit: 70, spent: 21 }, CategoryBudget { category: #"02", limit: 50, spent: 9 }] }
+  once_same(DualAgreement { ..s, budget: changed },1,1,single(),False)
 }

@@ -2,7 +2,7 @@
 use aiken/builtin.{length_of_bytearray, less_than_bytearray}
 use aiken/collection/list
 use grantflow/dual_arithmetic.{derive_rate, max_u64, max_quanta, recognize}
-use grantflow/dual_agreement.{DualAgreement, DualAgreementLine, debit_dual_agreement}
+use grantflow/dual_agreement.{DualAgreement, DualAgreementLine, debit_dual_agreement, debit_dual_agreement_once}
 use grantflow/dual_valuation.{DualNeed, FullRequired, credit_dual_need}
 use grantflow/dual_time.{TimeWindow, within_window}
 
@@ -320,6 +320,67 @@ pub fn compose_dual_state_effects(b: DualBatch) -> Option<DualStateEffects> {
         if nominal != b.nominal_total || recognized != b.recognized_total || recognized > max_quanta { None } else {
           when (traverse(b.commitments, fn(c) { commitment_effect(c, b) }),
             traverse(b.agreements, fn(a) { agreement_effect(a, b, k) }),
+            traverse(b.needs, fn(n) { need_effect(n, b, k) })) is {
+            (Some(cs), Some(next_agreements), Some(ns)) -> {
+              // Sólo después de validar las cotas estructurales de presupuestos.
+              if !list.all(b.needs, fn(n) { historical_consistency(n, b.agreements) }) { None } else {
+                let debit_total = sum_changes(b.commitments, cs, fn(c) { c.disbursed })
+                let agreement_total = sum_changes(b.agreements, next_agreements, fn(a) { a.state.budget.spent })
+                let need_total = sum_changes(b.needs, ns, fn(n) { n.state.paid })
+                if debit_total == nominal &&
+                  agreement_total == recognized && need_total == recognized {
+                  Some(DualStateEffects { commitments: cs, agreements: next_agreements, needs: ns })
+                } else { None }
+              }
+            }
+            _ -> None
+          }
+        }
+      }
+    }
+  }
+}
+
+// C5A: ruta experimental; única diferencia económica: validar presupuesto una vez.
+fn agreement_effect_once(a: AgreementPosition, b: DualBatch, k: Int) -> Option<AgreementPosition> {
+  let s = a.state
+  let terms = s.terms
+  if s.identity.project_policy != b.context.project_policy || !positive64(a.technical_deposit) ||
+    !within_window(b.context.tx_window, TimeWindow { valid_from: terms.valid_from, valid_until: terms.valid_until }) {
+    None
+  } else {
+    let relevant = list.filter(b.lines, fn(l) { l.agreement_id == s.identity.agreement_id })
+    // Todos los vínculos fueron comprobados antes. Categoría derivada de la necesidad, no de la línea.
+    let charges = list.map(relevant, fn(l) {
+      expect Some(n) = list.find(b.needs, fn(x) { x.state.identity.obligation_key == l.obligation_key })
+      DualAgreementLine { obligation_key: l.obligation_key, category: n.state.identity.category, lovelace: l.lovelace }
+    })
+    when debit_dual_agreement_once(s, terms.version, k, charges) is {
+      Some(next) -> Some(AgreementPosition { ..a, state: next })
+      None -> None
+    }
+  }
+}
+pub fn compose_dual_state_effects_once(b: DualBatch) -> Option<DualStateEffects> {
+  if !(and {
+    b.lines != [], bounded_list(b.lines, max_order_lines),
+    bounded_list(b.commitments, max_order_lines), bounded_list(b.agreements, max_order_lines),
+    bounded_list(b.needs, max_order_lines), bounded_list(b.selected_full, max_order_lines),
+    valid_common(b.context), ordered_lines(b.lines, None),
+    sorted_ids(list.map(b.commitments, fn(c) { c.commitment_id }), 32, None),
+    sorted_ids(list.map(b.agreements, fn(a) { a.state.identity.agreement_id }), 32, None),
+    sorted_ids(list.map(b.needs, fn(n) { n.state.identity.obligation_key }), 32, None),
+    sorted_ids(b.selected_full, 32, None),
+    list.all(b.selected_full, fn(id) { list.any(b.needs, fn(n) { n.state.identity.obligation_key == id && n.state.identity.mode == FullRequired }) }),
+  }) { None } else {
+    when derive_rate(b.context.quantum, b.context.p, b.context.q) is {
+      None -> None
+      Some(k) -> if !list.all(b.lines, fn(l) { valid_line(l, b, k) }) { None } else {
+        let nominal = nominal_sum(b.lines)
+        let recognized = k * nominal
+        if nominal != b.nominal_total || recognized != b.recognized_total || recognized > max_quanta { None } else {
+          when (traverse(b.commitments, fn(c) { commitment_effect(c, b) }),
+            traverse(b.agreements, fn(a) { agreement_effect_once(a, b, k) }),
             traverse(b.needs, fn(n) { need_effect(n, b, k) })) is {
             (Some(cs), Some(next_agreements), Some(ns)) -> {
               // Sólo después de validar las cotas estructurales de presupuestos.

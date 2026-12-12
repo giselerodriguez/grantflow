@@ -11,3 +11,6 @@
 
 # Evidencia original de saturacion C4B.
 /spec/experiments/allocation/runs/GF-FIX-003F3C4B-*.txt -text !eol
+
+# Evidencia original de optimizacion C5A.
+/spec/experiments/allocation/runs/GF-FIX-003F3C5A-*.txt -text !eol

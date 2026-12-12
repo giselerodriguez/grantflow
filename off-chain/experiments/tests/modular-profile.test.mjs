@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {modularProfile, modularProfileFromArgs, scriptByteMetrics} from '../lib/modular-profile.mjs';
+import {modularProfile, modularProfileFromArgs, dualVerticalProfileFromArgs, scriptByteMetrics} from '../lib/modular-profile.mjs';
 test('nominal sigue siendo el valor por defecto',()=>assert.equal(modularProfileFromArgs([]),'nominal'));
 test('dual histórico conserva identidad de sondas',()=>assert.deepEqual(modularProfile(modularProfileFromArgs(['--dual'])),{core:'project_dual_probe',specialist:'settlement_dual_probe',dual:true}));
 test('candidato separado se selecciona explícitamente',()=>assert.deepEqual(modularProfile(modularProfileFromArgs(['--dual-split'])),{core:'project_dual_split_probe',specialist:'settlement_dual_split_probe',dual:true}));
@@ -20,3 +20,7 @@ test('no mezcla pagos con contexto',()=>assert.throws(()=>modularProfileFromArgs
 
 test('estados ligeros seleccionan sondas independientes',()=>assert.deepEqual(modularProfile(modularProfileFromArgs(['--dual-lean'])),{core:'project_dual_lean_probe',specialist:'settlement_dual_lean_probe',dual:true}));
 test('no mezcla candidato ligero con pagos',()=>assert.throws(()=>modularProfileFromArgs(['--dual-payment','--dual-lean'])));
+
+test('C5A selecciona sondas independientes',()=>assert.deepEqual(modularProfile(modularProfileFromArgs(['--dual-budget-once'])),{core:'project_dual_once_probe',specialist:'settlement_dual_once_probe',dual:true}));
+test('vertical conserva C3D por defecto y permite C5A explícito',()=>{assert.equal(dualVerticalProfileFromArgs([]),'dual-lean');assert.equal(dualVerticalProfileFromArgs(['--dual-lean']),'dual-lean');assert.equal(dualVerticalProfileFromArgs(['--dual-budget-once']),'dual-budget-once');});
+test('vertical rechaza perfiles ajenos o ambiguos',()=>{for(const x of [['--dual'],['--dual-context'],['--unknown'],['--dual-lean','--dual-budget-once'],['dual-budget-once']])assert.throws(()=>dualVerticalProfileFromArgs(x));});
