@@ -84,7 +84,7 @@ Una evolución del contrato debe distinguir explícitamente:
 | `InvalidInput` | Entrada inválida o semántica ambigua |
 | `Unknown` | No se pudo determinar el resultado, por ejemplo por un límite de ejecución |
 
-La primera implementación en memoria (`off-chain/allocation-engine/`) utiliza `Optimal`, `Feasible`, `Unsupported`, `InvalidInput` y `Unknown` según el perfil base. `Infeasible` queda reservado a perfiles donde la asignación nula no sea necesariamente factible. Véase [GF-AE-001](experiments/allocation/GF-AE-001.md). No se etiquetará una solución aproximada como óptima ni se reducirá silenciosamente un problema no soportado al perfil base. Cuando exista serialización JSON se usarán cadenas decimales canónicas para cantidades, no números JSON con pérdida de precisión; el formato exacto se definirá en los contratos de integración.
+La primera implementación en memoria (`off-chain/allocation-engine/`) utiliza `Optimal`, `Feasible`, `Unsupported`, `InvalidInput` y `Unknown` según el perfil base. `Infeasible` queda reservado a perfiles donde la asignación nula no sea necesariamente factible. Véase [GF-AE-001](experiments/allocation/GF-AE-001.md). No se etiquetará una solución aproximada como óptima ni se reducirá silenciosamente un problema no soportado al perfil base. El adaptador `allocation-exchange/v1` utiliza cadenas decimales canónicas y huellas SHA-256; véase [contrato de intercambio AE](allocation-exchange.md). No es un formato de órdenes financieras ni de consentimiento.
 
 ## 8. Invariantes y verificación
 

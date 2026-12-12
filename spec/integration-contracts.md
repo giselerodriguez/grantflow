@@ -21,7 +21,7 @@ La aplicación depende de contratos de los núcleos. Ningún núcleo importa la 
 
 ## 3. Perfil, versión y soporte explícito
 
-Distinguir versiones documentales (0.2 de los núcleos), perfil matemático (`max-flow/v1`), perfil normativo y financiero inicial, versión del contrato de intercambio y versión de implementación. Se propone `integration/v1` como identificador del primer formato de intercambio; su esquema ejecutable queda pendiente. La compatibilidad exige semántica soportada en los tres componentes relevantes, no igualdad de números de versión.
+Distinguir versiones documentales (0.2 de los núcleos), perfil matemático (`max-flow/v1`), perfil normativo y financiero inicial, versión del contrato de intercambio y versión de implementación. Se propone `integration/v1` como identificador del primer formato de intercambio; su esquema integral ejecutable queda pendiente. El subcontrato matemático [allocation-exchange/v1](allocation-exchange.md) ya está implementado y no sustituye `integration/v1`. La compatibilidad exige semántica soportada en los tres componentes relevantes, no igualdad de números de versión.
 
 El perfil inicial admite un activo por proyecto, cantidades enteras, categorías de elegibilidad explícita, acuerdos y necesidades activas inmutables, consentimiento de cada compromiso afectado, liquidaciones parciales y conjuntas, y cierre con devolución por compromiso. La matriz de autoridades de GM requiere concretarse para cada proyecto. El objetivo de cobertura es una preferencia de propuesta, no una condición automática de pago.
 
