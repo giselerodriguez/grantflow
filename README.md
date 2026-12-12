@@ -14,7 +14,7 @@ El [modelo económico cooperativo GF-ECON-001](spec/GF-ECON-001.md) establece el
 
 | Componente | Responsabilidad | Estado actual |
 |---|---|---|
-| Motor de asignación (AE) | Maximizar la cobertura factible y verificarla mediante un certificado de corte. | Perfil `max-flow/v1` implementado. |
+| Motor de asignación (AE) | Maximizar la cobertura factible y verificarla mediante un certificado de corte. | Perfiles `max-flow/v1` y `max-flow/v2` implementados en AE. |
 | Modelo de gobernanza (GM) | Interpretar acuerdos, elegibilidad y autoridades. | Especificación; implementación pendiente. |
 | Protocolo de liquidación (SP) | Custodiar aportes, validar órdenes, desembolsar y devolver remanentes. | Implementación Cardano; liquidaciones históricas en Preprod y cierre evaluado localmente. |
 | Aplicación | Coordinar los tres componentes mediante contratos explícitos. | Integración y frontend pendientes. |
@@ -146,3 +146,5 @@ Seguir el roadmap de [GF-ECON-001](spec/GF-ECON-001.md): correcciones verticales
 ### Avance de la adecuación cooperativa
 
 [GF-FIX-002A](spec/experiments/allocation/GF-FIX-002A.md) incorpora al AE el perfil `max-flow/v2` con límites residuales compartidos por acuerdo, categoría y necesidad, y desagregación por compromiso. No cambia el validador histórico ni acredita que esos límites ya sean ejecutables en Cardano. El intercambio v1 conserva su alcance y rechaza v2; la proyección autenticada y su integración financiera siguen pendientes.
+
+[GF-FIX-002B](spec/experiments/cardano/GF-FIX-002B.md) incorpora el registro autenticado de identidades de acuerdo en el código Aiken, pendiente de compilación y pruebas locales. El perfil intermedio todavía no vincula compromisos ni controla consumos acumulados; no desplegar ni registrar acuerdos con fondos en esta versión.

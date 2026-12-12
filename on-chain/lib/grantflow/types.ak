@@ -65,12 +65,33 @@ pub type NeedState {
   technical_deposit: Int,
 }
 
+// Perfil incremental: registro de identidad, todavía sin autorización de gasto.
+// El titular del depósito nuevo es el financiador que firma el alta.
+pub type AgreementTerms {
+  funder: VerificationKeyHash,
+  agreement_reference: ByteArray,
+  terms_hash: ByteArray,
+  registry_deposit: Int,
+  technical_deposit: Int,
+}
+
+pub type AgreementState {
+  profile_version: Int,
+  project_policy: PolicyId,
+  agreement_id: ByteArray,
+  funder: VerificationKeyHash,
+  agreement_reference: ByteArray,
+  terms_hash: ByteArray,
+  technical_deposit: Int,
+}
+
 pub type ProjectMintAction {
   OpenProject
   RegisterCommitment(CommitmentTerms)
   RegisterNeed(NeedTerms)
   RecordSettlement(OutputReference)
   BurnCommitment(OutputReference)
+  RegisterAgreement(AgreementTerms)
 }
 
 // Las referencias consumidas vinculan el consentimiento a esta ejecución.
@@ -113,4 +134,5 @@ pub type ProjectSpendAction {
   RetireCommitment(OutputReference, Int)
   FollowRetirement(OutputReference)
   FinishClosing
+  InsertAgreementNode(ByteArray)
 }

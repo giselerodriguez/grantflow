@@ -3,6 +3,7 @@ use aiken/crypto.{VerificationKeyHash}
 use cardano/address.{Script}
 use cardano/assets.{PolicyId}
 use cardano/transaction.{OutputReference, Transaction}
+use grantflow/agreement.{validate_agreement_registration, validate_agreement_registry_spend}
 use grantflow/closure.{validate_begin_closing, validate_finish_closing, validate_refund}
 use grantflow/commitment.{validate_registration, validate_registration_spend}
 use grantflow/need.{valid_need_mint, validate_need_registration}
@@ -12,7 +13,7 @@ use grantflow/retirement.{validate_retirement, validate_retirement_burn, validat
 use grantflow/settlement.{validate_batch, validate_follower, validate_settlement_anchor}
 use grantflow/types.{
   BatchSettlement, BeginClosing, BurnCommitment, FinishClosing, FollowRetirement, FollowSettlement, InsertRegistryNode, OpenProject, ProjectMintAction, ProjectSpendAction,
-  RegisterCommitment, RegisterCommitmentState, RegisterNeed, RecordSettlement, Refund, RetireCommitment,
+  RegisterCommitment, RegisterCommitmentState, RegisterNeed, RecordSettlement, Refund, RetireCommitment, RegisterAgreement, InsertAgreementNode,
 }
 
 // Experimento 04-C: liquidación conjunta con validación delegada al ancla.
@@ -30,6 +31,8 @@ validator project(
       RegisterNeed(terms) -> validate_need_registration(opener, agreement_hash, terms, policy_id, tx)
       RecordSettlement(anchor) -> validate_settlement_anchor(policy_id, anchor, tx)
       BurnCommitment(anchor) -> validate_retirement_burn(policy_id, anchor, agreement_hash, tx)
+      RegisterAgreement(terms) ->
+        validate_agreement_registration(opener, agreement_hash, terms, policy_id, tx)
     }
   }
 
@@ -53,6 +56,7 @@ validator project(
       RegisterCommitmentState -> validate_registration_spend(raw, own_input, agreement_hash, tx)
       BatchSettlement(terms, lines) -> validate_batch(own_input, terms, lines, agreement_hash, tx)
       FollowSettlement(anchor) -> validate_follower(own_input, anchor, tx)
+      InsertAgreementNode(key) -> validate_agreement_registry_spend(raw, own_input, key, tx)
       InsertRegistryNode(key) -> {
         expect state: RegistryState = raw
         expect Script(policy_id) = own_input.output.address.payment_credential

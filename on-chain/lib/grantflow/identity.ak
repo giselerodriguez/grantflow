@@ -49,3 +49,23 @@ pub fn need_token_name(key: ByteArray) -> ByteArray {
   ObligationTokenSeed { domain: "GRANTFLOW/NEED/V1", key }
     |> cbor.serialise |> blake2b_256
 }
+
+// Identidad económica del acuerdo: independiente de las versiones y del
+// UTxO de registro. El firmante inicial delimita su espacio de nombres.
+pub type AgreementIdentity {
+  domain: ByteArray,
+  funder: ByteArray,
+  reference: ByteArray,
+}
+
+pub fn agreement_key(funder: ByteArray, reference: ByteArray) -> ByteArray {
+  AgreementIdentity { domain: "GRANTFLOW/AGREEMENT/IDENTITY/V1", funder, reference }
+    |> cbor.serialise
+    |> blake2b_256
+}
+
+pub fn agreement_token_name(key: ByteArray) -> ByteArray {
+  ObligationTokenSeed { domain: "GRANTFLOW/AGREEMENT/STATE/V1", key }
+    |> cbor.serialise
+    |> blake2b_256
+}

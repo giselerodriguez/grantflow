@@ -170,3 +170,7 @@ No se implementan extensiones de proporcionalidad, planificación dinámica, dep
 - Cardano, [Protocol parameters reference guide](https://docs.cardano.org/explore-cardano/parameter-guide/), [Collateral mechanism](https://docs.cardano.org/about-cardano/learn/collateral-mechanism), [Transaction costs and determinism](https://docs.cardano.org/about-cardano/learn/transaction-costs-determinism).
 - Cardano, [Time handling](https://docs.cardano.org/about-cardano/explore-more/time).
 - [ContractsLibrary](https://github.com/input-output-hk/contracts-library), README y catálogo públicos; no equivalen a la versión local fijada.
+
+### FIX-002B — Registro incremental de acuerdos
+
+El [contrato y evidencia de preparación](experiments/cardano/GF-FIX-002B.md) definen el alta autenticada mediante la política del proyecto, referencia PROJECT Open y registro ordenado existente. Los dominios de identidad y NFT del acuerdo son distintos de los de necesidades. Se añaden `RegisterAgreement` e `InsertAgreementNode` al final de sus enumeraciones. Se preserva la ABI de constructores históricos, pero el nuevo código cambia la identidad del script al compilar. Los estados de acuerdo aún carecen de transición de gasto, actualización o retiro; se prohíbe desplegar esta versión intermedia. Los compromisos, límites y proyecciones no están integrados.
