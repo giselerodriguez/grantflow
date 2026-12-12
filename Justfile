@@ -36,6 +36,7 @@ test-allocation:
     @node --test --test-reporter=spec off-chain/experiments/tests/modular-publication-audit.test.mjs
     @node --test --test-reporter=spec off-chain/experiments/tests/modular-settlement-check.test.mjs
     @node --test --test-reporter=spec off-chain/experiments/tests/modular-parameters.test.mjs
+    @node --test --test-reporter=spec off-chain/experiments/tests/dual-accounting-model.test.mjs
 
 # Gate experimental explícito: sólo lecturas Preprod y construcción sintética.
 # Recompila y usa el blueprint publicado por el componente on-chain.
