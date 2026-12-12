@@ -18,7 +18,7 @@ export function fromCbor(d) {
 const key=r=>`${r.txHash}#${r.outputIndex}`;
 const keyDecoded=([h,i])=>`${h.toString('hex')}#${i}`;
 export const normal=d=>typeof d==='number'?BigInt(d):typeof d==='bigint'||typeof d==='string'?d:Array.isArray(d)?d.map(normal):con(d.alternative,d.fields.map(normal));
-export function auditLinked(t,built,plan,input,params,{blake,decodeData,addressBytes,reportBudget}){
+export function auditLinked(t,built,plan,input,params,{blake,decodeData,addressBytes,reportBudget,enforceBudget=true}){
  const b=t.body,w=t.witness,e=plan.expected,withdraw=e.withdrawal;
  const required=[0n,1n,2n,9n,11n,13n,14n,18n,...(withdraw?[5n]:[]),...(e.validity?[3n,8n]:[])];
  assert.ok(required.every(k=>b.has(k)),'Faltan campos del cuerpo');
@@ -44,25 +44,27 @@ export function auditLinked(t,built,plan,input,params,{blake,decodeData,addressB
  const change=outs.at(-1),fields=change instanceof Map?[change.get(0n),change.get(1n)]:change;
  assert.equal(change instanceof Map?change.size:change.length,2);assert.deepEqual(fields,[addressBytes(input.changeAddress),BigInt(input.funding.output.amount[0].quantity)-input.receiptDeposit-fee]);
  const redeemers=w.get(5n);assert.ok(redeemers instanceof Map&&redeemers.size===e.spends.length+1+(withdraw?1:0));
- let mem=0n,steps=0n;const seen=new Set(),budgets=[];
+ let mem=0n,steps=0n;const seen=new Set(),budgets=[],spendData=new Map(e.spends.map(x=>[key(x.ref),x.data]));
  for(const [[purpose,index],[d,[m,s]]] of redeemers){
   const id=`${purpose}:${index}`;assert.ok(!seen.has(id));seen.add(id);assert.ok(m>0n&&s>0n);
-  const exp=purpose===0n?e.spends.find(x=>key(x.ref)===keyDecoded(b.get(0n)[Number(index)]))?.data:purpose===1n&&index===0n?e.mintRedeemer:purpose===3n&&index===0n&&withdraw?withdraw.data:null;
+  const exp=purpose===0n?spendData.get(keyDecoded(b.get(0n)[Number(index)])):purpose===1n&&index===0n?e.mintRedeemer:purpose===3n&&index===0n&&withdraw?withdraw.data:null;
   assert.ok(exp,'Redeemer inesperado');assert.deepEqual(fromCbor(d),normal(exp));mem+=m;steps+=s;budgets.push({id,mem:String(m),steps:String(s)});
  }
  // Margen conservador para los testigos vkey (pagador y financiadores).
  const estimatedSigned=t.bytes+16+110*(e.signers.length+1);
  const collateral=BigInt(input.collateral.output.amount[0].quantity),total=b.get(17n)??collateral;
  assert.ok(typeof total==='bigint'&&total>0n&&total<=collateral);
- if(params.collateral_percent!==undefined)assert.ok(total*100n>=fee*BigInt(params.collateral_percent),'Colateral insuficiente');
+ if(enforceBudget&&params.collateral_percent!==undefined)assert.ok(total*100n>=fee*BigInt(params.collateral_percent),'Colateral insuficiente');
  if(b.has(16n)){
   assert.ok(b.has(17n));const ret=b.get(16n),f=ret instanceof Map?[ret.get(0n),ret.get(1n)]:ret;
   assert.equal(ret instanceof Map?ret.size:ret.length,2);assert.deepEqual(f,[addressBytes(input.changeAddress),collateral-total]);
  }else assert.equal(total,collateral);
- if(params.min_fee_a!==undefined&&params.min_fee_b!==undefined)assert.ok(fee>=BigInt(params.min_fee_b)+BigInt(params.min_fee_a)*BigInt(t.bytes),'Fee inferior a cota lineal sin firmar');
+ if(enforceBudget&&params.min_fee_a!==undefined&&params.min_fee_b!==undefined)assert.ok(fee>=BigInt(params.min_fee_b)+BigInt(params.min_fee_a)*BigInt(t.bytes),'Fee inferior a cota lineal sin firmar');
  const result={unsigned_bytes:t.bytes,estimated_signed_bytes:estimatedSigned,fee_lovelace:String(fee),mem:String(mem),steps:String(steps),tx_hash:built.txHash,budgets};
  if(reportBudget)reportBudget(result);
- assert.ok(mem<=BigInt(params.max_tx_ex_mem)&&steps<=BigInt(params.max_tx_ex_steps),'ExUnits totales superan parámetros');
- assert.ok(estimatedSigned<=Number(params.max_tx_size),'Tamaño estimado firmado excedido');
+ if(enforceBudget){
+  assert.ok(mem<=BigInt(params.max_tx_ex_mem)&&steps<=BigInt(params.max_tx_ex_steps),'ExUnits totales superan parámetros');
+  assert.ok(estimatedSigned<=Number(params.max_tx_size),'Tamaño estimado firmado excedido');
+ }
  return result;
 }

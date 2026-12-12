@@ -1,0 +1,34 @@
+✔ vista V3 codifica enteros negativos y array definido (4.773064ms)
+✔ CBOR final: métricas de todas las salidas, cambio, retorno y hash (4.50516ms)
+✔ referencias: payload, no envoltorio (1.752428ms)
+✔ comisión histórica distributed-6, sólo cálculo (0.512439ms)
+✔ comisión histórica full-4, sólo cálculo (0.187512ms)
+✔ comisión histórica recipients-5, sólo cálculo (0.130547ms)
+✔ no extrapola escalón de referencias (0.895942ms)
+✔ integración sintética CBOR + auditor semántico + gate, sin mutación (6.618868ms)
+✔ rechaza cost model cambiado (2.731177ms)
+✔ rechaza script data hash adulterado (1.593835ms)
+✔ rechaza fee cambia sin conservación (8.236403ms)
+✔ rechaza firma inesperada (1.223112ms)
+✔ rechaza datums witness inesperados (1.432412ms)
+✔ rechaza evaluación incompleta (1.302396ms)
+✔ rechaza evaluación duplicada (1.986082ms)
+✔ rechaza presupuesto insuficiente (1.233646ms)
+✔ rechaza propósito inesperado (1.475355ms)
+✔ rechaza índice inesperado (1.255731ms)
+✔ rechaza cost model no entero (0.821106ms)
+✔ rechaza CBOR sobrante (1.02786ms)
+✔ parser acota profundidad (0.171489ms)
+✔ parser rechaza truncamiento (0.121976ms)
+✔ parser conserva redeemer indefinido sin reserializar (0.23688ms)
+✔ gate informa rechazo de comisión sin reparar transacción (2.244283ms)
+✔ evaluación final acepta presupuesto superior al consumo, no menor (1.383065ms)
+✔ entorno canónico exige versión protocolaria explícita (1.868703ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 144.301525

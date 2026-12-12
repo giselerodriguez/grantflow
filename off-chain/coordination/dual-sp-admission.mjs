@@ -43,7 +43,8 @@ function decimal(s){
   const n=BigInt(m[1]+(m[2]??''));return exp<0?[n,10n**BigInt(-exp)]:[n*10n**BigInt(exp),1n];
 }
 function environmentLimits(env){
-  shape(env,['networkMagic','parameters','costModels'],'entorno inválido');check(count(env.networkMagic)&&env.networkMagic<=4294967295,'network magic inválido');
+  shape(env,Object.hasOwn(env,'protocolMajor')?['networkMagic','parameters','costModels','protocolMajor']:['networkMagic','parameters','costModels'],'entorno inválido');
+  if(Object.hasOwn(env,'protocolMajor'))check(count(env.protocolMajor)&&env.protocolMajor>=9&&env.protocolMajor<=11,'versión protocolaria fuera del perfil');check(count(env.networkMagic)&&env.networkMagic<=4294967295,'network magic inválido');
   shape(env.parameters,[...integerFields,...decimalFields],'parámetros incompletos');const p={};
   for(const k of integerFields){const s=env.parameters[k];check(typeof s==='string'&&s.length<=20&&s.length>0&&!/[^0-9]/.test(s),`parámetro inválido: ${k}`);p[k]=BigInt(s);check(natural(p[k]),`parámetro fuera de dominio: ${k}`);}
   for(const k of ['max_tx_size','max_tx_ex_mem','max_tx_ex_steps','max_val_size','max_collateral_inputs','collateral_percent','coins_per_utxo_size'])check(p[k]>0n,`límite inválido: ${k}`);
@@ -63,7 +64,8 @@ export function admitDualSettlement(intent,cborHex,evidence,environment,policy){
   shape(evidence,['intentDigest','unsignedDigest','environmentDigest','bodyHash','evaluation','semanticAudit','witnessMode','witnessKeyHashes','fundingRefs','referenceRefs','budgets','outputs','fee','minimumFee','referenceScriptBytes','collateral'],'evidencia incompleta');
   const intentDigest=orderIntentDigest(intent),unsignedDigest=unsignedTransactionDigest(cborHex),environmentDigest=admissionEnvironmentDigest(environment);
   check(evidence.intentDigest===intentDigest&&evidence.unsignedDigest===unsignedDigest&&evidence.environmentDigest===environmentDigest,'evidencia no vinculada');
-  check(hex(evidence.bodyHash,32)&&evidence.evaluation==='LOCAL_SUCCESS'&&evidence.semanticAudit===true&&evidence.witnessMode==='VKEY_ONLY','evaluación/auditoría/testigos no acreditados');
+  check(hex(evidence.bodyHash,32)&&evidence.evaluation==='LOCAL_SUCCESS'&&evidence.semanticAudit===true&&['VKEY_ONLY','VKEY_ONLY_CANONICAL'].includes(evidence.witnessMode),'evaluación/auditoría/testigos no acreditados');
+  if(evidence.witnessMode==='VKEY_ONLY_CANONICAL')check(Object.hasOwn(environment,'protocolMajor'),'falta versión protocolaria canónica');
   const used=new Set(),spends=new Set();
   function add(r){const k=refKey(r);check(!used.has(k),'referencias duplicadas o solapadas');used.add(k);return k;}
   for(const s of array(intent.spends,64,'spends inválidos'))spends.add(add(s.ref));
@@ -77,7 +79,13 @@ export function admitDualSettlement(intent,cborHex,evidence,environment,policy){
   check(signers.size>0,'testigos vacíos');
   // Cota conservadora del laboratorio, sólo para vkeys sin scripts inline,
   // bootstraps, datums adicionales ni cambios de cuerpo durante la firma.
-  const unsignedBytes=BigInt(cborHex.length/2),signedUpperBytes=unsignedBytes+16n+110n*BigInt(signers.size);
+  const unsignedBytes=BigInt(cborHex.length/2);
+  // El perfil canónico requiere mapa witness de un único campo (redeemers),
+  // cabecera de mapa de un byte y futuro conjunto vkey CBOR definido/tag 258.
+  // 6 = clave + tag + cabecera de array de hasta 64 elementos; cada vkey = 101.
+  // Sólo el adaptador auditado puede acreditar este perfil; la firma final
+  // deberá respetar esa forma, cantidad y cuerpo o volver a ser auditada.
+  const signedUpperBytes=unsignedBytes+(evidence.witnessMode==='VKEY_ONLY_CANONICAL'?6n+101n*BigInt(signers.size):16n+110n*BigInt(signers.size));
   const remaining=new Set([...spends].map(k=>`spend:${k}`));remaining.add('mint');remaining.add('withdraw');
   let mem=0n,steps=0n;
   for(const b of array(evidence.budgets,66,'presupuestos inválidos')){
