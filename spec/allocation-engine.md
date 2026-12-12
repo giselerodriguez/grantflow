@@ -198,4 +198,4 @@ Casos de aceptación adicionales (futuros; en el perfil base, la solicitud que i
 - Mantener separadas factibilidad, optimalidad, equidad y autorización.
 - Posponer la interfaz genérica de restricciones, el selector de solucionadores, objetivos secundarios, dependencias funcionales, planificación temporal y escenarios hasta contar con requisitos y verificadores. No incorporar variables temporales o binarias al perfil de flujo máximo inicial.
 - Definir en GM la proporcionalidad contractual, grupos, historial y prioridades; en integración, el formato versionado y el rechazo estricto de capacidades no soportadas.
-- Revisar la compatibilidad de la implementación concreta con esta especificación, ejecutar las pruebas y establecer presupuestos de rendimiento. No se afirma haber certificado la implementación.
+- El perfil inicial en memoria tiene revisión de trazabilidad, pruebas y presupuestos provisionales documentados en [GF-AE-004](experiments/allocation/GF-AE-004.md). No constituye verificación formal ni certificación de producción. Las extensiones y la integración conservan sus propias obligaciones de aceptación.

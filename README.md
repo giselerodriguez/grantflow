@@ -126,7 +126,7 @@ devnet/                       Infraestructura local Yaci DevKit
 spec/                         Especificaciones, informes y evidencias
 ```
 
-- [Motor de asignación](spec/allocation-engine.md) y [primera implementación](spec/experiments/allocation/GF-AE-001.md).
+- [Motor de asignación](spec/allocation-engine.md) y [primera implementación](spec/experiments/allocation/GF-AE-001.md). [Intercambio](spec/allocation-exchange.md) y [auditoría del perfil inicial](spec/experiments/allocation/GF-AE-004.md).
 - [Modelo de gobernanza](spec/governance-model.md).
 - [Protocolo de liquidación](spec/settlement-protocol.md).
 - [Contratos de integración](spec/integration-contracts.md).
