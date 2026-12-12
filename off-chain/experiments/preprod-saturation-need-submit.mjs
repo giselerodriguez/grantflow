@@ -1,3 +1,4 @@
+import { createPreprodReader } from './lib/preprod-reader.mjs';
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync, mkdirSync, renameSync, existsSync, lstatSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
@@ -35,29 +36,11 @@ async function timed(name, operation) {
         report.timingsMs[name] = +(performance.now()-start).toFixed(3);
     }
 }
-async function get(path, optional = false) {
-    const label = path.split('/')[0];
-    report.reads[label] = (report.reads[label] || 0) + 1;
-    const response = await fetch(base+path, {
-        headers:{project_id:key}, redirect:'error', signal:AbortSignal.timeout(15000)
-    });
-    if (optional && response.status === 404) return null;
-    check(response.ok, `GET ${label}: HTTP ${response.status}`);
-    return response.json();
-}
-async function live(address) {
-    const utxos = [];
-    for (let page=1; page<=10; page++) {
-        const batch = await get(`addresses/${address}/utxos?count=100&page=${page}`,page===1);
-        if (batch === null) break;
-        check(Array.isArray(batch),'UTxOs inválidos');
-        utxos.push(...batch);
-        if (batch.length<100) break;
-        check(page<10,'Paginación excedida');
-    }
-    check(new Set(utxos.map(u=>ref(u.tx_hash,u.output_index))).size===utxos.length,'UTxO duplicado');
-    return utxos;
-}
+const { get, live } = createPreprodReader({
+  base,
+  projectId: key,
+  getReads: () => report.reads,
+});
 const clean = e => String(e?.message ?? 'error').replaceAll(key || '\u0000', '[redacted]');
 const p3Name = 'preprod-reference-publication-2026-12-11T14-45-25-768Z.json', p3Sha = '0e943ef656cac175c13ddc8c73fa8f0df529521da263ef5bb9575aa61deaf040';
 const p2Name = 'preprod-opening-evaluation-2026-12-11T14-31-06-926Z.json', p2Sha = '57d99200994c9ba9a755a69cf143d516c07a9d270532fac3f7cf524308960cca';

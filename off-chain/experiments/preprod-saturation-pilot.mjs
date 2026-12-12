@@ -1,3 +1,4 @@
+import { createPreprodReader } from './lib/preprod-reader.mjs';
 import {createHash} from 'node:crypto';
 import {readFileSync,writeFileSync,renameSync} from 'node:fs';
 import {resolve,dirname} from 'node:path';
@@ -22,8 +23,13 @@ const r={experiment:'GF-PREPROD-P9-C-PILOT',status:'preparing',network:'preprod'
 const save=()=>{writeFileSync(file+'.tmp',json(r),{mode:0o600});renameSync(file+'.tmp',file);};
 const has=(u,x)=>u.tx_hash===x.txHash&&u.output_index===x.outputIndex;
 const sameBlocks=(a,b)=>Object.keys(a).every(k=>{const byRef=new Map(b[k].map(u=>[u.tx_hash+'#'+u.output_index,u.block]));return a[k].every(u=>typeof u.block==='string'&&byRef.get(u.tx_hash+'#'+u.output_index)===u.block);});
-async function get(path,optional=false){const label=path.split('/')[0];r.reads[label]=(r.reads[label]||0)+1;const res=await fetch('https://cardano-preprod.blockfrost.io/api/v0/'+path,{headers:{project_id:key},redirect:'error',signal:AbortSignal.timeout(15000)});if(optional&&res.status===404)return null;check(res.ok,`GET ${label}: HTTP ${res.status}`);return res.json();}
-async function live(a){const us=[];for(let page=1;page<=10;page++){const b=await get(`addresses/${a}/utxos?count=100&page=${page}`,page===1);if(b===null)break;check(Array.isArray(b)&&b.every(u=>u.address===a),'Respuesta UTxO incompatible');us.push(...b);if(b.length<100)break;check(page<10,'Paginación excedida');}check(new Set(us.map(u=>u.tx_hash+'#'+u.output_index)).size===us.length,'UTxO duplicado');return us;}
+const { get, live } = createPreprodReader({
+  base: 'https://cardano-preprod.blockfrost.io/api/v0/',
+  projectId: key,
+  getReads: () => r.reads,
+  requireMatchingAddress: true,
+  invalidUtxosMessage: 'Respuesta UTxO incompatible',
+});
 let snapshot;
 try{
  check(key.startsWith('preprod')&&key.length>15,'Configurar BLOCKFROST_PROJECT_ID de preprod');

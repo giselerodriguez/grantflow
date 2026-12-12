@@ -1,3 +1,4 @@
+import { createPreprodReader } from './lib/preprod-reader.mjs';
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync, mkdirSync, lstatSync, existsSync, renameSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
@@ -22,22 +23,13 @@ const file=resolve(runs,`preprod-saturation-funding-evaluation-${new Date().toIS
 const report={experiment:'GF-PREPROD-P9-A1-A',network:'preprod',networkMagic:1,startedAt:new Date().toISOString(),status:'preparing',signed:false,submitted:false,faucetRequested:false,reads:{},timingsMs:{},previousSha};
 function save(){const temporary=file+'.tmp';writeFileSync(temporary,stringify(report),{mode:0o600});renameSync(temporary,file);}
 async function timed(name,fn){const start=performance.now();try{return await fn();}finally{report.timingsMs[name]=+(performance.now()-start).toFixed(3);}}
-async function get(path,optional=false){
-    const group=path.split('/')[0];report.reads[group]=(report.reads[group]||0)+1;
-    const r=await fetch(base+path,{headers:{project_id:key},redirect:'error',signal:AbortSignal.timeout(15000)});
-    if(optional&&r.status===404)return null;
-    check(r.ok,`GET ${group}: HTTP ${r.status}`);return r.json();
-}
-async function live(address){
-    const rows=[];
-    for(let page=1;page<=10;page++){
-        const batch=await get(`addresses/${address}/utxos?count=100&page=${page}`,page===1);
-        if(batch===null)break;
-        check(Array.isArray(batch)&&batch.every(u=>u.address===address),'Respuesta UTxO inválida');
-        rows.push(...batch);if(batch.length<100)break;check(page<10,'Paginación excedida');
-    }
-    check(new Set(rows.map(u=>`${u.tx_hash}#${u.output_index}`)).size===rows.length,'UTxO duplicado');return rows;
-}
+const { get, live } = createPreprodReader({
+  base,
+  projectId: key,
+  getReads: () => report.reads,
+  requireMatchingAddress: true,
+  invalidUtxosMessage: 'Respuesta UTxO inválida',
+});
 // Sólo se crean/reutilizan las cinco billeteras experimentales, nunca se lee la clave del opener.
 async function localFunder(provider,role){
     const path=resolve(privateDir,`funder-${role.toLowerCase()}-p9.json`);

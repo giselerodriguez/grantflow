@@ -4,7 +4,15 @@ const PAGE_SIZE = 100;
 const MAX_PAGES = 10;
 const REQUEST_TIMEOUT_MS = 15_000;
 
-export function createPreprodReader({ base, projectId, getReads, fetchImpl = globalThis.fetch }) {
+export function createPreprodReader({
+  base,
+  projectId,
+  getReads,
+  requireMatchingAddress = false,
+  invalidUtxosMessage = 'UTxOs inválidos',
+  onResponseBytes,
+  fetchImpl = globalThis.fetch,
+}) {
   async function get(path, optional = false) {
     const label = path.split('/')[0];
     const reads = getReads();
@@ -22,6 +30,12 @@ export function createPreprodReader({ base, projectId, getReads, fetchImpl = glo
     if (!response.ok) {
       throw new Error(`GET ${label}: HTTP ${response.status}`);
     }
+    // El sweep contabiliza el cuerpo decodificado incluso si el JSON es inválido.
+    if (onResponseBytes !== undefined) {
+      const body = await response.text();
+      onResponseBytes(Buffer.byteLength(body));
+      return JSON.parse(body);
+    }
     return response.json();
   }
 
@@ -35,8 +49,9 @@ export function createPreprodReader({ base, projectId, getReads, fetchImpl = glo
       if (batch === null) {
         break;
       }
-      if (!Array.isArray(batch)) {
-        throw new Error('UTxOs inválidos');
+      if (!Array.isArray(batch) ||
+          (requireMatchingAddress && !batch.every(utxo => utxo.address === address))) {
+        throw new Error(invalidUtxosMessage);
       }
       utxos.push(...batch);
       if (batch.length < PAGE_SIZE) {

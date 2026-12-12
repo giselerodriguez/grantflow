@@ -1,3 +1,4 @@
+import { createPreprodReader } from './lib/preprod-reader.mjs';
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync, mkdirSync, renameSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
@@ -29,18 +30,11 @@ async function timed(n, fn) { const t = performance.now(); try {
 finally {
     report.timingsMs[n] = +(performance.now() - t).toFixed(3);
 } }
-async function get(path, optional = false) { const label = path.split('/')[0]; report.reads[label] = (report.reads[label] || 0) + 1; const r = await fetch(base + path, { headers: { project_id: key }, redirect: 'error', signal: AbortSignal.timeout(15000) }); if (optional && r.status === 404)
-    return null; check(r.ok, `GET ${label}: HTTP ${r.status}`); return r.json(); }
-async function live(address) { const us = []; for (let page = 1; page <= 10; page++) {
-    const b = await get(`addresses/${address}/utxos?count=100&page=${page}`, page === 1);
-    if (b === null)
-        break;
-    check(Array.isArray(b), 'UTxOs inválidos');
-    us.push(...b);
-    if (b.length < 100)
-        break;
-    check(page < 10, 'Paginación excedida');
-} check(new Set(us.map(u => ref(u.tx_hash, u.output_index))).size === us.length, 'UTxO duplicado'); return us; }
+const { get, live } = createPreprodReader({
+  base,
+  projectId: key,
+  getReads: () => report.reads,
+});
 const normal = us => us.map(u => ({ txHash: u.tx_hash, outputIndex: u.output_index, address: u.address, amount: [...u.amount].sort((a, b) => a.unit.localeCompare(b.unit)), inlineDatum: u.inline_datum ?? null, referenceScriptHash: u.reference_script_hash ?? null, dataHash: u.data_hash ?? null })).sort((a, b) => ref(a.txHash, a.outputIndex).localeCompare(ref(b.txHash, b.outputIndex)));
 const asMesh = u => ({ input: { txHash: u.tx_hash, outputIndex: u.output_index }, output: { address: u.address, amount: u.amount } });
 const clean = e => String(e?.message ?? 'error').replaceAll(key || '\u0000', '[redacted]');

@@ -13,13 +13,14 @@ const response = (body, status = 200) => ({
   json: async () => body,
 });
 
-function setup(...responses) {
+function setupWithOptions(options, ...responses) {
   let reads = {};
   const calls = [];
   const reader = createPreprodReader({
     base,
     projectId,
     getReads: () => reads,
+    ...options,
     fetchImpl: async (url, options) => {
       calls.push({ url, options });
       assert.ok(responses.length > 0, 'Consulta inesperada');
@@ -29,6 +30,10 @@ function setup(...responses) {
     },
   });
   return { ...reader, calls, reads: () => reads, replaceReads: next => { reads = next; } };
+}
+
+function setup(...responses) {
+  return setupWithOptions({}, ...responses);
 }
 
 test('Lee JSON y conserva encabezado, timeout, redirect y contador', async () => {
@@ -110,4 +115,45 @@ test('Rechaza décima página llena sin solicitar una undécima', async () => {
   const ctx = setup(...Array.from({ length: 10 }, (_, i) => response(batch(i * 100))));
   await assert.rejects(ctx.live(address), { message: 'Paginación excedida' });
   assert.equal(ctx.calls.length, 10);
+});
+
+
+test('La validación de dirección conserva la política de cada driver', async () => {
+  const foreign = { ...utxo(1), address: 'other' };
+  const legacy = setup(response([foreign]));
+  assert.deepEqual(await legacy.live(address), [foreign]);
+  const strict = setupWithOptions({ requireMatchingAddress: true }, response([foreign]));
+  await assert.rejects(strict.live(address), { message: 'UTxOs inválidos' });
+  assert.equal(strict.calls.length, 1);
+});
+
+test('Valida todas las páginas con el mensaje original del driver', async () => {
+  const first = batch(0).map(row => ({ ...row, address }));
+  const options = {
+    requireMatchingAddress: true,
+    invalidUtxosMessage: 'Respuesta UTxO incompatible',
+  };
+  const valid = { ...utxo(100), address };
+  const ctx = setupWithOptions(options, response(first), response([valid]));
+  assert.deepEqual(await ctx.live(address), [...first, valid]);
+  const invalid = setupWithOptions(options, response(first), response([utxo(100)]));
+  await assert.rejects(invalid.live(address), { message: options.invalidUtxosMessage });
+  assert.equal(invalid.calls.length, 2);
+});
+
+test('Contabiliza bytes UTF-8 de cuerpos exitosos e inválidos, no de HTTP fallido', async () => {
+  let bytes = 0;
+  const body = '{"value":"á"}';
+  const invalid = 'no JSON';
+  const ctx = setupWithOptions({ onResponseBytes: n => { bytes += n; } },
+    { ...response(null), text: async () => body },
+    { ...response(null), text: async () => invalid },
+    response(null, 404), response(null, 429));
+  assert.deepEqual(await ctx.get('genesis'), { value: 'á' });
+  assert.equal(bytes, Buffer.byteLength(body));
+  await assert.rejects(ctx.get('genesis'), SyntaxError);
+  assert.equal(await ctx.get('txs/id', true), null);
+  await assert.rejects(ctx.get('txs/id'), { message: 'GET txs: HTTP 429' });
+  assert.equal(bytes, Buffer.byteLength(body) + Buffer.byteLength(invalid));
+  assert.deepEqual(ctx.reads(), { genesis: 2, txs: 2 });
 });

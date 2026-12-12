@@ -1,3 +1,4 @@
+import { createPreprodReader } from './lib/preprod-reader.mjs';
 import {readFileSync,writeFileSync,renameSync} from 'node:fs';
 import {resolve,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -19,8 +20,14 @@ const r={experiment:'GF-PREPROD-P9-C-SWEEP',status:'preparing',network:'preprod'
 const save=()=>{writeFileSync(file+'.tmp',json(r),{mode:0o600});renameSync(file+'.tmp',file);};
 const has=(u,x)=>u.tx_hash===x.txHash&&u.output_index===x.outputIndex;
 const fail=e=>({message:clean(e),code:typeof e?.code==='string'?clean({message:e.code}):null});
-async function get(path,optional=false){const label=path.split('/')[0];r.reads[label]=(r.reads[label]||0)+1;const res=await fetch('https://cardano-preprod.blockfrost.io/api/v0/'+path,{headers:{project_id:key},redirect:'error',signal:AbortSignal.timeout(15000)});if(optional&&res.status===404)return null;check(res.ok,`GET ${label}: HTTP ${res.status}`);const body=await res.text();r.restResponseBytes+=Buffer.byteLength(body);return JSON.parse(body);}
-async function live(a){const us=[];for(let page=1;page<=10;page++){const b=await get(`addresses/${a}/utxos?count=100&page=${page}`,page===1);if(b===null)break;check(Array.isArray(b)&&b.every(u=>u.address===a),'Respuesta UTxO incompatible');us.push(...b);if(b.length<100)break;check(page<10,'Paginación excedida');}check(new Set(us.map(u=>u.tx_hash+'#'+u.output_index)).size===us.length,'UTxO duplicado');return us;}
+const { get, live } = createPreprodReader({
+  base: 'https://cardano-preprod.blockfrost.io/api/v0/',
+  projectId: key,
+  getReads: () => r.reads,
+  requireMatchingAddress: true,
+  invalidUtxosMessage: 'Respuesta UTxO incompatible',
+  onResponseBytes: bytes => { r.restResponseBytes += bytes; },
+});
 let snapshot,baseline;
 async function evaluate(t,d,params,before){
  const find=(set,x)=>{const a=before[set].filter(u=>has(u,x));check(a.length===1,'UTxO ausente');const u=a[0];return {input:x,output:{address:u.address,amount:u.amount,...(u.inline_datum?{plutusData:u.inline_datum}:{})}};};
