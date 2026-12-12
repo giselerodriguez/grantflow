@@ -1,4 +1,10 @@
 import {
+  sha256Hex as sha,
+  stringifyMapReport as stringify,
+  utf8Hex as hex,
+  stringifyBigInts as canonical,
+} from './lib/experiment-serialization.mjs';
+import {
   readPreprodProjectId,
   isPreprodProjectId,
   PREPROD_API_BASE as base,
@@ -8,7 +14,7 @@ import {
   redactProjectId,
 } from './lib/preprod-context.mjs';
 import { createPreprodReader } from './lib/preprod-reader.mjs';
-import { createHash, createPublicKey, verify } from 'node:crypto';
+import { createPublicKey, verify } from 'node:crypto';
 import { readFileSync, writeFileSync, mkdirSync, renameSync, existsSync, lstatSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { performance } from 'node:perf_hooks';
@@ -20,13 +26,10 @@ const key = readPreprodProjectId();
 const p1Name='preprod-split-2026-12-11T14-17-36-700Z.json';
 const p1Sha='4191dd336abafbb30b3dde3a05c7cfde905ff3172561b5c365154491e3aac50a';
 const blueprintSha='81f7eedbeb58312aed7d36268a3a28e3ee6e75bf889716aca36549a5db23bcd4';
-const sha=b=>createHash('sha256').update(b).digest('hex');
 const hash=(b,n)=>Buffer.from(blake2b(b,{dkLen:n})).toString('hex');
 const check=(ok,msg)=>{if(!ok)throw new Error(msg);};
-const stringify=x=>JSON.stringify(x,(_,v)=>typeof v==='bigint'?String(v):v instanceof Map?Object.fromEntries(v):v,2)+'\n';
 const same=(a,b)=>stringify(a)===stringify(b);
 const ref=(h,i)=>`${h}#${i}`;
-const hex=s=>Buffer.from(s,'utf8').toString('hex');
 const deposit=5_000_000n;
 let file=resolve(runs,`preprod-need-submit-${new Date().toISOString().replace(/[:.]/g,'-')}.json`);
 let report={experiment:'GF-PREPROD-P5-B',network:'preprod',networkMagic:1,scriptMode:'reference_only',startedAt:new Date().toISOString(),status:'preparing',signed:false,submitted:false,faucetRequested:false,reads:{},timingsMs:{},observationAttempts:[]};
@@ -68,7 +71,6 @@ const refOf=u=>({txHash:u.tx_hash,outputIndex:u.output_index});
 const hasRef=(u,r)=>u.tx_hash===r.txHash&&u.output_index===r.outputIndex;
 const isRef=(a,r)=>Array.isArray(a)&&a.length===2&&Buffer.isBuffer(a[0])&&a[0].toString('hex')===r.txHash&&a[1]===BigInt(r.outputIndex);
 const cdata=x=>typeof x==='bigint'||typeof x==='number'?BigInt(x):typeof x==='string'?(['5000000','12000000'].includes(x)?BigInt(x):Buffer.from(x,'hex')):{tag:121n+BigInt(x.alternative),value:x.fields.map(cdata)};
-const canonical=x=>JSON.stringify(x,(_,v)=>typeof v==='bigint'?String(v):v);
 const cborBytes=h=>{const n=h.length/2;check(Number.isInteger(n)&&n<256,'Longitud inválida');return (n<24?(0x40+n).toString(16):'58'+n.toString(16).padStart(2,'0'))+h;};
 const hashData=cbor=>({cbor,hash:hash(Buffer.from(cbor,'hex'),32)});
 function vectors(namespace,name){const obligation=hashData('d8799f'+cborBytes(hex('GRANTFLOW/OBLIGATION/V1'))+cborBytes(namespace)+cborBytes(hex(name))+'ff');return {obligation,registry:hashData('d8799f'+cborBytes(hex('GRANTFLOW/REGISTRY/V1'))+cborBytes(obligation.hash)+'ff'),need:hashData('d8799f'+cborBytes(hex('GRANTFLOW/NEED/V1'))+cborBytes(obligation.hash)+'ff')};}

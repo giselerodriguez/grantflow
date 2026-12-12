@@ -1,4 +1,9 @@
 import {
+  sha256Hex as sha,
+  stringifyMapReport as stringify,
+  utf8Hex as hex,
+} from './lib/experiment-serialization.mjs';
+import {
   readPreprodProjectId,
   isPreprodProjectId,
   PREPROD_API_BASE as base,
@@ -8,7 +13,7 @@ import {
   redactProjectId,
 } from './lib/preprod-context.mjs';
 import { createPreprodReader } from './lib/preprod-reader.mjs';
-import { createHash, createPublicKey, verify } from 'node:crypto';
+import { createPublicKey, verify } from 'node:crypto';
 import { readFileSync, writeFileSync, mkdirSync, renameSync, existsSync, lstatSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { performance } from 'node:perf_hooks';
@@ -25,13 +30,10 @@ const p1Sha='4191dd336abafbb30b3dde3a05c7cfde905ff3172561b5c365154491e3aac50a';
 const blueprintSha='81f7eedbeb58312aed7d36268a3a28e3ee6e75bf889716aca36549a5db23bcd4';
 let file=resolve(runs,`preprod-opening-submit-${new Date().toISOString().replace(/[:.]/g,'-')}.json`);
 let report={experiment:'GF-PREPROD-P2-B',network:'preprod',networkMagic:1,startedAt:new Date().toISOString(),status:'preparing',signed:false,submitted:false,faucetRequested:false,reads:{},timingsMs:{},observationAttempts:[]};
-const sha=b=>createHash('sha256').update(b).digest('hex');
 const hash=(b,n)=>Buffer.from(blake2b(b,{dkLen:n})).toString('hex');
 const check=(ok,msg)=>{if(!ok)throw new Error(msg);};
-const stringify=x=>JSON.stringify(x,(_,v)=>typeof v==='bigint'?String(v):v instanceof Map?Object.fromEntries(v):v,2)+'\n';
 const same=(a,b)=>stringify(a)===stringify(b);
 const ref=(h,i)=>`${h}#${i}`;
-const hex=s=>Buffer.from(s,'utf8').toString('hex');
 const deposit=5_000_000n;
 const save=()=>{const t=file+'.tmp';writeFileSync(t,stringify(report),{mode:0o600});renameSync(t,file);};
 async function timed(n,fn){const t=performance.now();try{return await fn();}finally{report.timingsMs[n]=+(performance.now()-t).toFixed(3);}}

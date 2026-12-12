@@ -1,4 +1,8 @@
 import {
+  sha256Hex as sha,
+  stringifyMapReport as stringify,
+} from './lib/experiment-serialization.mjs';
+import {
   readPreprodProjectId,
   isPreprodProjectId,
   PREPROD_API_BASE as base,
@@ -7,7 +11,6 @@ import {
   redactProjectId,
 } from './lib/preprod-context.mjs';
 import { createPreprodReader } from './lib/preprod-reader.mjs';
-import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync, mkdirSync, renameSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { performance } from 'node:perf_hooks';
@@ -21,8 +24,6 @@ const securitySha='e0194efec5c63234b55ddbe0bcc90efb74592424efd5250a62b69bbf424ad
 const options = parseEvaluationArgs(process.argv.slice(2));
 const {role,previousName,previousSha}=options;
 const blueprintSha = '81f7eedbeb58312aed7d36268a3a28e3ee6e75bf889716aca36549a5db23bcd4';
-const sha = b => createHash('sha256').update(b).digest('hex');
-const stringify = x => JSON.stringify(x, (_, v) => typeof v === 'bigint' ? String(v) : v instanceof Map ? Object.fromEntries(v) : v, 2) + '\n';
 const ref = (h, i) => `${h}#${i}`;
 const deposit = 5000000n;
 const file = resolve(runs, `preprod-saturation-commitment-${role.toLowerCase()}-evaluation-${new Date().toISOString().replace(/[:.]/g, '-')}.json`);

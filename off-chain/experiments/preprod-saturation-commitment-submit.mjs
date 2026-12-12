@@ -1,4 +1,8 @@
 import {
+  sha256Hex as sha,
+  stringifyBigIntReport as stringify,
+} from './lib/experiment-serialization.mjs';
+import {
   readPreprodProjectId,
   isPreprodProjectId,
   PREPROD_API_BASE as base,
@@ -8,7 +12,6 @@ import {
   redactProjectId,
 } from './lib/preprod-context.mjs';
 import { createPreprodReader } from './lib/preprod-reader.mjs';
-import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync, mkdirSync, lstatSync, existsSync, renameSync } from 'node:fs';
 import { resolve, basename } from 'node:path';
 import { performance } from 'node:perf_hooks';
@@ -30,8 +33,6 @@ const securitySha='e0194efec5c63234b55ddbe0bcc90efb74592424efd5250a62b69bbf424ad
 const fundingName='preprod-saturation-funding-submit-2026-12-11T17-52-26-859Z.json', fundingSha='849d2a6281d14f88f210e0c4cf3c52363dfd30f11625c10300863a8acaad5290';
 const p3Name='preprod-reference-publication-2026-12-11T14-45-25-768Z.json', p3Sha='0e943ef656cac175c13ddc8c73fa8f0df529521da263ef5bb9575aa61deaf040';
 const p2Name='preprod-opening-evaluation-2026-12-11T14-31-06-926Z.json', p2Sha='57d99200994c9ba9a755a69cf143d516c07a9d270532fac3f7cf524308960cca';
-const sha=b=>createHash('sha256').update(b).digest('hex');
-const stringify=x=>JSON.stringify(x,(_,v)=>typeof v==='bigint'?String(v):v,2)+'\n';
 let file=resolve(runs,`preprod-saturation-commitment-${slug}-submit-${new Date().toISOString().replace(/[:.]/g,'-')}.json`);
 let report={experiment,network:'preprod',networkMagic:1,startedAt:new Date().toISOString(),status:'preparing',signed:false,submitted:false,faucetRequested:false,reads:{},timingsMs:{},observationAttempts:[],candidateName,candidateSha,previousName,previousSha};
 function save(){const tmp=file+'.tmp';writeFileSync(tmp,stringify(report),{mode:0o600});renameSync(tmp,file);}

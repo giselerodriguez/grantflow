@@ -1,4 +1,8 @@
 import {
+  sha256Hex as sha,
+  stringifyMapReport as json,
+} from './lib/experiment-serialization.mjs';
+import {
   readPreprodProjectId,
   isPreprodProjectId,
   PREPROD_API_BASE,
@@ -7,7 +11,6 @@ import {
   redactProjectId,
 } from './lib/preprod-context.mjs';
 import { createPreprodReader } from './lib/preprod-reader.mjs';
-import {createHash} from 'node:crypto';
 import {readFileSync,writeFileSync,renameSync} from 'node:fs';
 import { resolve } from 'node:path';
 import {performance} from 'node:perf_hooks';
@@ -17,8 +20,6 @@ import {sameSnapshot} from './lib/preprod-saturation-need-plan.mjs';
 import {defineCase,audit} from './lib/preprod-saturation-settlement.mjs';
 import {check} from './lib/preprod-cofunding-audit.mjs';
 // P9-C piloto: sólo C1-N1-L1; nunca firmar ni enviar.
-const sha=b=>createHash('sha256').update(b).digest('hex');
-const json=x=>JSON.stringify(x,(_,v)=>typeof v==='bigint'?String(v):v instanceof Map?Object.fromEntries(v):v,2)+'\n';
 const key = readPreprodProjectId();
 const clean=e=>redactProjectId(String(e?.message??'error'), key);
 const expectedPlanSha='6fc8e2d755f0f678b5c1a7abae89e2ab1c6bdaf4b7183f0f2e2a390f5b9c87d5';

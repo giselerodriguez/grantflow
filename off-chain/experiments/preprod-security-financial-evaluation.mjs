@@ -1,4 +1,9 @@
 import {
+  sha256Hex as sha,
+  stringifyMapReport as stringify,
+  utf8Hex as hex,
+} from './lib/experiment-serialization.mjs';
+import {
   readPreprodProjectId,
   isPreprodProjectId,
   PREPROD_API_BASE as base,
@@ -7,7 +12,6 @@ import {
   redactProjectId,
 } from './lib/preprod-context.mjs';
 import { createPreprodReader } from './lib/preprod-reader.mjs';
-import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync, mkdirSync, renameSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { performance } from 'node:perf_hooks';
@@ -19,12 +23,9 @@ const key = readPreprodProjectId();
 const p1Name = 'preprod-split-2026-12-11T14-17-36-700Z.json';
 const p1Sha = '4191dd336abafbb30b3dde3a05c7cfde905ff3172561b5c365154491e3aac50a';
 const blueprintSha = '81f7eedbeb58312aed7d36268a3a28e3ee6e75bf889716aca36549a5db23bcd4';
-const sha = b => createHash('sha256').update(b).digest('hex');
 const check = (ok, msg) => { if (!ok)
     throw new Error(msg); };
-const stringify = x => JSON.stringify(x, (_, v) => typeof v === 'bigint' ? String(v) : v instanceof Map ? Object.fromEntries(v) : v, 2) + '\n';
 const ref = (h, i) => `${h}#${i}`;
-const hex = s => Buffer.from(s, 'utf8').toString('hex');
 const deposit = 5000000n;
 const file = resolve(runs, `preprod-security-financial-${new Date().toISOString().replace(/[:.]/g, '-')}.json`);
 const report = { experiment: 'GF-PREPROD-P8-C-B', network: 'preprod', networkMagic: 1, scriptMode: 'reference_only', startedAt: new Date().toISOString(), status: 'preparing', signed: false, submitted: false, faucetRequested: false, reads: {}, timingsMs: {}, serializationCalls: [], evaluatorCalls: [] };

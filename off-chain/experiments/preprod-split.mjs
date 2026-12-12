@@ -1,4 +1,8 @@
 import {
+  sha256Hex as sha,
+  stringifyMapReport as stringify,
+} from './lib/experiment-serialization.mjs';
+import {
   readPreprodProjectId,
   isPreprodProjectId,
   PREPROD_API_BASE as base,
@@ -8,7 +12,7 @@ import {
   redactProjectId,
 } from './lib/preprod-context.mjs';
 import { createPreprodReader } from './lib/preprod-reader.mjs';
-import { createHash, createPublicKey, verify } from 'node:crypto';
+import { createPublicKey, verify } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync, lstatSync, renameSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { performance } from 'node:perf_hooks';
@@ -22,10 +26,8 @@ const key = readPreprodProjectId();
 const p0Name='preprod-preflight-2026-12-11T14-11-54-292Z.json';
 const p0Sha='8fe3c8dc281beee2895e6e208d69c312d97b512aa0d176722a655d514bd8a5f5';
 const originalSha='70b9f490324abf7aa3a31340204915ce826462a043eb7d57ed65dcdbcbf479f0';
-const sha=b=>createHash('sha256').update(b).digest('hex');
 const hash=(b,n)=>Buffer.from(blake2b(b,{dkLen:n})).toString('hex');
 const check=(ok,msg)=>{if(!ok)throw new Error(msg);};
-const stringify=x=>JSON.stringify(x,(_,v)=>typeof v==='bigint'?String(v):v instanceof Map?Object.fromEntries(v):v,2)+'\n';
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const ref=(h,i)=>`${h}#${i}`;

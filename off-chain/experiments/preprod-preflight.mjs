@@ -1,4 +1,7 @@
 import {
+  sha256Hex as sha,
+} from './lib/experiment-serialization.mjs';
+import {
   readPreprodProjectId,
   isPreprodProjectId,
   PREPROD_API_BASE as base,
@@ -6,7 +9,6 @@ import {
   preprodPrivateDirectory,
   redactProjectId,
 } from './lib/preprod-context.mjs';
-import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync, lstatSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { BlockfrostProvider, MeshWallet, deserializeAddress } from '@meshsdk/core';
@@ -16,7 +18,6 @@ const privateDir = preprodPrivateDirectory();
 const walletFile = resolve(privateDir, 'hackathon-opener.json');
 const fail = (message) => { throw new Error(message); };
 const check = (condition, message) => { if (!condition) fail(message); };
-const sha = b => createHash('sha256').update(b).digest('hex');
 const key = readPreprodProjectId();
 let step = 'configuration';
 async function get(path, optional404 = false) {
