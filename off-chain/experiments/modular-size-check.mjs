@@ -2,15 +2,14 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { pathToFileURL } from 'node:url';
 import * as mesh from '@meshsdk/core';
 import { blake2b } from '@noble/hashes/blake2b';
 import { decode } from './lib/preprod-cofunding-audit.mjs';
 import { linkedContext, con } from '../coordination/linked-settlement-builder.mjs';
 
-const path = process.argv[2];
-const expected = process.argv[3];
-assert.ok(path && /^[0-9a-f]{64}$/.test(expected ?? ''), 'Uso: node experiments/modular-size-check.mjs BLUEPRINT SHA256');
-const blueprintBytes = readFileSync(path);
+export function modularScripts(blueprintBytes, expected) {
+assert.match(expected ?? '', /^[0-9a-f]{64}$/);
 assert.equal(createHash('sha256').update(blueprintBytes).digest('hex'), expected);
 const blueprint = JSON.parse(blueprintBytes.toString('utf8'));
 assert.equal(blueprint.preamble.plutusVersion, 'v3');
@@ -40,7 +39,6 @@ assert.ok(Buffer.isBuffer(payload), 'Se esperaba envoltorio CBOR de Mesh');
 assert.deepEqual(payload, ledgerBytes, 'La normalización sin parámetros cambió el script');
 const specialistHash = mesh.resolveScriptHash(specialistCode, 'V3');
 assert.equal(specialistHash, independentHash, 'Hash especialista CIP-57/Mesh');
-console.log('PASS hash especialista: CIP-57, BLAKE2b-224 y Mesh coinciden');
 const core = get('project_modular_probe.project_modular_probe.mint');
 const spend = get('project_modular_probe.project_modular_probe.spend');
 assert.equal(core.compiledCode, spend.compiledCode);
@@ -51,10 +49,18 @@ const opener = '11'.repeat(28), agreementHash = '55'.repeat(32);
 const coreCode = mesh.applyParamsToScript(core.compiledCode, [con(0, [seed.txHash, 0n]), opener, agreementHash, specialistHash]);
 const coreHash = mesh.resolveScriptHash(coreCode, 'V3');
 const original = linkedContext({blueprintBytes, expectedBlueprintSha256: expected, seed, opener, agreementHash}, mesh);
-const max = 16384; // Preprod epoch 331, evidencia aportada por la usuaria.
-const describe = (code, hash) => ({bytes: code.length / 2, hash, remaining_raw_bytes: max - code.length / 2});
+return {original: {script: original.script, hash: original.policy},
+  core: {script: {code: coreCode, version: 'V3'}, hash: coreHash},
+  specialist: {script: {code: specialistCode, version: 'V3'}, hash: specialistHash}};
+}
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+const [path, expected, ...rest] = process.argv.slice(2);
+assert.ok(path && expected && rest.length === 0, 'Uso: node experiments/modular-size-check.mjs BLUEPRINT SHA256');
+const {original, core, specialist} = modularScripts(readFileSync(path), expected);
+console.log('PASS hash especialista: CIP-57, BLAKE2b-224 y Mesh coinciden');
+const max = 16384;
+const describe = ({script, hash}) => ({bytes: script.code.length / 2, hash, remaining_raw_bytes: max - script.code.length / 2});
 console.log(JSON.stringify({blueprint_sha256: expected, reference_max_tx_size: max,
-  original: describe(original.script.code, original.policy),
-  modular_core: describe(coreCode, coreHash),
-  settlement_specialist: describe(specialistCode, specialistHash)}, null, 2));
+  original: describe(original), modular_core: describe(core), settlement_specialist: describe(specialist)}, null, 2));
 console.log('Sólo tamaños brutos; no prueba publicación ni ejecución sobre ledger. SIN ENVÍO.');
+}
