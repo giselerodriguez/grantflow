@@ -1,18 +1,22 @@
+import {
+  readPreprodProjectId,
+  isPreprodProjectId,
+  PREPROD_API_BASE as base,
+  REPOSITORY_ROOT as root,
+  RUNS_DIRECTORY as runs,
+  redactProjectId,
+} from './lib/preprod-context.mjs';
 import { createPreprodReader } from './lib/preprod-reader.mjs';
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync, mkdirSync, renameSync } from 'node:fs';
-import { resolve, dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { resolve } from 'node:path';
 import { performance } from 'node:perf_hooks';
 import { BlockfrostProvider, TxBuilder, spend, mint, guard, collateral, output, resolveScriptHash, deserializeAddress } from '@meshsdk/core';
 import { check, hex } from './lib/preprod-cofunding-audit.mjs';
 import { auditCommitment } from './lib/preprod-saturation-commitment-audit.mjs';
 import { parseEvaluationArgs, sameSnapshot, defineNextCommitment } from './lib/preprod-saturation-commitment-chain.mjs';
 // P9-A2-D/E/F/G-A: candidato sin firmar; no se leen claves privadas, no se envía nada.
-const base = 'https://cardano-preprod.blockfrost.io/api/v0/';
-const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
-const runs = resolve(root, 'spec/experiments/cardano/runs');
-const key = (process.env.BLOCKFROST_PROJECT_ID || '').trim();
+const key = readPreprodProjectId();
 const securitySha='e0194efec5c63234b55ddbe0bcc90efb74592424efd5250a62b69bbf424ad5cd';
 const options = parseEvaluationArgs(process.argv.slice(2));
 const {role,previousName,previousSha}=options;
@@ -37,7 +41,7 @@ const { get, live } = createPreprodReader({
   requireMatchingAddress: true,
 });
 const asMesh = u => ({ input: { txHash: u.tx_hash, outputIndex: u.output_index }, output: { address: u.address, amount: u.amount } });
-const clean = e => String(e?.message ?? 'error').replaceAll(key || '\u0000', '[redacted]');
+const clean = e => redactProjectId(String(e?.message ?? 'error'), key);
 const p3Name = 'preprod-reference-publication-2026-12-11T14-45-25-768Z.json', p3Sha = '0e943ef656cac175c13ddc8c73fa8f0df529521da263ef5bb9575aa61deaf040';
 const p2Name = 'preprod-opening-evaluation-2026-12-11T14-31-06-926Z.json', p2Sha = '57d99200994c9ba9a755a69cf143d516c07a9d270532fac3f7cf524308960cca';
 const principal = 40000000n;
@@ -47,7 +51,7 @@ const hasRef = (u, r) => u.tx_hash === r.txHash && u.output_index === r.outputIn
 try {
     mkdirSync(runs, { recursive: true });
 
-    check(key.startsWith('preprod') && key.length > 15, 'Configurar BLOCKFROST_PROJECT_ID de preprod');
+    check(isPreprodProjectId(key), 'Configurar BLOCKFROST_PROJECT_ID de preprod');
     const p3=load(p3Name,p3Sha), p2=load(p2Name,p2Sha);
     const funded=load('preprod-saturation-funding-submit-2026-12-11T17-52-26-859Z.json','849d2a6281d14f88f210e0c4cf3c52363dfd30f11625c10300863a8acaad5290');
     const security=load('preprod-security-financial-2026-12-11T17-27-17-421Z.json',securitySha);

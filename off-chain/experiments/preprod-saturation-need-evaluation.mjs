@@ -1,8 +1,15 @@
+import {
+  readPreprodProjectId,
+  isPreprodProjectId,
+  PREPROD_API_BASE as base,
+  REPOSITORY_ROOT as root,
+  RUNS_DIRECTORY as runs,
+  redactProjectId,
+} from './lib/preprod-context.mjs';
 import { createPreprodReader } from './lib/preprod-reader.mjs';
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync, mkdirSync, renameSync } from 'node:fs';
-import { resolve, dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { resolve } from 'node:path';
 import { performance } from 'node:perf_hooks';
 import { BlockfrostProvider, referenceInput, TxBuilder, spend, mint, guard, collateral, output, resolveScriptHash, deserializeAddress } from '@meshsdk/core';
 import { check } from './lib/preprod-cofunding-audit.mjs';
@@ -10,10 +17,7 @@ import { audit } from './lib/preprod-second-need-audit.mjs';
 import { parseArgs, defineNeed, sameSnapshot, baselineName, baselineSha } from './lib/preprod-saturation-need-plan.mjs';
 const {id,index,previousName,previousSha}=parseArgs(process.argv.slice(2));
 // P9-B: evaluación sin firma, envío, faucet ni lectura de claves privadas.
-const base = 'https://cardano-preprod.blockfrost.io/api/v0/';
-const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
-const runs = resolve(root, 'spec/experiments/cardano/runs');
-const key = (process.env.BLOCKFROST_PROJECT_ID || '').trim();
+const key = readPreprodProjectId();
 const blueprintSha = '81f7eedbeb58312aed7d36268a3a28e3ee6e75bf889716aca36549a5db23bcd4';
 const sha = b => createHash('sha256').update(b).digest('hex');
 const stringify = x => JSON.stringify(x, (_, v) => typeof v === 'bigint' ? String(v) : v instanceof Map ? Object.fromEntries(v) : v, 2) + '\n';
@@ -35,7 +39,7 @@ const { get, live } = createPreprodReader({
   getReads: () => report.reads,
 });
 const asMesh = u => ({ input: { txHash: u.tx_hash, outputIndex: u.output_index }, output: { address: u.address, amount: u.amount } });
-const clean = e => String(e?.message ?? 'error').replaceAll(key || '\u0000', '[redacted]');
+const clean = e => redactProjectId(String(e?.message ?? 'error'), key);
 const p3Name = 'preprod-reference-publication-2026-12-11T14-45-25-768Z.json';
 const p3Sha = '0e943ef656cac175c13ddc8c73fa8f0df529521da263ef5bb9575aa61deaf040';
 const p2Name = 'preprod-opening-evaluation-2026-12-11T14-31-06-926Z.json';
@@ -46,7 +50,7 @@ function load(name,h){const bytes=readFileSync(resolve(runs,name));check(sha(byt
 const hasRef=(u,r)=>u.tx_hash===r.txHash&&u.output_index===r.outputIndex;
 try {
     mkdirSync(runs,{recursive:true});
-    check(key.startsWith('preprod')&&key.length>15,'Configurar BLOCKFROST_PROJECT_ID de preprod');
+    check(isPreprodProjectId(key),'Configurar BLOCKFROST_PROJECT_ID de preprod');
     const p3=load(p3Name,p3Sha),p2=load(p2Name,p2Sha),baseG=load(baselineName,baselineSha),previous=load(previousName,previousSha),funded=load(fundingName,fundingSha);
     Object.assign(report,{p3Sha,p2Sha,baselineSha,previousName,previousSha,fundingSha,blueprintSha256:blueprintSha});
     check(sha(readFileSync(resolve(root,'blueprint/plutus.json')))===blueprintSha,'Blueprint distinto');

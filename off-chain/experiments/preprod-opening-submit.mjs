@@ -1,19 +1,23 @@
+import {
+  readPreprodProjectId,
+  isPreprodProjectId,
+  PREPROD_API_BASE as base,
+  REPOSITORY_ROOT as root,
+  RUNS_DIRECTORY as runs,
+  preprodPrivateDirectory,
+  redactProjectId,
+} from './lib/preprod-context.mjs';
 import { createPreprodReader } from './lib/preprod-reader.mjs';
 import { createHash, createPublicKey, verify } from 'node:crypto';
 import { readFileSync, writeFileSync, mkdirSync, renameSync, existsSync, lstatSync } from 'node:fs';
-import { resolve, dirname } from 'node:path';
-import { homedir } from 'node:os';
-import { fileURLToPath } from 'node:url';
+import { resolve } from 'node:path';
 import { performance } from 'node:perf_hooks';
 import { BlockfrostProvider, MeshWallet, deserializeAddress } from '@meshsdk/core';
 import { blake2b } from '@noble/hashes/blake2b';
 // P2-B: sólo preprod. Firmar el candidato auditado, no reconstruirlo.
-const base='https://cardano-preprod.blockfrost.io/api/v0/';
-const root=resolve(dirname(fileURLToPath(import.meta.url)), '../..');
-const runs=resolve(root,'spec/experiments/cardano/runs');
-const privateDir=resolve(homedir(),'.local/state/grantflow/preprod');
+const privateDir = preprodPrivateDirectory();
 const marker=resolve(privateDir,'p2-opening.submission.json');
-const key=(process.env.BLOCKFROST_PROJECT_ID||'').trim();
+const key = readPreprodProjectId();
 const p2Name='preprod-opening-evaluation-2026-12-11T14-31-06-926Z.json';
 const p2Sha='57d99200994c9ba9a755a69cf143d516c07a9d270532fac3f7cf524308960cca';
 const p1Name='preprod-split-2026-12-11T14-17-36-700Z.json';
@@ -40,7 +44,7 @@ const coin=o=>{check(o.amount?.length===1&&o.amount[0].unit==='lovelace'&&/^\d+$
 const pure=o=>!o.data_hash&&!o.inline_datum&&!o.reference_script_hash&&!o.collateral&&!o.reference;
 const normal=us=>us.map(u=>({txHash:u.tx_hash,outputIndex:u.output_index,address:u.address,amount:u.amount,inlineDatum:u.inline_datum??null,referenceScriptHash:u.reference_script_hash??null,dataHash:u.data_hash??null})).sort((a,b)=>ref(a.txHash,a.outputIndex).localeCompare(ref(b.txHash,b.outputIndex)));
 const asMesh=u=>({input:{txHash:u.tx_hash,outputIndex:u.output_index},output:{address:u.address,amount:u.amount}});
-const clean=e=>String(e?.message??'error').replaceAll(key||'\u0000','[redacted]');
+const clean=e=>redactProjectId(String(e?.message??'error'), key);
 function decode(hex, dataOnly=false){
   check(typeof hex==='string'&&/^(?:[0-9a-f]{2})+$/i.test(hex),'CBOR inválido');const b=Buffer.from(hex,'hex');let p=0;
   function take(n){check(Number.isSafeInteger(n)&&n>=0&&p+n<=b.length,'CBOR truncado');const q=b.subarray(p,p+n);p+=n;return q;}
@@ -100,7 +104,7 @@ async function preflight(a,p1){const g=await get('genesis');check(Number(g.netwo
 async function stateBefore(a){const wallet=await live(a.definition.address),project=await live(a.definition.scriptAddress);check(equivalent(normal(wallet),normal(a.walletBefore))&&project.length===0,'Estado previo distinto; no enviar');return {wallet,project};}
 async function observe(a){const attempt={startedAt:new Date().toISOString(),polls:0};report.observationAttempts.push(attempt);const start=performance.now();const deadline=start+300000;const expected=expectedOutputs(a);try{do{attempt.polls++;const tx=await get(`txs/${a.txHash}`,true);if(tx){if(!report.firstIndexedAt)report.firstIndexedAt=new Date().toISOString();report.indexedTransaction=tx;check(tx.hash===a.txHash&&tx.valid_contract===true&&BigInt(tx.fees)===BigInt(a.fee)&&Number(tx.redeemer_count)===1,'Transacción observada distinta o inválida');const utxos=await get(`txs/${a.txHash}/utxos`);report.indexedUtxos=utxos;const normalInputs=utxos.inputs.filter(x=>!x.collateral&&!x.reference);const normalOutputs=utxos.outputs.filter(x=>!x.collateral);check(normalInputs.length===1&&normalInputs[0].tx_hash===a.definition.seed.txHash&&normalInputs[0].output_index===0&&normalInputs[0].address===a.definition.address&&coin(normalInputs[0])===100000000n,'Entrada indexada distinta');check(normalOutputs.length===4&&expected.every(e=>normalOutputs.some(o=>sameOutput(o,e))),'Salidas indexadas distintas');const wallet=await live(a.definition.address),project=await live(a.definition.scriptAddress);report.walletAfter=wallet;report.projectAfter=project;const retained=a.walletBefore.filter(u=>u.output_index!==0);const liveMatch=(u,e)=>u.tx_hash===a.txHash&&sameOutput(u,e);const walletOk=wallet.length===4&&retained.every(e=>wallet.some(u=>u.tx_hash===e.tx_hash&&sameOutput(u,e)))&&wallet.some(u=>liveMatch(u,expected[3]));const projectOk=project.length===3&&expected.slice(0,3).every(e=>project.some(u=>liveMatch(u,e)));report.checks={valid:true,exactInput:true,exactOutputs:true,feeExact:true,signatureVerified:true,collateralAndReservesPreserved:walletOk,threeStatesLive:projectOk};report.status='observed_pending_reconciliation';save();if(walletOk&&projectOk){report.status='observed_and_checked';report.submitted=true;report.submissionObserved=true;report.roles=Object.fromEntries([...a.definition.names,'change'].map((n,i)=>[n,{txHash:a.txHash,outputIndex:i,lovelace:i===3?a.cborAudit.change:'5000000'}]));return;}}await sleep(5000);}while(performance.now()<deadline);throw new Error('Observación o conciliación pendiente; no reenviar');}finally{attempt.finishedAt=new Date().toISOString();attempt.elapsedMs=+(performance.now()-start).toFixed(3);save();}}
 try{
- mkdirSync(runs,{recursive:true});const mode=process.argv.slice(2).join(' ');check(['--open-preprod','--observe-preprod'].includes(mode),'Usar --open-preprod o --observe-preprod');check(key.startsWith('preprod')&&key.length>15,'Configurar BLOCKFROST_PROJECT_ID de preprod');
+ mkdirSync(runs,{recursive:true});const mode=process.argv.slice(2).join(' ');check(['--open-preprod','--observe-preprod'].includes(mode),'Usar --open-preprod o --observe-preprod');check(isPreprodProjectId(key),'Configurar BLOCKFROST_PROJECT_ID de preprod');
  const a=load(p2Name,p2Sha),p1=load(p1Name,p1Sha);check(a.status==='built_pending_independent_audit'&&a.stateUnchanged&&!a.signed&&!a.submitted&&a.networkMagic===1&&a.p1Sha256===p1Sha&&p1.status==='observed_and_checked','Evidencias incompatibles');check(sha(readFileSync(resolve(root,'blueprint/plutus.json')))===blueprintSha,'Blueprint distinto');check(sha(Buffer.from(a.unsignedCbor,'hex'))===a.unsignedCborSha256&&equivalent(audit(a.unsignedCbor,a.definition,a.parameters,BigInt(a.fee),a.txHash),a.cborAudit),'Auditoría del candidato distinta');check(a.evaluatorCalls.length===2&&a.evaluatorCalls.every(e=>e.status==='returned'&&equivalent(e.result,{'MINT:0':a.cborAudit.exUnits})),'Evaluación distinta');
  const ds=lstatSync(privateDir);check(ds.isDirectory()&&(ds.mode&0o077)===0,'Directorio privado inválido');
  if(mode==='--observe-preprod'){

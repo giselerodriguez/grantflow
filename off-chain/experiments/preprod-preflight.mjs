@@ -1,19 +1,23 @@
+import {
+  readPreprodProjectId,
+  isPreprodProjectId,
+  PREPROD_API_BASE as base,
+  REPOSITORY_ROOT as root,
+  preprodPrivateDirectory,
+  redactProjectId,
+} from './lib/preprod-context.mjs';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync, lstatSync } from 'node:fs';
-import { homedir } from 'node:os';
-import { dirname, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { resolve } from 'node:path';
 import { BlockfrostProvider, MeshWallet, deserializeAddress } from '@meshsdk/core';
 
 // Preprod exclusivamente. No cargar .env de Yaci, no firmar, no enviar ni pedir faucet.
-const base = 'https://cardano-preprod.blockfrost.io/api/v0/';
-const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
-const privateDir = resolve(homedir(), '.local/state/grantflow/preprod');
+const privateDir = preprodPrivateDirectory();
 const walletFile = resolve(privateDir, 'hackathon-opener.json');
 const fail = (message) => { throw new Error(message); };
 const check = (condition, message) => { if (!condition) fail(message); };
 const sha = b => createHash('sha256').update(b).digest('hex');
-const key = (process.env.BLOCKFROST_PROJECT_ID || '').trim();
+const key = readPreprodProjectId();
 let step = 'configuration';
 async function get(path, optional404 = false) {
   const response = await fetch(base + path, {
@@ -25,7 +29,7 @@ async function get(path, optional404 = false) {
 }
 try {
   check(process.argv.slice(2).join(' ') === '--prepare-preprod', 'Usar --prepare-preprod');
-  check(key.startsWith('preprod') && key.length > 15, 'Configurar BLOCKFROST_PROJECT_ID de preprod en el entorno');
+  check(isPreprodProjectId(key), 'Configurar BLOCKFROST_PROJECT_ID de preprod en el entorno');
   step = 'blueprint';
   const bytes = readFileSync(resolve(root, 'blueprint/plutus.json'));
   const blueprint = JSON.parse(bytes);
@@ -94,7 +98,7 @@ try {
 } catch (err) {
   // Los errores del SDK pueden contener detalles de conexión. No mostrar el objeto ni el stack.
   const message = String(err?.message??'error');
-  const safe = message.replaceAll(key || '\u0000','[redacted]');
+  const safe = redactProjectId(message, key);
   console.error(JSON.stringify({experiment:'GF-PREPROD-P0',status:'error',step,error:step==='wallet'?'Error al preparar la billetera; revisar permisos y SDK local.':safe,signed:false,submitted:false}));
   process.exitCode=1;
 }

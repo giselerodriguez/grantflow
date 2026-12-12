@@ -1,19 +1,23 @@
+import {
+  readPreprodProjectId,
+  isPreprodProjectId,
+  PREPROD_API_BASE as base,
+  REPOSITORY_ROOT as root,
+  RUNS_DIRECTORY as runs,
+  preprodPrivateDirectory,
+  redactProjectId,
+} from './lib/preprod-context.mjs';
 import { createPreprodReader } from './lib/preprod-reader.mjs';
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync, mkdirSync, renameSync, existsSync, lstatSync } from 'node:fs';
-import { resolve, dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { homedir } from 'node:os';
+import { resolve } from 'node:path';
 import { performance } from 'node:perf_hooks';
 import { BlockfrostProvider, MeshWallet, deserializeAddress } from '@meshsdk/core';
 import { check } from './lib/preprod-cofunding-audit.mjs';
 // P8-B: firma del candidato auditado, exclusivamente preprod.
 import { verifySigned, expectedOutputs, sameOutput, retainedMatch } from './lib/preprod-second-need-confirmation.mjs';
 import { auditCandidate, reconcile, sameSet } from './lib/preprod-security-need-confirmation.mjs';
-const base = 'https://cardano-preprod.blockfrost.io/api/v0/';
-const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
-const runs = resolve(root, 'spec/experiments/cardano/runs');
-const key = (process.env.BLOCKFROST_PROJECT_ID || '').trim();
+const key = readPreprodProjectId();
 const p1Name = 'preprod-split-2026-12-11T14-17-36-700Z.json';
 const p1Sha = '4191dd336abafbb30b3dde3a05c7cfde905ff3172561b5c365154491e3aac50a';
 const blueprintSha = '81f7eedbeb58312aed7d36268a3a28e3ee6e75bf889716aca36549a5db23bcd4';
@@ -40,7 +44,7 @@ const { get, live } = createPreprodReader({
   projectId: key,
   getReads: () => report.reads,
 });
-const clean = e => String(e?.message ?? 'error').replaceAll(key || '\u0000', '[redacted]');
+const clean = e => redactProjectId(String(e?.message ?? 'error'), key);
 const p3Name = 'preprod-reference-publication-2026-12-11T14-45-25-768Z.json', p3Sha = '0e943ef656cac175c13ddc8c73fa8f0df529521da263ef5bb9575aa61deaf040';
 const p2bName = 'preprod-opening-submit-2026-12-11T14-38-43-631Z.json', p2bSha = 'feccb0a2cc6698af0723829dec8224d19d8dfc82c757af941cb64f5c52298afc';
 const p2Name = 'preprod-opening-evaluation-2026-12-11T14-31-06-926Z.json', p2Sha = '57d99200994c9ba9a755a69cf143d516c07a9d270532fac3f7cf524308960cca';
@@ -50,7 +54,7 @@ const hasRef = (u, r) => u.tx_hash === r.txHash && u.output_index === r.outputIn
 const p7eName = 'preprod-multi-settlement-submit-2026-12-11T16-58-00-665Z.json', p7eSha = 'b32593f80e9262398c5d44243c8f5611dc138e2dd958bbfda622f9b4ea5e0e77';
 const p7dName = 'preprod-multi-settlement-evaluation-2026-12-11T16-49-30-503Z.json', p7dSha = '3289d2b8a90e4cdbff9f79756e83bacd93f660c9e28b7910f7de7f0b31b44e6e';
 const p5aName = 'preprod-need-evaluation-2026-12-11T15-28-08-038Z.json', p5aSha = '8c05e77578b30997d1e8f5e41085382d28484ab1b975569f2731d0f792dd71e8';
-const privateDir = resolve(homedir(), '.local/state/grantflow/preprod');
+const privateDir = preprodPrivateDirectory();
 const marker = resolve(privateDir, 'p8-security-need.submission.json');
 const candidateName = 'preprod-security-need-evaluation-2026-12-11T17-06-01-227Z.json';
 const candidateSha = 'b831fac18cd728d1f113a70da6ba5c7343443fa7de51bfedc846bde6b20aa511';
@@ -125,7 +129,7 @@ try {
     mkdirSync(runs,{recursive:true});
     const mode = process.argv.slice(2).join(' ');
     check(['--register-preprod','--observe-preprod'].includes(mode),'Usar --register-preprod o --observe-preprod');
-    check(key.startsWith('preprod') && key.length > 15,'Configurar BLOCKFROST_PROJECT_ID de preprod');
+    check(isPreprodProjectId(key),'Configurar BLOCKFROST_PROJECT_ID de preprod');
     const a = load(candidateName,candidateSha), p7e = load(p7eName,p7eSha), p3 = load(p3Name,p3Sha), p2 = load(p2Name,p2Sha), p5a = load(p5aName,p5aSha);
     load(p7dName,p7dSha); load(p2bName,p2bSha); load(p1Name,p1Sha);
     check(a.p7eSha === p7eSha && a.p7dSha === p7dSha && a.p3Sha === p3Sha && a.p2Sha === p2Sha && a.p5aSha === p5aSha && a.p1Sha === p1Sha, 'Cadena de evidencias distinta');

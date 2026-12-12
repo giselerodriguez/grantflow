@@ -1,9 +1,16 @@
+import {
+  readPreprodProjectId,
+  isPreprodProjectId,
+  PREPROD_API_BASE as base,
+  REPOSITORY_ROOT as root,
+  RUNS_DIRECTORY as runs,
+  preprodPrivateDirectory,
+  redactProjectId,
+} from './lib/preprod-context.mjs';
 import { createPreprodReader } from './lib/preprod-reader.mjs';
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync, mkdirSync, lstatSync, existsSync, renameSync } from 'node:fs';
-import { resolve, dirname, basename } from 'node:path';
-import { homedir } from 'node:os';
-import { fileURLToPath } from 'node:url';
+import { resolve, basename } from 'node:path';
 import { performance } from 'node:perf_hooks';
 import { BlockfrostProvider, MeshWallet, deserializeAddress } from '@meshsdk/core';
 import { check } from './lib/preprod-cofunding-audit.mjs';
@@ -11,12 +18,9 @@ import { sameSet } from './lib/preprod-security-need-confirmation.mjs';
 import { auditCandidate, expectedOutputs, reconcile, verifyIndexed } from './lib/preprod-saturation-commitment-confirmation.mjs';
 import { mergeSignatures, verifySigned } from './lib/preprod-cofunding-signatures.mjs';
 
-const root=resolve(dirname(fileURLToPath(import.meta.url)),'../..');
-const runs=resolve(root,'spec/experiments/cardano/runs');
-const privateDir=resolve(homedir(),'.local/state/grantflow/preprod');
+const privateDir = preprodPrivateDirectory();
 const marker=resolve(privateDir,'p9-saturation-commitment-c.submission.json');
-const key=(process.env.BLOCKFROST_PROJECT_ID||'').trim();
-const base='https://cardano-preprod.blockfrost.io/api/v0/';
+const key = readPreprodProjectId();
 const candidateName='preprod-saturation-commitment-c-evaluation-2026-12-11T17-59-46-208Z.json';
 const candidateSha='360302c85ca29a640a7d3fd5676f397619e658cd2c9c737966605bba53df1578';
 const previousName='preprod-security-financial-2026-12-11T17-27-17-421Z.json';
@@ -82,7 +86,7 @@ try{
     mkdirSync(runs,{recursive:true});
     const mode=process.argv.slice(2).join(' ');
     check(['--register-preprod','--observe-preprod'].includes(mode),'Usar --register-preprod o --observe-preprod');
-    check(key.startsWith('preprod')&&key.length>15,'Configurar BLOCKFROST_PROJECT_ID de preprod');
+    check(isPreprodProjectId(key),'Configurar BLOCKFROST_PROJECT_ID de preprod');
     const a=load(candidateName,candidateSha), previous=load(previousName,previousSha), funding=load(fundingName,fundingSha), publication=load(p3Name,p3Sha), opening=load(p2Name,p2Sha);
     check(a.previousSha===previousSha && a.fundingSha===fundingSha && a.p3Sha===p3Sha && a.p2Sha===p2Sha && funding.previousSha===previousSha,'Cadena de evidencias distinta');
     auditCandidate(a,funding,publication,opening);
@@ -120,5 +124,5 @@ try{
         report.submitted=true;report.submittedAt=new Date().toISOString();report.status='submitted';save();
         check(await r.json()===a.txHash,'Hash de envío distinto; conciliar');await observe(a,funding);
     }
-}catch(e){(report.errors??=[]).push({stage:report.status,message:String(e?.message??'error').replaceAll(key||'\u0000','[redacted]')});report.status='error';process.exitCode=1;}
+}catch(e){(report.errors??=[]).push({stage:report.status,message:redactProjectId(String(e?.message??'error'), key)});report.status='error';process.exitCode=1;}
 finally{report.finishedAt=new Date().toISOString();save();console.log(stringify({experiment:report.experiment,status:report.status,txHash:report.txHash,policyId:report.policyId,commitmentId:report.definition?.commitmentId,exUnits:report.exUnits,signed:report.signed,submitted:report.submitted,signedBytes:report.signedBytes,fee:report.fee,roles:report.roles,checks:report.checks,error:report.errors?.at(-1),evidence:file}));}

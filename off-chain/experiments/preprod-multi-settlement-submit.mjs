@@ -1,9 +1,16 @@
+import {
+  readPreprodProjectId,
+  isPreprodProjectId,
+  PREPROD_API_BASE as base,
+  REPOSITORY_ROOT as root,
+  RUNS_DIRECTORY as runs,
+  preprodPrivateDirectory,
+  redactProjectId,
+} from './lib/preprod-context.mjs';
 import { createPreprodReader } from './lib/preprod-reader.mjs';
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync, mkdirSync, renameSync, existsSync, lstatSync } from 'node:fs';
-import { resolve, dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { homedir } from 'node:os';
+import { resolve } from 'node:path';
 import { performance } from 'node:perf_hooks';
 import { BlockfrostProvider, MeshWallet, deserializeAddress } from '@meshsdk/core';
 import { check } from './lib/preprod-cofunding-audit.mjs';
@@ -11,10 +18,7 @@ import { check } from './lib/preprod-cofunding-audit.mjs';
 import { mergeSignatures, verifySigned } from './lib/preprod-cofunding-signatures.mjs';
 import { sameOutput, retainedMatch } from './lib/preprod-second-need-confirmation.mjs';
 import { auditCandidate, expectedOutputs, reconcile } from './lib/preprod-multi-settlement-confirmation.mjs';
-const base = 'https://cardano-preprod.blockfrost.io/api/v0/';
-const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
-const runs = resolve(root, 'spec/experiments/cardano/runs');
-const key = (process.env.BLOCKFROST_PROJECT_ID || '').trim();
+const key = readPreprodProjectId();
 const p1Name = 'preprod-split-2026-12-11T14-17-36-700Z.json';
 const p1Sha = '4191dd336abafbb30b3dde3a05c7cfde905ff3172561b5c365154491e3aac50a';
 const blueprintSha = '81f7eedbeb58312aed7d36268a3a28e3ee6e75bf889716aca36549a5db23bcd4';
@@ -42,7 +46,7 @@ const { get, live } = createPreprodReader({
   getReads: () => report.reads,
 });
 const normal = us => us.map(u => ({ txHash: u.tx_hash, outputIndex: u.output_index, address: u.address, amount: [...u.amount].sort((a, b) => a.unit.localeCompare(b.unit)), inlineDatum: u.inline_datum ?? null, referenceScriptHash: u.reference_script_hash ?? null, dataHash: u.data_hash ?? null })).sort((a, b) => ref(a.txHash, a.outputIndex).localeCompare(ref(b.txHash, b.outputIndex)));
-const clean = e => String(e?.message ?? 'error').replaceAll(key || '\u0000', '[redacted]');
+const clean = e => redactProjectId(String(e?.message ?? 'error'), key);
 const p3Name = 'preprod-reference-publication-2026-12-11T14-45-25-768Z.json', p3Sha = '0e943ef656cac175c13ddc8c73fa8f0df529521da263ef5bb9575aa61deaf040';
 const p2bName = 'preprod-opening-submit-2026-12-11T14-38-43-631Z.json', p2bSha = 'feccb0a2cc6698af0723829dec8224d19d8dfc82c757af941cb64f5c52298afc';
 const p2Name = 'preprod-opening-evaluation-2026-12-11T14-31-06-926Z.json', p2Sha = '57d99200994c9ba9a755a69cf143d516c07a9d270532fac3f7cf524308960cca';
@@ -51,7 +55,7 @@ const equal = (a, b) => stringify(a) === stringify(b);
 const hasRef = (u, r) => u.tx_hash === r.txHash && u.output_index === r.outputIndex;
 const p6Name = 'preprod-settlement-submit-2026-12-11T15-56-19-042Z.json', p6Sha = '758393e5535df50e4c07421f21b9dfcd17c788741a33d9d3c5e2fe167d9f3cf8';
 const p7bbName = 'preprod-cofunding-submit-2026-12-11T16-22-13-721Z.json', p7bbSha = '0ba0f39207d553e098ddc604ba6ac9e92aca68ee496c3a830c69763df0d13785';
-const privateDir = resolve(homedir(), '.local/state/grantflow/preprod');
+const privateDir = preprodPrivateDirectory();
 const marker = resolve(privateDir, 'p7e-multi-settlement.submission.json');
 const candidateName = 'preprod-multi-settlement-evaluation-2026-12-11T16-49-30-503Z.json';
 const candidateSha = '3289d2b8a90e4cdbff9f79756e83bacd93f660c9e28b7910f7de7f0b31b44e6e';
@@ -128,7 +132,7 @@ try {
     mkdirSync(runs,{recursive:true});
     const mode = process.argv.slice(2).join(' ');
     check(['--settle-preprod','--observe-preprod'].includes(mode),'Usar --settle-preprod o --observe-preprod');
-    check(key.startsWith('preprod') && key.length > 15,'Configurar BLOCKFROST_PROJECT_ID de preprod');
+    check(isPreprodProjectId(key),'Configurar BLOCKFROST_PROJECT_ID de preprod');
     const a = load(candidateName,candidateSha), p7bb = load(p7bbName,p7bbSha), p3 = load(p3Name,p3Sha), p2 = load(p2Name,p2Sha);
     const p6 = load(p6Name,p6Sha), p7cb = load(p7cbName,p7cbSha), p7ca = load(p7caName,p7caSha), p1 = load(p1Name,p1Sha), p2b = load(p2bName,p2bSha);
     check([p7cb,p7bb,p6,p3,p2b,p1].every(e=>e.status==='observed_and_checked' && Object.values(e.checks).every(Boolean)), 'Evidencia previa no conciliada');

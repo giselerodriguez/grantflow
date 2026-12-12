@@ -1,9 +1,16 @@
+import {
+  readPreprodProjectId,
+  isPreprodProjectId,
+  PREPROD_API_BASE as base,
+  REPOSITORY_ROOT as root,
+  RUNS_DIRECTORY as runs,
+  preprodPrivateDirectory,
+  redactProjectId,
+} from './lib/preprod-context.mjs';
 import { createPreprodReader } from './lib/preprod-reader.mjs';
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync, mkdirSync, lstatSync, existsSync, renameSync } from 'node:fs';
-import { resolve, dirname, basename } from 'node:path';
-import { homedir } from 'node:os';
-import { fileURLToPath } from 'node:url';
+import { resolve, basename } from 'node:path';
 import { performance } from 'node:perf_hooks';
 import { BlockfrostProvider, MeshWallet, deserializeAddress } from '@meshsdk/core';
 import { check } from './lib/preprod-cofunding-audit.mjs';
@@ -11,16 +18,13 @@ import { sameSnapshot } from './lib/preprod-saturation-commitment-chain.mjs';
 import { parseSubmissionArgs, auditCandidate, expectedOutputs, reconcile, verifyIndexed } from './lib/preprod-saturation-commitment-chain-confirmation.mjs';
 import { mergeSignatures, verifySigned } from './lib/preprod-cofunding-signatures.mjs';
 
-const root=resolve(dirname(fileURLToPath(import.meta.url)),'../..');
-const runs=resolve(root,'spec/experiments/cardano/runs');
-const privateDir=resolve(homedir(),'.local/state/grantflow/preprod');
+const privateDir = preprodPrivateDirectory();
 const options=parseSubmissionArgs(process.argv.slice(2));
 const {role,mode,candidateName,candidateSha,previousName,previousSha}=options;
 const slug=role.toLowerCase();
 const experiment=`GF-PREPROD-P9-A2-${role}-B`;
 const marker=resolve(privateDir,`p9-saturation-commitment-${slug}.submission.json`);
-const key=(process.env.BLOCKFROST_PROJECT_ID||'').trim();
-const base='https://cardano-preprod.blockfrost.io/api/v0/';
+const key = readPreprodProjectId();
 const securityName='preprod-security-financial-2026-12-11T17-27-17-421Z.json';
 const securitySha='e0194efec5c63234b55ddbe0bcc90efb74592424efd5250a62b69bbf424ad5cd';
 const fundingName='preprod-saturation-funding-submit-2026-12-11T17-52-26-859Z.json', fundingSha='849d2a6281d14f88f210e0c4cf3c52363dfd30f11625c10300863a8acaad5290';
@@ -82,7 +86,7 @@ async function observe(a,funding){
 }
 try{
     mkdirSync(runs,{recursive:true});
-    check(key.startsWith('preprod')&&key.length>15,'Configurar BLOCKFROST_PROJECT_ID de preprod');
+    check(isPreprodProjectId(key),'Configurar BLOCKFROST_PROJECT_ID de preprod');
     const a=load(candidateName,candidateSha), previous=load(previousName,previousSha), funding=load(fundingName,fundingSha), publication=load(p3Name,p3Sha), opening=load(p2Name,p2Sha), security=load(securityName,securitySha);
     check(a.previousSha===previousSha && a.fundingSha===fundingSha && a.p3Sha===p3Sha && a.p2Sha===p2Sha && funding.previousSha===securitySha && a.securitySha===securitySha,'Cadena de evidencias distinta');
     auditCandidate(a,funding,publication,opening,previous,options);
@@ -121,5 +125,5 @@ try{
         report.submitted=true;report.submittedAt=new Date().toISOString();report.status='submitted';save();
         check(await r.json()===a.txHash,'Hash de envío distinto; conciliar');await observe(a,funding);
     }
-}catch(e){(report.errors??=[]).push({stage:report.status,message:String(e?.message??'error').replaceAll(key||'\u0000','[redacted]')});report.status='error';process.exitCode=1;}
+}catch(e){(report.errors??=[]).push({stage:report.status,message:redactProjectId(String(e?.message??'error'), key)});report.status='error';process.exitCode=1;}
 finally{report.finishedAt=new Date().toISOString();save();console.log(stringify({experiment:report.experiment,status:report.status,txHash:report.txHash,policyId:report.policyId,commitmentId:report.definition?.commitmentId,exUnits:report.exUnits,signed:report.signed,submitted:report.submitted,signedBytes:report.signedBytes,fee:report.fee,roles:report.roles,checks:report.checks,error:report.errors?.at(-1),evidence:file}));}

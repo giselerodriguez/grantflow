@@ -1,7 +1,14 @@
+import {
+  readPreprodProjectId,
+  isPreprodProjectId,
+  PREPROD_API_BASE,
+  REPOSITORY_ROOT as root,
+  RUNS_DIRECTORY as runs,
+  redactProjectId,
+} from './lib/preprod-context.mjs';
 import { createPreprodReader } from './lib/preprod-reader.mjs';
 import {readFileSync,writeFileSync,renameSync} from 'node:fs';
-import {resolve,dirname} from 'node:path';
-import {fileURLToPath} from 'node:url';
+import { resolve } from 'node:path';
 import {performance} from 'node:perf_hooks';
 import {BlockfrostProvider,TxBuilder,referenceInput,spend,mint,guard,collateral,output,deserializeAddress,resolveScriptHash} from '@meshsdk/core';
 import {baselineName,baselineSha} from './lib/preprod-saturation-plan.mjs';
@@ -9,9 +16,8 @@ import {defineCase} from './lib/preprod-saturation-settlement.mjs';
 import {sha,json,planSha,pilotSha,sameState,verifyPilot,auditBuilt,auditGuard} from './lib/preprod-saturation-sweep-audit.mjs';
 import {check} from './lib/preprod-cofunding-audit.mjs';
 // P9-C: 37 alternativas independientes, en orden fijado. No se instancian wallets ni se firman/envían transacciones.
-const root=resolve(dirname(fileURLToPath(import.meta.url)),'../..'),runs=resolve(root,'spec/experiments/cardano/runs');
-const key=(process.env.BLOCKFROST_PROJECT_ID||'').trim();
-const clean=e=>String(e?.message??'error').replaceAll(key||'\u0000','[redacted]');
+const key = readPreprodProjectId();
+const clean=e=>redactProjectId(String(e?.message??'error'), key);
 const args=process.argv.slice(2);
 check(args.length===9&&args[0]==='--evaluate-sweep'&&args[1]==='--plan'&&args[3]==='--plan-sha'&&args[5]==='--pilot'&&args[7]==='--pilot-sha'&&/^preprod-saturation-plan-[0-9TZ-]+\.json$/.test(args[2])&&args[4]===planSha&&args[6]==='preprod-saturation-pilot-2026-12-11T21-05-19-616Z.json'&&args[8]===pilotSha,'Uso: --evaluate-sweep --plan archivo --plan-sha SHA fijado --pilot archivo --pilot-sha SHA fijado');
 const load=(n,h)=>{const bytes=readFileSync(resolve(runs,n));check(sha(bytes)===h,'Evidencia distinta: '+n);return JSON.parse(bytes);};
@@ -21,7 +27,7 @@ const save=()=>{writeFileSync(file+'.tmp',json(r),{mode:0o600});renameSync(file+
 const has=(u,x)=>u.tx_hash===x.txHash&&u.output_index===x.outputIndex;
 const fail=e=>({message:clean(e),code:typeof e?.code==='string'?clean({message:e.code}):null});
 const { get, live } = createPreprodReader({
-  base: 'https://cardano-preprod.blockfrost.io/api/v0/',
+  base: PREPROD_API_BASE,
   projectId: key,
   getReads: () => r.reads,
   requireMatchingAddress: true,
@@ -46,7 +52,7 @@ async function evaluate(t,d,params,before){
  if(buildError){const g=auditGuard(t,d,params,buildError);Object.assign(t,g);}else{t.cborAudit=auditBuilt(t,d,params);t.status='built_after_evaluation';}
 }
 try{
- check(key.startsWith('preprod')&&key.length>15,'Configurar BLOCKFROST_PROJECT_ID de preprod');
+ check(isPreprodProjectId(key),'Configurar BLOCKFROST_PROJECT_ID de preprod');
  const plan=load(args[2],planSha),b=load(baselineName,baselineSha),pilot=load(args[6],pilotSha);baseline=b.after;
  verifyPilot(pilot,b,plan);check(pilot.planName===args[2]&&pilot.baselineName===baselineName&&pilot.baselineSha===baselineSha,'Antecedentes del piloto distintos');
  const p2=load('preprod-opening-evaluation-2026-12-11T14-31-06-926Z.json','57d99200994c9ba9a755a69cf143d516c07a9d270532fac3f7cf524308960cca');

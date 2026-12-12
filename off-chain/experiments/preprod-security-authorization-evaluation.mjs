@@ -1,16 +1,20 @@
+import {
+  readPreprodProjectId,
+  isPreprodProjectId,
+  PREPROD_API_BASE as base,
+  REPOSITORY_ROOT as root,
+  RUNS_DIRECTORY as runs,
+  redactProjectId,
+} from './lib/preprod-context.mjs';
 import { createPreprodReader } from './lib/preprod-reader.mjs';
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync, mkdirSync, renameSync } from 'node:fs';
-import { resolve, dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { resolve } from 'node:path';
 import { performance } from 'node:perf_hooks';
 import { BlockfrostProvider, referenceInput, TxBuilder, spend, mint, guard, collateral, output, resolveScriptHash, deserializeAddress } from '@meshsdk/core';
 import { defineSettlement, audit, compareAuthorizationContext } from './lib/preprod-security-settlement-audit.mjs';
 // P8-C-A: evaluación sin firma, envío, faucet ni lectura de claves privadas.
-const base = 'https://cardano-preprod.blockfrost.io/api/v0/';
-const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
-const runs = resolve(root, 'spec/experiments/cardano/runs');
-const key = (process.env.BLOCKFROST_PROJECT_ID || '').trim();
+const key = readPreprodProjectId();
 const p1Name = 'preprod-split-2026-12-11T14-17-36-700Z.json';
 const p1Sha = '4191dd336abafbb30b3dde3a05c7cfde905ff3172561b5c365154491e3aac50a';
 const blueprintSha = '81f7eedbeb58312aed7d36268a3a28e3ee6e75bf889716aca36549a5db23bcd4';
@@ -37,7 +41,7 @@ const { get, live } = createPreprodReader({
 });
 const normal = us => us.map(u => ({ txHash: u.tx_hash, outputIndex: u.output_index, address: u.address, amount: [...u.amount].sort((a, b) => a.unit.localeCompare(b.unit)), inlineDatum: u.inline_datum ?? null, referenceScriptHash: u.reference_script_hash ?? null, dataHash: u.data_hash ?? null })).sort((a, b) => ref(a.txHash, a.outputIndex).localeCompare(ref(b.txHash, b.outputIndex)));
 const asMesh = u => ({ input: { txHash: u.tx_hash, outputIndex: u.output_index }, output: { address: u.address, amount: u.amount } });
-const clean = e => String(e?.message ?? 'error').replaceAll(key || '\u0000', '[redacted]');
+const clean = e => redactProjectId(String(e?.message ?? 'error'), key);
 // Registrar campos diagnósticos acotados, nunca headers ni configuración del proveedor.
 function diagnostic(error, depth = 0) {
     const result = {message:clean(error)};
@@ -63,7 +67,7 @@ const hasRef = (u, r) => u.tx_hash === r.txHash && u.output_index === r.outputIn
 try {
     mkdirSync(runs, { recursive: true });
     check(process.argv.slice(2).join(' ') === '--evaluate-preprod', 'Usar --evaluate-preprod');
-    check(key.startsWith('preprod') && key.length > 15, 'Configurar BLOCKFROST_PROJECT_ID de preprod');
+    check(isPreprodProjectId(key), 'Configurar BLOCKFROST_PROJECT_ID de preprod');
     const p3 = load(p3Name,p3Sha), p2b = load(p2bName,p2bSha), p2 = load(p2Name,p2Sha), p1 = load(p1Name,p1Sha);
     const p8b = load(p8bName,p8bSha), p8a = load(p8aName,p8aSha), p7e = load(p7eName,p7eSha), p6 = load(p6Name,p6Sha);
     Object.assign(report,{p3Sha,p2bSha,p2Sha,p1Sha,p8bSha,p8aSha,p7eSha,p6Sha,blueprintSha256:blueprintSha});

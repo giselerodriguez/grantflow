@@ -1,20 +1,24 @@
+import {
+  readPreprodProjectId,
+  isPreprodProjectId,
+  PREPROD_API_BASE as base,
+  REPOSITORY_ROOT as root,
+  RUNS_DIRECTORY as runs,
+  preprodPrivateDirectory,
+  redactProjectId,
+} from './lib/preprod-context.mjs';
 import { createPreprodReader } from './lib/preprod-reader.mjs';
 import { createHash, createPublicKey, verify } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync, lstatSync, renameSync } from 'node:fs';
-import { homedir } from 'node:os';
-import { dirname, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { resolve } from 'node:path';
 import { performance } from 'node:perf_hooks';
 import { BlockfrostProvider, MeshWallet, TxBuilder, spend, output, deserializeAddress } from '@meshsdk/core';
 import { blake2b } from '@noble/hashes/blake2b';
 
 // P1: sólo una división de ADA de prueba, sin ejecución Plutus ni cambios de contrato.
-const base='https://cardano-preprod.blockfrost.io/api/v0/';
-const root=resolve(dirname(fileURLToPath(import.meta.url)), '../..');
-const runs=resolve(root,'spec/experiments/cardano/runs');
-const privateDir=resolve(homedir(),'.local/state/grantflow/preprod');
+const privateDir = preprodPrivateDirectory();
 const marker=resolve(privateDir,'p1-split.submission.json');
-const key=(process.env.BLOCKFROST_PROJECT_ID||'').trim();
+const key = readPreprodProjectId();
 const p0Name='preprod-preflight-2026-12-11T14-11-54-292Z.json';
 const p0Sha='8fe3c8dc281beee2895e6e208d69c312d97b512aa0d176722a655d514bd8a5f5';
 const originalSha='70b9f490324abf7aa3a31340204915ce826462a043eb7d57ed65dcdbcbf479f0';
@@ -74,7 +78,7 @@ async function observe(p0){const start=performance.now();const tx=await timed('i
   report.checks={valid:tx.valid_contract===true&&tx.hash===report.txHash,onlyFaucetInput:inputs.length===1&&ref(inputs[0].tx_hash,inputs[0].output_index)===ref(p0.pureAdaUtxos[0].txHash,p0.pureAdaUtxos[0].outputIndex)&&coin(inputs[0])===initial&&inputs[0].address===p0.address&&pure(inputs[0]),outputsExact:outs.length===4&&outs.every(o=>o.address===p0.address&&pure(o)&&String(coin(o))===expected[o.output_index])&&new Set(outs.map(o=>o.output_index)).size===4,feeExact:BigInt(tx.fees)===fee,conservation:outs.reduce((a,o)=>a+coin(o),0n)+fee===initial,allOutputsLive:us.length===4&&outs.every(o=>us.some(u=>u.tx_hash===report.txHash&&u.output_index===o.output_index&&coin(u)===coin(o)&&pure(u))),noPlutus:tx.redeemer_count===0,signatureVerified:report.signatureVerified===true};
   check(Object.values(report.checks).every(Boolean),'Transacción observada requiere conciliación');report.submitted=true;report.status='observed_and_checked';save();}
 try{
-  mkdirSync(runs,{recursive:true});check(key.startsWith('preprod')&&key.length>15,'Configurar BLOCKFROST_PROJECT_ID de preprod');
+  mkdirSync(runs,{recursive:true});check(isPreprodProjectId(key),'Configurar BLOCKFROST_PROJECT_ID de preprod');
   const mode=process.argv.slice(2).join(' ');check(['--split-preprod','--observe-preprod'].includes(mode),'Usar --split-preprod o --observe-preprod');
   const p0=load(p0Name,p0Sha),original=load('preprod-preflight-2026-12-11T14-06-50-767Z.json',originalSha);
   check(p0.networkMagic===1&&p0.status==='funding_observed_pending_selection'&&p0.walletReused&&p0.address===original.address&&p0.opener===original.opener&&same(p0.parameters,original.parameters)&&p0.pureAdaUtxos.length===1&&BigInt(p0.pureAdaUtxos[0].lovelace)===initial,'P0 incompatible');
@@ -100,5 +104,5 @@ try{
     // Una sola solicitud POST, sin reintentos automáticos. No utilizar el proveedor para reenvío.
     const response=await timed('submit',()=>fetch(base+'tx/submit',{method:'POST',headers:{project_id:key,'Content-Type':'application/cbor'},body:Buffer.from(signed,'hex'),redirect:'error',signal:AbortSignal.timeout(30000)}));report.submitHttpStatus=response.status;save();check(response.ok,`Envío HTTP ${response.status}; conciliar`);const returned=await response.json();check(returned===report.txHash,'Hash de respuesta distinto; conciliar');report.submitted=true;report.status='submitted';save();await observe(p0);
   }
-}catch(e){report.error={stage:report.status,message:String(e?.message??'error').replaceAll(key||'\u0000','[redacted]')};report.status='error';process.exitCode=1;}
+}catch(e){report.error={stage:report.status,message:redactProjectId(String(e?.message??'error'), key)};report.status='error';process.exitCode=1;}
 finally{report.finishedAt=new Date().toISOString();save();console.log(stringify({experiment:report.experiment,status:report.status,txHash:report.txHash,signed:report.signed,submitted:report.submitted,signedBytes:report.signedBytes,fee:report.fee,roles:report.roles,checks:report.checks,error:report.error,evidence:file}));}

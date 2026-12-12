@@ -1,8 +1,15 @@
+import {
+  readPreprodProjectId,
+  isPreprodProjectId,
+  PREPROD_API_BASE,
+  REPOSITORY_ROOT as root,
+  RUNS_DIRECTORY as runs,
+  redactProjectId,
+} from './lib/preprod-context.mjs';
 import { createPreprodReader } from './lib/preprod-reader.mjs';
 import {createHash} from 'node:crypto';
 import {readFileSync,writeFileSync,renameSync} from 'node:fs';
-import {resolve,dirname} from 'node:path';
-import {fileURLToPath} from 'node:url';
+import { resolve } from 'node:path';
 import {performance} from 'node:perf_hooks';
 import {BlockfrostProvider,TxBuilder,referenceInput,spend,mint,guard,collateral,output,deserializeAddress,resolveScriptHash} from '@meshsdk/core';
 import {baselineName,baselineSha} from './lib/preprod-saturation-plan.mjs';
@@ -10,11 +17,10 @@ import {sameSnapshot} from './lib/preprod-saturation-need-plan.mjs';
 import {defineCase,audit} from './lib/preprod-saturation-settlement.mjs';
 import {check} from './lib/preprod-cofunding-audit.mjs';
 // P9-C piloto: sólo C1-N1-L1; nunca firmar ni enviar.
-const root=resolve(dirname(fileURLToPath(import.meta.url)),'../..'),runs=resolve(root,'spec/experiments/cardano/runs');
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const json=x=>JSON.stringify(x,(_,v)=>typeof v==='bigint'?String(v):v instanceof Map?Object.fromEntries(v):v,2)+'\n';
-const key=(process.env.BLOCKFROST_PROJECT_ID||'').trim();
-const clean=e=>String(e?.message??'error').replaceAll(key||'\u0000','[redacted]');
+const key = readPreprodProjectId();
+const clean=e=>redactProjectId(String(e?.message??'error'), key);
 const expectedPlanSha='6fc8e2d755f0f678b5c1a7abae89e2ab1c6bdaf4b7183f0f2e2a390f5b9c87d5';
 const args=process.argv.slice(2);check(args.length===5&&args[0]==='--evaluate-pilot'&&args[1]==='--plan'&&args[3]==='--plan-sha'&&/^preprod-saturation-plan-[0-9TZ-]+\.json$/.test(args[2])&&args[4]===expectedPlanSha,'Uso: --evaluate-pilot --plan archivo --plan-sha SHA fijado');
 const load=(n,h)=>{const bytes=readFileSync(resolve(runs,n));check(sha(bytes)===h,'Evidencia distinta: '+n);return JSON.parse(bytes);};
@@ -24,7 +30,7 @@ const save=()=>{writeFileSync(file+'.tmp',json(r),{mode:0o600});renameSync(file+
 const has=(u,x)=>u.tx_hash===x.txHash&&u.output_index===x.outputIndex;
 const sameBlocks=(a,b)=>Object.keys(a).every(k=>{const byRef=new Map(b[k].map(u=>[u.tx_hash+'#'+u.output_index,u.block]));return a[k].every(u=>typeof u.block==='string'&&byRef.get(u.tx_hash+'#'+u.output_index)===u.block);});
 const { get, live } = createPreprodReader({
-  base: 'https://cardano-preprod.blockfrost.io/api/v0/',
+  base: PREPROD_API_BASE,
   projectId: key,
   getReads: () => r.reads,
   requireMatchingAddress: true,
@@ -32,7 +38,7 @@ const { get, live } = createPreprodReader({
 });
 let snapshot;
 try{
- check(key.startsWith('preprod')&&key.length>15,'Configurar BLOCKFROST_PROJECT_ID de preprod');
+ check(isPreprodProjectId(key),'Configurar BLOCKFROST_PROJECT_ID de preprod');
  const p=load(args[2],expectedPlanSha),b=load(baselineName,baselineSha);
  const p2=load('preprod-opening-evaluation-2026-12-11T14-31-06-926Z.json','57d99200994c9ba9a755a69cf143d516c07a9d270532fac3f7cf524308960cca');
  const p3=load('preprod-reference-publication-2026-12-11T14-45-25-768Z.json','0e943ef656cac175c13ddc8c73fa8f0df529521da263ef5bb9575aa61deaf040');

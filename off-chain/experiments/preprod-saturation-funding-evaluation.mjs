@@ -1,20 +1,24 @@
+import {
+  readPreprodProjectId,
+  isPreprodProjectId,
+  PREPROD_API_BASE as base,
+  REPOSITORY_ROOT as root,
+  RUNS_DIRECTORY as runs,
+  preprodPrivateDirectory,
+  redactProjectId,
+} from './lib/preprod-context.mjs';
 import { createPreprodReader } from './lib/preprod-reader.mjs';
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync, mkdirSync, lstatSync, existsSync, renameSync } from 'node:fs';
-import { resolve, dirname } from 'node:path';
-import { homedir } from 'node:os';
-import { fileURLToPath } from 'node:url';
+import { resolve } from 'node:path';
 import { performance } from 'node:perf_hooks';
 import { BlockfrostProvider, MeshWallet, TxBuilder, spend, output, deserializeAddress } from '@meshsdk/core';
 import { check } from './lib/preprod-cofunding-audit.mjs';
 import { sameSet } from './lib/preprod-security-need-confirmation.mjs';
 import { defineFunding, auditFunding } from './lib/preprod-saturation-funding-audit.mjs';
 
-const root=resolve(dirname(fileURLToPath(import.meta.url)),'../..');
-const runs=resolve(root,'spec/experiments/cardano/runs');
-const privateDir=resolve(homedir(),'.local/state/grantflow/preprod');
-const key=(process.env.BLOCKFROST_PROJECT_ID||'').trim();
-const base='https://cardano-preprod.blockfrost.io/api/v0/';
+const privateDir = preprodPrivateDirectory();
+const key = readPreprodProjectId();
 const previousName='preprod-security-financial-2026-12-11T17-27-17-421Z.json';
 const previousSha='e0194efec5c63234b55ddbe0bcc90efb74592424efd5250a62b69bbf424ad5cd';
 const sha=b=>createHash('sha256').update(b).digest('hex');
@@ -58,7 +62,7 @@ async function snapshot(d, funders){
 try{
     mkdirSync(runs,{recursive:true});
     check(process.argv.slice(2).join(' ')==='--evaluate-preprod','Usar --evaluate-preprod');
-    check(key.startsWith('preprod')&&key.length>15,'Configurar BLOCKFROST_PROJECT_ID de preprod');
+    check(isPreprodProjectId(key),'Configurar BLOCKFROST_PROJECT_ID de preprod');
     const raw=readFileSync(resolve(runs,previousName));check(sha(raw)===previousSha,'Evidencia P8 distinta');
     const previous=JSON.parse(raw);
     check(previous.network==='preprod'&&previous.networkMagic===1&&previous.status==='differential_observed_pending_independent_audit'&&previous.stateUnchanged&&previous.positiveRepeatExact&&!previous.signed&&!previous.submitted&&previous.after.project.length===13,'P8 incompatible');
@@ -90,5 +94,5 @@ try{
     report.stateUnchanged=Object.keys(report.before).every(k=>sameSet(report.before[k],report.after[k]));
     check(report.stateUnchanged,'Estado modificado durante la construcción');
     report.status='built_pending_independent_audit';
-}catch(e){report.status='error';report.error=String(e?.message??'error').replaceAll(key||'\u0000','[redacted]');process.exitCode=1;}
+}catch(e){report.status='error';report.error=redactProjectId(String(e?.message??'error'), key);process.exitCode=1;}
 finally{report.finishedAt=new Date().toISOString();save();console.log(stringify({experiment:report.experiment,status:report.status,policyId:report.policyId,funders:report.definition?.funders,txHash:report.txHash,fee:report.fee,cborAudit:report.cborAudit,stateUnchanged:report.stateUnchanged,signed:false,submitted:false,error:report.error,evidence:file}));}

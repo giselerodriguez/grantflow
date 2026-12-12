@@ -1,20 +1,24 @@
+import {
+  readPreprodProjectId,
+  isPreprodProjectId,
+  PREPROD_API_BASE as base,
+  REPOSITORY_ROOT as root,
+  RUNS_DIRECTORY as runs,
+  preprodPrivateDirectory,
+  redactProjectId,
+} from './lib/preprod-context.mjs';
 import { createPreprodReader } from './lib/preprod-reader.mjs';
 import { createHash, createPublicKey, verify } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync, lstatSync, renameSync } from 'node:fs';
-import { homedir } from 'node:os';
-import { dirname, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { resolve } from 'node:path';
 import { performance } from 'node:perf_hooks';
 import { BlockfrostProvider, MeshWallet, TxBuilder, spend, output, deserializeAddress } from '@meshsdk/core';
 import { blake2b } from '@noble/hashes/blake2b';
 
 // P7-A: fondeo explícito de un segundo financiador, sólo preprod.
-const base='https://cardano-preprod.blockfrost.io/api/v0/';
-const root=resolve(dirname(fileURLToPath(import.meta.url)), '../..');
-const runs=resolve(root,'spec/experiments/cardano/runs');
-const privateDir=resolve(homedir(),'.local/state/grantflow/preprod');
+const privateDir = preprodPrivateDirectory();
 const marker=resolve(privateDir,'p7a-funder.submission.json');
-const key=(process.env.BLOCKFROST_PROJECT_ID||'').trim();
+const key = readPreprodProjectId();
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const hash=(b,n)=>Buffer.from(blake2b(b,{dkLen:n})).toString('hex');
 const check=(ok,msg)=>{if(!ok)throw new Error(msg);};
@@ -85,7 +89,7 @@ async function observe(p6,params){
  await sleep(5000);}throw new Error('Conciliación pendiente; no reenviar');}finally{attempt.finishedAt=new Date().toISOString();attempt.elapsedMs=+(performance.now()-start).toFixed(3);save();}
 }
 try{
- mkdirSync(runs,{recursive:true});check(key.startsWith('preprod')&&key.length>15,'Configurar BLOCKFROST_PROJECT_ID de preprod');const mode=process.argv.slice(2).join(' ');check(['--fund-preprod','--observe-preprod'].includes(mode),'Usar --fund-preprod o --observe-preprod');
+ mkdirSync(runs,{recursive:true});check(isPreprodProjectId(key),'Configurar BLOCKFROST_PROJECT_ID de preprod');const mode=process.argv.slice(2).join(' ');check(['--fund-preprod','--observe-preprod'].includes(mode),'Usar --fund-preprod o --observe-preprod');
  const p6=load(p6Name,p6Sha),a=load(p6aName,p6aSha);check(p6.status==='observed_and_checked'&&p6.networkMagic===1&&Object.values(p6.checks).every(Boolean)&&p6.p6Sha===p6aSha&&p6.txHash===a.txHash,'P6 incompatible');check(sha(readFileSync(resolve(root,'blueprint/plutus.json')))===a.blueprintSha256,'Blueprint distinto');
  const ds=lstatSync(privateDir);check(ds.isDirectory()&&(ds.mode&0o077)===0,'Directorio privado inválido');const genesis=await get('genesis');check(Number(genesis.network_magic)===1,'Red distinta');const params=await get('epochs/latest/parameters');
  if(mode==='--observe-preprod'){const m=JSON.parse(readFileSync(marker,'utf8'));check(m.p6Sha===p6Sha&&/^preprod-funder-funding-[\dTZ-]+\.json$/.test(m.evidence),'Marcador inválido');file=resolve(runs,m.evidence);report=JSON.parse(readFileSync(file,'utf8'));check(report.p6Sha===p6Sha&&report.txHash===m.txHash&&sha(Buffer.from(report.signedCbor,'hex'))===m.signedSha,'Evidencia distinta');await observe(p6,report.parameters);}
@@ -96,5 +100,5 @@ try{
  report.txHash=built.txHash;report.unsignedCbor=built.tx;report.unsignedCborSha256=sha(Buffer.from(built.tx,'hex'));report.fee=String(built.fee);const ua=audit(built.tx,p6,report.funder,BigInt(report.fee),report.txHash,false,params);const signed=await timed('sign',()=>opener.wallet.signTx(built.tx,false,true));const sa=audit(signed,p6,report.funder,BigInt(report.fee),report.txHash,true,params);check(sa.bodyHex===ua.bodyHex,'Firma modificó el cuerpo');report.signed=true;report.signatureVerified=true;report.signedCbor=signed;report.signedCborSha256=sha(Buffer.from(signed,'hex'));report.signedBytes=sa.bytes;report.roles=sa.roles;report.status='signed_not_submitted';save();await before(p6,report.funder);
  writeFileSync(marker,stringify({p6Sha,txHash:report.txHash,evidence:file.split('/').at(-1),signedSha:report.signedCborSha256}),{flag:'wx',mode:0o600});report.status='submission_started';report.submissionStartedAt=new Date().toISOString();save();console.log(`P7-A: enviando ${report.txHash}`);const response=await timed('submit',()=>fetch(base+'tx/submit',{method:'POST',headers:{project_id:key,'Content-Type':'application/cbor'},body:Buffer.from(signed,'hex'),redirect:'error',signal:AbortSignal.timeout(30000)}));report.submitHttpStatus=response.status;save();check(response.ok,`Envío HTTP ${response.status}; conciliar`);check(await response.json()===report.txHash,'Respuesta distinta; conciliar');report.submitted=true;report.submittedAt=new Date().toISOString();report.status='submitted';save();await observe(p6,params);
  }
-}catch(e){(report.errors??=[]).push({at:new Date().toISOString(),stage:report.status,message:String(e?.message??'error').replaceAll(key||'\u0000','[redacted]')});report.status='error';process.exitCode=1;}
+}catch(e){(report.errors??=[]).push({at:new Date().toISOString(),stage:report.status,message:redactProjectId(String(e?.message??'error'), key)});report.status='error';process.exitCode=1;}
 finally{report.finishedAt=new Date().toISOString();save();console.log(stringify({experiment:report.experiment,status:report.status,policyId:report.policyId,txHash:report.txHash,funder:report.funder,signed:report.signed,submitted:report.submitted,signedBytes:report.signedBytes,fee:report.fee,roles:report.roles,checks:report.checks,errors:report.errors,evidence:file}));}

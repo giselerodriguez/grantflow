@@ -1,19 +1,23 @@
+import {
+  readPreprodProjectId,
+  isPreprodProjectId,
+  PREPROD_API_BASE as base,
+  REPOSITORY_ROOT as root,
+  RUNS_DIRECTORY as runs,
+  preprodPrivateDirectory,
+  redactProjectId,
+} from './lib/preprod-context.mjs';
 import { createPreprodReader } from './lib/preprod-reader.mjs';
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync, mkdirSync, renameSync, existsSync, lstatSync } from 'node:fs';
-import { resolve, dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { homedir } from 'node:os';
+import { resolve } from 'node:path';
 import { performance } from 'node:perf_hooks';
 import { BlockfrostProvider, MeshWallet, deserializeAddress } from '@meshsdk/core';
 import { check } from './lib/preprod-cofunding-audit.mjs';
 // P7-C-B: firma del candidato auditado, exclusivamente preprod.
 import { audit, vectors, registryInsertion } from './lib/preprod-second-need-audit.mjs';
 import { verifySigned, expectedOutputs, reconcile, sameOutput, retainedMatch } from './lib/preprod-second-need-confirmation.mjs';
-const base = 'https://cardano-preprod.blockfrost.io/api/v0/';
-const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
-const runs = resolve(root, 'spec/experiments/cardano/runs');
-const key = (process.env.BLOCKFROST_PROJECT_ID || '').trim();
+const key = readPreprodProjectId();
 const p1Name = 'preprod-split-2026-12-11T14-17-36-700Z.json';
 const p1Sha = '4191dd336abafbb30b3dde3a05c7cfde905ff3172561b5c365154491e3aac50a';
 const blueprintSha = '81f7eedbeb58312aed7d36268a3a28e3ee6e75bf889716aca36549a5db23bcd4';
@@ -41,7 +45,7 @@ const { get, live } = createPreprodReader({
   getReads: () => report.reads,
 });
 const normal = us => us.map(u => ({ txHash: u.tx_hash, outputIndex: u.output_index, address: u.address, amount: [...u.amount].sort((a, b) => a.unit.localeCompare(b.unit)), inlineDatum: u.inline_datum ?? null, referenceScriptHash: u.reference_script_hash ?? null, dataHash: u.data_hash ?? null })).sort((a, b) => ref(a.txHash, a.outputIndex).localeCompare(ref(b.txHash, b.outputIndex)));
-const clean = e => String(e?.message ?? 'error').replaceAll(key || '\u0000', '[redacted]');
+const clean = e => redactProjectId(String(e?.message ?? 'error'), key);
 const p3Name = 'preprod-reference-publication-2026-12-11T14-45-25-768Z.json', p3Sha = '0e943ef656cac175c13ddc8c73fa8f0df529521da263ef5bb9575aa61deaf040';
 const p2bName = 'preprod-opening-submit-2026-12-11T14-38-43-631Z.json', p2bSha = 'feccb0a2cc6698af0723829dec8224d19d8dfc82c757af941cb64f5c52298afc';
 const p2Name = 'preprod-opening-evaluation-2026-12-11T14-31-06-926Z.json', p2Sha = '57d99200994c9ba9a755a69cf143d516c07a9d270532fac3f7cf524308960cca';
@@ -52,7 +56,7 @@ const p6Name = 'preprod-settlement-submit-2026-12-11T15-56-19-042Z.json', p6Sha 
 const p7bbName = 'preprod-cofunding-submit-2026-12-11T16-22-13-721Z.json', p7bbSha = '0ba0f39207d553e098ddc604ba6ac9e92aca68ee496c3a830c69763df0d13785';
 const p7baName = 'preprod-cofunding-evaluation-2026-12-11T16-13-40-095Z.json', p7baSha = 'd81da7e6e038ec02cfc79587abeb85ca9bbf6794ed9e3b4bf8fe1b05e6867a90';
 const p5aName = 'preprod-need-evaluation-2026-12-11T15-28-08-038Z.json', p5aSha = '8c05e77578b30997d1e8f5e41085382d28484ab1b975569f2731d0f792dd71e8';
-const privateDir = resolve(homedir(), '.local/state/grantflow/preprod');
+const privateDir = preprodPrivateDirectory();
 const marker = resolve(privateDir, 'p7c-second-need.submission.json');
 const candidateName = 'preprod-second-need-evaluation-2026-12-11T16-32-41-744Z.json';
 const candidateSha = 'e1860d4d6db867182dd4d7cddd4be66b23094c48ad32e9aa352ba0c4715f4aaf';
@@ -149,7 +153,7 @@ try {
     mkdirSync(runs,{recursive:true});
     const mode = process.argv.slice(2).join(' ');
     check(['--register-preprod','--observe-preprod'].includes(mode),'Usar --register-preprod o --observe-preprod');
-    check(key.startsWith('preprod') && key.length > 15,'Configurar BLOCKFROST_PROJECT_ID de preprod');
+    check(isPreprodProjectId(key),'Configurar BLOCKFROST_PROJECT_ID de preprod');
     const a = load(candidateName,candidateSha), p7bb = load(p7bbName,p7bbSha), p3 = load(p3Name,p3Sha), p2 = load(p2Name,p2Sha), p5a = load(p5aName,p5aSha);
     load(p6Name,p6Sha); load(p7baName,p7baSha); load(p2bName,p2bSha); load(p1Name,p1Sha);
     auditCandidate(a,p7bb,p3,p2,p5a);

@@ -1,17 +1,21 @@
+import {
+  readPreprodProjectId,
+  isPreprodProjectId,
+  PREPROD_API_BASE as base,
+  REPOSITORY_ROOT as root,
+  RUNS_DIRECTORY as runs,
+  redactProjectId,
+} from './lib/preprod-context.mjs';
 import { createPreprodReader } from './lib/preprod-reader.mjs';
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync, mkdirSync, renameSync } from 'node:fs';
-import { resolve, dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { resolve } from 'node:path';
 import { performance } from 'node:perf_hooks';
 import { BlockfrostProvider, TxBuilder, spend, mint, guard, collateral, output, applyParamsToScript, resolveScriptHash, deserializeAddress, mConStr0, mConStr1 } from '@meshsdk/core';
 import { blake2b } from '@noble/hashes/blake2b';
 
 // P2-A: candidato sin firmar; no se leen claves privadas, no se envía nada.
-const base='https://cardano-preprod.blockfrost.io/api/v0/';
-const root=resolve(dirname(fileURLToPath(import.meta.url)), '../..');
-const runs=resolve(root,'spec/experiments/cardano/runs');
-const key=(process.env.BLOCKFROST_PROJECT_ID||'').trim();
+const key = readPreprodProjectId();
 const p1Name='preprod-split-2026-12-11T14-17-36-700Z.json';
 const p1Sha='4191dd336abafbb30b3dde3a05c7cfde905ff3172561b5c365154491e3aac50a';
 const blueprintSha='81f7eedbeb58312aed7d36268a3a28e3ee6e75bf889716aca36549a5db23bcd4';
@@ -36,7 +40,7 @@ const coin=o=>{check(o.amount?.length===1&&o.amount[0].unit==='lovelace'&&/^\d+$
 const pure=o=>!o.data_hash&&!o.inline_datum&&!o.reference_script_hash;
 const normal=us=>us.map(u=>({txHash:u.tx_hash,outputIndex:u.output_index,address:u.address,amount:u.amount,inlineDatum:u.inline_datum??null,referenceScriptHash:u.reference_script_hash??null,dataHash:u.data_hash??null})).sort((a,b)=>ref(a.txHash,a.outputIndex).localeCompare(ref(b.txHash,b.outputIndex)));
 const asMesh=u=>({input:{txHash:u.tx_hash,outputIndex:u.output_index},output:{address:u.address,amount:u.amount}});
-const clean=e=>String(e?.message??'error').replaceAll(key||'\u0000','[redacted]');
+const clean=e=>redactProjectId(String(e?.message??'error'), key);
 function decode(hex, dataOnly=false){
   check(typeof hex==='string'&&/^(?:[0-9a-f]{2})+$/i.test(hex),'CBOR inválido');const b=Buffer.from(hex,'hex');let p=0;
   function take(n){check(Number.isSafeInteger(n)&&n>=0&&p+n<=b.length,'CBOR truncado');const q=b.subarray(p,p+n);p+=n;return q;}
@@ -84,7 +88,7 @@ function audit(tx,definition,params,fee,txHash){
  return {bodyHex:t.bodyBytes.toString('hex'),change:String(change),collateralTotal:String(col),exUnits:{mem:String(mem),steps:String(steps)},unsignedBytes:t.bytes,estimatedSignedBytes:t.bytes+106};
 }
 try{
- mkdirSync(runs,{recursive:true});check(process.argv.slice(2).join(' ')==='--evaluate-preprod','Usar --evaluate-preprod');check(key.startsWith('preprod')&&key.length>15,'Configurar BLOCKFROST_PROJECT_ID de preprod');
+ mkdirSync(runs,{recursive:true});check(process.argv.slice(2).join(' ')==='--evaluate-preprod','Usar --evaluate-preprod');check(isPreprodProjectId(key),'Configurar BLOCKFROST_PROJECT_ID de preprod');
  const p1bytes=readFileSync(resolve(runs,p1Name));check(sha(p1bytes)===p1Sha,'Evidencia P1 distinta de la conciliada');const p1=JSON.parse(p1bytes);check(p1.status==='observed_and_checked'&&p1.networkMagic===1&&Object.values(p1.checks).every(Boolean),'P1 no conciliado');report.p1Sha256=p1Sha;
  const bp=readFileSync(resolve(root,'blueprint/plutus.json'));check(sha(bp)===blueprintSha&&p1.blueprintSha256===blueprintSha,'Blueprint distinto');const blueprint=JSON.parse(bp);const validator=blueprint.validators.find(v=>v.title==='project.project.mint');check(blueprint.preamble.plutusVersion==='v3'&&validator?.parameters?.map(p=>p.title).join(',')==='seed,opener,agreement_hash','Esquema inesperado');report.blueprintSha256=blueprintSha;report.unappliedScriptHash=validator.hash;
  const genesis=await get('genesis');check(Number(genesis.network_magic)===1,'Red distinta de preprod');const params=await get('epochs/latest/parameters');check(Object.entries(p1.parameters).every(([k,v])=>String(params[k])===String(v)),'Parámetros cambiaron; revisar');report.parameters=params;const block=await get('blocks/latest');report.block={hash:block.hash,height:block.height,slot:block.slot};

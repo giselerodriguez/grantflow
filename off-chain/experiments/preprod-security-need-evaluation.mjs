@@ -1,18 +1,22 @@
+import {
+  readPreprodProjectId,
+  isPreprodProjectId,
+  PREPROD_API_BASE as base,
+  REPOSITORY_ROOT as root,
+  RUNS_DIRECTORY as runs,
+  redactProjectId,
+} from './lib/preprod-context.mjs';
 import { createPreprodReader } from './lib/preprod-reader.mjs';
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync, mkdirSync, renameSync } from 'node:fs';
-import { resolve, dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { resolve } from 'node:path';
 import { performance } from 'node:perf_hooks';
 import { BlockfrostProvider, referenceInput, TxBuilder, spend, mint, guard, collateral, output, resolveScriptHash, deserializeAddress, mConStr0, mConStr1, mConStr2 } from '@meshsdk/core';
 import { check, hex, decode, canonical, cdata } from './lib/preprod-cofunding-audit.mjs';
 import { vectors, audit } from './lib/preprod-second-need-audit.mjs';
 import { chooseRegistryInterval } from './lib/preprod-registry-interval.mjs';
 // P8-A: evaluación sin firma, envío, faucet ni lectura de claves privadas.
-const base = 'https://cardano-preprod.blockfrost.io/api/v0/';
-const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
-const runs = resolve(root, 'spec/experiments/cardano/runs');
-const key = (process.env.BLOCKFROST_PROJECT_ID || '').trim();
+const key = readPreprodProjectId();
 const p1Name = 'preprod-split-2026-12-11T14-17-36-700Z.json';
 const p1Sha = '4191dd336abafbb30b3dde3a05c7cfde905ff3172561b5c365154491e3aac50a';
 const blueprintSha = '81f7eedbeb58312aed7d36268a3a28e3ee6e75bf889716aca36549a5db23bcd4';
@@ -39,7 +43,7 @@ const coin = o => { check(o.amount?.length === 1 && o.amount[0].unit === 'lovela
 const pure = o => !o.data_hash && !o.inline_datum && !o.reference_script_hash;
 const normal = us => us.map(u => ({ txHash: u.tx_hash, outputIndex: u.output_index, address: u.address, amount: [...u.amount].sort((a, b) => a.unit.localeCompare(b.unit)), inlineDatum: u.inline_datum ?? null, referenceScriptHash: u.reference_script_hash ?? null, dataHash: u.data_hash ?? null })).sort((a, b) => ref(a.txHash, a.outputIndex).localeCompare(ref(b.txHash, b.outputIndex)));
 const asMesh = u => ({ input: { txHash: u.tx_hash, outputIndex: u.output_index }, output: { address: u.address, amount: u.amount } });
-const clean = e => String(e?.message ?? 'error').replaceAll(key || '\u0000', '[redacted]');
+const clean = e => redactProjectId(String(e?.message ?? 'error'), key);
 const p3Name = 'preprod-reference-publication-2026-12-11T14-45-25-768Z.json';
 const p3Sha = '0e943ef656cac175c13ddc8c73fa8f0df529521da263ef5bb9575aa61deaf040';
 const p2Name = 'preprod-opening-evaluation-2026-12-11T14-31-06-926Z.json';
@@ -60,7 +64,7 @@ const hasRef = (u, r) => u.tx_hash === r.txHash && u.output_index === r.outputIn
 try {
     mkdirSync(runs, { recursive: true });
     check(process.argv.slice(2).join(' ') === '--evaluate-preprod', 'Usar --evaluate-preprod');
-    check(key.startsWith('preprod') && key.length > 15, 'Configurar BLOCKFROST_PROJECT_ID de preprod');
+    check(isPreprodProjectId(key), 'Configurar BLOCKFROST_PROJECT_ID de preprod');
     const p3 = load(p3Name, p3Sha), p2 = load(p2Name, p2Sha), p1 = load(p1Name, p1Sha);
     const p7e = load(p7eName, p7eSha), p7d = load(p7dName, p7dSha), p5a = load(p5aName, p5aSha);
     Object.assign(report, { p3Sha, p2Sha, p1Sha, p7eSha, p7dSha, p5aSha, blueprintSha256: blueprintSha });

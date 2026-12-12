@@ -1,18 +1,22 @@
+import {
+  readPreprodProjectId,
+  isPreprodProjectId,
+  PREPROD_API_BASE as base,
+  REPOSITORY_ROOT as root,
+  RUNS_DIRECTORY as runs,
+  preprodPrivateDirectory,
+  redactProjectId,
+} from './lib/preprod-context.mjs';
 import { createPreprodReader } from './lib/preprod-reader.mjs';
 import { createHash, createPublicKey, verify } from 'node:crypto';
 import { readFileSync, writeFileSync, mkdirSync, renameSync, existsSync, lstatSync } from 'node:fs';
-import { resolve, dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { homedir } from 'node:os';
+import { resolve } from 'node:path';
 import { performance } from 'node:perf_hooks';
 import { BlockfrostProvider, MeshWallet, deserializeAddress } from '@meshsdk/core';
 import { blake2b } from '@noble/hashes/blake2b';
 
 // P5-B: firma y envío del candidato auditado, exclusivamente preprod.
-const base='https://cardano-preprod.blockfrost.io/api/v0/';
-const root=resolve(dirname(fileURLToPath(import.meta.url)), '../..');
-const runs=resolve(root,'spec/experiments/cardano/runs');
-const key=(process.env.BLOCKFROST_PROJECT_ID||'').trim();
+const key = readPreprodProjectId();
 const p1Name='preprod-split-2026-12-11T14-17-36-700Z.json';
 const p1Sha='4191dd336abafbb30b3dde3a05c7cfde905ff3172561b5c365154491e3aac50a';
 const blueprintSha='81f7eedbeb58312aed7d36268a3a28e3ee6e75bf889716aca36549a5db23bcd4';
@@ -37,7 +41,7 @@ const coin=o=>{check(o.amount?.length===1&&o.amount[0].unit==='lovelace'&&/^\d+$
 const pure=o=>!o.data_hash&&!o.inline_datum&&!o.reference_script_hash;
 const normal=us=>us.map(u=>({txHash:u.tx_hash,outputIndex:u.output_index,address:u.address,amount:[...u.amount].sort((a,b)=>a.unit.localeCompare(b.unit)),inlineDatum:u.inline_datum??null,referenceScriptHash:u.reference_script_hash??null,dataHash:u.data_hash??null})).sort((a,b)=>ref(a.txHash,a.outputIndex).localeCompare(ref(b.txHash,b.outputIndex)));
 const asMesh=u=>({input:{txHash:u.tx_hash,outputIndex:u.output_index},output:{address:u.address,amount:u.amount}});
-const clean=e=>String(e?.message??'error').replaceAll(key||'\u0000','[redacted]');
+const clean=e=>redactProjectId(String(e?.message??'error'), key);
 function decode(hex, dataOnly=false){
   check(typeof hex==='string'&&/^(?:[0-9a-f]{2})+$/i.test(hex),'CBOR inválido');const b=Buffer.from(hex,'hex');let p=0;
   function take(n){check(Number.isSafeInteger(n)&&n>=0&&p+n<=b.length,'CBOR truncado');const q=b.subarray(p,p+n);p+=n;return q;}
@@ -90,7 +94,7 @@ function audit(tx,d,params,fee,txHash){
  const refFee=11225n*BigInt(params.min_fee_ref_script_cost_per_byte);const execFee=(mem*577000n+steps*721n+9_999_999n)/10_000_000n;const expected=BigInt(params.min_fee_b)+BigInt(params.min_fee_a)*BigInt(t.bytes+106)+refFee+execFee;check(fee===expected,`Comisión distinta del cálculo: ${expected}`);
  return {bodyHex:t.bodyBytes.toString('hex'),change:String(cv),collateralTotal:String(total),exUnits:{mem:String(mem),steps:String(steps)},budgets,unsignedBytes:t.bytes,estimatedSignedBytes:t.bytes+106,feeBreakdown:{base:String(expected-refFee-execFee),execution:String(execFee),reference:String(refFee)}};
 }
-const privateDir=resolve(homedir(),'.local/state/grantflow/preprod');
+const privateDir = preprodPrivateDirectory();
 const marker=resolve(privateDir,'p5-need-a.submission.json');
 const p5Name='preprod-need-evaluation-2026-12-11T15-28-08-038Z.json';
 const p5Sha='8c05e77578b30997d1e8f5e41085382d28484ab1b975569f2731d0f792dd71e8';
@@ -127,7 +131,7 @@ async function observe(a){
  }await sleep(5000);}while(performance.now()<deadline);throw new Error('Observación o conciliación pendiente; no reenviar');}finally{attempt.finishedAt=new Date().toISOString();attempt.elapsedMs=+(performance.now()-start).toFixed(3);save();}}
 
 try{
- mkdirSync(runs,{recursive:true});const mode=process.argv.slice(2).join(' ');check(['--register-preprod','--observe-preprod'].includes(mode),'Usar --register-preprod o --observe-preprod');check(key.startsWith('preprod')&&key.length>15,'Configurar BLOCKFROST_PROJECT_ID de preprod');
+ mkdirSync(runs,{recursive:true});const mode=process.argv.slice(2).join(' ');check(['--register-preprod','--observe-preprod'].includes(mode),'Usar --register-preprod o --observe-preprod');check(isPreprodProjectId(key),'Configurar BLOCKFROST_PROJECT_ID de preprod');
  const a=load(p5Name,p5Sha),p4a=load(p4aName,p4aSha),p4b=load(p4bName,p4bSha),p3=load(p3Name,p3Sha),p2b=load(p2bName,p2bSha),p2=load(p2Name,p2Sha),p1=load(p1Name,p1Sha);check(a.status==='built_pending_independent_audit'&&a.stateUnchanged&&!a.signed&&!a.submitted&&a.networkMagic===1&&a.p4aSha===p4aSha&&a.p4bSha===p4bSha&&p4b.status==='observed_and_checked'&&Object.values(p4b.checks).every(Boolean)&&p4b.p4Sha===p4aSha&&a.p1Sha===p1Sha&&a.p3Sha===p3Sha&&a.p2bSha===p2bSha&&a.p2Sha===p2Sha&&p3.status==='observed_and_checked'&&p2b.status==='observed_and_checked'&&equivalent(normal(a.before.wallet),normal(p4b.walletAfter))&&equivalent(normal(a.before.project),normal(p4b.projectAfter))&&equivalent(a.before,a.after)&&equivalent(vectors(a.definition.namespace,a.definition.name),a.definition.vectors)&&a.definition.vectors.obligation.hash===a.definition.obligationKey&&a.definition.vectors.registry.hash===a.definition.nodeName&&a.definition.vectors.need.hash===a.definition.needName&&p1.status==='observed_and_checked','Evidencias incompatibles');check(sha(readFileSync(resolve(root,'blueprint/plutus.json')))===blueprintSha,'Blueprint distinto');check(sha(Buffer.from(a.unsignedCbor,'hex'))===a.unsignedCborSha256&&equivalent(audit(a.unsignedCbor,a.definition,a.parameters,BigInt(a.fee),a.txHash),a.cborAudit),'Auditoría del candidato distinta');check(a.evaluatorCalls.length===2&&a.evaluatorCalls.every(e=>e.status==='returned'&&equivalent(e.result,a.cborAudit.budgets)),'Evaluación distinta');
  check(a.serializationCalls.length===9&&a.serializationCalls.every(c=>sha(Buffer.from(c.cbor,'hex'))===c.sha256&&Buffer.from(c.cbor,'hex').length===c.bytes),'Serializaciones distintas');
  const ds=lstatSync(privateDir);check(ds.isDirectory()&&(ds.mode&0o077)===0,'Directorio privado inválido');

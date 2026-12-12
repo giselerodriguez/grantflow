@@ -1,19 +1,23 @@
+import {
+  readPreprodProjectId,
+  isPreprodProjectId,
+  PREPROD_API_BASE as base,
+  REPOSITORY_ROOT as root,
+  RUNS_DIRECTORY as runs,
+  preprodPrivateDirectory,
+  redactProjectId,
+} from './lib/preprod-context.mjs';
 import { createPreprodReader } from './lib/preprod-reader.mjs';
 import { createHash, createPublicKey, verify } from 'node:crypto';
 import { readFileSync, writeFileSync, mkdirSync, renameSync, existsSync, lstatSync } from 'node:fs';
-import { resolve, dirname } from 'node:path';
-import { homedir } from 'node:os';
-import { fileURLToPath } from 'node:url';
+import { resolve } from 'node:path';
 import { performance } from 'node:perf_hooks';
 import { BlockfrostProvider, MeshWallet, deserializeAddress, TxBuilder, spend, output, minCoin, resolveScriptHash } from '@meshsdk/core';
 import { blake2b } from '@noble/hashes/blake2b';
 // P3: publicar el script auditado sin ejecución Plutus.
-const base='https://cardano-preprod.blockfrost.io/api/v0/';
-const root=resolve(dirname(fileURLToPath(import.meta.url)), '../..');
-const runs=resolve(root,'spec/experiments/cardano/runs');
-const privateDir=resolve(homedir(),'.local/state/grantflow/preprod');
+const privateDir = preprodPrivateDirectory();
 const marker=resolve(privateDir,'p3-reference.submission.json');
-const key=(process.env.BLOCKFROST_PROJECT_ID||'').trim();
+const key = readPreprodProjectId();
 const p2Name='preprod-opening-evaluation-2026-12-11T14-31-06-926Z.json';
 const p2Sha='57d99200994c9ba9a755a69cf143d516c07a9d270532fac3f7cf524308960cca';
 const p1Name='preprod-split-2026-12-11T14-17-36-700Z.json';
@@ -42,7 +46,7 @@ const coin=o=>{check(o.amount?.length===1&&o.amount[0].unit==='lovelace'&&/^\d+$
 const pure=o=>!o.data_hash&&!o.inline_datum&&!o.reference_script_hash&&!o.collateral&&!o.reference;
 const normal=us=>us.map(u=>({txHash:u.tx_hash,outputIndex:u.output_index,address:u.address,amount:[...u.amount].sort((a,b)=>a.unit.localeCompare(b.unit)),inlineDatum:u.inline_datum??null,referenceScriptHash:u.reference_script_hash??null,dataHash:u.data_hash??null})).sort((a,b)=>ref(a.txHash,a.outputIndex).localeCompare(ref(b.txHash,b.outputIndex)));
 const asMesh=u=>({input:{txHash:u.tx_hash,outputIndex:u.output_index},output:{address:u.address,amount:u.amount}});
-const clean=e=>String(e?.message??'error').replaceAll(key||'\u0000','[redacted]');
+const clean=e=>redactProjectId(String(e?.message??'error'), key);
 function decode(hex, dataOnly=false){
   check(typeof hex==='string'&&/^(?:[0-9a-f]{2})+$/i.test(hex),'CBOR inválido');const b=Buffer.from(hex,'hex');let p=0;
   function take(n){check(Number.isSafeInteger(n)&&n>=0&&p+n<=b.length,'CBOR truncado');const q=b.subarray(p,p+n);p+=n;return q;}
@@ -104,7 +108,7 @@ async function observe(a,b,funding){
  finally{attempt.finishedAt=new Date().toISOString();attempt.elapsedMs=+(performance.now()-start).toFixed(3);save();}
 }
 try{
- mkdirSync(runs,{recursive:true});const mode=process.argv.slice(2).join(' ');check(['--publish-preprod','--observe-preprod'].includes(mode),'Usar --publish-preprod o --observe-preprod');check(key.startsWith('preprod')&&key.length>15,'Configurar BLOCKFROST_PROJECT_ID de preprod');
+ mkdirSync(runs,{recursive:true});const mode=process.argv.slice(2).join(' ');check(['--publish-preprod','--observe-preprod'].includes(mode),'Usar --publish-preprod o --observe-preprod');check(isPreprodProjectId(key),'Configurar BLOCKFROST_PROJECT_ID de preprod');
  const a=load(p2Name,p2Sha),b=load(p2bName,p2bSha),p1=load(p1Name,p1Sha);check(b.status==='observed_and_checked'&&b.p2Sha===p2Sha&&b.p1Sha===p1Sha&&b.networkMagic===1&&b.txHash===a.txHash&&Object.values(b.checks).every(Boolean),'P2-B incompatible');check(sha(readFileSync(resolve(root,'blueprint/plutus.json')))===blueprintSha,'Blueprint distinto');
  check(sha(Buffer.from(a.appliedScriptCbor,'hex'))===a.appliedScriptCborSha256&&resolveScriptHash(a.appliedScriptCbor,'V3')===a.definition.policyId,'Script distinto');
  const funding=b.walletAfter.find(u=>u.tx_hash===p1.roles.infrastructure.txHash&&u.output_index===p1.roles.infrastructure.outputIndex);check(funding&&pure(funding)&&coin(funding)===80_000_000n,'Infraestructura no válida');
