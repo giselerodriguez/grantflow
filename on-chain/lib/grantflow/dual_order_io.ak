@@ -9,7 +9,7 @@ use grantflow/identity.{project_token_name}
 use grantflow/types.{ProjectPhase, Open}
 use grantflow/dual_arithmetic.{max_u64}
 use grantflow/dual_time.{TimeWindow, within_window}
-use grantflow/dual_settlement.{DualBatch, DualContext, DualLine, NominalPayment, batch_nominal_payments, max_order_lines}
+use grantflow/dual_settlement.{DualBatch, DualContext, DualLine, NominalPayment, batch_nominal_payments, batch_nominal_payment_runs, max_order_lines}
 use grantflow/dual_authorization.{AuthorizationContext, AuthorizedNeed, AuthorizedEffects}
 use grantflow/dual_custody.{checked_dual_financial_io, checked_dual_financial_io_with_receipt, checked_split_financial_io, checked_context_split_financial_io, protected}
 
@@ -211,6 +211,27 @@ pub fn valid_payment_split_mint_order(policy: PolicyId, r: DualProjectContext, b
           checked_dual_receipt_io(policy, request, content, tx) != None,
           list.all(b.commitments, fn(c) { list.has(tx.extra_signatories, c.funder) }),
           list.all(batch_nominal_payments(b.lines), fn(p) { exact_payment(policy, hash, p, tx.outputs) }),
+        }
+      }
+    }
+  }
+}
+
+// C5F: mismo contrato Mint; cambia exclusivamente la agrupación nominal.
+pub fn valid_runs_split_mint_order(policy: PolicyId, r: DualProjectContext, b: DualBatch, common: AuthorizationContext, request: DualReceiptRequest, tx: Transaction) -> Bool {
+  if b.lines == [] || list.length(b.lines) > max_order_lines || list.length(b.commitments) > max_order_lines {
+    False
+  } else {
+    when root_ref(policy, r, b.context, tx) is {
+      None -> False
+      Some(root) -> if !list.has(tx.extra_signatories, r.order_authority) { False } else {
+        let refs = list.filter(tx.inputs, fn(i) { protected(policy, i.output) && i.output_reference != request.predecessor }) |> list.map(fn(i) { i.output_reference })
+        let hash = dual_receipted_order_hash(policy, root, b, common, refs, request.order_id)
+        let content = DualReceiptContent { content_hash: hash, nominal_total: b.nominal_total, recognized_total: b.recognized_total }
+        and {
+          checked_dual_receipt_io(policy, request, content, tx) != None,
+          list.all(b.commitments, fn(c) { list.has(tx.extra_signatories, c.funder) }),
+          list.all(batch_nominal_payment_runs(b.lines), fn(p) { exact_payment(policy, hash, p, tx.outputs) }),
         }
       }
     }

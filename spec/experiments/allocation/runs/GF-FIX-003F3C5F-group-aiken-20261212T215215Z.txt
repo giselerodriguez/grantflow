@@ -1,0 +1,97 @@
+    Compiling grantflow/on-chain 0.0.0 (.)
+    Compiling aiken-lang/stdlib v4.0.0 (./build/packages/aiken-lang-stdlib)
+    Compiling input-output-hk/contracts-library-aiken v0.1.0 (./build/packages/input-output-hk-contracts-library-aiken)
+   Collecting test *runs_group* within module(s): *grantflow/tests/dual_order_io_test*
+      Testing ...
+{
+  "seed": 852005077,
+  "summary": {
+    "total": 7,
+    "passed": 7,
+    "failed": 0,
+    "kind": {
+      "unit": 7,
+      "property": 0
+    }
+  },
+  "modules": [
+    {
+      "name": "grantflow/tests/dual_order_io_test",
+      "summary": {
+        "total": 7,
+        "passed": 7,
+        "failed": 0,
+        "kind": {
+          "unit": 7,
+          "property": 0
+        }
+      },
+      "tests": [
+        {
+          "title": "runs_group_empty",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 6929,
+            "cpu": 2413056
+          }
+        },
+        {
+          "title": "runs_group_single",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 38295,
+            "cpu": 20065003
+          }
+        },
+        {
+          "title": "runs_group_same_recipient",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 172339,
+            "cpu": 81672005
+          }
+        },
+        {
+          "title": "runs_group_interleaved",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 635971,
+            "cpu": 245712912
+          }
+        },
+        {
+          "title": "runs_group_distinct",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 356235,
+            "cpu": 147605321
+          }
+        },
+        {
+          "title": "runs_group_zero_negative",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 227875,
+            "cpu": 111968362
+          }
+        },
+        {
+          "title": "runs_group_sixteen",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 633299,
+            "cpu": 226307027
+          }
+        }
+      ]
+    }
+  ]
+}
+      Summary 7 checks, 0 errors, 0 warnings

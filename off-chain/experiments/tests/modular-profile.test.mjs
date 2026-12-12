@@ -43,3 +43,8 @@ test('C5D rechaza perfiles mezclados y opciones sin prefijo',()=>{for(const f of
 test('C5E selecciona sondas independientes',()=>assert.deepEqual(modularProfile(modularProfileFromArgs(['--dual-budget-paired'])),{core:'project_dual_paired_probe',specialist:'settlement_dual_paired_probe',dual:true}));
 test('vertical admite C5E y preserva C5D',()=>{assert.equal(dualVerticalProfileFromArgs(['--dual-budget-paired']),'dual-budget-paired');assert.equal(dualVerticalProfileFromArgs(['--dual-budget-resolved']),'dual-budget-resolved');assert.equal(dualVerticalProfileFromArgs([]),'dual-lean');});
 test('C5E rechaza perfiles mezclados y opciones sin prefijo',()=>{for(const f of [modularProfileFromArgs,dualVerticalProfileFromArgs])for(const a of [['--dual-budget-resolved','--dual-budget-paired'],['dual-budget-paired']])assert.throws(()=>f(a));});
+
+// C5F: Core independiente, especialista C5E compartido deliberadamente.
+test('C5F selecciona Core alternativo y especialista C5E',()=>assert.deepEqual(modularProfile(modularProfileFromArgs(['--dual-budget-payment-runs'])),{core:'project_dual_runs_probe',specialist:'settlement_dual_paired_probe',dual:true}));
+test('C5F vertical explícito preserva C5E y defaults',()=>{assert.equal(dualVerticalProfileFromArgs(['--dual-budget-payment-runs']),'dual-budget-payment-runs');assert.equal(dualVerticalProfileFromArgs(['--dual-budget-paired']),'dual-budget-paired');assert.equal(dualVerticalProfileFromArgs([]),'dual-lean');});
+test('C5F rechaza mezcla de perfiles',()=>{for(const f of [modularProfileFromArgs,dualVerticalProfileFromArgs])for(const a of [['--dual-budget-paired','--dual-budget-payment-runs'],['dual-budget-payment-runs']])assert.throws(()=>f(a));});

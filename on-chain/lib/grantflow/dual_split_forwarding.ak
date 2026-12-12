@@ -9,7 +9,7 @@ use cardano/transaction.{InlineDatum, Mint, Spend, OutputReference, Transaction}
 use grantflow/dual_forwarding.{DualForward, DualOrder, DualSpendAction, ExecuteDualOrder, FollowDualOrder, RecordDualOrder, require_dual_forward}
 use grantflow/dual_custody.{protected, valid_payment_split_financial_io, valid_lean_financial_io, valid_once_financial_io, valid_grouped_financial_io, valid_fused_financial_io, valid_resolved_financial_io, valid_paired_financial_io}
 use grantflow/dual_receipt.{valid_split_receipt_mint}
-use grantflow/dual_order_io.{valid_split_dual_order, valid_context_split_mint_order, valid_context_split_withdraw_order, valid_payment_split_mint_order}
+use grantflow/dual_order_io.{valid_split_dual_order, valid_context_split_mint_order, valid_context_split_withdraw_order, valid_payment_split_mint_order, valid_runs_split_mint_order}
 
 // Misma fuente de orden para ambos propósitos. El Core fija specialist por
 // parámetro; require_dual_forward exige retiro real cero y redeemer exacto.
@@ -186,5 +186,27 @@ pub fn validate_paired_withdraw(f: DualForward, account: Credential, tx: Transac
   when anchored_order(specialist, f, tx) is {
     None -> False
     Some(order) -> valid_paired_financial_io(f.policy, order.batch, order.common, order.needs, order.seeds, order.receipt, tx)
+  }
+}
+
+// C5F: Core alternativo; mantiene el especialista C5E exacto.
+pub fn validate_runs_split_mint(specialist: ScriptHash, f: DualForward, tx: Transaction) -> Bool {
+  when anchored_order(specialist, f, tx) is {
+    None -> False
+    Some(order) -> {
+      expect Some(anchor) = list.find(tx.inputs, fn(i) { i.output_reference == f.anchor })
+      expect Some(first) = list.head(order.batch.lines)
+      let follower: Data = FollowDualOrder(f.anchor)
+      and {
+        order.root.agreement_hash == f.agreement_hash,
+        assets.quantity_of(anchor.output.value, f.policy, first.commitment_id) == 1,
+        list.all(tx.inputs, fn(i) {
+          if protected(f.policy, i.output) && i.output_reference != f.anchor {
+            pairs.get_first(tx.redeemers, Spend(i.output_reference)) == Some(follower)
+          } else { True }
+        }),
+        valid_runs_split_mint_order(f.policy, order.root, order.batch, order.common, order.receipt, tx),
+      }
+    }
   }
 }

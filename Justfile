@@ -95,6 +95,10 @@ check-dual-budget-resolved-publication: build-on-chain
 check-dual-budget-paired-publication: build-on-chain
     @cd off-chain && node experiments/modular-publication-check.mjs ../blueprint/plutus.json "$(sha256sum ../blueprint/plutus.json | cut -d' ' -f1)" --dual-budget-paired
 
+# C5F: agrupación de pagos por rachas consecutivas en Mint.
+check-dual-budget-payment-runs-publication: build-on-chain
+    @cd off-chain && node experiments/modular-publication-check.mjs ../blueprint/plutus.json "$(sha256sum ../blueprint/plutus.json | cut -d ' ' -f1)" --dual-budget-payment-runs
+
 test-off-chain: test-allocation
     @echo '{{BOLD + CYAN}}▶ off-chain · testing · MeshJS{{NORMAL}}'
     @just -f off-chain/Justfile test

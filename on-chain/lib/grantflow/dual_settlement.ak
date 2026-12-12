@@ -615,3 +615,22 @@ pub fn compose_dual_state_effects_resolved(b: DualBatch) -> Option<DualStateEffe
     }
   }
 }
+
+// C5F: compactar rachas consecutivas, no asumir orden por destinatario.
+// La inserción global conserva el orden canónico y reúne rachas separadas.
+fn payment_runs(rest: List<DualLine>, recipient: ByteArray, amount: Int, payments: List<NominalPayment>) -> List<NominalPayment> {
+  when rest is {
+    [] -> add_payment(payments, recipient, amount)
+    [l, ..tail] -> if l.recipient == recipient {
+      payment_runs(tail, recipient, amount + l.lovelace, payments)
+    } else {
+      payment_runs(tail, l.recipient, l.lovelace, add_payment(payments, recipient, amount))
+    }
+  }
+}
+pub fn batch_nominal_payment_runs(lines: List<DualLine>) -> List<NominalPayment> {
+  when lines is {
+    [] -> []
+    [l, ..rest] -> payment_runs(rest, l.recipient, l.lovelace, [])
+  }
+}

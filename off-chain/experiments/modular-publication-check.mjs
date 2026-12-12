@@ -20,7 +20,7 @@ const utxo=(n,coin)=>({input:ref(n),output:{address,amount:[{unit:'lovelace',qua
 const payer=funding=>({payer:{changeAddress:address,utxos:[funding]},topUpCollateral:false,knownUtxos:[funding]});
 const emit=(label,value)=>console.log(label+' '+JSON.stringify(value));
 async function main(){
- const [path,expected,...rest]=process.argv.slice(2);assert.ok(path&&expected,'Uso: node experiments/modular-publication-check.mjs BLUEPRINT SHA256 [--dual|--dual-split|--dual-context|--dual-payment|--dual-lean|--dual-budget-once|--dual-budget-grouped|--dual-budget-fused|--dual-budget-resolved|--dual-budget-paired]');
+ const [path,expected,...rest]=process.argv.slice(2);assert.ok(path&&expected,'Uso: node experiments/modular-publication-check.mjs BLUEPRINT SHA256 [--dual|--dual-split|--dual-context|--dual-payment|--dual-lean|--dual-budget-once|--dual-budget-grouped|--dual-budget-fused|--dual-budget-resolved|--dual-budget-paired|--dual-budget-payment-runs]');
  const profile=modularProfileFromArgs(rest);
  const {core,specialist}=modularScripts(readFileSync(path),expected,profile);
  const projectId=readPreprodProjectId();assert.ok(isPreprodProjectId(projectId),'Credencial preprod ya configurada requerida');
