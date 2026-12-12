@@ -8,3 +8,6 @@
 
 # Evidencia local de aceptación Aiken F3C3A, conservar bytes originales.
 /spec/experiments/allocation/runs/GF-FIX-003F3C3A-aiken-local.txt -text !eol
+
+# Evidencia original de saturacion C4B.
+/spec/experiments/allocation/runs/GF-FIX-003F3C4B-*.txt -text !eol

@@ -36,6 +36,7 @@ test-allocation:
     @node --test --test-reporter=spec off-chain/experiments/tests/modular-publication-audit.test.mjs
     @node --test --test-reporter=spec off-chain/experiments/tests/modular-settlement-check.test.mjs
     @node --test --test-reporter=spec off-chain/experiments/tests/dual-vertical-fixture.test.mjs
+    @node --test --test-reporter=spec off-chain/experiments/tests/dual-vertical-saturation.test.mjs
     @node --test --test-reporter=spec off-chain/experiments/tests/modular-parameters.test.mjs
     @node --test --test-reporter=spec off-chain/experiments/tests/modular-profile.test.mjs
     @node --test --test-reporter=spec off-chain/experiments/tests/dual-accounting-model.test.mjs

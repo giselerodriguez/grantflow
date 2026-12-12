@@ -6,7 +6,7 @@ import * as mesh from '@meshsdk/core';
 import {blake2b} from '@noble/hashes/blake2b';
 import {decode} from './lib/preprod-cofunding-audit.mjs';
 import {modularScripts} from './modular-size-check.mjs';
-import {dualFixture,prepareDualVertical,scenarios} from './lib/dual-vertical-fixture.mjs';
+import {dualFixture,prepareDualVertical,scenarioDimensions} from './lib/dual-vertical-fixture.mjs';
 import {fromCbor,normal,auditLinked} from './lib/linked-cbor-audit.mjs';
 import {compareModularParameters} from './lib/modular-parameters.mjs';
 import {createPreprodReader} from './lib/preprod-reader.mjs';
@@ -18,7 +18,8 @@ const emit=(label,x)=>console.log(label+' '+JSON.stringify(x,(_,v)=>typeof v==='
 const reads={};let chainCalls=0,phase='arguments';
 async function main(){
  const [path,sha,scenario,...rest]=process.argv.slice(2);
- assert.ok(path&&sha&&scenarios.includes(scenario)&&rest.length===0,'Uso: node experiments/dual-vertical-check.mjs BLUEPRINT SHA256 single|shared|cooperative');
+ assert.ok(path&&sha&&rest.length===0,'Uso: node experiments/dual-vertical-check.mjs BLUEPRINT SHA256 ESCENARIO');
+ const dims=scenarioDimensions(scenario);
  if(!existsSync(path))throw Error('Blueprint ausente: ejecutar just build-on-chain');
  const bp=readFileSync(path),scripts=modularScripts(bp,sha,'dual-lean');
  assert.equal(createHash('sha256').update(bp).digest('hex'),sha);
@@ -33,7 +34,7 @@ async function main(){
  const slots={invalidBefore:130000000,invalidHereafter:130000060};
  const txWindow={validFrom:BigInt(offline.timeAt(slots.invalidBefore)),validUntil:BigInt(offline.timeAt(slots.invalidHereafter))};
  assert.equal(txWindow.validUntil-txWindow.validFrom,60000n,'Conversión slot/POSIX inesperada');
- phase='fixture';const f=dualFixture(scripts.core.hash,scenario,txWindow,blake),plan=prepareDualVertical(f,mesh,scripts,encodeData,slots);
+ phase='fixture';emit('SHAPE',{scenario,...dims});const f=dualFixture(scripts.core.hash,scenario,txWindow,blake),plan=prepareDualVertical(f,mesh,scripts,encodeData,slots);
  for(const d of [...f.before.map(x=>x.data),f.root.data,...plan.expected.spends.map(x=>x.data),...plan.expected.outputs.map(x=>x.data),plan.expected.mintRedeemer,plan.expected.withdrawal.data])assert.deepEqual(decodeData(encodeData(d)),normal(d),'Roundtrip Data Mesh');
  for(const o of plan.expected.outputs){const min=BigInt(mesh.minCoin(mesh.output({address:o.address,value:o.value,datum:{type:'inline',data:o.data}}),chain.params));assert.ok(o.value.lovelace>=min,'Salida explícita inferior al mínimo ADA');}
  emit('FIXTURE',{scenario,blueprint_sha256:sha,core:scripts.core.hash,specialist:scripts.specialist.hash,slots,txWindow,principal:f.total,recognized:f.recognized,content_hash:f.content,financial_inputs:f.financialRefs.length,spends:plan.expected.spends.length,mint:1,withdraw:1,outputs:plan.expected.outputs.length,signers:f.signers.length});
