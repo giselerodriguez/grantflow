@@ -1,5 +1,6 @@
 import { writeEvidenceReport, readVerifiedEvidence } from './lib/experiment-evidence.mjs';
 import { pollObservation } from './lib/preprod-observation.mjs';
+import { inspectInclusion, compareInclusion } from './lib/preprod-inclusion.mjs';
 import {
   formatOutputRef as ref,
 } from './lib/preprod-utxo.mjs';
@@ -80,7 +81,26 @@ async function walletLocal(provider, filename, address, authority) {
     return wallet;
 }
 async function observe(a) {
-    const d = a.definition, attempt = { startedAt: new Date().toISOString(), polls: 0 };
+    const d = a.definition, attempt = {
+        startedAt: new Date().toISOString(),
+        polls: 0,
+        inclusionObservations: [],
+        confirmationDepth: null,
+    };
+    // Conserva la última inclusión histórica al reanudar un informe anterior.
+    if (report.indexedTransaction && report.indexedUtxos && report.after) {
+        try {
+            attempt.previousInclusion = inspectInclusion(
+                report.indexedTransaction, report.indexedUtxos, report.after,
+            );
+        } catch {
+            // Una observación parcial anterior no impide recuperar el hash conocido.
+            attempt.previousInclusion = { coherent: false, incomplete: true };
+        }
+    }
+    report.status = 'observed_pending_reconciliation';
+    report.submissionObserved = false;
+    delete report.roles;
     report.observationAttempts.push(attempt);
     const start = performance.now(), deadline = start + 300000;
 
@@ -101,8 +121,23 @@ async function observe(a) {
             report.after=states;
             report.checks={valid:true,exactInputs:true,exactOutputs:true,feeExact:true,signatureVerified:true,...reconcile(a,states)};
             report.status = 'observed_pending_reconciliation';
+            const inclusion = inspectInclusion(tx, utxos, states);
+            const observation = { poll: attempt.polls, ...inclusion, confirmation: null };
+            attempt.inclusionObservations.push(observation);
+            const financialChecksPassed = Object.values(report.checks).every(Boolean);
+            report.checks.inclusionCoherent = inclusion.coherent;
+            report.checks.inclusionStable = false;
             save();
-            if (Object.values(report.checks).every(Boolean)) {
+            if (!financialChecksPassed || !inclusion.coherent) return false;
+
+            // Acota el costo: una lectura adicional sólo si el resto coincide.
+            const confirmation = compareInclusion(
+                inclusion.inclusion, await get(`txs/${a.txHash}`, true),
+            );
+            observation.confirmation = confirmation;
+            report.checks.inclusionStable = confirmation.stable;
+            save();
+            if (confirmation.stable) {
                 report.status = 'observed_and_checked';
                 report.submitted = true;
                 report.submissionObserved = true;
