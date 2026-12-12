@@ -8,8 +8,7 @@ const hex = (s, min, max = min) => typeof s === 'string' && s.length >= 2 * min 
   s.length <= 2 * max && s.length % 2 === 0 && !/[^0-9a-f]/.test(s);
 const shape = (o, keys) => o !== null && typeof o === 'object' &&
   Object.getPrototypeOf(o) === Object.prototype && Reflect.ownKeys(o).length === keys.length &&
-  keys.every(k => Object.hasOwn(o, k) && Object.getOwnPropertyDescriptor(o, k).get === undefined &&
-    Object.getOwnPropertyDescriptor(o, k).set === undefined);
+  keys.every(k => { const d = Object.getOwnPropertyDescriptor(o, k); return d && d.enumerable && 'value' in d; });
 const identityKeys = ['projectPolicy', 'obligationKey', 'category', 'recipient', 'valuationAuthority', 'mode'];
 const valuationKeys = ['version', 'amount', 'evidenceHash', 'validFrom', 'validUntil'];
 const stateKeys = ['identity', 'valuation', 'paid'];

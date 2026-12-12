@@ -3,7 +3,7 @@ import { MAX_U64 } from './dual-arithmetic.mjs';
 
 const shape = (o, keys) => o !== null && typeof o === 'object' &&
   Object.getPrototypeOf(o) === Object.prototype && Reflect.ownKeys(o).length === keys.length &&
-  keys.every(k => { const d = Object.getOwnPropertyDescriptor(o, k); return d !== undefined && 'value' in d; });
+  keys.every(k => { const d = Object.getOwnPropertyDescriptor(o, k); return d !== undefined && d.enumerable && 'value' in d; });
 const instant = n => typeof n === 'bigint' && n >= 0n && n <= MAX_U64;
 const window = (validFrom, validUntil) => ({validFrom, validUntil});
 const scopeKeys = ['project', 'commitment', 'agreement', 'valuation', 'authorization', 'rate', 'authority', 'rules'];

@@ -9,11 +9,11 @@ const positive = (n, max) => bounded(n, max) && n > 0n;
 const hex = (s, min, max = min) => typeof s === 'string' && s.length >= 2*min && s.length <= 2*max && s.length % 2 === 0 && !/[^0-9a-f]/.test(s);
 const shape = (o, keys) => o !== null && typeof o === 'object' && Object.getPrototypeOf(o) === Object.prototype &&
   Reflect.ownKeys(o).length === keys.length && keys.every(k => {
-    const d = Object.getOwnPropertyDescriptor(o, k); return d && 'value' in d;
+    const d = Object.getOwnPropertyDescriptor(o, k); return d && d.enumerable && 'value' in d;
   });
 const dense = (a, max) => Array.isArray(a) && Object.getPrototypeOf(a) === Array.prototype && a.length <= max &&
   Reflect.ownKeys(a).length === a.length + 1 &&
-  Array.from({length:a.length}, (_,i) => Object.getOwnPropertyDescriptor(a, String(i))).every(d=>d && 'value' in d);
+  Array.from({length:a.length}, (_,i) => Object.getOwnPropertyDescriptor(a, String(i))).every(d=>d && d.enumerable && 'value' in d);
 const identityKeys = ['projectPolicy','agreementId','funder'];
 const termsKeys = ['version','evidenceHash','validFrom','validUntil'];
 const budgetKeys = ['totalLimit','spent','categories','needs'];

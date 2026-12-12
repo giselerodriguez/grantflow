@@ -22,7 +22,7 @@ function shape(o,keys){
 function list(a,max){
   require(Array.isArray(a)&&Object.getPrototypeOf(a)===Array.prototype,'lista inválida');
   requireBudget(a.length<=max,'cantidad de estados');
-  require(Reflect.ownKeys(a).length===a.length+1 && Array.from({length:a.length},(_,i)=>Object.getOwnPropertyDescriptor(a,String(i))).every(d=>d&&'value' in d),'lista no densa');
+  require(Reflect.ownKeys(a).length===a.length+1 && Array.from({length:a.length},(_,i)=>Object.getOwnPropertyDescriptor(a,String(i))).every(d=>d&&d.enumerable&&'value' in d),'lista no densa');
   return a;
 }
 function reference(r,refs){
