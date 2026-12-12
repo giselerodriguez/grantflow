@@ -1,0 +1,51 @@
+{
+  "status": "TECHNICAL_ADMISSION_GATE_VALIDATED",
+  "base_commit": "bfc1b9bd28ca333b294acfb47c4d1ea4bf7d0c26",
+  "selected_profile": "dual-budget-paired",
+  "blueprint_sha256": "4ff960134803a44b34a06a702aac74cbfd1d561998d4b7f7a2f1b610c9a746bc",
+  "blueprint_unchanged": true,
+  "on_chain_changed": false,
+  "dependencies_changed": false,
+  "tests": {
+    "admission": 79,
+    "total_passed": 79,
+    "failed": 0
+  },
+  "admission_gate_unit_validated": true,
+  "evidence_identity_binding_validated": true,
+  "exact_integer_rational_arithmetic": true,
+  "economic_intent_preserved": true,
+  "operational_reserves_explicit": true,
+  "operational_policy_selected": false,
+  "historical_metrics_simulated": true,
+  "new_plutus_evaluation": false,
+  "trusted_adapter_integration_pending": true,
+  "real_cbor_semantic_audit_pending": true,
+  "full_ledger_minimum_fee_verification_pending": true,
+  "external_queries": 0,
+  "sql_queries": 0,
+  "concurrency_pending": true,
+  "latency_percentiles_pending": true,
+  "recovery_pending": true,
+  "financial_closing_pending": true,
+  "experimental_variants_cleanup_pending": true,
+  "signed": false,
+  "submitted": false,
+  "ledger_phase1": false,
+  "deployable": false,
+  "sources": {
+    "Justfile": "026300553967762dd1eb7c73bacc5ab4939fe2c4898629fc485c623a2a6f7cb2",
+    "off-chain/coordination/dual-sp-admission.mjs": "5bf66bad0d044978c75a6abd42eec3c3feff3c99537e8905dc326f5554e652c9",
+    "off-chain/experiments/tests/dual-sp-admission.test.mjs": "7f8896f10c1bd4b8cf9a9199100360cacd16d9d847e56d44d245a5d1f04a88a1",
+    "spec/experiments/allocation/GF-FIX-003F4C.md": "f37b6686bbf0e0c7836a15e7e25f38c5f9a6f3322f3e36d3e331b3f797968451"
+  },
+  "logs": {
+    "admission": {
+      "path": "spec/experiments/allocation/runs/GF-FIX-003F4C-admission-20261212T225218Z.txt",
+      "sha256": "42106eab68c765af8b01f6b3028c273b520575e15a8c420e3b398d131b4425d5",
+      "bytes": 4688,
+      "passed": 79,
+      "failed": 0
+    }
+  }
+}

@@ -41,3 +41,6 @@
 
 # Evidencia original F4B.
 /spec/experiments/allocation/runs/GF-FIX-003F4B-*.txt -text !eol
+
+# Evidencia original F4C.
+/spec/experiments/allocation/runs/GF-FIX-003F4C-*.txt -text !eol
