@@ -6,12 +6,14 @@ on:
     paths:
       - 'off-chain/**'
       - 'spec/experiments/cardano/runs/**'
+      - 'spec/experiments/.gitattributes'
       - '.github/workflows/off-chain.yml'
       - '.gitattributes'
   pull_request:
     paths:
       - 'off-chain/**'
       - 'spec/experiments/cardano/runs/**'
+      - 'spec/experiments/.gitattributes'
       - '.github/workflows/off-chain.yml'
       - '.gitattributes'
   workflow_dispatch:

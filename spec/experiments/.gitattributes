@@ -1,0 +1,45 @@
+# Evidencia experimental: reglas relativas a spec/experiments/.
+# Preservar los bytes originales de la evidencia P9-C
+/cardano/GF-PREPROD-P9-C-results.csv -text !eol
+
+# Conservar la evidencia local F3C2 byte por byte (incluye CRLF).
+/allocation/runs/GF-FIX-003F3C2-local.txt -text !eol
+
+# Evidencia local de aceptación Aiken F3C3A, conservar bytes originales.
+/allocation/runs/GF-FIX-003F3C3A-aiken-local.txt -text !eol
+
+# Evidencia original de saturacion C4B.
+/allocation/runs/GF-FIX-003F3C4B-*.txt -text !eol
+
+# Evidencia original de optimizacion C5A.
+/allocation/runs/GF-FIX-003F3C5A-*.txt -text !eol
+
+# Evidencia original de optimizacion C5B.
+/allocation/runs/GF-FIX-003F3C5B-*.txt -text !eol
+
+# Evidencia original de optimizacion C5C.
+/allocation/runs/GF-FIX-003F3C5C-*.txt -text !eol
+
+# Evidencia original de optimizacion C5D.
+/allocation/runs/GF-FIX-003F3C5D-*.txt -text !eol
+
+# Evidencia original de optimizacion C5E.
+/allocation/runs/GF-FIX-003F3C5E-*.txt -text !eol
+
+# Evidencia original de optimizacion C5F.
+/allocation/runs/GF-FIX-003F3C5F-*.txt -text !eol
+
+# Evidencia original de consolidacion C5G.
+/allocation/runs/GF-FIX-003F3C5G-*.txt -text !eol
+
+# Evidencia original C5H.
+/allocation/runs/GF-FIX-003F3C5H-*.txt -text !eol
+
+# Evidencia original F4A.
+/allocation/runs/GF-FIX-003F4A-*.txt -text !eol
+
+# Evidencia original F4B.
+/allocation/runs/GF-FIX-003F4B-*.txt -text !eol
+
+# Evidencia original F4C.
+/allocation/runs/GF-FIX-003F4C-*.txt -text !eol
