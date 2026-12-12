@@ -3,7 +3,7 @@ use aiken/builtin.{length_of_bytearray}
 use grantflow/dual_arithmetic.{max_u64, max_quanta, residual_budget}
 use grantflow/dual_valuation.{DualNeed, valid_dual_need}
 use grantflow/dual_time.{TimeWindow, valid_window}
-use grantflow/dual_settlement.{DualBatch, DualEffects, DualStateEffects, NeedPosition, compose_dual_effects, compose_dual_state_effects, compose_dual_state_effects_once, max_order_lines}
+use grantflow/dual_settlement.{DualBatch, DualEffects, DualStateEffects, NeedPosition, compose_dual_effects, compose_dual_state_effects, compose_dual_state_effects_once, compose_dual_state_effects_grouped, max_order_lines}
 
 pub type NeedAuthorization {
   project_policy: ByteArray,
@@ -115,6 +115,18 @@ pub fn compose_authorized_states(b: DualBatch, common: AuthorizationContext, ns:
 pub fn compose_authorized_states_once(b: DualBatch, common: AuthorizationContext, ns: List<AuthorizedNeed>) -> Option<AuthorizedStateEffects> {
   if common.window != b.context.authorization_window || !matches_positions(b.needs, ns, common, max_order_lines) { None } else {
     when compose_dual_state_effects_once(b) is {
+      None -> None
+      Some(effects) -> when successors(effects.needs, ns) is {
+        None -> None
+        Some(needs) -> Some(AuthorizedStateEffects { effects, needs })
+      }
+    }
+  }
+}
+
+pub fn compose_authorized_states_grouped(b: DualBatch, common: AuthorizationContext, ns: List<AuthorizedNeed>) -> Option<AuthorizedStateEffects> {
+  if common.window != b.context.authorization_window || !matches_positions(b.needs, ns, common, max_order_lines) { None } else {
+    when compose_dual_state_effects_grouped(b) is {
       None -> None
       Some(effects) -> when successors(effects.needs, ns) is {
         None -> None

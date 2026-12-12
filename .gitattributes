@@ -14,3 +14,6 @@
 
 # Evidencia original de optimizacion C5A.
 /spec/experiments/allocation/runs/GF-FIX-003F3C5A-*.txt -text !eol
+
+# Evidencia original de optimizacion C5B.
+/spec/experiments/allocation/runs/GF-FIX-003F3C5B-*.txt -text !eol

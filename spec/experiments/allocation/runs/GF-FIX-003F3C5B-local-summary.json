@@ -1,0 +1,300 @@
+{
+  "status": "EXPERIMENT_COMPLETED_NOT_SELECTED",
+  "profile": "dual-budget-grouped",
+  "selected_intermediate_profile": "dual-budget-once",
+  "blueprint_sha256": "5ea59398a445b5962267b65ed91456e4ddda78a39a5b63f38b6c3088a76c7d6c",
+  "parameters": {
+    "epoch": "331",
+    "max_tx_size": "16384",
+    "min_fee_a": "44",
+    "min_fee_b": "155381",
+    "coins_per_utxo_size": "4310",
+    "key_deposit": "2000000",
+    "max_tx_ex_mem": "17500000",
+    "max_tx_ex_steps": "10000000000",
+    "max_val_size": "5000",
+    "collateral_percent": "150",
+    "max_collateral_inputs": "3",
+    "price_mem": "0.0577",
+    "price_step": "0.0000721",
+    "min_fee_ref_script_cost_per_byte": "15"
+  },
+  "core": "eed39f27bcf485999fb6eb74558a7616b2c1f18a0f01023db55cf201",
+  "specialist": "95cc2d4597c60bff1a9c10b29dbdb6a855afece4dc9018ac4131c37f",
+  "tests": {
+    "source": "Resultados locales informados por la operadora",
+    "js_profiles": 22,
+    "js_grouped_model": 3,
+    "js_vectors": 47,
+    "model_comparisons": 23328,
+    "aiken_budget": 33,
+    "aiken_vectors": 46,
+    "aiken_integration": 43,
+    "total_passed": 194,
+    "failed": 0,
+    "build_errors": 0,
+    "build_warnings": 0
+  },
+  "publication": {
+    "source_log": "spec/experiments/allocation/runs/GF-FIX-003F3C5B-publication-20261212T202734Z.txt",
+    "source_sha256": "2d86f5f4f9a72f59eb7aa672dc2745bf4fd7e120c2bc0c97c7ca58cf3f397671",
+    "core": {
+      "script_hash": "eed39f27bcf485999fb6eb74558a7616b2c1f18a0f01023db55cf201",
+      "script_bytes": 9405,
+      "ledger_script_bytes": 9402,
+      "transport_bytes": 9405,
+      "transport_overhead_bytes": 3,
+      "unsigned_bytes": 9543,
+      "estimated_signed_upper_bytes": 9669,
+      "margin_bytes": 6715,
+      "fee_lovelace": "579937",
+      "tx_hash": "0bc921fa5f8c31a991a32a953c71e9eec14b2efca69eeb06c83a8295b8e23817",
+      "deposit_lovelace": "41427720",
+      "change_lovelace": "457992343",
+      "extra_over_plain_lovelace": "40578650",
+      "occupancy_percent": "59.01"
+    },
+    "specialist": {
+      "script_hash": "95cc2d4597c60bff1a9c10b29dbdb6a855afece4dc9018ac4131c37f",
+      "script_bytes": 16105,
+      "ledger_script_bytes": 16102,
+      "transport_bytes": 16105,
+      "transport_overhead_bytes": 3,
+      "unsigned_bytes": 16243,
+      "estimated_signed_upper_bytes": 16369,
+      "margin_bytes": 15,
+      "fee_lovelace": "874737",
+      "tx_hash": "9b2d9aa51d2930666fbda2b60e97e42a789419cfa0a2a310eba284714c88057f",
+      "deposit_lovelace": "70304720",
+      "change_lovelace": "428820543",
+      "extra_over_plain_lovelace": "69455650",
+      "occupancy_percent": "99.91"
+    },
+    "inline_registration": {
+      "result": "TX_SIZE_EXCEEDED",
+      "builder_reported_bytes": 16487,
+      "limit_bytes": 16384,
+      "final_cbor": null,
+      "error": "TxBuildError: the transaction takes 16487 bytes, more than the 16384 allowed"
+    }
+  },
+  "distributed_6": {
+    "source_log": "spec/experiments/allocation/runs/GF-FIX-003F3C5B-distributed-6-20261212T202745Z.txt",
+    "source_sha256": "99413e77faa222d5d6165b23cc058376a2b6e7c3dda0fffafadbb5f70f530abd",
+    "fixture": {
+      "scenario": "distributed-6",
+      "profile": "dual-budget-grouped",
+      "blueprint_sha256": "5ea59398a445b5962267b65ed91456e4ddda78a39a5b63f38b6c3088a76c7d6c",
+      "core": "eed39f27bcf485999fb6eb74558a7616b2c1f18a0f01023db55cf201",
+      "specialist": "95cc2d4597c60bff1a9c10b29dbdb6a855afece4dc9018ac4131c37f",
+      "slots": {
+        "invalidBefore": 130000000,
+        "invalidHereafter": 130000060
+      },
+      "txWindow": {
+        "validFrom": "1785683200000",
+        "validUntil": "1785683260000"
+      },
+      "principal": "60000000",
+      "recognized": "420000000",
+      "content_hash": "c3880cf8735fca527e82e80a76723517dd300392c9b3b262dcef3ab20e00476e",
+      "financial_inputs": 8,
+      "spends": 9,
+      "mint": 1,
+      "withdraw": 1,
+      "outputs": 11,
+      "signers": 3
+    },
+    "shape": {
+      "scenario": "distributed-6",
+      "lines": 6,
+      "commitments": 1,
+      "agreements": 1,
+      "needs": 6,
+      "recipients": 1,
+      "full": false,
+      "extended": true
+    },
+    "budget": {
+      "unsigned_bytes": 11515,
+      "estimated_signed_bytes": 11971,
+      "fee_lovelace": "2573409",
+      "mem": "17074464",
+      "steps": "7349641448",
+      "tx_hash": "3e93f2170c6da5df8c620fba95318d4a0370cc6344abe048dabe1062ce49cc10",
+      "budgets": [
+        {
+          "id": "0:0",
+          "mem": "212448",
+          "steps": "108632571",
+          "role": "spend-follower",
+          "ref": "0000000000000000000000000000000000000000000000000000000000000028#0"
+        },
+        {
+          "id": "0:2",
+          "mem": "1141421",
+          "steps": "404642448",
+          "role": "spend-anchor",
+          "ref": "00000000000000000000000000000000000000000000000000000000000003e8#0"
+        },
+        {
+          "id": "0:3",
+          "mem": "225030",
+          "steps": "122892288",
+          "role": "spend-follower",
+          "ref": "000000000000000000000000000000000000000000000000000000000000044c#0"
+        },
+        {
+          "id": "0:4",
+          "mem": "229224",
+          "steps": "122135169",
+          "role": "spend-follower",
+          "ref": "00000000000000000000000000000000000000000000000000000000000004b0#0"
+        },
+        {
+          "id": "0:5",
+          "mem": "233418",
+          "steps": "124760646",
+          "role": "spend-follower",
+          "ref": "00000000000000000000000000000000000000000000000000000000000004b1#0"
+        },
+        {
+          "id": "0:6",
+          "mem": "237612",
+          "steps": "127386123",
+          "role": "spend-follower",
+          "ref": "00000000000000000000000000000000000000000000000000000000000004b2#0"
+        },
+        {
+          "id": "0:7",
+          "mem": "241806",
+          "steps": "130011600",
+          "role": "spend-follower",
+          "ref": "00000000000000000000000000000000000000000000000000000000000004b3#0"
+        },
+        {
+          "id": "0:8",
+          "mem": "246000",
+          "steps": "132637077",
+          "role": "spend-follower",
+          "ref": "00000000000000000000000000000000000000000000000000000000000004b4#0"
+        },
+        {
+          "id": "0:9",
+          "mem": "250194",
+          "steps": "135262554",
+          "role": "spend-follower",
+          "ref": "00000000000000000000000000000000000000000000000000000000000004b5#0"
+        },
+        {
+          "id": "1:0",
+          "mem": "3356837",
+          "steps": "1499631362",
+          "role": "mint"
+        },
+        {
+          "id": "3:0",
+          "mem": "10700474",
+          "steps": "4441649610",
+          "role": "withdraw"
+        }
+      ]
+    },
+    "measurement": {
+      "scenario": "distributed-6",
+      "profile": "dual-budget-grouped",
+      "unsigned_bytes": 11515,
+      "estimated_signed_bytes": 11971,
+      "fee_lovelace": "2573409",
+      "mem": "17074464",
+      "steps": "7349641448",
+      "tx_hash": "3e93f2170c6da5df8c620fba95318d4a0370cc6344abe048dabe1062ce49cc10",
+      "budgets": [
+        {
+          "id": "0:0",
+          "mem": "212448",
+          "steps": "108632571"
+        },
+        {
+          "id": "0:2",
+          "mem": "1141421",
+          "steps": "404642448"
+        },
+        {
+          "id": "0:3",
+          "mem": "225030",
+          "steps": "122892288"
+        },
+        {
+          "id": "0:4",
+          "mem": "229224",
+          "steps": "122135169"
+        },
+        {
+          "id": "0:5",
+          "mem": "233418",
+          "steps": "124760646"
+        },
+        {
+          "id": "0:6",
+          "mem": "237612",
+          "steps": "127386123"
+        },
+        {
+          "id": "0:7",
+          "mem": "241806",
+          "steps": "130011600"
+        },
+        {
+          "id": "0:8",
+          "mem": "246000",
+          "steps": "132637077"
+        },
+        {
+          "id": "0:9",
+          "mem": "250194",
+          "steps": "135262554"
+        },
+        {
+          "id": "1:0",
+          "mem": "3356837",
+          "steps": "1499631362"
+        },
+        {
+          "id": "3:0",
+          "mem": "10700474",
+          "steps": "4441649610"
+        }
+      ],
+      "build_ms": 4084,
+      "margin_bytes": 4413,
+      "margin_mem": "425536",
+      "margin_steps": "2650358552"
+    },
+    "reads": {
+      "rest": {
+        "genesis": 1,
+        "epochs": 1
+      },
+      "mesh_chain_calls": 1,
+      "signed": false,
+      "submitted": false,
+      "ledger_phase1": false
+    }
+  },
+  "delta_vs_c5a": {
+    "specialist_bytes_added": 178,
+    "mem_saved": 26058,
+    "steps_saved": 21883704,
+    "fee_lovelace_saved": 412
+  },
+  "c5a_identity_preserved": true,
+  "nominal_and_c3d_recheck_pending": true,
+  "distributed_7_measured": false,
+  "full_differential_matrix_pending": true,
+  "cost_model_identity_independently_verified": false,
+  "signed": false,
+  "submitted": false,
+  "ledger_phase1": false,
+  "deployable": false
+}

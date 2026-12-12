@@ -1,0 +1,15 @@
+TAMANO BRUTO core {"script_hash":"eed39f27bcf485999fb6eb74558a7616b2c1f18a0f01023db55cf201","script_bytes":9405,"ledger_script_bytes":9402,"transport_bytes":9405,"transport_overhead_bytes":3,"max_tx_size":16384}
+TAMANO BRUTO specialist {"script_hash":"95cc2d4597c60bff1a9c10b29dbdb6a855afece4dc9018ac4131c37f","script_bytes":16105,"ledger_script_bytes":16102,"transport_bytes":16105,"transport_overhead_bytes":3,"max_tx_size":16384}
+PARAMETROS {"epoch":"331","max_tx_size":"16384","min_fee_a":"44","min_fee_b":"155381","coins_per_utxo_size":"4310","key_deposit":"2000000","max_tx_ex_mem":"17500000","max_tx_ex_steps":"10000000000","max_val_size":"5000","collateral_percent":"150","max_collateral_inputs":"3","price_mem":"0.0577","price_step":"0.0000721","min_fee_ref_script_cost_per_byte":"15"}
+Sólo lecturas de parámetros Preprod. Inputs ficticios. SIN FIRMA NI ENVÍO.
+PASS PUBLICACION core {"script_hash":"eed39f27bcf485999fb6eb74558a7616b2c1f18a0f01023db55cf201","script_bytes":9405,"ledger_script_bytes":9402,"transport_bytes":9405,"transport_overhead_bytes":3,"unsigned_bytes":9543,"estimated_signed_upper_bytes":9669,"margin_bytes":6715,"fee_lovelace":"579937","tx_hash":"0bc921fa5f8c31a991a32a953c71e9eec14b2efca69eeb06c83a8295b8e23817","deposit_lovelace":"41427720","change_lovelace":"457992343","extra_over_plain_lovelace":"40578650","occupancy_percent":"59.01"}
+PASS PUBLICACION specialist {"script_hash":"95cc2d4597c60bff1a9c10b29dbdb6a855afece4dc9018ac4131c37f","script_bytes":16105,"ledger_script_bytes":16102,"transport_bytes":16105,"transport_overhead_bytes":3,"unsigned_bytes":16243,"estimated_signed_upper_bytes":16369,"margin_bytes":15,"fee_lovelace":"874737","tx_hash":"9b2d9aa51d2930666fbda2b60e97e42a789419cfa0a2a310eba284714c88057f","deposit_lovelace":"70304720","change_lovelace":"428820543","extra_over_plain_lovelace":"69455650","occupancy_percent":"99.91"}
+RIESGO ARQUITECTONICO specialist: ocupación >=90%
+TxBuildError: the transaction takes 16487 bytes, more than the 16384 allowed
+    at balance (file:///home/gisele/proyectos/grantflow/off-chain/node_modules/@meshsdk/transaction/dist/index.js:5136:24)
+    at balanceRound (file:///home/gisele/proyectos/grantflow/off-chain/node_modules/@meshsdk/transaction/dist/index.js:18433:16)
+    at TxBuilder.buildList (file:///home/gisele/proyectos/grantflow/off-chain/node_modules/@meshsdk/transaction/dist/index.js:18453:30)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async TxBuilder.build (file:///home/gisele/proyectos/grantflow/off-chain/node_modules/@meshsdk/transaction/dist/index.js:17820:19)
+    at async main (file:///home/gisele/proyectos/grantflow/off-chain/experiments/modular-publication-check.mjs:59:14)
+    at async file:///home/gisele/proyectos/grantflow/off-chain/experiments/modular-publication-check.mjs:65:5

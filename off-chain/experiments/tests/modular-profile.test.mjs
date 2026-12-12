@@ -24,3 +24,7 @@ test('no mezcla candidato ligero con pagos',()=>assert.throws(()=>modularProfile
 test('C5A selecciona sondas independientes',()=>assert.deepEqual(modularProfile(modularProfileFromArgs(['--dual-budget-once'])),{core:'project_dual_once_probe',specialist:'settlement_dual_once_probe',dual:true}));
 test('vertical conserva C3D por defecto y permite C5A explícito',()=>{assert.equal(dualVerticalProfileFromArgs([]),'dual-lean');assert.equal(dualVerticalProfileFromArgs(['--dual-lean']),'dual-lean');assert.equal(dualVerticalProfileFromArgs(['--dual-budget-once']),'dual-budget-once');});
 test('vertical rechaza perfiles ajenos o ambiguos',()=>{for(const x of [['--dual'],['--dual-context'],['--unknown'],['--dual-lean','--dual-budget-once'],['dual-budget-once']])assert.throws(()=>dualVerticalProfileFromArgs(x));});
+
+test('C5B selecciona sondas independientes',()=>assert.deepEqual(modularProfile(modularProfileFromArgs(['--dual-budget-grouped'])),{core:'project_dual_grouped_probe',specialist:'settlement_dual_grouped_probe',dual:true}));
+test('vertical admite C5B sin cambiar controles',()=>{assert.equal(dualVerticalProfileFromArgs([]),'dual-lean');assert.equal(dualVerticalProfileFromArgs(['--dual-budget-once']),'dual-budget-once');assert.equal(dualVerticalProfileFromArgs(['--dual-budget-grouped']),'dual-budget-grouped');});
+test('C5B no admite mezclar perfiles',()=>{for(const f of [modularProfileFromArgs,dualVerticalProfileFromArgs])assert.throws(()=>f(['--dual-budget-once','--dual-budget-grouped']));});

@@ -43,6 +43,7 @@ test-allocation:
     @node --test --test-reporter=spec off-chain/experiments/tests/dual-arithmetic.test.mjs
     @node --test --test-reporter=spec off-chain/experiments/tests/dual-valuation.test.mjs
     @node --test --test-reporter=spec off-chain/experiments/tests/dual-agreement.test.mjs
+    @node --test --test-reporter=spec off-chain/experiments/tests/dual-budget-grouped-model.test.mjs
     @node --test --test-reporter=spec off-chain/experiments/tests/dual-time.test.mjs
     @node --test --test-reporter=spec off-chain/experiments/tests/dual-projection.test.mjs
     @node --test --test-reporter=spec off-chain/experiments/tests/dual-settlement-plan.test.mjs
@@ -77,6 +78,10 @@ check-dual-lean-publication: build-on-chain
 # C5A: presupuesto validado una vez; candidato de comparación.
 check-dual-budget-once-publication: build-on-chain
     @cd off-chain && node experiments/modular-publication-check.mjs ../blueprint/plutus.json "$(sha256sum ../blueprint/plutus.json | cut -d' ' -f1)" --dual-budget-once
+
+# C5B: candidato con débitos agrupados.
+check-dual-budget-grouped-publication: build-on-chain
+    @cd off-chain && node experiments/modular-publication-check.mjs ../blueprint/plutus.json "$(sha256sum ../blueprint/plutus.json | cut -d' ' -f1)" --dual-budget-grouped
 
 test-off-chain: test-allocation
     @echo '{{BOLD + CYAN}}▶ off-chain · testing · MeshJS{{NORMAL}}'

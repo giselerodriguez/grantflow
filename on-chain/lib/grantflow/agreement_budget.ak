@@ -155,3 +155,76 @@ pub fn valid_agreement_debit(before: AgreementState, after: AgreementState, char
     }
   }
 }
+
+// C5B: todas las cantidades deben ser positivas ANTES de agrupar.
+// El residual decreciente acota también el total sin aritmética modular.
+fn grouped_total(charges: List<AgreementCharge>, remaining: Int, residual: Int, total: Int) -> Option<Int> {
+  when charges is {
+    [] -> Some(total)
+    [c, ..rest] -> if remaining <= 0 || c.amount <= 0 || c.amount > residual {
+      None
+    } else {
+      grouped_total(rest, remaining - 1, residual - c.amount, total + c.amount)
+    }
+  }
+}
+
+// Se reconstruye cada prefijo una sola vez. No exigir residual positivo
+// a ámbitos sin cargo: una revisión puede haber reducido su máximo.
+fn grouped_categories(entries: List<CategoryBudget>, charges: List<AgreementCharge>, remaining: Int) -> Option<List<CategoryBudget>> {
+  if remaining == 0 { Some(entries) } else {
+    when entries is {
+      [] -> None
+      [entry, ..rest] -> {
+        let delta = list.foldl(charges, 0, fn(c, acc) {
+          if c.category == entry.category { acc + c.amount } else { acc }
+        })
+        if delta > 0 && delta > entry.limit - entry.spent { None } else {
+          when grouped_categories(rest, charges, remaining - delta) is {
+            None -> None
+            Some(tail) -> Some([CategoryBudget { ..entry, spent: entry.spent + delta }, ..tail])
+          }
+        }
+      }
+    }
+  }
+}
+
+// La pareja (necesidad, categoría) es obligatoria. Con claves únicas y
+// cargos positivos, remaining == 0 prueba que no quedó ningún cargo sin
+// correspondencia, incluso con categorías válidas pero equivocadas.
+fn grouped_needs(entries: List<NeedBudget>, charges: List<AgreementCharge>, remaining: Int) -> Option<List<NeedBudget>> {
+  if remaining == 0 { Some(entries) } else {
+    when entries is {
+      [] -> None
+      [entry, ..rest] -> {
+        let delta = list.foldl(charges, 0, fn(c, acc) {
+          if c.obligation_key == entry.obligation_key && c.category == entry.category { acc + c.amount } else { acc }
+        })
+        if delta > 0 && delta > entry.limit - entry.spent { None } else {
+          when grouped_needs(rest, charges, remaining - delta) is {
+            None -> None
+            Some(tail) -> Some([NeedBudget { ..entry, spent: entry.spent + delta }, ..tail])
+          }
+        }
+      }
+    }
+  }
+}
+
+// Experimental, puro, mismo contrato Option que debit_budget. No cambia
+// valid_budget ni el algoritmo nominal; no requiere cargos ordenados.
+pub fn debit_budget_grouped(budget: AgreementBudget, categories: List<ByteArray>, charges: List<AgreementCharge>) -> Option<AgreementBudget> {
+  if charges == [] || !valid_budget(budget, categories) { None } else {
+    when grouped_total(charges, max_budget_charges, budget.total_limit - budget.spent, 0) is {
+      None -> None
+      Some(total) -> when grouped_categories(budget.categories, charges, total) is {
+        None -> None
+        Some(next_categories) -> when grouped_needs(budget.needs, charges, total) is {
+          None -> None
+          Some(next_needs) -> Some(AgreementBudget { ..budget, spent: budget.spent + total, categories: next_categories, needs: next_needs })
+        }
+      }
+    }
+  }
+}

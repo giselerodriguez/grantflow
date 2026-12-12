@@ -21,6 +21,7 @@ test('generador determinista; 46 vectores comunes, 15 casos propios y 46 proyecc
   assert.equal((a.match(/^test vector_/gm)??[]).length,46);
   assert.equal((a.match(/^test lean_vector_/gm)??[]).length,46);
   assert.equal((a.match(/^test once_vector_/gm)??[]).length,46);
-  assert.equal((a.match(/^test /gm)??[]).length,153);
-  assert.equal(new Set([...a.matchAll(/^test (\w+)/gm)].map(x=>x[1])).size,153);
+  assert.equal((a.match(/^test grouped_vector_/gm)??[]).length,46);
+  assert.equal((a.match(/^test /gm)??[]).length,199);
+  assert.equal(new Set([...a.matchAll(/^test (\w+)/gm)].map(x=>x[1])).size,199);
 });

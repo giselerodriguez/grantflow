@@ -1,7 +1,8 @@
 use aiken/collection/list
 use grantflow/dual_arithmetic.{max_u64, max_rate, max_quanta}
-use grantflow/types.{AgreementBudget, CategoryBudget, NeedBudget}
-use grantflow/dual_agreement.{DualAgreementIdentity, DualAgreementTerms, DualAgreement, DualAgreementLine, Fixed, Percentage, CappedPercentage, Floor, Ceil, valid_dual_budget, valid_dual_agreement, initial_dual_agreement, revise_agreement, valid_agreement_revision, debit_dual_agreement, debit_dual_agreement_once, valid_dual_agreement_debit, evaluate_authorization, evaluate_obligation}
+use grantflow/agreement_budget
+use grantflow/types.{AgreementCharge, AgreementBudget, CategoryBudget, NeedBudget}
+use grantflow/dual_agreement.{DualAgreementIdentity, DualAgreementTerms, DualAgreement, DualAgreementLine, Fixed, Percentage, CappedPercentage, Floor, Ceil, valid_dual_budget, valid_dual_agreement, initial_dual_agreement, revise_agreement, valid_agreement_revision, debit_dual_agreement, debit_dual_agreement_once, debit_dual_agreement_grouped, valid_dual_agreement_debit, evaluate_authorization, evaluate_obligation}
 
 const a = #"0101010101010101010101010101010101010101010101010101010101010101"
 const b = #"0202020202020202020202020202020202020202020202020202020202020202"
@@ -443,4 +444,172 @@ test once_budget_wrong_category_history() {
   let x = s.budget
   let changed = AgreementBudget { ..x, categories: [CategoryBudget { category: #"01", limit: 70, spent: 21 }, CategoryBudget { category: #"02", limit: 50, spent: 9 }] }
   once_same(DualAgreement { ..s, budget: changed },1,1,single(),False)
+}
+
+fn grouped_same(s: DualAgreement, version: Int, k: Int, lines: List<DualAgreementLine>, accepted: Bool) -> Bool {
+  let reference = debit_dual_agreement_once(s, version, k, lines)
+  let candidate = debit_dual_agreement_grouped(s, version, k, lines)
+  reference == candidate && (candidate != None) == accepted
+}
+test grouped_budget_multiscope() { grouped_same(state(), 1, 7, [line(a,#"01",2),line(b,#"01",3),line(c,#"02",1)], True) }
+test grouped_budget_sixteen_charges() { grouped_same(state(), 1, 1, repeat_line(16), True) }
+test grouped_budget_seventeen_charges() { grouped_same(state(), 1, 1, repeat_line(17), False) }
+test grouped_budget_empty_charges() { grouped_same(state(), 1, 1, [], False) }
+test grouped_budget_wrong_version() { grouped_same(state(), 2, 1, single(), False) }
+test grouped_budget_wrong_rate() { grouped_same(state(), 1, max_rate + 1, single(), False) }
+test grouped_budget_zero_charge() { grouped_same(state(), 1, 1, [line(a,#"01",0)], False) }
+test grouped_budget_negative_charge() { grouped_same(state(), 1, 1, [line(a,#"01",-1)], False) }
+test grouped_budget_charge_overflow() { grouped_same(state(), 1, 1, [line(a,#"01",max_u64 + 1)], False) }
+test grouped_budget_wrong_category() { grouped_same(state(), 1, 1, [line(a,#"02",1)], False) }
+test grouped_budget_unknown_need() { grouped_same(state(), 1, 1, [line(#"ff",#"01",1)], False) }
+test grouped_budget_need_cap() { grouped_same(state(), 1, 7, [line(a,#"01",2),line(a,#"01",1)], False) }
+test grouped_budget_category_cap() { grouped_same(state(), 1, 1, [line(a,#"01",20),line(b,#"01",31)], False) }
+test grouped_budget_total_cap() { grouped_same(state(), 1, 1, [line(b,#"01",40),line(c,#"02",31)], False) }
+test grouped_budget_invalid_identity() {
+  let s = state()
+  let i = s.identity
+  grouped_same(DualAgreement { ..s, identity: DualAgreementIdentity { ..i, funder: #"00" } }, 1, 1, single(), False)
+}
+test grouped_budget_invalid_terms() {
+  let s = state()
+  let t = s.terms
+  grouped_same(DualAgreement { ..s, terms: DualAgreementTerms { ..t, valid_until: t.valid_from } }, 1, 1, single(), False)
+}
+test grouped_budget_invalid_total() {
+  let s = state()
+  let x = s.budget
+  grouped_same(DualAgreement { ..s, budget: AgreementBudget { ..x, spent: 31 } }, 1, 1, single(), False)
+}
+test grouped_budget_duplicate_need() {
+  let s = state()
+  let x = s.budget
+  let e = NeedBudget { obligation_key: a, category: #"01", limit: 40, spent: 0 }
+  grouped_same(DualAgreement { ..s, budget: AgreementBudget { ..x, needs: [e, e] } }, 1, 1, single(), False)
+}
+test grouped_budget_empty_categories() {
+  let s = state()
+  let x = s.budget
+  grouped_same(DualAgreement { ..s, budget: AgreementBudget { ..x, categories: [] } }, 1, 1, single(), False)
+}
+test grouped_budget_preserve_depleted_unrelated_category() {
+  let s = state()
+  let x = s.budget
+  let down = AgreementBudget { ..x, categories: [CategoryBudget { category: #"01", limit: 0, spent: 20 }, CategoryBudget { category: #"02", limit: 50, spent: 10 }] }
+  expect Some(n) = revise_agreement(s,1,next_terms(),down)
+  grouped_same(n,2,1,[line(c,#"02",1)],True) && grouped_same(n,2,1,single(),False)
+}
+test grouped_budget_preserve_historical_rate() {
+  expect Some(x) = debit_dual_agreement_grouped(state(),1,7,single())
+  grouped_same(x,1,9,single(),True)
+}
+
+// Límites exactos con identidades únicas y estructura válida.
+fn grouped_categories() -> List<CategoryBudget> {
+  list.map([#"01", #"02", #"03", #"04", #"05", #"06", #"07", #"08", #"09", #"0a", #"0b", #"0c", #"0d", #"0e", #"0f", #"10"], fn(id) { CategoryBudget { category: id, limit: 100, spent: 0 } })
+}
+fn grouped_needs() -> List<NeedBudget> {
+  list.map([
+    #"0000000000000000000000000000000000000000000000000000000000000001",
+    #"0000000000000000000000000000000000000000000000000000000000000002",
+    #"0000000000000000000000000000000000000000000000000000000000000003",
+    #"0000000000000000000000000000000000000000000000000000000000000004",
+    #"0000000000000000000000000000000000000000000000000000000000000005",
+    #"0000000000000000000000000000000000000000000000000000000000000006",
+    #"0000000000000000000000000000000000000000000000000000000000000007",
+    #"0000000000000000000000000000000000000000000000000000000000000008",
+    #"0000000000000000000000000000000000000000000000000000000000000009",
+    #"000000000000000000000000000000000000000000000000000000000000000a",
+    #"000000000000000000000000000000000000000000000000000000000000000b",
+    #"000000000000000000000000000000000000000000000000000000000000000c",
+    #"000000000000000000000000000000000000000000000000000000000000000d",
+    #"000000000000000000000000000000000000000000000000000000000000000e",
+    #"000000000000000000000000000000000000000000000000000000000000000f",
+    #"0000000000000000000000000000000000000000000000000000000000000010",
+    #"0000000000000000000000000000000000000000000000000000000000000011",
+    #"0000000000000000000000000000000000000000000000000000000000000012",
+    #"0000000000000000000000000000000000000000000000000000000000000013",
+    #"0000000000000000000000000000000000000000000000000000000000000014",
+    #"0000000000000000000000000000000000000000000000000000000000000015",
+    #"0000000000000000000000000000000000000000000000000000000000000016",
+    #"0000000000000000000000000000000000000000000000000000000000000017",
+    #"0000000000000000000000000000000000000000000000000000000000000018",
+    #"0000000000000000000000000000000000000000000000000000000000000019",
+    #"000000000000000000000000000000000000000000000000000000000000001a",
+    #"000000000000000000000000000000000000000000000000000000000000001b",
+    #"000000000000000000000000000000000000000000000000000000000000001c",
+    #"000000000000000000000000000000000000000000000000000000000000001d",
+    #"000000000000000000000000000000000000000000000000000000000000001e",
+    #"000000000000000000000000000000000000000000000000000000000000001f",
+    #"0000000000000000000000000000000000000000000000000000000000000020"
+  ], fn(id) { NeedBudget { obligation_key: id, category: #"01", limit: 100, spent: 0 } })
+}
+test grouped_budget_category_bound() {
+  let s = state()
+  let b = zero_budget()
+  let cats = grouped_categories()
+  let valid = AgreementBudget { ..b, categories: cats }
+  let excess = AgreementBudget { ..valid, categories: list.concat(cats, [CategoryBudget { category: #"11", limit: 100, spent: 0 }]) }
+  grouped_same(DualAgreement { ..s, budget: valid },1,1,single(),True) &&
+    grouped_same(DualAgreement { ..s, budget: excess },1,1,single(),False)
+}
+test grouped_budget_need_bound() {
+  let s = state()
+  let b = zero_budget()
+  let needs = grouped_needs()
+  let valid = AgreementBudget { ..b, needs: needs }
+  let excess = AgreementBudget { ..valid, needs: list.concat(needs, [NeedBudget { obligation_key: a, category: #"01", limit: 100, spent: 0 }]) }
+  let key = #"0000000000000000000000000000000000000000000000000000000000000001"
+  grouped_same(DualAgreement { ..s, budget: valid },1,1,[line(key,#"01",1)],True) &&
+    grouped_same(DualAgreement { ..s, budget: excess },1,1,[line(key,#"01",1)],False)
+}
+test grouped_budget_wrong_category_history() {
+  let s = state()
+  let x = s.budget
+  let changed = AgreementBudget { ..x, categories: [CategoryBudget { category: #"01", limit: 70, spent: 21 }, CategoryBudget { category: #"02", limit: 50, spent: 9 }] }
+  grouped_same(DualAgreement { ..s, budget: changed },1,1,single(),False)
+}
+
+// C5B: orden de cargos arbitrario; repetición de necesidad no adyacente.
+test grouped_budget_permuted_repeated() {
+  let ls = [line(b,#"01",3),line(c,#"02",1),line(a,#"01",2),line(b,#"01",1)]
+  grouped_same(state(),1,1,ls,True) && grouped_same(state(),1,1,list.reverse(ls),True) &&
+    debit_dual_agreement_grouped(state(),1,1,ls) == debit_dual_agreement_grouped(state(),1,1,list.reverse(ls))
+}
+test grouped_budget_mixed_wrong_category() {
+  grouped_same(state(),1,1,[line(a,#"01",1),line(a,#"02",1)],False)
+}
+test grouped_budget_mixed_unknown_need() {
+  grouped_same(state(),1,1,[line(a,#"01",1),line(#"ff",#"01",1)],False)
+}
+test grouped_budget_exact_need_cap() { grouped_same(state(),1,1,[line(a,#"01",10),line(a,#"01",10)],True) }
+fn grouped_raw_same(cs: List<AgreementCharge>, accepted: Bool) -> Bool {
+  let x = budget()
+  let cats = list.map(x.categories, fn(e) { e.category })
+  let reference = agreement_budget.debit_budget(x,cats,cs)
+  let candidate = agreement_budget.debit_budget_grouped(x,cats,cs)
+  reference == candidate && (candidate != None) == accepted
+}
+test grouped_budget_no_cancellation() {
+  grouped_raw_same([AgreementCharge { obligation_key: a, category: #"01", amount: 1 }, AgreementCharge { obligation_key: a, category: #"01", amount: -1 }],False)
+}
+test grouped_budget_no_zero_mixed() {
+  grouped_raw_same([AgreementCharge { obligation_key: a, category: #"01", amount: 1 }, AgreementCharge { obligation_key: a, category: #"01", amount: 0 }],False)
+}
+test grouped_budget_raw_bound() {
+  let cs = list.map(repeat_line(17),fn(l) { AgreementCharge { obligation_key: l.obligation_key, category: l.category, amount: l.lovelace } })
+  grouped_raw_same(cs,False)
+}
+
+
+test grouped_budget_max_product() {
+  let s = state()
+  let x = AgreementBudget { total_limit: max_quanta, spent: 0, categories: [CategoryBudget { category: #"01", limit: max_quanta, spent: 0 }], needs: [NeedBudget { obligation_key: a, category: #"01", limit: max_quanta, spent: 0 }] }
+  grouped_same(DualAgreement { ..s, budget: x },1,max_rate,[line(a,#"01",max_u64)],True)
+}
+test grouped_budget_uint256_exact_and_excess() {
+  let s = state()
+  let near = max_quanta - 1
+  let x = AgreementBudget { total_limit: max_quanta, spent: near, categories: [CategoryBudget { category: #"01", limit: max_quanta, spent: near }], needs: [NeedBudget { obligation_key: a, category: #"01", limit: max_quanta, spent: near }] }
+  let high = DualAgreement { ..s, budget: x }
+  grouped_same(high,1,1,single(),True) && grouped_same(high,1,2,single(),False)
 }

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 const profiles = Object.freeze({
   nominal: Object.freeze({core: 'project_modular_probe', specialist: 'settlement_modular_probe', dual: false}),
   dual: Object.freeze({core: 'project_dual_probe', specialist: 'settlement_dual_probe', dual: true}),
+  'dual-budget-grouped': Object.freeze({core: 'project_dual_grouped_probe', specialist: 'settlement_dual_grouped_probe', dual: true}),
   'dual-budget-once': Object.freeze({core: 'project_dual_once_probe', specialist: 'settlement_dual_once_probe', dual: true}),
   'dual-lean': Object.freeze({core: 'project_dual_lean_probe', specialist: 'settlement_dual_lean_probe', dual: true}),
   'dual-payment': Object.freeze({core: 'project_dual_payment_probe', specialist: 'settlement_dual_payment_probe', dual: true}),
@@ -14,7 +15,7 @@ export function modularProfile(profile) {
   return profiles[profile];
 }
 export function modularProfileFromArgs(rest) {
-  assert.ok(rest.length === 0 || (rest.length === 1 && ['--dual', '--dual-split', '--dual-context', '--dual-payment', '--dual-lean', '--dual-budget-once'].includes(rest[0])), 'Perfil: [--dual|--dual-split|--dual-context|--dual-payment|--dual-lean|--dual-budget-once]');
+  assert.ok(rest.length === 0 || (rest.length === 1 && ['--dual', '--dual-split', '--dual-context', '--dual-payment', '--dual-lean', '--dual-budget-once', '--dual-budget-grouped'].includes(rest[0])), 'Perfil: [--dual|--dual-split|--dual-context|--dual-payment|--dual-lean|--dual-budget-once|--dual-budget-grouped]');
   return rest.length === 0 ? 'nominal' : rest[0].slice(2);
 }
 // Ledger payload = bytes usados para el hash con prefijo de versión.
@@ -31,6 +32,6 @@ export function scriptByteMetrics(code, decode) {
 
 // El laboratorio vertical sólo admite perfiles con ABI dual C3D compatible.
 export function dualVerticalProfileFromArgs(rest) {
-  assert.ok(rest.length === 0 || (rest.length === 1 && ['--dual-lean', '--dual-budget-once'].includes(rest[0])), 'Perfil vertical: [--dual-lean|--dual-budget-once]');
+  assert.ok(rest.length === 0 || (rest.length === 1 && ['--dual-lean', '--dual-budget-once', '--dual-budget-grouped'].includes(rest[0])), 'Perfil vertical: [--dual-lean|--dual-budget-once|--dual-budget-grouped]');
   return rest.length === 0 ? 'dual-lean' : rest[0].slice(2);
 }

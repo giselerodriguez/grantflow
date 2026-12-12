@@ -178,3 +178,19 @@ pub fn debit_dual_agreement_once(before: DualAgreement, expected_version: Int, k
     }
   }
 }
+
+pub fn debit_dual_agreement_grouped(before: DualAgreement, expected_version: Int, k: Int, lines: List<DualAgreementLine>) -> Option<DualAgreement> {
+  if !valid_identity(before.identity) || !valid_terms(before.terms) || before.terms.version != expected_version || !positive(k,max_rate) || lines == [] ||
+    !within_count(before.budget.categories, agreement_budget.max_budget_categories) ||
+    !within_count(before.budget.needs, agreement_budget.max_budget_needs) {
+    None
+  } else {
+    when charges(lines,k,agreement_budget.max_budget_charges) is {
+      None -> None
+      Some(cs) -> when agreement_budget.debit_budget_grouped(before.budget,list.map(before.budget.categories,fn(c) { c.category }),cs) is {
+        None -> None
+        Some(budget) -> Some(DualAgreement { ..before, budget: budget })
+      }
+    }
+  }
+}
