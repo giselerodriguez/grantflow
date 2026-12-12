@@ -1,0 +1,240 @@
+{
+  "source": "Transcripcion estructurada de resultados WSL",
+  "profile": "dual-lean",
+  "blueprint_sha256": "37236b00160a2f4de1acc9d23f4b53a01bee5cc4e6409a051d6f125b3067f3ff",
+  "epoch": 331,
+  "limits": {
+    "bytes": 16384,
+    "mem": 17500000,
+    "steps": 10000000000
+  },
+  "core_hash": "d552c14b3f8f2ee9daafc6a1ee17af2f5fb05a45d5b29dccd6961d54",
+  "specialist_hash": "68251cbeb8f64d4e14cf69b1d7ac1ea89f66a799c5c05ad8db6cf2ec",
+  "slots": {
+    "invalid_before": 130000000,
+    "invalid_hereafter": 130000060
+  },
+  "scenarios": [
+    {
+      "scenario": "single",
+      "result": "PASS_SYNTHETIC",
+      "commitments": 1,
+      "agreements": 1,
+      "needs": 1,
+      "required_signers": 3,
+      "principal_lovelace": 10000000,
+      "recognized_quanta": 70000000,
+      "unsigned_bytes": 4746,
+      "estimated_signed_bytes": 5202,
+      "fee_lovelace": 1329776,
+      "mem": 6531113,
+      "steps": 2700190229,
+      "build_ms": 1554,
+      "tx_hash": "adfc5fc068dfc147f2f5a36dd4fe07eea33bd74f122d20af4fd4b13ed02b3983",
+      "content_hash": "86da599526ee7ac191d64c3262e606bfe4fb550f55ec8684af49aea0f9c9060a",
+      "budgets": [
+        {
+          "id": "0:0",
+          "role": "spend-anchor",
+          "mem": 518193,
+          "steps": 189988479
+        },
+        {
+          "id": "0:1",
+          "role": "spend-follower",
+          "mem": 170882,
+          "steps": 86162504
+        },
+        {
+          "id": "0:2",
+          "role": "spend-follower",
+          "mem": 175076,
+          "steps": 89088050
+        },
+        {
+          "id": "0:3",
+          "role": "spend-follower",
+          "mem": 179270,
+          "steps": 88712837
+        },
+        {
+          "id": "1:0",
+          "role": "mint",
+          "mem": 2002891,
+          "steps": 862879918
+        },
+        {
+          "id": "3:0",
+          "role": "withdraw",
+          "mem": 3484801,
+          "steps": 1383358441
+        }
+      ],
+      "margin": {
+        "bytes": 11182,
+        "mem": 10968887,
+        "steps": 7299809771
+      },
+      "rest_reads": {
+        "genesis": 1,
+        "epochs": 1
+      },
+      "mesh_chain_calls": 1
+    },
+    {
+      "scenario": "shared",
+      "result": "PASS_SYNTHETIC",
+      "commitments": 2,
+      "agreements": 1,
+      "needs": 1,
+      "required_signers": 3,
+      "principal_lovelace": 20000000,
+      "recognized_quanta": 140000000,
+      "unsigned_bytes": 5530,
+      "estimated_signed_bytes": 5986,
+      "fee_lovelace": 1482381,
+      "mem": 7822008,
+      "steps": 3305234978,
+      "build_ms": 1620,
+      "tx_hash": "79bf50b44c4875d0fbbe1d4c5b048371f9c5efac558639e3a582ced130334273",
+      "content_hash": "804a09d099eb2541ae76397fc15b43592c6a8c1d0eda6116a7e612ba2fb1cd19",
+      "budgets": [
+        {
+          "id": "0:0",
+          "role": "spend-anchor",
+          "mem": 573161,
+          "steps": 209722981
+        },
+        {
+          "id": "0:1",
+          "role": "spend-follower",
+          "mem": 180034,
+          "steps": 90521461
+        },
+        {
+          "id": "0:2",
+          "role": "spend-follower",
+          "mem": 184228,
+          "steps": 94347214
+        },
+        {
+          "id": "0:3",
+          "role": "spend-follower",
+          "mem": 188422,
+          "steps": 97272760
+        },
+        {
+          "id": "0:4",
+          "role": "spend-follower",
+          "mem": 192616,
+          "steps": 96897547
+        },
+        {
+          "id": "1:0",
+          "role": "mint",
+          "mem": 2213258,
+          "steps": 967174008
+        },
+        {
+          "id": "3:0",
+          "role": "withdraw",
+          "mem": 4290289,
+          "steps": 1749299007
+        }
+      ],
+      "margin": {
+        "bytes": 10398,
+        "mem": 9677992,
+        "steps": 6694765022
+      },
+      "rest_reads": {
+        "genesis": 1,
+        "epochs": 1
+      },
+      "mesh_chain_calls": 1
+    },
+    {
+      "scenario": "cooperative",
+      "result": "PASS_SYNTHETIC",
+      "commitments": 2,
+      "agreements": 2,
+      "needs": 1,
+      "required_signers": 4,
+      "principal_lovelace": 20000000,
+      "recognized_quanta": 140000000,
+      "unsigned_bytes": 6300,
+      "estimated_signed_bytes": 6866,
+      "fee_lovelace": 1643633,
+      "mem": 9178244,
+      "steps": 3924838052,
+      "build_ms": 2447,
+      "tx_hash": "0c68007d08c2035209124e4bdb2f6d460679604d570633b51ff651f78bfac4af",
+      "content_hash": "b957109dffab0f048cb3088e15ac024fb2ea0ab8d39625e491300da9c833dd00",
+      "budgets": [
+        {
+          "id": "0:0",
+          "role": "spend-anchor",
+          "mem": 647211,
+          "steps": 235160408
+        },
+        {
+          "id": "0:1",
+          "role": "spend-follower",
+          "mem": 189186,
+          "steps": 96080694
+        },
+        {
+          "id": "0:2",
+          "role": "spend-follower",
+          "mem": 193380,
+          "steps": 99906447
+        },
+        {
+          "id": "0:3",
+          "role": "spend-follower",
+          "mem": 197574,
+          "steps": 102531924
+        },
+        {
+          "id": "0:4",
+          "role": "spend-follower",
+          "mem": 201768,
+          "steps": 105457470
+        },
+        {
+          "id": "0:5",
+          "role": "spend-follower",
+          "mem": 205962,
+          "steps": 105082257
+        },
+        {
+          "id": "1:0",
+          "role": "mint",
+          "mem": 2414828,
+          "steps": 1058786229
+        },
+        {
+          "id": "3:0",
+          "role": "withdraw",
+          "mem": 5128335,
+          "steps": 2121832623
+        }
+      ],
+      "margin": {
+        "bytes": 9518,
+        "mem": 8321756,
+        "steps": 6075161948
+      },
+      "rest_reads": {
+        "genesis": 1,
+        "epochs": 1
+      },
+      "mesh_chain_calls": 1
+    }
+  ],
+  "signed": false,
+  "submitted": false,
+  "ledger_phase1": false,
+  "synthetic_utxos": true,
+  "deployable": false
+}
