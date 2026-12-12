@@ -1,0 +1,68 @@
+// F4D1: evaluación local de intención F4B, no admisión F4C. UTxO ficticios. NO firma ni envío.
+import assert from 'node:assert/strict';
+import {readFileSync,existsSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import * as mesh from '@meshsdk/core';
+import {blake2b} from '@noble/hashes/blake2b';
+import {decode} from './lib/preprod-cofunding-audit.mjs';
+import {modularScripts} from './modular-size-check.mjs';
+import {scenarioDimensions} from './lib/dual-vertical-fixture.mjs';
+import {canonicalFixture} from './lib/dual-ledger-transaction-fixture.mjs';
+import {fromCbor,normal,auditLinked} from './lib/linked-cbor-audit.mjs';
+import {compareModularParameters,costModelFingerprints} from './lib/modular-parameters.mjs';
+import {createPreprodReader} from './lib/preprod-reader.mjs';
+import {PREPROD_API_BASE,isPreprodProjectId,readPreprodProjectId,redactProjectId} from './lib/preprod-context.mjs';
+const blake=b=>Buffer.from(blake2b(b,{dkLen:32})).toString('hex');
+const decodeData=s=>fromCbor(decode(s,true)), encodeData=d=>mesh.serializeData(d,'Mesh');
+const addressBytes=a=>{const d=mesh.deserializeAddress(a);return Buffer.from(d.scriptHash?'70'+d.scriptHash:'60'+d.pubKeyHash,'hex');};
+const emit=(label,x)=>console.log(label+' '+JSON.stringify(x,(_,v)=>typeof v==='bigint'?String(v):v));
+const reads={};let chainCalls=0,phase='arguments';
+async function main(){
+ const [path,sha,scenario,...rest]=process.argv.slice(2);
+ assert.equal(rest.length,0,'No se admiten perfiles alternativos');
+ const baseline=JSON.parse(readFileSync(new URL('../../spec/experiments/allocation/runs/GF-FIX-003F3C5G-local-summary.json',import.meta.url),'utf8'));
+ assert.equal(baseline.status,'COMPUTATIONAL_PROFILE_SELECTED');
+ assert.equal(baseline.profile,'dual-budget-paired');
+ assert.equal(sha,baseline.blueprint_sha256);
+ assert.ok(path&&sha&&scenario,'Uso: node experiments/dual-ledger-transaction-check.mjs BLUEPRINT SHA256 ESCENARIO');
+ const profile=baseline.profile;
+ const dims=scenarioDimensions(scenario);
+ if(!existsSync(path))throw Error('Blueprint ausente: ejecutar just build-on-chain');
+ const bp=readFileSync(path),scripts=modularScripts(bp,sha,profile);
+ assert.equal(createHash('sha256').update(bp).digest('hex'),sha);
+ assert.equal(scripts.core.hash,baseline.core);assert.equal(scripts.specialist.hash,baseline.specialist);
+ phase='parameters';const projectId=readPreprodProjectId();assert.ok(isPreprodProjectId(projectId),'Credencial Preprod requerida');
+ const reader=createPreprodReader({base:PREPROD_API_BASE,projectId,getReads:()=>reads});
+ assert.equal(Number((await reader.get('genesis')).network_magic),1);
+ const raw=await reader.get('epochs/latest/parameters');chainCalls++;
+ const chain=await new mesh.TxBuilder({network:'preprod',provider:new mesh.BlockfrostProvider(projectId)}).chain();assert.ok(chain.params&&chain.costModels);
+ const parameters=compareModularParameters(chain.params,raw),models=costModelFingerprints(raw.cost_models,chain.costModels);
+ assert.deepEqual(parameters,baseline.parameters);assert.deepEqual(models,baseline.cost_models);
+ emit('PARAMETROS',parameters);emit('COST_MODELS',models);
+ const offline=new mesh.TxBuilder({network:'preprod',params:chain.params,costModels:chain.costModels});
+ // Ventana histórica reproducible, no se pretende ejecutar en el tip actual.
+ const slots={invalidBefore:130000000,invalidHereafter:130000060};
+ const txWindow={validFrom:BigInt(offline.timeAt(slots.invalidBefore)),validUntil:BigInt(offline.timeAt(slots.invalidHereafter))};
+ assert.equal(txWindow.validUntil-txWindow.validFrom,60000n,'Conversión slot/POSIX inesperada');
+ phase='fixture';emit('SHAPE',{scenario,...dims});const {f,plan}=canonicalFixture(scripts,scenario,txWindow,slots,mesh,blake,n=>offline.timeAt(n));
+ emit('PASS INTENCION CANONICA',{content_hash:plan.intent.contentHash,context_hash:plan.intent.contextHash,receipt_token:plan.intent.receiptToken,witness_keys:plan.witnessKeyHashes.length});
+ for(const d of [...f.before.map(x=>x.data),f.root.data,...plan.expected.spends.map(x=>x.data),...plan.expected.outputs.map(x=>x.data),plan.expected.mintRedeemer,plan.expected.withdrawal.data])assert.deepEqual(decodeData(encodeData(d)),normal(d),'Roundtrip Data Mesh');
+ for(const o of plan.expected.outputs){const min=BigInt(mesh.minCoin(mesh.output({address:o.address,value:o.value,datum:{type:'inline',data:o.data}}),chain.params));assert.ok(o.value.lovelace>=min,'Salida explícita inferior al mínimo ADA');}
+ emit('FIXTURE',{scenario,profile,blueprint_sha256:sha,core:scripts.core.hash,specialist:scripts.specialist.hash,slots,txWindow,principal:f.total,recognized:f.recognized,content_hash:f.content,financial_inputs:f.financialRefs.length,spends:plan.expected.spends.length,mint:1,withdraw:1,outputs:plan.expected.outputs.length,signers:f.signers.length});
+ phase='build/evaluate';const start=performance.now();const built=await offline.build(plan.parts,plan.options);const elapsed=performance.now()-start;
+ phase='audit';const tx=decode(built.tx);
+ assert.ok(Buffer.isBuffer(tx.body.get(11n))&&tx.body.get(11n).length===32,'Script data hash ausente');
+ const result=auditLinked(tx,built,plan,plan.input,raw,{blake,decodeData,addressBytes,reportBudget:r=>{
+  const byPurpose=r.budgets.map(b=>{const [purpose,index]=b.id.split(':').map(Number);if(purpose!==0)return {...b,role:purpose===1?'mint':'withdraw'};const [hash,i]=tx.body.get(0n)[index];const ref=`${hash.toString('hex')}#${i}`;return {...b,role:ref===`${f.anchor.txHash}#${f.anchor.outputIndex}`?'spend-anchor':'spend-follower',ref};});
+  emit('PRESUPUESTO',{...r,budgets:byPurpose});
+ }});
+ const historical=baseline.scenarios.find(x=>x.scenario===scenario);
+ if(historical){
+  assert.equal(historical.result,'PASS_SYNTHETIC','No es un control PASS C5G');
+  assert.equal(f.content,historical.fixture.content_hash,'Identidad de contenido histórica');
+  for(const k of ['mem','steps','estimated_signed_bytes','fee_lovelace'])assert.equal(String(result[k]),String(historical.measurement[k]),`Diferencia C5G: ${k}`);
+  emit('PASS DIFERENCIAL C5G',{scenario,mem:result.mem,steps:result.steps,estimated_signed_bytes:result.estimated_signed_bytes,fee_lovelace:result.fee_lovelace});
+ }
+ emit('PASS LIQUIDACION CANONICA SINTETICA',{scenario,profile,...result,build_ms:Math.round(elapsed),margin_bytes:Number(raw.max_tx_size)-result.estimated_signed_bytes,margin_mem:String(BigInt(raw.max_tx_ex_mem)-BigInt(result.mem)),margin_steps:String(BigInt(raw.max_tx_ex_steps)-BigInt(result.steps))});
+}
+try{await main();}catch(e){emit('FAIL',{phase,code:e?.code??null,message:redactProjectId(String(e?.message??e),readPreprodProjectId())});process.exitCode=1;}finally{emit('LECTURAS',{rest:reads,mesh_chain_calls:chainCalls,signed:false,submitted:false,ledger_phase1:false});console.log('UTxO, credencial y fondos ficticios. NO DESPLEGAR.');}

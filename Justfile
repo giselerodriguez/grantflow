@@ -39,6 +39,8 @@ test-allocation:
     @node --test --test-reporter=spec off-chain/experiments/tests/dual-ledger-data.test.mjs
     @node --test --test-reporter=spec off-chain/experiments/tests/dual-ledger-order.test.mjs
     @node --test --test-reporter=spec off-chain/experiments/tests/dual-sp-admission.test.mjs
+    @node --test --test-reporter=spec off-chain/experiments/tests/dual-ledger-transaction.test.mjs
+    @node --test --test-reporter=spec off-chain/experiments/tests/dual-ledger-identity.test.mjs
     @node --test --test-reporter=spec off-chain/experiments/tests/dual-vertical-saturation.test.mjs
     @node --test --test-reporter=spec off-chain/experiments/tests/modular-parameters.test.mjs
     @node --test --test-reporter=spec off-chain/experiments/tests/modular-profile.test.mjs

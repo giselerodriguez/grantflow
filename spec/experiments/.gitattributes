@@ -43,3 +43,6 @@
 
 # Evidencia original F4C.
 /allocation/runs/GF-FIX-003F4C-*.txt -text !eol
+
+# Evidencia original F4D1.
+/allocation/runs/GF-FIX-003F4D1-*.txt -text !eol

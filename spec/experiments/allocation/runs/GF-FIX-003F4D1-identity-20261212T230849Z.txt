@@ -1,0 +1,12 @@
+✔ BLAKE2b-256 real vector 0 (5.005083ms)
+✔ BLAKE2b-256 real vector 1 (0.684192ms)
+✔ BLAKE2b-256 real vector 2 (0.498689ms)
+✔ BLAKE2b-256 real vector 3 (0.266552ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1025.606407
