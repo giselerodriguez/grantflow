@@ -1,0 +1,16 @@
+{
+  "source": "Transcripcion estructurada de resultados WSL informados por la operadora en el chat, no log bruto ni ejecucion de autoria",
+  "profile": "dual-context",
+  "blueprint_sha256": "ee3128ede11cca9dd71d8820965090bede276d14f92cd24b1fa28d0fc5a4c92e",
+  "reference_max_tx_size": 16384,
+  "js_profiles": {"pass": 12, "fail": 0},
+  "aiken_context_split": {"pass": 34, "fail": 0, "warnings": 0},
+  "build": {"errors": 0, "warnings": 0},
+  "hash_specialist_cip57_blake2b224_mesh": "PASS",
+  "modular_core": {"ledger_script_bytes": 8521, "transport_bytes": 8524, "transport_overhead_bytes": 3, "remaining_raw_bytes": 7860, "hash": "125ce03b2b6fbc62720ef4995b0fee87ff7f7dcd6ce2b747f4333bd8"},
+  "settlement_specialist": {"ledger_script_bytes": 18097, "transport_bytes": 18100, "transport_overhead_bytes": 3, "remaining_raw_bytes": -1716, "hash": "785de7669c12fe9e04061429f7774180e966cff9320fc4680704322d"},
+  "unit_test_cost_rounded": {"context_split_mint_cost": {"memory_millions": 5.14, "cpu_billions": 2.18}, "context_split_withdraw_cost": {"memory_millions": 7.83, "cpu_billions": 3.13}},
+  "publication": "No ejecutada: tamaño bruto excede cota",
+  "signed": false,
+  "submitted": false
+}

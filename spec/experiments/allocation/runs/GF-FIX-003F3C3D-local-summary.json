@@ -1,0 +1,49 @@
+{
+  "source": "Resultados WSL informados por la operadora",
+  "profile": "dual-lean",
+  "blueprint_sha256": "37236b00160a2f4de1acc9d23f4b53a01bee5cc4e6409a051d6f125b3067f3ff",
+  "tests": {
+    "js_profiles": 16,
+    "js_vectors": 47,
+    "aiken_vectors": 46,
+    "aiken_integration": 43,
+    "failed": 0,
+    "warnings": 0
+  },
+  "parameters": {
+    "epoch": 331,
+    "max_tx_size": 16384,
+    "max_tx_ex_mem": 17500000,
+    "max_tx_ex_steps": 10000000000
+  },
+  "core": {
+    "hash": "d552c14b3f8f2ee9daafc6a1ee17af2f5fb05a45d5b29dccd6961d54",
+    "transport_bytes": 9405,
+    "ledger_script_bytes": 9402,
+    "publication_bytes": 9669,
+    "publication_margin": 6715
+  },
+  "specialist": {
+    "hash": "68251cbeb8f64d4e14cf69b1d7ac1ea89f66a799c5c05ad8db6cf2ec",
+    "transport_bytes": 15957,
+    "ledger_script_bytes": 15954,
+    "publication_bytes": 16221,
+    "publication_margin": 163,
+    "registration_bytes": 16361,
+    "registration_margin": 23
+  },
+  "reference_deposits_lovelace": 111094560,
+  "stake_deposit_lovelace": 2000000,
+  "fees_lovelace": 2323837,
+  "nominal_regression": {
+    "result": "PASS",
+    "core_hash": "760ce6240837bfb8b28db437f0230bda5f860481072f58b6c9d16164",
+    "specialist_hash": "e91475002e35a8378c800736f9b3e083dcc67a9227c47b1745fdfad4"
+  },
+  "publication": "PASS_SYNTHETIC",
+  "settlement_exunits": "PENDING",
+  "architectural_margin": "CRITICAL",
+  "signed": false,
+  "submitted": false,
+  "deployable": false
+}

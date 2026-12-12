@@ -1,17 +1,24 @@
-use grantflow/dual_order_io.{DualProjectContext, dual_project_output, dual_order_hash, dual_payment_output, valid_dual_order_io}
+use grantflow/dual_order_io.{DualProjectContext, dual_project_output, dual_order_hash, dual_payment_output, valid_dual_order_io, dual_receipted_order_hash, valid_dual_order_with_receipt}
 use grantflow/identity.{project_token_name}
+use aiken/collection/list
+use aiken/collection/pairs
+use grantflow/dual_split_forwarding.{validate_split_mint, validate_split_spend, validate_split_withdraw, validate_context_split_mint, validate_context_split_withdraw, validate_payment_split_mint, validate_payment_split_withdraw, validate_lean_withdraw}
+use cardano/address.{Script, VerificationKey}
+use grantflow/obligation_registry.{RegistryNode}
+use grantflow/dual_receipt.{DualOrderNode, DualReceiptRequest, DualReceiptContent, initial_dual_orders, dual_order_node_output, dual_receipt_token}
+use grantflow/dual_forwarding.{DualOrder, DualForward, DualSpendAction, ExecuteDualOrder, FollowDualOrder, RecordDualOrder, require_dual_forward, validate_dual_forward}
 use aiken/interval.{Interval, IntervalBound, Finite}
 use cardano/address
 use cardano/assets
-use cardano/transaction.{Input, Output, OutputReference, Transaction, NoDatum, placeholder}
+use cardano/transaction.{Input, Output, OutputReference, Transaction, InlineDatum, NoDatum, Mint, Spend, Withdraw, placeholder}
 use grantflow/dual_custody.{DualCommitmentDatum, DualAgreementDatum, DualNeedDatum, dual_financial_output, dual_commitment_token_name}
 // FIX-003F3C1. Fixture de IO sintética, sin emisión ni recibo.
-use grantflow/dual_settlement.{DualCommitment, AgreementPosition, NeedPosition, DualLine, DualContext, DualBatch, NominalPayment}
+use grantflow/dual_settlement.{DualCommitment, AgreementPosition, NeedPosition, DualLine, DualContext, DualBatch, NominalPayment, batch_nominal_payments}
 use grantflow/dual_agreement.{DualAgreementIdentity, DualAgreementTerms, DualAgreement}
 use grantflow/dual_valuation.{DualNeedIdentity, NeedValuation, DualNeed, PartialAllowed}
 use grantflow/dual_time.{TimeWindow}
 use grantflow/types.{AgreementBudget, CategoryBudget, NeedBudget, Open, Closing}
-use grantflow/dual_authorization.{NeedAuthorization, AuthorizationContext, AuthorizedNeed, compose_authorized_effects}
+use grantflow/dual_authorization.{NeedAuthorization, AuthorizationContext, AuthorizedNeed, compose_authorized_effects, compose_authorized_states}
 
 fn fixture_time_window_0() -> TimeWindow {
   TimeWindow {
@@ -477,4 +484,1165 @@ test changed_authorization_context_changes_hash() {
   let a = common()
   let after = AuthorizationContext { ..a, version: 2 }
   dual_order_hash(policy(), ref(3), fixture_dual_batch_17(), after, [ref(0),ref(1),ref(2)]) != order_hash()
+}
+
+// F3C2: inserción de recibo, pagos vinculados a identidad y propósitos.
+const new_order_id = #"5555555555555555555555555555555555555555555555555555555555555555"
+const historical_id = #"2222222222222222222222222222222222222222222222222222222222222222"
+const next_order_id = #"7777777777777777777777777777777777777777777777777777777777777777"
+const specialist_hash = #"88888888888888888888888888888888888888888888888888888888"
+const foreign_hash = #"99999999999999999999999999999999999999999999999999999999"
+fn request() -> DualReceiptRequest {
+  DualReceiptRequest { predecessor: ref(4), order_id: new_order_id, technical_deposit: 6,
+    deposit_owner: fixture_dual_need_identity_12().recipient }
+}
+fn initial_node() -> DualOrderNode { initial_dual_orders(policy(), 5, root().order_authority) }
+fn historical_node() -> DualOrderNode {
+  let initial = initial_node()
+  DualOrderNode { ..initial, node: RegistryNode { key: Some(historical_id), next_key: Some(next_order_id) },
+    receipt: Some(DualReceiptContent { content_hash: historical_id, nominal_total: 3, recognized_total: 21 }) }
+}
+fn receipt_hash(req: DualReceiptRequest) -> ByteArray {
+  dual_receipted_order_hash(policy(), ref(3), fixture_dual_batch_17(), common(), [ref(0), ref(1), ref(2)], req.order_id)
+}
+fn inserted_node(before: DualOrderNode, req: DualReceiptRequest) -> DualOrderNode {
+  DualOrderNode { project_policy: policy(), node: RegistryNode { key: Some(req.order_id), next_key: before.node.next_key },
+    receipt: Some(DualReceiptContent { content_hash: receipt_hash(req), nominal_total: 2, recognized_total: 14 }),
+    technical_deposit: req.technical_deposit, deposit_owner: req.deposit_owner }
+}
+fn successor_node(before: DualOrderNode, req: DualReceiptRequest) -> DualOrderNode {
+  DualOrderNode { ..before, node: RegistryNode { key: before.node.key, next_key: Some(req.order_id) } }
+}
+fn receipt_tx(before: DualOrderNode, req: DualReceiptRequest) -> Transaction {
+  let tx = order_tx()
+  let p = dual_payment_output(policy(), receipt_hash(req), NominalPayment { recipient: fixture_dual_need_identity_12().recipient, lovelace: 2 })
+  expect [_, ..outputs] = tx.outputs
+  Transaction { ..tx,
+    inputs: list.concat(tx.inputs, [Input { output_reference: req.predecessor, output: dual_order_node_output(before) }]),
+    outputs: [p, dual_order_node_output(successor_node(before, req)), dual_order_node_output(inserted_node(before, req)), ..outputs],
+    mint: assets.from_asset(policy(), dual_receipt_token(req.order_id), 1),
+    extra_signatories: [req.deposit_owner, ..tx.extra_signatories] }
+}
+fn run_receipt(tx: Transaction, req: DualReceiptRequest) -> Bool {
+  valid_dual_order_with_receipt(policy(), root(), fixture_dual_batch_17(), common(), [position()], [seed()], req, tx)
+}
+fn replace_receipt_output(tx: Transaction, out: Output) -> Transaction {
+  Transaction { ..tx, outputs: list.map(tx.outputs, fn(o) {
+    if assets.quantity_of(o.value, policy(), dual_receipt_token(new_order_id)) != 0 { out } else { o }
+  }) }
+}
+fn replace_predecessor_output(tx: Transaction, out: Output) -> Transaction {
+  Transaction { ..tx, outputs: list.map(tx.outputs, fn(o) {
+    if assets.quantity_of(o.value, policy(), dual_receipt_token(historical_id)) != 0 { out } else { o }
+  }) }
+}
+test receipt_accepts_initial_insertion() { run_receipt(receipt_tx(initial_node(), request()), request()) }
+test receipt_accepts_historical_gap() { run_receipt(receipt_tx(historical_node(), request()), request()) }
+test receipt_rejects_replay_at_same_key() {
+  let req = request()
+  let before = inserted_node(initial_node(), req)
+  !run_receipt(receipt_tx(before, req), req)
+}
+test receipt_rejects_replay_at_previous_gap() {
+  let req = request()
+  let before = successor_node(initial_node(), req)
+  !run_receipt(receipt_tx(before, req), req)
+}
+test receipt_rejects_id_outside_gap() {
+  let req = DualReceiptRequest { ..request(), order_id: next_order_id }
+  !run_receipt(receipt_tx(historical_node(), req), req)
+}
+test receipt_rejects_wrong_id_length() {
+  let req = DualReceiptRequest { ..request(), order_id: #"01" }
+  !run_receipt(receipt_tx(initial_node(), req), req)
+}
+test receipt_rejects_missing_mint() {
+  let tx = receipt_tx(initial_node(), request())
+  !run_receipt(Transaction { ..tx, mint: assets.zero }, request())
+}
+test receipt_rejects_two_minted() {
+  let tx = receipt_tx(initial_node(), request())
+  !run_receipt(Transaction { ..tx, mint: assets.from_asset(policy(), dual_receipt_token(new_order_id), 2) }, request())
+}
+test receipt_rejects_extra_own_mint() {
+  let tx = receipt_tx(initial_node(), request())
+  !run_receipt(Transaction { ..tx, mint: assets.add(tx.mint, policy(), "OTHER", 1) }, request())
+}
+test receipt_rejects_missing_predecessor() {
+  let tx = receipt_tx(initial_node(), request())
+  !run_receipt(Transaction { ..tx, inputs: list.filter(tx.inputs, fn(i) { i.output_reference != ref(4) }) }, request())
+}
+test receipt_rejects_duplicate_predecessor_ref() {
+  let tx = receipt_tx(initial_node(), request())
+  expect Some(i) = list.find(tx.inputs, fn(x) { x.output_reference == ref(4) })
+  !run_receipt(Transaction { ..tx, inputs: [i, ..tx.inputs] }, request())
+}
+test receipt_rejects_additional_protected_input() {
+  let tx = receipt_tx(initial_node(), request())
+  let extra = Input { output_reference: ref(5), output: dual_order_node_output(initial_node()) }
+  !run_receipt(Transaction { ..tx, inputs: [extra, ..tx.inputs] }, request())
+}
+test receipt_rejects_additional_protected_output() {
+  let tx = receipt_tx(initial_node(), request())
+  !run_receipt(Transaction { ..tx, outputs: [before_n(), ..tx.outputs] }, request())
+}
+test receipt_rejects_missing_receipt() {
+  let tx = receipt_tx(initial_node(), request())
+  !run_receipt(Transaction { ..tx, outputs: list.filter(tx.outputs, fn(o) { assets.quantity_of(o.value, policy(), dual_receipt_token(new_order_id)) == 0 }) }, request())
+}
+test receipt_rejects_duplicate_receipt() {
+  let tx = receipt_tx(initial_node(), request())
+  let out = dual_order_node_output(inserted_node(initial_node(), request()))
+  !run_receipt(Transaction { ..tx, outputs: [out, ..tx.outputs] }, request())
+}
+test receipt_rejects_duplicate_successor() {
+  let tx = receipt_tx(initial_node(), request())
+  let out = dual_order_node_output(successor_node(initial_node(), request()))
+  !run_receipt(Transaction { ..tx, outputs: [out, ..tx.outputs] }, request())
+}
+test receipt_rejects_changed_historical_hash() {
+  let tx = receipt_tx(historical_node(), request())
+  let state = successor_node(historical_node(), request())
+  let changed = DualOrderNode { ..state, receipt: Some(DualReceiptContent { content_hash: new_order_id, nominal_total: 3, recognized_total: 21 }) }
+  !run_receipt(replace_predecessor_output(tx, dual_order_node_output(changed)), request())
+}
+test receipt_rejects_changed_historical_owner() {
+  let tx = receipt_tx(historical_node(), request())
+  let state = successor_node(historical_node(), request())
+  !run_receipt(replace_predecessor_output(tx, dual_order_node_output(DualOrderNode { ..state, deposit_owner: request().deposit_owner })), request())
+}
+test receipt_rejects_changed_historical_deposit() {
+  let tx = receipt_tx(historical_node(), request())
+  let state = successor_node(historical_node(), request())
+  !run_receipt(replace_predecessor_output(tx, dual_order_node_output(DualOrderNode { ..state, technical_deposit: 1 })), request())
+}
+test receipt_rejects_changed_recognition() {
+  let tx = receipt_tx(initial_node(), request())
+  let state = inserted_node(initial_node(), request())
+  let changed = DualOrderNode { ..state, receipt: Some(DualReceiptContent { content_hash: receipt_hash(request()), nominal_total: 2, recognized_total: 15 }) }
+  !run_receipt(replace_receipt_output(tx, dual_order_node_output(changed)), request())
+}
+test receipt_rejects_wrong_owner_signature() {
+  let tx = receipt_tx(initial_node(), request())
+  !run_receipt(Transaction { ..tx, extra_signatories: [root().order_authority, fixture_dual_commitment_3().funder] }, request())
+}
+test receipt_rejects_zero_deposit() {
+  let req = DualReceiptRequest { ..request(), technical_deposit: 0 }
+  !run_receipt(receipt_tx(initial_node(), req), req)
+}
+test receipt_rejects_foreign_output_address() {
+  let tx = receipt_tx(initial_node(), request())
+  let out = dual_order_node_output(inserted_node(initial_node(), request()))
+  !run_receipt(replace_receipt_output(tx, Output { ..out, address: payment().address }), request())
+}
+test receipt_rejects_old_payment_tag() {
+  let tx = receipt_tx(initial_node(), request())
+  expect [_, ..rest] = tx.outputs
+  !run_receipt(Transaction { ..tx, outputs: [payment(), ..rest] }, request())
+}
+test receipt_order_id_changes_payment_hash() {
+  receipt_hash(request()) != receipt_hash(DualReceiptRequest { ..request(), order_id: historical_id })
+}
+test receipt_rejects_no_funder_signature() {
+  let tx = receipt_tx(initial_node(), request())
+  !run_receipt(Transaction { ..tx, extra_signatories: [request().deposit_owner, root().order_authority] }, request())
+}
+test receipt_rejects_no_root_signature() {
+  let tx = receipt_tx(initial_node(), request())
+  !run_receipt(Transaction { ..tx, extra_signatories: [request().deposit_owner, fixture_dual_commitment_3().funder] }, request())
+}
+test receipt_old_c1_path_still_closed() { !run(receipt_tx(initial_node(), request())) }
+
+fn forward() -> DualForward {
+  DualForward { policy: policy(), anchor: ref(0), project_seed: seed(), agreement_hash: root().agreement_hash }
+}
+fn forwarded_tx() -> Transaction {
+  let tx = receipt_tx(initial_node(), request())
+  let action: Data = ExecuteDualOrder(DualOrder { root: root(), batch: fixture_dual_batch_17(), common: common(), needs: [position()], seeds: [seed()], receipt: request() })
+  let follower: Data = FollowDualOrder(ref(0))
+  let mint_action: Data = RecordDualOrder(ref(0))
+  let raw: Data = forward()
+  let account = Script(specialist_hash)
+  Transaction { ..tx, withdrawals: [Pair(account, 0)], redeemers: [Pair(Spend(ref(0)), action), Pair(Spend(ref(1)), follower), Pair(Spend(ref(2)), follower), Pair(Spend(ref(4)), follower), Pair(Mint(policy()), mint_action), Pair(Withdraw(account), raw)] }
+}
+fn delegated(tx: Transaction) -> Bool { validate_dual_forward(forward(), Script(specialist_hash), tx) }
+fn replace_spend(tx: Transaction, target_ref: OutputReference, raw: Data) -> Transaction {
+  Transaction { ..tx, redeemers: list.map(tx.redeemers, fn(p) { if p.1st == Spend(target_ref) { Pair(Spend(target_ref), raw) } else { p } }) }
+}
+test dual_forward_accepts_complete_order() { require_dual_forward(specialist_hash, forward(), forwarded_tx()) && delegated(forwarded_tx()) }
+test dual_forward_rejects_no_withdrawal() {
+  let tx = forwarded_tx()
+  !require_dual_forward(specialist_hash, forward(), Transaction { ..tx, withdrawals: [] })
+}
+test dual_forward_rejects_positive_withdrawal() {
+  let tx = forwarded_tx()
+  !require_dual_forward(specialist_hash, forward(), Transaction { ..tx, withdrawals: [Pair(Script(specialist_hash), 1)] })
+}
+test dual_forward_rejects_key_credential() {
+  let tx = forwarded_tx()
+  !require_dual_forward(specialist_hash, forward(), Transaction { ..tx, withdrawals: [Pair(VerificationKey(specialist_hash), 0)] })
+}
+test dual_forward_rejects_other_specialist() { !require_dual_forward(foreign_hash, forward(), forwarded_tx()) }
+test dual_forward_rejects_other_anchor() { !require_dual_forward(specialist_hash, DualForward { ..forward(), anchor: ref(1) }, forwarded_tx()) }
+test dual_forward_rejects_other_seed() { !require_dual_forward(specialist_hash, DualForward { ..forward(), project_seed: ref(1) }, forwarded_tx()) }
+test dual_forward_rejects_other_agreement() { !require_dual_forward(specialist_hash, DualForward { ..forward(), agreement_hash: new_order_id }, forwarded_tx()) }
+test dual_forward_rejects_no_anchor() {
+  let tx = forwarded_tx()
+  !require_dual_forward(specialist_hash, forward(), Transaction { ..tx, inputs: list.filter(tx.inputs, fn(i) { i.output_reference != ref(0) }) })
+}
+test dual_forward_rejects_missing_withdraw_redeemer() {
+  let tx = forwarded_tx()
+  !require_dual_forward(specialist_hash, forward(), Transaction { ..tx, redeemers: list.filter(tx.redeemers, fn(p) { p.1st != Withdraw(Script(specialist_hash)) }) })
+}
+test dual_forward_rejects_missing_mint_redeemer() {
+  let tx = forwarded_tx()
+  !delegated(Transaction { ..tx, redeemers: list.filter(tx.redeemers, fn(p) { p.1st != Mint(policy()) }) })
+}
+test dual_forward_rejects_missing_registry_spend() {
+  let tx = forwarded_tx()
+  !delegated(Transaction { ..tx, redeemers: list.filter(tx.redeemers, fn(p) { p.1st != Spend(ref(4)) }) })
+}
+test dual_forward_rejects_wrong_follower() {
+  let raw: Data = FollowDualOrder(ref(1))
+  !delegated(replace_spend(forwarded_tx(), ref(2), raw))
+}
+test dual_forward_rejects_follower_as_anchor() fail {
+  let raw: Data = FollowDualOrder(ref(0))
+  delegated(replace_spend(forwarded_tx(), ref(0), raw))
+}
+test dual_forward_rejects_missing_anchor_redeemer() fail {
+  let tx = forwarded_tx()
+  delegated(Transaction { ..tx, redeemers: list.filter(tx.redeemers, fn(p) { p.1st != Spend(ref(0)) }) })
+}
+test dual_forward_rejects_missing_payment() {
+  let tx = forwarded_tx()
+  expect [_, ..rest] = tx.outputs
+  !delegated(Transaction { ..tx, outputs: rest })
+}
+test dual_forward_rejects_wrong_root_agreement() {
+  let tx = forwarded_tx()
+  let f = DualForward { ..forward(), agreement_hash: new_order_id }
+  let raw: Data = f
+  let changed = Transaction { ..tx, redeemers: list.map(tx.redeemers, fn(p) { if p.1st == Withdraw(Script(specialist_hash)) { Pair(Withdraw(Script(specialist_hash)), raw) } else { p } }) }
+  !validate_dual_forward(f, Script(specialist_hash), changed)
+}
+
+// F3C3A: mismos fixtures y predicado integral histórico, propósitos separados.
+fn split_mint(tx: Transaction) -> Bool { validate_split_mint(specialist_hash, forward(), tx) }
+fn split_withdraw(tx: Transaction) -> Bool { validate_split_withdraw(forward(), Script(specialist_hash), tx) }
+fn split_spend(ref_: OutputReference, tx: Transaction) -> Bool {
+  expect Some(input) = list.find(tx.inputs, fn(i) { i.output_reference == ref_ })
+  expect InlineDatum(raw) = input.output.datum
+  expect Some(action_raw) = pairs.get_first(tx.redeemers, Spend(ref_))
+  expect action: DualSpendAction = action_raw
+  validate_split_spend(seed(), root().agreement_hash, specialist_hash, Some(raw), action, ref_, tx)
+}
+fn split_all(tx: Transaction) -> Bool {
+  split_mint(tx) && split_withdraw(tx) && list.all(tx.inputs, fn(i) {
+    if i.output.address.payment_credential == Script(policy()) { split_spend(i.output_reference, tx) } else { True }
+  })
+}
+fn with_purposes(tx: Transaction) -> Transaction {
+  let base = forwarded_tx()
+  Transaction { ..tx, withdrawals: base.withdrawals, redeemers: base.redeemers }
+}
+fn same_result(tx: Transaction) -> Bool { delegated(tx) == split_all(tx) }
+test split_mint_cost() { split_mint(forwarded_tx()) }
+test split_withdraw_cost() { split_withdraw(forwarded_tx()) }
+test split_spend_anchor_cost() { split_spend(ref(0), forwarded_tx()) }
+test split_spend_follower_cost() { split_spend(ref(1), forwarded_tx()) }
+test split_spend_registry_cost() { split_spend(ref(4), forwarded_tx()) }
+test split_equivalence_initial() {
+  let tx = forwarded_tx()
+  delegated(tx) && split_all(tx)
+}
+test split_equivalence_historical() {
+  let tx = with_purposes(receipt_tx(historical_node(), request()))
+  delegated(tx) && split_all(tx)
+}
+test split_equivalence_output_permutation() {
+  let tx = forwarded_tx()
+  let perm = Transaction { ..tx, outputs: list.reverse(tx.outputs) }
+  delegated(perm) && split_all(perm)
+}
+test split_mint_valid_economy_invalid() {
+  let tx = forwarded_tx()
+  expect [_, ..rest] = tx.outputs
+  let changed = Transaction { ..tx, outputs: rest }
+  split_mint(changed) && !split_withdraw(changed) && !delegated(changed) && !split_all(changed)
+}
+test split_economy_valid_registry_invalid() {
+  let tx = with_purposes(receipt_tx(historical_node(), request()))
+  let state = successor_node(historical_node(), request())
+  let changed = replace_predecessor_output(tx, dual_order_node_output(DualOrderNode { ..state, technical_deposit: 1 }))
+  split_withdraw(changed) && !split_mint(changed) && !delegated(changed) && !split_all(changed)
+}
+test split_hash_adulteration_requires_withdraw() {
+  let tx = forwarded_tx()
+  let state = inserted_node(initial_node(), request())
+  let changed = replace_receipt_output(tx, dual_order_node_output(DualOrderNode { ..state, receipt: Some(DualReceiptContent { content_hash: historical_id, nominal_total: 2, recognized_total: 14 }) }))
+  split_mint(changed) && !split_withdraw(changed) && !delegated(changed) && !split_all(changed)
+}
+test split_receipt_totals_adulterated() {
+  let tx = forwarded_tx()
+  let state = inserted_node(initial_node(), request())
+  let changed = replace_receipt_output(tx, dual_order_node_output(DualOrderNode { ..state, receipt: Some(DualReceiptContent { content_hash: receipt_hash(request()), nominal_total: 2, recognized_total: 15 }) }))
+  !split_mint(changed) && !split_withdraw(changed) && same_result(changed)
+}
+test split_fake_mint_redeemer_without_asset() {
+  let tx = forwarded_tx()
+  let changed = Transaction { ..tx, mint: assets.zero }
+  !split_mint(changed) && !split_withdraw(changed) && same_result(changed)
+}
+test split_extra_mint() {
+  let tx = forwarded_tx()
+  let changed = Transaction { ..tx, mint: assets.add(tx.mint, policy(), "OTHER", 1) }
+  !split_mint(changed) && !split_withdraw(changed) && same_result(changed)
+}
+test split_no_mint_redeemer() {
+  let tx = forwarded_tx()
+  let changed = Transaction { ..tx, redeemers: list.filter(tx.redeemers, fn(p) { p.1st != Mint(policy()) }) }
+  !split_mint(changed) && !split_withdraw(changed) && same_result(changed)
+}
+test split_no_withdraw() {
+  let tx = forwarded_tx()
+  let changed = Transaction { ..tx, withdrawals: [] }
+  !require_dual_forward(specialist_hash, forward(), changed) &&
+  !split_spend(ref(0), changed) &&
+  !split_mint(changed) && !split_withdraw(changed) && !split_all(changed)
+}
+test split_wrong_mint_anchor() {
+  let tx = forwarded_tx()
+  let raw: Data = RecordDualOrder(ref(1))
+  let changed = Transaction { ..tx, redeemers: list.map(tx.redeemers, fn(p) { if p.1st == Mint(policy()) { Pair(Mint(policy()), raw) } else { p } }) }
+  !split_mint(changed) && !split_withdraw(changed) && same_result(changed)
+}
+test split_wrong_follower() {
+  let raw: Data = FollowDualOrder(ref(1))
+  let changed = replace_spend(forwarded_tx(), ref(2), raw)
+  split_mint(changed) && !split_withdraw(changed) && same_result(changed)
+}
+test split_extra_protected_input() {
+  let tx = forwarded_tx()
+  let extra = Input { output_reference: ref(5), output: before_n() }
+  let follower: Data = FollowDualOrder(ref(0))
+  let changed = Transaction { ..tx, inputs: [extra, ..tx.inputs], redeemers: [Pair(Spend(ref(5)), follower), ..tx.redeemers] }
+  !split_withdraw(changed) && same_result(changed)
+}
+test split_extra_protected_output() {
+  let tx = forwarded_tx()
+  let changed = Transaction { ..tx, outputs: [before_n(), ..tx.outputs] }
+  split_mint(changed) && !split_withdraw(changed) && same_result(changed)
+}
+test split_duplicate_registry_successor() {
+  let tx = forwarded_tx()
+  let changed = Transaction { ..tx, outputs: [dual_order_node_output(successor_node(initial_node(), request())), ..tx.outputs] }
+  !split_mint(changed) && !split_withdraw(changed) && same_result(changed)
+}
+test split_registry_output_with_financial_token() {
+  let tx = with_purposes(receipt_tx(historical_node(), request()))
+  let out = dual_order_node_output(successor_node(historical_node(), request()))
+  let changed = replace_predecessor_output(tx, Output { ..out, value: assets.add(out.value, policy(), fixture_dual_commitment_3().commitment_id, 1) })
+  !split_mint(changed) && !split_all(changed) && !delegated(changed)
+}
+test split_replay_previous_gap() {
+  let changed = with_purposes(receipt_tx(successor_node(initial_node(), request()), request()))
+  !split_mint(changed) && !split_all(changed) && !delegated(changed)
+}
+test split_missing_funder() {
+  let tx = forwarded_tx()
+  let changed = Transaction { ..tx, extra_signatories: [root().order_authority, request().deposit_owner] }
+  split_mint(changed) && !split_withdraw(changed) && same_result(changed)
+}
+test split_registry_input_with_financial_token() {
+  let tx = forwarded_tx()
+  let changed = Transaction { ..tx, inputs: list.map(tx.inputs, fn(i) {
+    if i.output_reference == request().predecessor {
+      let out = i.output
+      Input { ..i, output: Output { ..out, value: assets.add(out.value, policy(), fixture_dual_commitment_3().commitment_id, 1) } }
+    } else { i }
+  }) }
+  !split_mint(changed) && !split_all(changed) && !delegated(changed)
+}
+test split_no_withdraw_redeemer() {
+  let tx = forwarded_tx()
+  let changed = Transaction { ..tx, redeemers: list.filter(tx.redeemers, fn(p) { p.1st != Withdraw(Script(specialist_hash)) }) }
+  !require_dual_forward(specialist_hash, forward(), changed) &&
+  !split_spend(ref(0), changed) &&
+  !split_mint(changed) && !split_withdraw(changed) && !split_all(changed)
+}
+test split_positive_withdraw() {
+  let tx = forwarded_tx()
+  let changed = Transaction { ..tx, withdrawals: [Pair(Script(specialist_hash), 1)] }
+  !require_dual_forward(specialist_hash, forward(), changed) &&
+  !split_spend(ref(0), changed) &&
+  !split_mint(changed) && !split_withdraw(changed) && !split_all(changed)
+}
+test split_wrong_specialist() {
+  !validate_split_mint(foreign_hash, forward(), forwarded_tx())
+}
+
+// F3C3A: rechazo por aborto del predicado histórico.
+test historical_split_no_withdraw_aborts() fail {
+  let tx = forwarded_tx()
+  let changed = Transaction { ..tx, withdrawals: [] }
+  delegated(changed)
+}
+test historical_split_no_withdraw_redeemer_aborts() fail {
+  let tx = forwarded_tx()
+  let changed = Transaction { ..tx, redeemers: list.filter(tx.redeemers, fn(p) { p.1st != Withdraw(Script(specialist_hash)) }) }
+  delegated(changed)
+}
+test historical_split_positive_withdraw_aborts() fail {
+  let tx = forwarded_tx()
+  let changed = Transaction { ..tx, withdrawals: [Pair(Script(specialist_hash), 1)] }
+  delegated(changed)
+}
+
+// F3C3B: raíz/hash se trasladan a Mint. Mantener pruebas F3C2 y C3A.
+fn context_mint(tx: Transaction) -> Bool { validate_context_split_mint(specialist_hash, forward(), tx) }
+fn context_withdraw(tx: Transaction) -> Bool { validate_context_split_withdraw(forward(), Script(specialist_hash), tx) }
+fn context_all(tx: Transaction) -> Bool {
+  context_mint(tx) && context_withdraw(tx) && list.all(tx.inputs, fn(i) {
+    if i.output.address.payment_credential == Script(policy()) { split_spend(i.output_reference, tx) } else { True }
+  })
+}
+fn context_with_root(tx: Transaction, r: DualProjectContext) -> Transaction {
+  let raw: Data = ExecuteDualOrder(DualOrder { root: r, batch: fixture_dual_batch_17(), common: common(), needs: [position()], seeds: [seed()], receipt: request() })
+  let changed = replace_spend(tx, ref(0), raw)
+  Transaction { ..changed, reference_inputs: [root_input(r)] }
+}
+test context_split_mint_cost() { context_mint(forwarded_tx()) }
+test context_split_withdraw_cost() { context_withdraw(forwarded_tx()) }
+test context_split_equivalence_initial() {
+  let tx = forwarded_tx()
+  delegated(tx) && split_all(tx) && context_all(tx)
+}
+test context_split_equivalence_historical() {
+  let tx = with_purposes(receipt_tx(historical_node(), request()))
+  delegated(tx) && split_all(tx) && context_all(tx)
+}
+test context_split_equivalence_permutation() {
+  let tx = forwarded_tx()
+  let changed = Transaction { ..tx, outputs: list.reverse(tx.outputs) }
+  delegated(changed) && split_all(changed) && context_all(changed)
+}
+test context_split_no_root() {
+  let tx = forwarded_tx()
+  let changed = Transaction { ..tx, reference_inputs: [] }
+  !context_mint(changed) && context_withdraw(changed) && !context_all(changed) && !delegated(changed)
+}
+test context_split_duplicate_root() {
+  let tx = forwarded_tx()
+  let changed = Transaction { ..tx, reference_inputs: [root_input(root()), Input { output_reference: ref(8), output: dual_project_output(root()) }] }
+  !context_mint(changed) && context_withdraw(changed) && !context_all(changed) && !delegated(changed)
+}
+test context_split_root_mismatch() {
+  let tx = forwarded_tx()
+  let changed = Transaction { ..tx, reference_inputs: [root_input(DualProjectContext { ..root(), rate_version: 2 })] }
+  !context_mint(changed) && !context_all(changed) && !delegated(changed)
+}
+test context_split_closing() {
+  let changed = context_with_root(forwarded_tx(), DualProjectContext { ..root(), phase: Closing })
+  !context_mint(changed) && context_withdraw(changed) && !context_all(changed) && !delegated(changed)
+}
+test context_split_rate_substitution() {
+  let changed = context_with_root(forwarded_tx(), DualProjectContext { ..root(), p: 9 })
+  !context_mint(changed) && context_withdraw(changed) && !context_all(changed) && !delegated(changed)
+}
+test context_split_wrong_agreement() {
+  let changed = context_with_root(forwarded_tx(), DualProjectContext { ..root(), agreement_hash: historical_id })
+  !context_mint(changed) && context_withdraw(changed) && !context_all(changed) && !delegated(changed)
+}
+test context_split_wrong_window() {
+  let changed = context_with_root(forwarded_tx(), DualProjectContext { ..root(), rate_window: TimeWindow { valid_from: 0, valid_until: 21 } })
+  !context_mint(changed) && !context_all(changed) && !delegated(changed)
+}
+test context_split_missing_authority() {
+  let tx = forwarded_tx()
+  let changed = Transaction { ..tx, extra_signatories: [request().deposit_owner, fixture_dual_commitment_3().funder] }
+  !context_mint(changed) && context_withdraw(changed) && !context_all(changed) && !delegated(changed)
+}
+test context_split_missing_funder() {
+  let tx = forwarded_tx()
+  let changed = Transaction { ..tx, extra_signatories: [root().order_authority, request().deposit_owner] }
+  context_mint(changed) && !context_withdraw(changed) && !context_all(changed) && !delegated(changed)
+}
+test context_split_root_ref_replaced() {
+  let tx = forwarded_tx()
+  let changed = Transaction { ..tx, reference_inputs: [Input { output_reference: ref(8), output: dual_project_output(root()) }] }
+  !context_mint(changed) && context_withdraw(changed) && !context_all(changed) && !delegated(changed)
+}
+test context_split_hash_and_payment_adulterated() {
+  let tx = forwarded_tx()
+  let state = inserted_node(initial_node(), request())
+  let changed = replace_receipt_output(tx, dual_order_node_output(DualOrderNode { ..state, receipt: Some(DualReceiptContent { content_hash: historical_id, nominal_total: 2, recognized_total: 14 }) }))
+  expect [_, ..rest] = changed.outputs
+  let p = dual_payment_output(policy(), historical_id, NominalPayment { recipient: fixture_dual_need_identity_12().recipient, lovelace: 2 })
+  let altered = Transaction { ..changed, outputs: [p, ..rest] }
+  // Aceptación parcial deliberada: Mint debe autenticar el hash, aunque
+  // recibo y pago falsificados concuerden entre sí.
+  context_withdraw(altered) && !context_mint(altered) && !context_all(altered) && !delegated(altered)
+}
+test context_split_payment_missing() {
+  let tx = forwarded_tx()
+  expect [_, ..rest] = tx.outputs
+  let changed = Transaction { ..tx, outputs: rest }
+  context_mint(changed) && !context_withdraw(changed) && !context_all(changed) && !delegated(changed)
+}
+test context_split_total_adulteration() {
+  let tx = forwarded_tx()
+  let state = inserted_node(initial_node(), request())
+  let changed = replace_receipt_output(tx, dual_order_node_output(DualOrderNode { ..state, receipt: Some(DualReceiptContent { content_hash: receipt_hash(request()), nominal_total: 2, recognized_total: 15 }) }))
+  !context_mint(changed) && !context_withdraw(changed) && !context_all(changed) && !delegated(changed)
+}
+test context_split_historical_tampering() {
+  let tx = with_purposes(receipt_tx(historical_node(), request()))
+  let state = successor_node(historical_node(), request())
+  let changed = replace_predecessor_output(tx, dual_order_node_output(DualOrderNode { ..state, technical_deposit: 1 }))
+  context_withdraw(changed) && !context_mint(changed) && !context_all(changed) && !delegated(changed)
+}
+test context_split_fake_mint() {
+  let tx = forwarded_tx()
+  let changed = Transaction { ..tx, mint: assets.zero }
+  !context_mint(changed) && !context_withdraw(changed) && !context_all(changed) && !delegated(changed)
+}
+test context_split_extra_mint() {
+  let tx = forwarded_tx()
+  let changed = Transaction { ..tx, mint: assets.add(tx.mint, policy(), "OTHER", 1) }
+  !context_mint(changed) && !context_withdraw(changed) && !context_all(changed) && !delegated(changed)
+}
+test context_split_no_mint_redeemer() {
+  let tx = forwarded_tx()
+  let changed = Transaction { ..tx, redeemers: list.filter(tx.redeemers, fn(p) { p.1st != Mint(policy()) }) }
+  !context_mint(changed) && !context_withdraw(changed) && !context_all(changed) && !delegated(changed)
+}
+test context_split_no_withdraw() {
+  let tx = forwarded_tx()
+  let changed = Transaction { ..tx, withdrawals: [] }
+  !context_mint(changed) && !context_withdraw(changed) && !split_spend(ref(0), changed) && !context_all(changed)
+}
+test context_split_no_withdraw_redeemer() {
+  let tx = forwarded_tx()
+  let changed = Transaction { ..tx, redeemers: list.filter(tx.redeemers, fn(p) { p.1st != Withdraw(Script(specialist_hash)) }) }
+  !context_mint(changed) && !context_withdraw(changed) && !split_spend(ref(0), changed) && !context_all(changed)
+}
+test context_split_positive_withdraw() {
+  let tx = forwarded_tx()
+  let changed = Transaction { ..tx, withdrawals: [Pair(Script(specialist_hash), 1)] }
+  !context_mint(changed) && !context_withdraw(changed) && !split_spend(ref(0), changed) && !context_all(changed)
+}
+test context_split_wrong_mint_anchor() {
+  let tx = forwarded_tx()
+  let raw: Data = RecordDualOrder(ref(1))
+  let changed = Transaction { ..tx, redeemers: list.map(tx.redeemers, fn(p) { if p.1st == Mint(policy()) { Pair(Mint(policy()), raw) } else { p } }) }
+  !context_mint(changed) && !context_withdraw(changed) && !context_all(changed) && !delegated(changed)
+}
+test context_split_wrong_follower() {
+  let raw: Data = FollowDualOrder(ref(1))
+  let changed = replace_spend(forwarded_tx(), ref(2), raw)
+  context_mint(changed) && !context_withdraw(changed) && !context_all(changed) && !delegated(changed)
+}
+test context_split_registry_extra_financial_token() {
+  let tx = with_purposes(receipt_tx(historical_node(), request()))
+  let out = dual_order_node_output(successor_node(historical_node(), request()))
+  let changed = replace_predecessor_output(tx, Output { ..out, value: assets.add(out.value, policy(), fixture_dual_commitment_3().commitment_id, 1) })
+  !context_mint(changed) && !context_all(changed) && !delegated(changed)
+}
+test context_split_replay() {
+  let changed = with_purposes(receipt_tx(successor_node(initial_node(), request()), request()))
+  !context_mint(changed) && !context_all(changed) && !delegated(changed)
+}
+test context_split_extra_protected_output() {
+  let tx = forwarded_tx()
+  let changed = Transaction { ..tx, outputs: [before_n(), ..tx.outputs] }
+  context_mint(changed) && !context_withdraw(changed) && !context_all(changed) && !delegated(changed)
+}
+test context_split_wrong_specialist() {
+  !validate_context_split_mint(foreign_hash, forward(), forwarded_tx())
+}
+
+test context_split_forged_batch_and_receipt_totals() {
+  let tx = forwarded_tx()
+  let batch = DualBatch { ..fixture_dual_batch_17(), nominal_total: 3, recognized_total: 21 }
+  let raw: Data = ExecuteDualOrder(DualOrder { root: root(), batch, common: common(), needs: [position()], seeds: [seed()], receipt: request() })
+  let state = inserted_node(initial_node(), request())
+  let changed = replace_receipt_output(replace_spend(tx, ref(0), raw), dual_order_node_output(DualOrderNode { ..state, receipt: Some(DualReceiptContent { content_hash: receipt_hash(request()), nominal_total: 3, recognized_total: 21 }) }))
+  // El hash liga las líneas, no totales libres: Withdraw deriva los totales.
+  context_mint(changed) && !context_withdraw(changed) && !context_all(changed) && !delegated(changed)
+}
+test context_split_wrong_ledger_window() {
+  let tx = forwarded_tx()
+  let changed = Transaction { ..tx, validity_range: range(21, 30) }
+  context_mint(changed) && !context_withdraw(changed) && !context_all(changed) && !delegated(changed)
+}
+test context_split_registry_input_extra_token() {
+  let tx = forwarded_tx()
+  let changed = Transaction { ..tx, inputs: list.map(tx.inputs, fn(i) {
+    if i.output_reference == request().predecessor {
+      let out = i.output
+      Input { ..i, output: Output { ..out, value: assets.add(out.value, policy(), fixture_dual_commitment_3().commitment_id, 1) } }
+    } else { i }
+  }) }
+  !context_mint(changed) && !context_all(changed) && !delegated(changed)
+}
+
+// C3C: registro, contexto, pagos, firmantes y seguidores en Mint.
+fn payment_mint(tx: Transaction) -> Bool { validate_payment_split_mint(specialist_hash, forward(), tx) }
+fn payment_withdraw(tx: Transaction) -> Bool { validate_payment_split_withdraw(forward(), Script(specialist_hash), tx) }
+fn payment_all(tx: Transaction) -> Bool {
+  payment_mint(tx) && payment_withdraw(tx) && list.all(tx.inputs, fn(i) {
+    if i.output.address.payment_credential == Script(policy()) { split_spend(i.output_reference, tx) } else { True }
+  })
+}
+test payment_split_mint_cost() { payment_mint(forwarded_tx()) }
+test payment_split_withdraw_cost() { payment_withdraw(forwarded_tx()) }
+test payment_split_equivalence_initial() {
+  let tx = forwarded_tx()
+  delegated(tx) && split_all(tx) && context_all(tx) && payment_all(tx)
+}
+test payment_split_equivalence_historical() {
+  let tx = with_purposes(receipt_tx(historical_node(), request()))
+  delegated(tx) && split_all(tx) && context_all(tx) && payment_all(tx)
+}
+test payment_split_equivalence_permutation() {
+  let tx = forwarded_tx()
+  let changed = Transaction { ..tx, outputs: list.reverse(tx.outputs) }
+  delegated(changed) && split_all(changed) && context_all(changed) && payment_all(changed)
+}
+test payment_split_no_root() {
+  let tx = forwarded_tx()
+  let changed = Transaction { ..tx, reference_inputs: [] }
+  !payment_mint(changed) && payment_withdraw(changed) && !payment_all(changed) && !delegated(changed)
+}
+test payment_split_duplicate_root() {
+  let tx = forwarded_tx()
+  let changed = Transaction { ..tx, reference_inputs: [root_input(root()), Input { output_reference: ref(8), output: dual_project_output(root()) }] }
+  !payment_mint(changed) && payment_withdraw(changed) && !payment_all(changed) && !delegated(changed)
+}
+test payment_split_root_mismatch() {
+  let tx = forwarded_tx()
+  let changed = Transaction { ..tx, reference_inputs: [root_input(DualProjectContext { ..root(), rate_version: 2 })] }
+  !payment_mint(changed) && !payment_all(changed) && !delegated(changed)
+}
+test payment_split_closing() {
+  let changed = context_with_root(forwarded_tx(), DualProjectContext { ..root(), phase: Closing })
+  !payment_mint(changed) && payment_withdraw(changed) && !payment_all(changed) && !delegated(changed)
+}
+test payment_split_rate_substitution() {
+  let changed = context_with_root(forwarded_tx(), DualProjectContext { ..root(), p: 9 })
+  !payment_mint(changed) && payment_withdraw(changed) && !payment_all(changed) && !delegated(changed)
+}
+test payment_split_wrong_agreement() {
+  let changed = context_with_root(forwarded_tx(), DualProjectContext { ..root(), agreement_hash: historical_id })
+  !payment_mint(changed) && payment_withdraw(changed) && !payment_all(changed) && !delegated(changed)
+}
+test payment_split_wrong_window() {
+  let changed = context_with_root(forwarded_tx(), DualProjectContext { ..root(), rate_window: TimeWindow { valid_from: 0, valid_until: 21 } })
+  !payment_mint(changed) && !payment_all(changed) && !delegated(changed)
+}
+test payment_split_missing_authority() {
+  let tx = forwarded_tx()
+  let changed = Transaction { ..tx, extra_signatories: [request().deposit_owner, fixture_dual_commitment_3().funder] }
+  !payment_mint(changed) && payment_withdraw(changed) && !payment_all(changed) && !delegated(changed)
+}
+test payment_split_missing_funder() {
+  let tx = forwarded_tx()
+  let changed = Transaction { ..tx, extra_signatories: [root().order_authority, request().deposit_owner] }
+  !payment_mint(changed) && payment_withdraw(changed) && !payment_all(changed) && !delegated(changed)
+}
+test payment_split_root_ref_replaced() {
+  let tx = forwarded_tx()
+  let changed = Transaction { ..tx, reference_inputs: [Input { output_reference: ref(8), output: dual_project_output(root()) }] }
+  !payment_mint(changed) && payment_withdraw(changed) && !payment_all(changed) && !delegated(changed)
+}
+test payment_split_hash_and_payment_adulterated() {
+  let tx = forwarded_tx()
+  let state = inserted_node(initial_node(), request())
+  let changed = replace_receipt_output(tx, dual_order_node_output(DualOrderNode { ..state, receipt: Some(DualReceiptContent { content_hash: historical_id, nominal_total: 2, recognized_total: 14 }) }))
+  expect [_, ..rest] = changed.outputs
+  let p = dual_payment_output(policy(), historical_id, NominalPayment { recipient: fixture_dual_need_identity_12().recipient, lovelace: 2 })
+  let altered = Transaction { ..changed, outputs: [p, ..rest] }
+  // Mint deriva el hash real y verifica pagos; Withdraw sólo acredita economía/custodia.
+  payment_withdraw(altered) && !payment_mint(altered) && !payment_all(altered) && !delegated(altered)
+}
+test payment_split_payment_missing() {
+  let tx = forwarded_tx()
+  expect [_, ..rest] = tx.outputs
+  let changed = Transaction { ..tx, outputs: rest }
+  !payment_mint(changed) && payment_withdraw(changed) && !payment_all(changed) && !delegated(changed)
+}
+test payment_split_total_adulteration() {
+  let tx = forwarded_tx()
+  let state = inserted_node(initial_node(), request())
+  let changed = replace_receipt_output(tx, dual_order_node_output(DualOrderNode { ..state, receipt: Some(DualReceiptContent { content_hash: receipt_hash(request()), nominal_total: 2, recognized_total: 15 }) }))
+  !payment_mint(changed) && payment_withdraw(changed) && !payment_all(changed) && !delegated(changed)
+}
+test payment_split_historical_tampering() {
+  let tx = with_purposes(receipt_tx(historical_node(), request()))
+  let state = successor_node(historical_node(), request())
+  let changed = replace_predecessor_output(tx, dual_order_node_output(DualOrderNode { ..state, technical_deposit: 1 }))
+  payment_withdraw(changed) && !payment_mint(changed) && !payment_all(changed) && !delegated(changed)
+}
+test payment_split_fake_mint() {
+  let tx = forwarded_tx()
+  let changed = Transaction { ..tx, mint: assets.zero }
+  !payment_mint(changed) && !payment_withdraw(changed) && !payment_all(changed) && !delegated(changed)
+}
+test payment_split_extra_mint() {
+  let tx = forwarded_tx()
+  let changed = Transaction { ..tx, mint: assets.add(tx.mint, policy(), "OTHER", 1) }
+  !payment_mint(changed) && !payment_withdraw(changed) && !payment_all(changed) && !delegated(changed)
+}
+test payment_split_no_mint_redeemer() {
+  let tx = forwarded_tx()
+  let changed = Transaction { ..tx, redeemers: list.filter(tx.redeemers, fn(p) { p.1st != Mint(policy()) }) }
+  !payment_mint(changed) && !payment_withdraw(changed) && !payment_all(changed) && !delegated(changed)
+}
+test payment_split_no_withdraw() {
+  let tx = forwarded_tx()
+  let changed = Transaction { ..tx, withdrawals: [] }
+  !payment_mint(changed) && !payment_withdraw(changed) && !split_spend(ref(0), changed) && !payment_all(changed)
+}
+test payment_split_no_withdraw_redeemer() {
+  let tx = forwarded_tx()
+  let changed = Transaction { ..tx, redeemers: list.filter(tx.redeemers, fn(p) { p.1st != Withdraw(Script(specialist_hash)) }) }
+  !payment_mint(changed) && !payment_withdraw(changed) && !split_spend(ref(0), changed) && !payment_all(changed)
+}
+test payment_split_positive_withdraw() {
+  let tx = forwarded_tx()
+  let changed = Transaction { ..tx, withdrawals: [Pair(Script(specialist_hash), 1)] }
+  !payment_mint(changed) && !payment_withdraw(changed) && !split_spend(ref(0), changed) && !payment_all(changed)
+}
+test payment_split_wrong_mint_anchor() {
+  let tx = forwarded_tx()
+  let raw: Data = RecordDualOrder(ref(1))
+  let changed = Transaction { ..tx, redeemers: list.map(tx.redeemers, fn(p) { if p.1st == Mint(policy()) { Pair(Mint(policy()), raw) } else { p } }) }
+  !payment_mint(changed) && !payment_withdraw(changed) && !payment_all(changed) && !delegated(changed)
+}
+test payment_split_wrong_follower() {
+  let raw: Data = FollowDualOrder(ref(1))
+  let changed = replace_spend(forwarded_tx(), ref(2), raw)
+  !payment_mint(changed) && payment_withdraw(changed) && !payment_all(changed) && !delegated(changed)
+}
+test payment_split_registry_extra_financial_token() {
+  let tx = with_purposes(receipt_tx(historical_node(), request()))
+  let out = dual_order_node_output(successor_node(historical_node(), request()))
+  let changed = replace_predecessor_output(tx, Output { ..out, value: assets.add(out.value, policy(), fixture_dual_commitment_3().commitment_id, 1) })
+  !payment_mint(changed) && !payment_all(changed) && !delegated(changed)
+}
+test payment_split_replay() {
+  let changed = with_purposes(receipt_tx(successor_node(initial_node(), request()), request()))
+  !payment_mint(changed) && !payment_all(changed) && !delegated(changed)
+}
+test payment_split_extra_protected_output() {
+  let tx = forwarded_tx()
+  let changed = Transaction { ..tx, outputs: [before_n(), ..tx.outputs] }
+  payment_mint(changed) && !payment_withdraw(changed) && !payment_all(changed) && !delegated(changed)
+}
+test payment_split_wrong_specialist() {
+  !validate_payment_split_mint(foreign_hash, forward(), forwarded_tx())
+}
+
+test payment_split_forged_batch_and_receipt_totals() {
+  let tx = forwarded_tx()
+  let batch = DualBatch { ..fixture_dual_batch_17(), nominal_total: 3, recognized_total: 21 }
+  let raw: Data = ExecuteDualOrder(DualOrder { root: root(), batch, common: common(), needs: [position()], seeds: [seed()], receipt: request() })
+  let state = inserted_node(initial_node(), request())
+  let changed = replace_receipt_output(replace_spend(tx, ref(0), raw), dual_order_node_output(DualOrderNode { ..state, receipt: Some(DualReceiptContent { content_hash: receipt_hash(request()), nominal_total: 3, recognized_total: 21 }) }))
+  // El hash liga las líneas, no totales libres: Withdraw deriva los totales.
+  payment_mint(changed) && !payment_withdraw(changed) && !payment_all(changed) && !delegated(changed)
+}
+test payment_split_wrong_ledger_window() {
+  let tx = forwarded_tx()
+  let changed = Transaction { ..tx, validity_range: range(21, 30) }
+  payment_mint(changed) && !payment_withdraw(changed) && !payment_all(changed) && !delegated(changed)
+}
+test payment_split_registry_input_extra_token() {
+  let tx = forwarded_tx()
+  let changed = Transaction { ..tx, inputs: list.map(tx.inputs, fn(i) {
+    if i.output_reference == request().predecessor {
+      let out = i.output
+      Input { ..i, output: Output { ..out, value: assets.add(out.value, policy(), fixture_dual_commitment_3().commitment_id, 1) } }
+    } else { i }
+  }) }
+  !payment_mint(changed) && !payment_all(changed) && !delegated(changed)
+}
+
+
+test payment_split_duplicate_payment() {
+  let tx = forwarded_tx()
+  expect Some(p) = list.head(tx.outputs)
+  let changed = Transaction { ..tx, outputs: [p, ..tx.outputs] }
+  !payment_mint(changed) && payment_withdraw(changed) && !payment_all(changed) && !delegated(changed)
+}
+test payment_split_wrong_payment_amount() {
+  let tx = forwarded_tx()
+  expect [_, ..rest] = tx.outputs
+  let p = dual_payment_output(policy(), receipt_hash(request()), NominalPayment { recipient: fixture_dual_need_identity_12().recipient, lovelace: 1 })
+  let changed = Transaction { ..tx, outputs: [p, ..rest] }
+  !payment_mint(changed) && payment_withdraw(changed) && !payment_all(changed) && !delegated(changed)
+}
+test payment_split_wrong_payment_recipient() {
+  let tx = forwarded_tx()
+  expect [_, ..rest] = tx.outputs
+  let p = dual_payment_output(policy(), receipt_hash(request()), NominalPayment { recipient: foreign_hash, lovelace: 2 })
+  let changed = Transaction { ..tx, outputs: [p, ..rest] }
+  !payment_mint(changed) && payment_withdraw(changed) && !payment_all(changed) && !delegated(changed)
+}
+test payment_split_declared_funder_not_authenticated() {
+  let tx = forwarded_tx()
+  let c = DualCommitment { ..fixture_dual_commitment_3(), funder: foreign_hash }
+  let b = DualBatch { ..fixture_dual_batch_17(), commitments: [c] }
+  let raw: Data = ExecuteDualOrder(DualOrder { root: root(), batch: b, common: common(), needs: [position()], seeds: [seed()], receipt: request() })
+  let altered = replace_spend(tx, ref(0), raw)
+  let changed = Transaction { ..altered, extra_signatories: [root().order_authority, request().deposit_owner, foreign_hash] }
+  // Mint sólo ve la declaración; Withdraw verifica identidad/acuerdo y UTxO real.
+  payment_mint(changed) && !payment_withdraw(changed) && !payment_all(changed) && !delegated(changed)
+}
+test payment_split_registry_no_datum() {
+  let tx = forwarded_tx()
+  let changed = Transaction { ..tx, inputs: list.map(tx.inputs, fn(i) {
+    if i.output_reference == request().predecessor {
+      let out = i.output
+      Input { ..i, output: Output { ..out, datum: NoDatum } }
+    } else { i }
+  }) }
+  // La localización por NFT no acredita datum; Mint sí.
+  payment_withdraw(changed) && !payment_mint(changed) && !payment_all(changed) && !delegated(changed)
+}
+test payment_split_false_registry_asset() {
+  let tx = with_purposes(receipt_tx(historical_node(), request()))
+  let state = successor_node(historical_node(), request())
+  let out = dual_order_node_output(state)
+  let changed_output = replace_predecessor_output(tx, Output { ..out, value: assets.from_lovelace(state.technical_deposit) |> assets.add(policy(), "FALSE_REGISTRY", 1) })
+  let changed = Transaction { ..changed_output, inputs: list.map(changed_output.inputs, fn(i) {
+    if i.output_reference == request().predecessor {
+      let before = i.output
+      Input { ..i, output: Output { ..before, value: assets.from_lovelace(historical_node().technical_deposit) |> assets.add(policy(), "FALSE_REGISTRY", 1) } }
+    } else { i }
+  }) }
+  // Se localiza un par aparente por el activo real; el Mint exacto lo rechaza.
+  payment_withdraw(changed) && !payment_mint(changed) && !payment_all(changed) && !delegated(changed)
+}
+test payment_split_duplicate_registry_successor() {
+  let tx = forwarded_tx()
+  let changed = Transaction { ..tx, outputs: [dual_order_node_output(successor_node(initial_node(), request())), ..tx.outputs] }
+  !payment_mint(changed) && !payment_withdraw(changed) && !payment_all(changed) && !delegated(changed)
+}
+test payment_split_grouping_matches_effects() {
+  let b = fixture_dual_batch_17()
+  expect Some(e) = compose_authorized_effects(b, common(), [position()])
+  batch_nominal_payments(b.lines) == e.effects.payments
+}
+test payment_split_grouping_multiple_recipients() {
+  let l = fixture_dual_line_16()
+  let second = DualLine { ..l, recipient: foreign_hash, lovelace: 3 }
+  let third = DualLine { ..l, lovelace: 5 }
+  let grouped = batch_nominal_payments([l, second, third])
+  list.length(grouped) == 2 && list.has(grouped, NominalPayment { recipient: l.recipient, lovelace: 7 }) &&
+    list.has(grouped, NominalPayment { recipient: foreign_hash, lovelace: 3 }) &&
+    grouped == batch_nominal_payments([third, second, l])
+}
+
+
+// C3D: misma ruta Mint y Spend de C3C, interfaz estrecha de Withdraw.
+fn lean_withdraw(tx: Transaction) -> Bool { validate_lean_withdraw(forward(), Script(specialist_hash), tx) }
+fn lean_all(tx: Transaction) -> Bool {
+  payment_mint(tx) && lean_withdraw(tx) && list.all(tx.inputs, fn(i) {
+    if i.output.address.payment_credential == Script(policy()) { split_spend(i.output_reference, tx) } else { True }
+  })
+}
+test lean_split_withdraw_cost() { lean_withdraw(forwarded_tx()) }
+
+test lean_split_equivalence_initial() {
+  let tx = forwarded_tx()
+  payment_all(tx) && lean_all(tx)
+}
+
+test lean_split_equivalence_historical() {
+  let tx = with_purposes(receipt_tx(historical_node(), request()))
+  payment_all(tx) && lean_all(tx)
+}
+
+test lean_split_equivalence_permutation() {
+  let tx = forwarded_tx()
+  let changed = Transaction { ..tx, outputs: list.reverse(tx.outputs) }
+  payment_all(changed) && lean_all(changed)
+}
+
+test lean_split_no_root() {
+  let tx = forwarded_tx()
+  let changed = Transaction { ..tx, reference_inputs: [] }
+  !payment_mint(changed) && lean_withdraw(changed) && !lean_all(changed) && !delegated(changed)
+}
+
+test lean_split_duplicate_root() {
+  let tx = forwarded_tx()
+  let changed = Transaction { ..tx, reference_inputs: [root_input(root()), Input { output_reference: ref(8), output: dual_project_output(root()) }] }
+  !payment_mint(changed) && lean_withdraw(changed) && !lean_all(changed) && !delegated(changed)
+}
+
+test lean_split_root_mismatch() {
+  let tx = forwarded_tx()
+  let changed = Transaction { ..tx, reference_inputs: [root_input(DualProjectContext { ..root(), rate_version: 2 })] }
+  !payment_mint(changed) && !lean_all(changed) && !delegated(changed)
+}
+
+test lean_split_closing() {
+  let changed = context_with_root(forwarded_tx(), DualProjectContext { ..root(), phase: Closing })
+  !payment_mint(changed) && lean_withdraw(changed) && !lean_all(changed) && !delegated(changed)
+}
+
+test lean_split_rate_substitution() {
+  let changed = context_with_root(forwarded_tx(), DualProjectContext { ..root(), p: 9 })
+  !payment_mint(changed) && lean_withdraw(changed) && !lean_all(changed) && !delegated(changed)
+}
+
+test lean_split_wrong_agreement() {
+  let changed = context_with_root(forwarded_tx(), DualProjectContext { ..root(), agreement_hash: historical_id })
+  !payment_mint(changed) && lean_withdraw(changed) && !lean_all(changed) && !delegated(changed)
+}
+
+test lean_split_wrong_window() {
+  let changed = context_with_root(forwarded_tx(), DualProjectContext { ..root(), rate_window: TimeWindow { valid_from: 0, valid_until: 21 } })
+  !payment_mint(changed) && !lean_all(changed) && !delegated(changed)
+}
+
+test lean_split_missing_authority() {
+  let tx = forwarded_tx()
+  let changed = Transaction { ..tx, extra_signatories: [request().deposit_owner, fixture_dual_commitment_3().funder] }
+  !payment_mint(changed) && lean_withdraw(changed) && !lean_all(changed) && !delegated(changed)
+}
+
+test lean_split_missing_funder() {
+  let tx = forwarded_tx()
+  let changed = Transaction { ..tx, extra_signatories: [root().order_authority, request().deposit_owner] }
+  !payment_mint(changed) && lean_withdraw(changed) && !lean_all(changed) && !delegated(changed)
+}
+
+test lean_split_root_ref_replaced() {
+  let tx = forwarded_tx()
+  let changed = Transaction { ..tx, reference_inputs: [Input { output_reference: ref(8), output: dual_project_output(root()) }] }
+  !payment_mint(changed) && lean_withdraw(changed) && !lean_all(changed) && !delegated(changed)
+}
+
+test lean_split_hash_and_payment_adulterated() {
+  let tx = forwarded_tx()
+  let state = inserted_node(initial_node(), request())
+  let changed = replace_receipt_output(tx, dual_order_node_output(DualOrderNode { ..state, receipt: Some(DualReceiptContent { content_hash: historical_id, nominal_total: 2, recognized_total: 14 }) }))
+  expect [_, ..rest] = changed.outputs
+  let p = dual_payment_output(policy(), historical_id, NominalPayment { recipient: fixture_dual_need_identity_12().recipient, lovelace: 2 })
+  let altered = Transaction { ..changed, outputs: [p, ..rest] }
+  // Mint deriva el hash real y verifica pagos; Withdraw sólo acredita economía/custodia.
+  lean_withdraw(altered) && !payment_mint(altered) && !lean_all(altered) && !delegated(altered)
+}
+
+test lean_split_payment_missing() {
+  let tx = forwarded_tx()
+  expect [_, ..rest] = tx.outputs
+  let changed = Transaction { ..tx, outputs: rest }
+  !payment_mint(changed) && lean_withdraw(changed) && !lean_all(changed) && !delegated(changed)
+}
+
+test lean_split_total_adulteration() {
+  let tx = forwarded_tx()
+  let state = inserted_node(initial_node(), request())
+  let changed = replace_receipt_output(tx, dual_order_node_output(DualOrderNode { ..state, receipt: Some(DualReceiptContent { content_hash: receipt_hash(request()), nominal_total: 2, recognized_total: 15 }) }))
+  !payment_mint(changed) && lean_withdraw(changed) && !lean_all(changed) && !delegated(changed)
+}
+
+test lean_split_historical_tampering() {
+  let tx = with_purposes(receipt_tx(historical_node(), request()))
+  let state = successor_node(historical_node(), request())
+  let changed = replace_predecessor_output(tx, dual_order_node_output(DualOrderNode { ..state, technical_deposit: 1 }))
+  lean_withdraw(changed) && !payment_mint(changed) && !lean_all(changed) && !delegated(changed)
+}
+
+test lean_split_fake_mint() {
+  let tx = forwarded_tx()
+  let changed = Transaction { ..tx, mint: assets.zero }
+  !payment_mint(changed) && !lean_withdraw(changed) && !lean_all(changed) && !delegated(changed)
+}
+
+test lean_split_extra_mint() {
+  let tx = forwarded_tx()
+  let changed = Transaction { ..tx, mint: assets.add(tx.mint, policy(), "OTHER", 1) }
+  !payment_mint(changed) && !lean_withdraw(changed) && !lean_all(changed) && !delegated(changed)
+}
+
+test lean_split_no_mint_redeemer() {
+  let tx = forwarded_tx()
+  let changed = Transaction { ..tx, redeemers: list.filter(tx.redeemers, fn(p) { p.1st != Mint(policy()) }) }
+  !payment_mint(changed) && !lean_withdraw(changed) && !lean_all(changed) && !delegated(changed)
+}
+
+test lean_split_no_withdraw() {
+  let tx = forwarded_tx()
+  let changed = Transaction { ..tx, withdrawals: [] }
+  !payment_mint(changed) && !lean_withdraw(changed) && !split_spend(ref(0), changed) && !lean_all(changed)
+}
+
+test lean_split_no_withdraw_redeemer() {
+  let tx = forwarded_tx()
+  let changed = Transaction { ..tx, redeemers: list.filter(tx.redeemers, fn(p) { p.1st != Withdraw(Script(specialist_hash)) }) }
+  !payment_mint(changed) && !lean_withdraw(changed) && !split_spend(ref(0), changed) && !lean_all(changed)
+}
+
+test lean_split_positive_withdraw() {
+  let tx = forwarded_tx()
+  let changed = Transaction { ..tx, withdrawals: [Pair(Script(specialist_hash), 1)] }
+  !payment_mint(changed) && !lean_withdraw(changed) && !split_spend(ref(0), changed) && !lean_all(changed)
+}
+
+test lean_split_wrong_mint_anchor() {
+  let tx = forwarded_tx()
+  let raw: Data = RecordDualOrder(ref(1))
+  let changed = Transaction { ..tx, redeemers: list.map(tx.redeemers, fn(p) { if p.1st == Mint(policy()) { Pair(Mint(policy()), raw) } else { p } }) }
+  !payment_mint(changed) && !lean_withdraw(changed) && !lean_all(changed) && !delegated(changed)
+}
+
+test lean_split_wrong_follower() {
+  let raw: Data = FollowDualOrder(ref(1))
+  let changed = replace_spend(forwarded_tx(), ref(2), raw)
+  !payment_mint(changed) && lean_withdraw(changed) && !lean_all(changed) && !delegated(changed)
+}
+
+test lean_split_registry_extra_financial_token() {
+  let tx = with_purposes(receipt_tx(historical_node(), request()))
+  let out = dual_order_node_output(successor_node(historical_node(), request()))
+  let changed = replace_predecessor_output(tx, Output { ..out, value: assets.add(out.value, policy(), fixture_dual_commitment_3().commitment_id, 1) })
+  !payment_mint(changed) && !lean_all(changed) && !delegated(changed)
+}
+
+test lean_split_replay() {
+  let changed = with_purposes(receipt_tx(successor_node(initial_node(), request()), request()))
+  !payment_mint(changed) && !lean_all(changed) && !delegated(changed)
+}
+
+test lean_split_extra_protected_output() {
+  let tx = forwarded_tx()
+  let changed = Transaction { ..tx, outputs: [before_n(), ..tx.outputs] }
+  payment_mint(changed) && !lean_withdraw(changed) && !lean_all(changed) && !delegated(changed)
+}
+
+test lean_split_forged_batch_and_receipt_totals() {
+  let tx = forwarded_tx()
+  let batch = DualBatch { ..fixture_dual_batch_17(), nominal_total: 3, recognized_total: 21 }
+  let raw: Data = ExecuteDualOrder(DualOrder { root: root(), batch, common: common(), needs: [position()], seeds: [seed()], receipt: request() })
+  let state = inserted_node(initial_node(), request())
+  let changed = replace_receipt_output(replace_spend(tx, ref(0), raw), dual_order_node_output(DualOrderNode { ..state, receipt: Some(DualReceiptContent { content_hash: receipt_hash(request()), nominal_total: 3, recognized_total: 21 }) }))
+  // El hash liga las líneas, no totales libres: Withdraw deriva los totales.
+  payment_mint(changed) && !lean_withdraw(changed) && !lean_all(changed) && !delegated(changed)
+}
+
+test lean_split_wrong_ledger_window() {
+  let tx = forwarded_tx()
+  let changed = Transaction { ..tx, validity_range: range(21, 30) }
+  payment_mint(changed) && !lean_withdraw(changed) && !lean_all(changed) && !delegated(changed)
+}
+
+test lean_split_registry_input_extra_token() {
+  let tx = forwarded_tx()
+  let changed = Transaction { ..tx, inputs: list.map(tx.inputs, fn(i) {
+    if i.output_reference == request().predecessor {
+      let out = i.output
+      Input { ..i, output: Output { ..out, value: assets.add(out.value, policy(), fixture_dual_commitment_3().commitment_id, 1) } }
+    } else { i }
+  }) }
+  !payment_mint(changed) && !lean_all(changed) && !delegated(changed)
+}
+
+test lean_split_duplicate_payment() {
+  let tx = forwarded_tx()
+  expect Some(p) = list.head(tx.outputs)
+  let changed = Transaction { ..tx, outputs: [p, ..tx.outputs] }
+  !payment_mint(changed) && lean_withdraw(changed) && !lean_all(changed) && !delegated(changed)
+}
+
+test lean_split_wrong_payment_amount() {
+  let tx = forwarded_tx()
+  expect [_, ..rest] = tx.outputs
+  let p = dual_payment_output(policy(), receipt_hash(request()), NominalPayment { recipient: fixture_dual_need_identity_12().recipient, lovelace: 1 })
+  let changed = Transaction { ..tx, outputs: [p, ..rest] }
+  !payment_mint(changed) && lean_withdraw(changed) && !lean_all(changed) && !delegated(changed)
+}
+
+test lean_split_wrong_payment_recipient() {
+  let tx = forwarded_tx()
+  expect [_, ..rest] = tx.outputs
+  let p = dual_payment_output(policy(), receipt_hash(request()), NominalPayment { recipient: foreign_hash, lovelace: 2 })
+  let changed = Transaction { ..tx, outputs: [p, ..rest] }
+  !payment_mint(changed) && lean_withdraw(changed) && !lean_all(changed) && !delegated(changed)
+}
+
+test lean_split_declared_funder_not_authenticated() {
+  let tx = forwarded_tx()
+  let c = DualCommitment { ..fixture_dual_commitment_3(), funder: foreign_hash }
+  let b = DualBatch { ..fixture_dual_batch_17(), commitments: [c] }
+  let raw: Data = ExecuteDualOrder(DualOrder { root: root(), batch: b, common: common(), needs: [position()], seeds: [seed()], receipt: request() })
+  let altered = replace_spend(tx, ref(0), raw)
+  let changed = Transaction { ..altered, extra_signatories: [root().order_authority, request().deposit_owner, foreign_hash] }
+  // Mint sólo ve la declaración; Withdraw verifica identidad/acuerdo y UTxO real.
+  payment_mint(changed) && !lean_withdraw(changed) && !lean_all(changed) && !delegated(changed)
+}
+
+test lean_split_registry_no_datum() {
+  let tx = forwarded_tx()
+  let changed = Transaction { ..tx, inputs: list.map(tx.inputs, fn(i) {
+    if i.output_reference == request().predecessor {
+      let out = i.output
+      Input { ..i, output: Output { ..out, datum: NoDatum } }
+    } else { i }
+  }) }
+  // La localización por NFT no acredita datum; Mint sí.
+  lean_withdraw(changed) && !payment_mint(changed) && !lean_all(changed) && !delegated(changed)
+}
+
+test lean_split_false_registry_asset() {
+  let tx = with_purposes(receipt_tx(historical_node(), request()))
+  let state = successor_node(historical_node(), request())
+  let out = dual_order_node_output(state)
+  let changed_output = replace_predecessor_output(tx, Output { ..out, value: assets.from_lovelace(state.technical_deposit) |> assets.add(policy(), "FALSE_REGISTRY", 1) })
+  let changed = Transaction { ..changed_output, inputs: list.map(changed_output.inputs, fn(i) {
+    if i.output_reference == request().predecessor {
+      let before = i.output
+      Input { ..i, output: Output { ..before, value: assets.from_lovelace(historical_node().technical_deposit) |> assets.add(policy(), "FALSE_REGISTRY", 1) } }
+    } else { i }
+  }) }
+  // Se localiza un par aparente por el activo real; el Mint exacto lo rechaza.
+  lean_withdraw(changed) && !payment_mint(changed) && !lean_all(changed) && !delegated(changed)
+}
+
+test lean_split_duplicate_registry_successor() {
+  let tx = forwarded_tx()
+  let changed = Transaction { ..tx, outputs: [dual_order_node_output(successor_node(initial_node(), request())), ..tx.outputs] }
+  !payment_mint(changed) && !lean_withdraw(changed) && !lean_all(changed) && !delegated(changed)
+}
+
+// Igual cardinalidad no basta: duplicar un sucesor exacto y omitir otro falla.
+test lean_split_duplicate_financial_replaces_other() {
+  let tx = forwarded_tx()
+  expect [p, pred, rec, c, _a, n] = tx.outputs
+  let changed = Transaction { ..tx, outputs: [p, pred, rec, c, c, n] }
+  !lean_withdraw(changed) && !payment_withdraw(changed)
+}
+test lean_split_wrong_value_same_token() {
+  let tx = forwarded_tx()
+  expect [p, pred, rec, c, a, n] = tx.outputs
+  let changed = Transaction { ..tx, outputs: [p, pred, rec, Output { ..c, value: assets.add(c.value, policy(), "OTHER", 1) }, a, n] }
+  !lean_withdraw(changed) && !payment_withdraw(changed)
+}
+test lean_split_authorized_successors_exact() {
+  let b = fixture_dual_batch_17()
+  expect Some(old) = compose_authorized_effects(b, common(), [position()])
+  expect Some(light) = compose_authorized_states(b, common(), [position()])
+  light.effects.commitments == old.effects.commitments && light.effects.agreements == old.effects.agreements &&
+    light.effects.needs == old.effects.needs && light.needs == old.needs
+}
+test lean_split_authorization_wrong_version() {
+  let b = fixture_dual_batch_17()
+  let auth = common()
+  let changed = AuthorizationContext { ..auth, version: auth.version + 1 }
+  compose_authorized_states(b, changed, [position()]) == None && compose_authorized_effects(b, changed, [position()]) == None
 }

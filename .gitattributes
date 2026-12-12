@@ -2,3 +2,9 @@
 
 # Preservar los bytes originales de la evidencia P9-C
 /spec/experiments/cardano/GF-PREPROD-P9-C-results.csv -text !eol
+
+# Conservar la evidencia local F3C2 byte por byte (incluye CRLF).
+/spec/experiments/allocation/runs/GF-FIX-003F3C2-local.txt -text !eol
+
+# Evidencia local de aceptación Aiken F3C3A, conservar bytes originales.
+/spec/experiments/allocation/runs/GF-FIX-003F3C3A-aiken-local.txt -text !eol

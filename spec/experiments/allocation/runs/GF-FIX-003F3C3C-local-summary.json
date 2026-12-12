@@ -1,0 +1,14 @@
+{
+  "source": "Transcripcion estructurada de resultados WSL informados por la operadora en el chat, no log bruto ni ejecucion de autoria",
+  "profile": "dual-payment",
+  "blueprint_sha256": "2c91e6149d07d70e79bd1908c804f1b1055300afe186cfc7a5dee3dab4437ab3",
+  "reference_max_tx_size": 16384,
+  "aiken_payment_split": {"pass":43,"fail":0,"warnings":0},
+  "build":{"errors":0,"warnings":0},
+  "hash_specialist_cip57_blake2b224_mesh":"PASS",
+  "modular_core":{"ledger_script_bytes":9402,"transport_bytes":9405,"transport_overhead_bytes":3,"remaining_raw_bytes":6979,"hash":"f2ba7af3cf976edc87a811a65e3dee7b037ec490141d59bd3beea93a"},
+  "settlement_specialist":{"ledger_script_bytes":16506,"transport_bytes":16509,"transport_overhead_bytes":3,"remaining_raw_bytes":-125,"hash":"393bcc2ee6f9d08890bba22a4266a9ec941820f08449261cd370ad89"},
+  "unit_test_cost_rounded":{"payment_split_mint_cost":{"memory_millions":5.42,"cpu_billions":2.32},"payment_split_withdraw_cost":{"memory_millions":7.46,"cpu_billions":2.97}},
+  "publication":"No ejecutada: tamaño bruto excede cota",
+  "signed":false,"submitted":false
+}

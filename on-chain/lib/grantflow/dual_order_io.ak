@@ -1,4 +1,4 @@
-// FIX-003F3C1: sonda cerrada. No emisión, recibo ni handler activo.
+// FIX-003F3C1/C2: sondas de orden sin/con recibo. No habilitan altas.
 use aiken/builtin.{blake2b_256, length_of_bytearray}
 use aiken/cbor
 use aiken/collection/list
@@ -9,9 +9,11 @@ use grantflow/identity.{project_token_name}
 use grantflow/types.{ProjectPhase, Open}
 use grantflow/dual_arithmetic.{max_u64}
 use grantflow/dual_time.{TimeWindow, within_window}
-use grantflow/dual_settlement.{DualBatch, DualContext, DualLine, NominalPayment}
-use grantflow/dual_authorization.{AuthorizationContext, AuthorizedNeed}
-use grantflow/dual_custody.{checked_dual_financial_io, protected}
+use grantflow/dual_settlement.{DualBatch, DualContext, DualLine, NominalPayment, batch_nominal_payments, max_order_lines}
+use grantflow/dual_authorization.{AuthorizationContext, AuthorizedNeed, AuthorizedEffects}
+use grantflow/dual_custody.{checked_dual_financial_io, checked_dual_financial_io_with_receipt, checked_split_financial_io, checked_context_split_financial_io, protected}
+
+use grantflow/dual_receipt.{DualReceiptRequest, DualReceiptContent, checked_dual_receipt_io}
 
 // Perfil separado; la emisión única del PROJECT y sus revisiones son pendientes.
 // La raíz es sólo referencia durante un pago. No sustituye GM.
@@ -120,8 +122,95 @@ pub fn valid_dual_order_io(policy: PolicyId, r: DualProjectContext, b: DualBatch
         Some(result) -> {
           let refs = list.filter(tx.inputs, fn(i) { protected(policy, i.output) }) |> list.map(fn(i) { i.output_reference })
           let hash = dual_order_hash(policy, root, b, common, refs)
-          list.all(result.effects.required_funders, fn(key) { list.has(tx.extra_signatories, key) }) &&
-            list.all(result.effects.payments, fn(p) { exact_payment(policy, hash, p, tx.outputs) })
+          valid_effect_payments(policy, hash, result, tx)
+        }
+      }
+    }
+  }
+}
+
+// La identidad permanente de orden no depende de las referencias observadas.
+// El hash de contenido sí, e incluye la identidad para separar etiquetas.
+type ReceiptedOrderBinding { domain: ByteArray, order_id: ByteArray, content_hash: ByteArray }
+pub fn dual_receipted_order_hash(policy: PolicyId, root: OutputReference, b: DualBatch, common: AuthorizationContext, refs: List<OutputReference>, order_id: ByteArray) -> ByteArray {
+  ReceiptedOrderBinding { domain: "GRANTFLOW/DUAL/RECEIPTED-ORDER/V1", order_id,
+    content_hash: dual_order_hash(policy, root, b, common, refs) }
+    |> cbor.serialise |> blake2b_256
+}
+fn valid_effect_payments(policy: PolicyId, hash: ByteArray, result: AuthorizedEffects, tx: Transaction) -> Bool {
+  list.all(result.effects.required_funders, fn(key) { list.has(tx.extra_signatories, key) }) &&
+    list.all(result.effects.payments, fn(p) { exact_payment(policy, hash, p, tx.outputs) })
+}
+pub fn valid_dual_order_with_receipt(policy: PolicyId, r: DualProjectContext, b: DualBatch, common: AuthorizationContext, ns: List<AuthorizedNeed>, seeds: List<OutputReference>, request: DualReceiptRequest, tx: Transaction) -> Bool {
+  when root_ref(policy, r, b.context, tx) is {
+    None -> False
+    Some(root) -> if !list.has(tx.extra_signatories, r.order_authority) { False } else {
+      let refs = list.filter(tx.inputs, fn(i) { protected(policy, i.output) && i.output_reference != request.predecessor }) |> list.map(fn(i) { i.output_reference })
+      let hash = dual_receipted_order_hash(policy, root, b, common, refs, request.order_id)
+      when checked_dual_financial_io_with_receipt(policy, b, common, ns, seeds, request, hash, tx) is {
+        None -> False
+        Some(result) -> valid_effect_payments(policy, hash, result, tx)
+      }
+    }
+  }
+}
+
+// F3C3A: sólo bajo la composición obligatoria Mint + Withdraw.
+pub fn valid_split_dual_order(policy: PolicyId, r: DualProjectContext, b: DualBatch, common: AuthorizationContext, ns: List<AuthorizedNeed>, seeds: List<OutputReference>, request: DualReceiptRequest, tx: Transaction) -> Bool {
+  when root_ref(policy, r, b.context, tx) is {
+    None -> False
+    Some(root) -> if !list.has(tx.extra_signatories, r.order_authority) { False } else {
+      let refs = list.filter(tx.inputs, fn(i) { protected(policy, i.output) && i.output_reference != request.predecessor }) |> list.map(fn(i) { i.output_reference })
+      let hash = dual_receipted_order_hash(policy, root, b, common, refs, request.order_id)
+      when checked_split_financial_io(policy, b, common, ns, seeds, request, hash, tx) is {
+        None -> False
+        Some(result) -> valid_effect_payments(policy, hash, result, tx)
+      }
+    }
+  }
+}
+
+// F3C3B: contexto y hash se prueban en el Mint obligatorio, una vez.
+// El root y la orden proceden del mismo redeemer ancla que lee Withdraw.
+pub fn valid_context_split_mint_order(policy: PolicyId, r: DualProjectContext, b: DualBatch, common: AuthorizationContext, request: DualReceiptRequest, tx: Transaction) -> Bool {
+  when root_ref(policy, r, b.context, tx) is {
+    None -> False
+    Some(root) -> if !list.has(tx.extra_signatories, r.order_authority) { False } else {
+      let refs = list.filter(tx.inputs, fn(i) { protected(policy, i.output) && i.output_reference != request.predecessor }) |> list.map(fn(i) { i.output_reference })
+      let hash = dual_receipted_order_hash(policy, root, b, common, refs, request.order_id)
+      let content = DualReceiptContent { content_hash: hash, nominal_total: b.nominal_total, recognized_total: b.recognized_total }
+      checked_dual_receipt_io(policy, request, content, tx) != None
+    }
+  }
+}
+// Sólo junto a valid_context_split_mint_order y el Mint real, no como
+// autorización independiente. No vuelve a calcular el hash ni la raíz.
+pub fn valid_context_split_withdraw_order(policy: PolicyId, b: DualBatch, common: AuthorizationContext, ns: List<AuthorizedNeed>, seeds: List<OutputReference>, request: DualReceiptRequest, tx: Transaction) -> Bool {
+  when checked_context_split_financial_io(policy, b, common, ns, seeds, request, tx) is {
+    None -> False
+    Some((result, hash)) -> valid_effect_payments(policy, hash, result, tx)
+  }
+}
+
+// C3C: el Mint deriva pagos del mismo lote que Withdraw autentica y compone.
+// No usa listas de pagos o firmantes libres. Todos los compromisos deben ser
+// tocados y cada destinatario de línea coincide con la necesidad autenticada
+// por compose_authorized_effects en Withdraw. La agrupación nominal se repite
+// en el contrato de efectos histórico; NO se repite la composición completa.
+pub fn valid_payment_split_mint_order(policy: PolicyId, r: DualProjectContext, b: DualBatch, common: AuthorizationContext, request: DualReceiptRequest, tx: Transaction) -> Bool {
+  if b.lines == [] || list.length(b.lines) > max_order_lines || list.length(b.commitments) > max_order_lines {
+    False
+  } else {
+    when root_ref(policy, r, b.context, tx) is {
+      None -> False
+      Some(root) -> if !list.has(tx.extra_signatories, r.order_authority) { False } else {
+        let refs = list.filter(tx.inputs, fn(i) { protected(policy, i.output) && i.output_reference != request.predecessor }) |> list.map(fn(i) { i.output_reference })
+        let hash = dual_receipted_order_hash(policy, root, b, common, refs, request.order_id)
+        let content = DualReceiptContent { content_hash: hash, nominal_total: b.nominal_total, recognized_total: b.recognized_total }
+        and {
+          checked_dual_receipt_io(policy, request, content, tx) != None,
+          list.all(b.commitments, fn(c) { list.has(tx.extra_signatories, c.funder) }),
+          list.all(batch_nominal_payments(b.lines), fn(p) { exact_payment(policy, hash, p, tx.outputs) }),
         }
       }
     }

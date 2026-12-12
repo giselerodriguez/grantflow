@@ -1,0 +1,152 @@
+gisele@LAPTOP-IL4C7OOO:~/proyectos/grantflow/on-chain$ aiken check --deny -m 'grantflow/tests/dual_order_io_test.{}'
+    Compiling grantflow/on-chain 0.0.0 (.)
+    Compiling aiken-lang/stdlib v4.0.0 (./build/packages/aiken-lang-stdlib)
+    Compiling input-output-hk/contracts-library-aiken v0.1.0 (./build/packages/input-output-hk-contracts-library-aiken)
+   Collecting all tests scenarios within module(s): *grantflow/tests/dual_order_io_test*
+      Testing ...
+
+    ┍━ grantflow/tests/dual_order_io_test ━━━━━━━━━━━━━━
+    │ PASS [mem:   6.07 M, cpu:   2.39 B] exact_order_io
+    │ PASS [mem:   6.21 M, cpu:   2.52 B] extra_wallet_output_allowed
+    │ PASS [mem:   6.09 M, cpu:   2.40 B] extra_signer_allowed
+    │ PASS [mem:   2.87 M, cpu:   1.14 B] reject_no_root
+    │ PASS [mem:   3.06 M, cpu:   1.20 B] reject_duplicate_root
+    │ PASS [mem:   2.96 M, cpu:   1.17 B] reject_root_without_nft
+    │ PASS [mem:   3.03 M, cpu:   1.20 B] reject_root_two_nfts
+    │ PASS [mem:   3.10 M, cpu:   1.30 B] reject_root_wrong_address
+    │ PASS [mem:   3.02 M, cpu:   1.19 B] reject_root_wrong_deposit
+    │ PASS [mem:   3.00 M, cpu:   1.18 B] reject_root_no_datum
+    │ PASS [mem:   3.01 M, cpu:   1.19 B] reject_root_mismatched_datum
+    │ PASS [mem:   3.01 M, cpu:   1.19 B] reject_root_consumed
+    │ PASS [mem:   2.68 M, cpu:   1.06 B] reject_closing
+    │ PASS [mem:   2.68 M, cpu:   1.06 B] reject_root_zero_version
+    │ PASS [mem:   2.70 M, cpu:   1.07 B] reject_rate_zero_version
+    │ PASS [mem:   2.71 M, cpu:   1.07 B] reject_bad_currency_length
+    │ PASS [mem:   2.72 M, cpu:   1.08 B] reject_bad_rate_evidence
+    │ PASS [mem:   2.73 M, cpu:   1.08 B] reject_bad_authority_evidence
+    │ PASS [mem:   2.74 M, cpu:   1.08 B] reject_bad_rules_evidence
+    │ PASS [mem:   2.75 M, cpu:   1.09 B] reject_wrong_rate
+    │ PASS [mem:   2.74 M, cpu:   1.08 B] reject_wrong_quantum
+    │ PASS [mem:   2.77 M, cpu:   1.10 B] reject_project_window
+    │ PASS [mem:   2.78 M, cpu:   1.10 B] reject_rate_window
+    │ PASS [mem:   2.79 M, cpu:   1.11 B] reject_authority_window
+    │ PASS [mem:   2.80 M, cpu:   1.11 B] reject_rules_window
+    │ PASS [mem:   2.99 M, cpu:   1.20 B] reject_missing_authority
+    │ PASS [mem:   6.06 M, cpu:   2.38 B] reject_missing_funder
+    │ PASS [mem:   6.05 M, cpu:   2.38 B] reject_missing_payment
+    │ PASS [mem:   6.20 M, cpu:   2.51 B] reject_duplicate_payment
+    │ PASS [mem:   6.18 M, cpu:   2.50 B] reject_payment_untagged
+    │ PASS [mem:   6.23 M, cpu:   2.52 B] reject_payment_wrong_recipient
+    │ PASS [mem:   6.19 M, cpu:   2.51 B] reject_payment_short
+    │ PASS [mem:   6.19 M, cpu:   2.51 B] reject_payment_over
+    │ PASS [mem:   6.34 M, cpu:   2.64 B] reject_payment_asset
+    │ PASS [mem:   6.14 M, cpu:   2.41 B] reject_payment_other_order
+    │ PASS [mem:   6.21 M, cpu:   2.51 B] reject_payment_other_project
+    │ PASS [mem:   6.08 M, cpu:   2.39 B] reject_changed_input_ref
+    │ PASS [mem:   6.14 M, cpu:   2.41 B] reject_changed_root_ref
+    │ PASS [mem:   5.79 M, cpu:   2.21 B] reject_financial_successor_changed
+    │ PASS [mem:   3.00 M, cpu:   1.19 B] reject_mint_still_closed
+    │ PASS [mem:   2.70 M, cpu:   1.07 B] reject_bad_agreement_hash
+    │ PASS [mem:   2.71 M, cpu:   1.07 B] reject_negative_live_commitments
+    │ PASS [mem:   2.74 M, cpu:   1.08 B] reject_bad_authority_key
+    │ PASS [mem:   3.06 M, cpu:   1.21 B] reject_root_extra_asset
+    │ PASS [mem: 166.73 K, cpu: 211.49 M] changed_context_changes_hash
+    │ PASS [mem:   6.09 M, cpu:   2.40 B] output_permutation_allowed
+    │ PASS [mem:   6.22 M, cpu:   2.52 B] unrelated_input_does_not_change_binding
+    │ PASS [mem: 159.39 K, cpu: 208.87 M] changed_authorization_context_changes_hash
+    │ PASS [mem:   7.25 M, cpu:   3.04 B] receipt_accepts_initial_insertion
+    │ PASS [mem:   7.33 M, cpu:   3.10 B] receipt_accepts_historical_gap
+    │ PASS [mem:   3.87 M, cpu:   1.86 B] receipt_rejects_replay_at_same_key
+    │ PASS [mem:   3.71 M, cpu:   1.70 B] receipt_rejects_replay_at_previous_gap
+    │ PASS [mem:   3.75 M, cpu:   1.73 B] receipt_rejects_id_outside_gap
+    │ PASS [mem:   3.51 M, cpu:   1.62 B] receipt_rejects_wrong_id_length
+    │ PASS [mem:   3.79 M, cpu:   1.73 B] receipt_rejects_missing_mint
+    │ PASS [mem:   3.81 M, cpu:   1.74 B] receipt_rejects_two_minted
+    │ PASS [mem:   3.82 M, cpu:   1.74 B] receipt_rejects_extra_own_mint
+    │ PASS [mem:   3.57 M, cpu:   1.65 B] receipt_rejects_missing_predecessor
+    │ PASS [mem:   3.61 M, cpu:   1.67 B] receipt_rejects_duplicate_predecessor_ref
+    │ PASS [mem:   4.24 M, cpu:   1.89 B] receipt_rejects_additional_protected_input
+    │ PASS [mem:   7.00 M, cpu:   2.95 B] receipt_rejects_additional_protected_output
+    │ PASS [mem:   4.21 M, cpu:   1.88 B] receipt_rejects_missing_receipt
+    │ PASS [mem:   4.31 M, cpu:   1.98 B] receipt_rejects_duplicate_receipt
+    │ PASS [mem:   4.21 M, cpu:   1.86 B] receipt_rejects_duplicate_successor
+    │ PASS [mem:   4.47 M, cpu:   2.01 B] receipt_rejects_changed_historical_hash
+    │ PASS [mem:   4.48 M, cpu:   2.01 B] receipt_rejects_changed_historical_owner
+    │ PASS [mem:   4.47 M, cpu:   2.01 B] receipt_rejects_changed_historical_deposit
+    │ PASS [mem:   4.61 M, cpu:   2.20 B] receipt_rejects_changed_recognition
+    │ PASS [mem:   3.60 M, cpu:   1.66 B] receipt_rejects_wrong_owner_signature
+    │ PASS [mem:   3.69 M, cpu:   1.69 B] receipt_rejects_zero_deposit
+    │ PASS [mem:   4.62 M, cpu:   2.20 B] receipt_rejects_foreign_output_address
+    │ PASS [mem:   7.36 M, cpu:   3.15 B] receipt_rejects_old_payment_tag
+    │ PASS [mem: 178.25 K, cpu: 229.91 M] receipt_order_id_changes_payment_hash
+    │ PASS [mem:   7.24 M, cpu:   3.02 B] receipt_rejects_no_funder_signature
+    │ PASS [mem:   3.44 M, cpu:   1.52 B] receipt_rejects_no_root_signature
+    │ PASS [mem:   3.41 M, cpu:   1.51 B] receipt_old_c1_path_still_closed
+    │ PASS [mem:  11.73 M, cpu:   4.93 B] dual_forward_accepts_complete_order
+    │ PASS [mem:   3.21 M, cpu:   1.42 B] dual_forward_rejects_no_withdrawal
+    │ PASS [mem:   3.22 M, cpu:   1.42 B] dual_forward_rejects_positive_withdrawal
+    │ PASS [mem:   3.22 M, cpu:   1.42 B] dual_forward_rejects_key_credential
+    │ PASS [mem:   3.21 M, cpu:   1.42 B] dual_forward_rejects_other_specialist
+    │ PASS [mem:   3.24 M, cpu:   1.44 B] dual_forward_rejects_other_anchor
+    │ PASS [mem:   3.24 M, cpu:   1.44 B] dual_forward_rejects_other_seed
+    │ PASS [mem:   3.24 M, cpu:   1.44 B] dual_forward_rejects_other_agreement
+    │ PASS [mem:   3.29 M, cpu:   1.46 B] dual_forward_rejects_no_anchor
+    │ PASS [mem:   3.28 M, cpu:   1.45 B] dual_forward_rejects_missing_withdraw_redeemer
+    │ PASS [mem:   4.24 M, cpu:   1.76 B] dual_forward_rejects_missing_mint_redeemer
+    │ PASS [mem:   4.32 M, cpu:   1.81 B] dual_forward_rejects_missing_registry_spend
+    │ PASS [mem:   4.28 M, cpu:   1.79 B] dual_forward_rejects_wrong_follower
+    │ PASS [mem:   3.42 M, cpu:   1.52 B] dual_forward_rejects_follower_as_anchor
+    │ · with traces
+    │ | the validator crashed / exited prematurely
+    │ ✓ <expected> ExecuteDualOrder(order) = action
+    │ PASS [mem:   3.42 M, cpu:   1.52 B] dual_forward_rejects_missing_anchor_redeemer
+    │ · with traces
+    │ | the validator crashed / exited prematurely
+    │ ✓ <expected> Some(raw) = pairs.get_first(tx.redeemers, Spend(f.anchor))
+    │ PASS [mem:   8.41 M, cpu:   3.45 B] dual_forward_rejects_missing_payment
+    │ PASS [mem:   4.15 M, cpu:   1.73 B] dual_forward_rejects_wrong_root_agreement
+    │ PASS [mem:   4.91 M, cpu:   1.99 B] split_mint_cost
+    │ PASS [mem:   8.25 M, cpu:   3.38 B] split_withdraw_cost
+    │ PASS [mem:   4.05 M, cpu:   1.69 B] split_spend_anchor_cost
+    │ PASS [mem:   3.35 M, cpu:   1.50 B] split_spend_follower_cost
+    │ PASS [mem:   3.38 M, cpu:   1.51 B] split_spend_registry_cost
+    │ PASS [mem:  17.08 M, cpu:   6.76 B] split_equivalence_initial
+    │ PASS [mem:  20.18 M, cpu:   8.20 B] split_equivalence_historical
+    │ PASS [mem:  17.11 M, cpu:   6.77 B] split_equivalence_output_permutation
+    │ PASS [mem:  22.02 M, cpu:   8.58 B] split_mint_valid_economy_invalid
+    │ PASS [mem:  17.40 M, cpu:   7.02 B] split_economy_valid_registry_invalid
+    │ PASS [mem:  13.29 M, cpu:   5.33 B] split_hash_adulteration_requires_withdraw
+    │ PASS [mem:  10.12 M, cpu:   4.19 B] split_receipt_totals_adulterated
+    │ PASS [mem:   9.45 M, cpu:   3.81 B] split_fake_mint_redeemer_without_asset
+    │ PASS [mem:   9.49 M, cpu:   3.83 B] split_extra_mint
+    │ PASS [mem:   4.78 M, cpu:   2.01 B] split_no_mint_redeemer
+    │ PASS [mem:   4.36 M, cpu:   1.78 B] split_no_withdraw
+    │ PASS [mem:   4.80 M, cpu:   2.03 B] split_wrong_mint_anchor
+    │ PASS [mem:   9.97 M, cpu:   3.74 B] split_wrong_follower
+    │ PASS [mem:  11.46 M, cpu:   4.68 B] split_extra_protected_input
+    │ PASS [mem:  21.53 M, cpu:   8.38 B] split_extra_protected_output
+    │ PASS [mem:  10.95 M, cpu:   4.25 B] split_duplicate_registry_successor
+    │ PASS [mem:  12.33 M, cpu:   5.04 B] split_registry_output_with_financial_token
+    │ PASS [mem:  10.62 M, cpu:   4.38 B] split_replay_previous_gap
+    │ PASS [mem:  22.11 M, cpu:   8.58 B] split_missing_funder
+    │ PASS [mem:   7.93 M, cpu:   3.18 B] split_registry_input_with_financial_token
+    │ PASS [mem:   4.54 M, cpu:   1.89 B] split_no_withdraw_redeemer
+    │ PASS [mem:   4.38 M, cpu:   1.79 B] split_positive_withdraw
+    │ PASS [mem:   3.22 M, cpu:   1.42 B] split_wrong_specialist
+    │ PASS [mem:   3.22 M, cpu:   1.42 B] historical_split_no_withdraw_aborts
+    │ · with traces
+    │ | the validator crashed / exited prematurely
+    │ ✓ <expected> True = require_dual_forward(specialist, f, tx)
+    │ PASS [mem:   3.29 M, cpu:   1.46 B] historical_split_no_withdraw_redeemer_aborts
+    │ · with traces
+    │ | the validator crashed / exited prematurely
+    │ ✓ <expected> True = require_dual_forward(specialist, f, tx)
+    │ PASS [mem:   3.23 M, cpu:   1.42 B] historical_split_positive_withdraw_aborts
+    │ · with traces
+    │ | the validator crashed / exited prematurely
+    │ ✓ <expected> True = require_dual_forward(specialist, f, tx)
+    ┕━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 124 tests | 124 passed | 0 failed
+
+
+      Summary 124 checks, 0 errors, 0 warnings
+gisele@LAPTOP-IL4C7OOO:~/proyectos/grantflow/on-chain$ 

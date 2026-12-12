@@ -1,0 +1,21 @@
+{
+  "source": "Transcripción de las dos salidas modular-size-check.mjs aportadas por Gisele, 2026-12-12; no es la salida original byte por byte",
+  "blueprint_sha256": "cb24f87269ae0c4d7dd49aeae36724689bda77a599c4b7ab9bf5b70437046b20",
+  "reference_max_tx_size": 16384,
+  "build_errors": 0,
+  "build_warnings": 0,
+  "profiles": {
+    "dual": {
+      "modular_core": {"ledger_script_bytes": 3712, "transport_bytes": 3715, "transport_overhead_bytes": 3, "hash": "dca7b96275a6b26d8dea2800cedb98ea6b4bb7a5e15094d7e7ab8203", "remaining_raw_bytes": 12669},
+      "settlement_specialist": {"ledger_script_bytes": 21498, "transport_bytes": 21501, "transport_overhead_bytes": 3, "hash": "62e1212ad1d4b2f38c3cf2c700b2b3245ac265d201ab5e18d651649c", "remaining_raw_bytes": -5117}
+    },
+    "dual-split": {
+      "modular_core": {"ledger_script_bytes": 6852, "transport_bytes": 6855, "transport_overhead_bytes": 3, "hash": "be16e6c272a700166760bc40c8d43f0a38093d8f577e0ad663d46bd6", "remaining_raw_bytes": 9529},
+      "settlement_specialist": {"ledger_script_bytes": 19893, "transport_bytes": 19896, "transport_overhead_bytes": 3, "hash": "5464db3c53d58c18b99411315d249c46e30075cb6ecf10d10a4a1ba7", "remaining_raw_bytes": -3512}
+    }
+  },
+  "script_hash_specialist_crosscheck": "CIP-57, BLAKE2b-224, Mesh PASS en ambos perfiles",
+  "publication_gate_dual_split": "no ejecutado: exceso bruto conocido",
+  "signed": false,
+  "submitted": false
+}

@@ -285,3 +285,58 @@ pub fn compose_dual_effects(b: DualBatch) -> Option<DualEffects> {
 pub fn valid_dual_effects(b: DualBatch, candidate: DualEffects) -> Bool {
   compose_dual_effects(b) == Some(candidate)
 }
+
+// C3C: sólo agrupa líneas; validez, destinatarios y cantidades se acreditan
+// en la composición económica obligatoria de la misma orden.
+pub fn batch_nominal_payments(lines: List<DualLine>) -> List<NominalPayment> {
+  list.foldl(lines, [], fn(l, acc) { add_payment(acc, l.recipient, l.lovelace) })
+}
+
+// C3D: interfaz estrecha para Withdraw; Mint agrupa y valida pagos y firmas.
+// Mismos helpers económicos que la referencia; sólo omite los efectos de pago
+// y firma ya verificados obligatoriamente por Mint. Conserva tres sumas de deltas.
+pub type DualStateEffects {
+  commitments: List<DualCommitment>,
+  agreements: List<AgreementPosition>,
+  needs: List<NeedPosition>,
+}
+pub fn compose_dual_state_effects(b: DualBatch) -> Option<DualStateEffects> {
+  if !(and {
+    b.lines != [], bounded_list(b.lines, max_order_lines),
+    bounded_list(b.commitments, max_order_lines), bounded_list(b.agreements, max_order_lines),
+    bounded_list(b.needs, max_order_lines), bounded_list(b.selected_full, max_order_lines),
+    valid_common(b.context), ordered_lines(b.lines, None),
+    sorted_ids(list.map(b.commitments, fn(c) { c.commitment_id }), 32, None),
+    sorted_ids(list.map(b.agreements, fn(a) { a.state.identity.agreement_id }), 32, None),
+    sorted_ids(list.map(b.needs, fn(n) { n.state.identity.obligation_key }), 32, None),
+    sorted_ids(b.selected_full, 32, None),
+    list.all(b.selected_full, fn(id) { list.any(b.needs, fn(n) { n.state.identity.obligation_key == id && n.state.identity.mode == FullRequired }) }),
+  }) { None } else {
+    when derive_rate(b.context.quantum, b.context.p, b.context.q) is {
+      None -> None
+      Some(k) -> if !list.all(b.lines, fn(l) { valid_line(l, b, k) }) { None } else {
+        let nominal = nominal_sum(b.lines)
+        let recognized = k * nominal
+        if nominal != b.nominal_total || recognized != b.recognized_total || recognized > max_quanta { None } else {
+          when (traverse(b.commitments, fn(c) { commitment_effect(c, b) }),
+            traverse(b.agreements, fn(a) { agreement_effect(a, b, k) }),
+            traverse(b.needs, fn(n) { need_effect(n, b, k) })) is {
+            (Some(cs), Some(next_agreements), Some(ns)) -> {
+              // Sólo después de validar las cotas estructurales de presupuestos.
+              if !list.all(b.needs, fn(n) { historical_consistency(n, b.agreements) }) { None } else {
+                let debit_total = sum_changes(b.commitments, cs, fn(c) { c.disbursed })
+                let agreement_total = sum_changes(b.agreements, next_agreements, fn(a) { a.state.budget.spent })
+                let need_total = sum_changes(b.needs, ns, fn(n) { n.state.paid })
+                if debit_total == nominal &&
+                  agreement_total == recognized && need_total == recognized {
+                  Some(DualStateEffects { commitments: cs, agreements: next_agreements, needs: ns })
+                } else { None }
+              }
+            }
+            _ -> None
+          }
+        }
+      }
+    }
+  }
+}

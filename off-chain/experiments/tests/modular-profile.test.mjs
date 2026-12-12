@@ -1,0 +1,22 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {modularProfile, modularProfileFromArgs, scriptByteMetrics} from '../lib/modular-profile.mjs';
+test('nominal sigue siendo el valor por defecto',()=>assert.equal(modularProfileFromArgs([]),'nominal'));
+test('dual histórico conserva identidad de sondas',()=>assert.deepEqual(modularProfile(modularProfileFromArgs(['--dual'])),{core:'project_dual_probe',specialist:'settlement_dual_probe',dual:true}));
+test('candidato separado se selecciona explícitamente',()=>assert.deepEqual(modularProfile(modularProfileFromArgs(['--dual-split'])),{core:'project_dual_split_probe',specialist:'settlement_dual_split_probe',dual:true}));
+test('nominal conserva selección de validadores',()=>assert.deepEqual(modularProfile('nominal'),{core:'project_modular_probe',specialist:'settlement_modular_probe',dual:false}));
+test('no admite perfil desconocido ni propiedad heredada',()=>{for(const p of ['other','__proto__','constructor'])assert.throws(()=>modularProfile(p));});
+test('no admite opciones ambiguas',()=>{for(const a of [['--dual','--dual-split'],['--unknown'],['dual']])assert.throws(()=>modularProfileFromArgs(a));});
+test('distingue payload y transporte CBOR',()=>{const code='43aabbcc';assert.deepEqual(scriptByteMetrics(code,(x,dataOnly)=>{assert.equal(x,code);assert.equal(dataOnly,true);return Buffer.from('aabbcc','hex');}),{ledger_script_bytes:3,transport_bytes:4,transport_overhead_bytes:1});});
+test('rechaza transporte no hexadecimal',()=>assert.throws(()=>scriptByteMetrics('gg',()=>Buffer.from('aa','hex'))));
+test('rechaza payload vacío o no binario',()=>{for(const p of [Buffer.alloc(0),'aa'])assert.throws(()=>scriptByteMetrics('41aa',()=>p));});
+test('rechaza transporte sin envoltorio',()=>assert.throws(()=>scriptByteMetrics('aa',()=>Buffer.from('aa','hex'))));
+
+test('contexto separado selecciona sus propias sondas',()=>assert.deepEqual(modularProfile(modularProfileFromArgs(['--dual-context'])),{core:'project_dual_context_probe',specialist:'settlement_dual_context_probe',dual:true}));
+test('no mezcla perfiles candidatos',()=>assert.throws(()=>modularProfileFromArgs(['--dual-split','--dual-context'])));
+
+test('pagos separados seleccionan sus propias sondas',()=>assert.deepEqual(modularProfile(modularProfileFromArgs(['--dual-payment'])),{core:'project_dual_payment_probe',specialist:'settlement_dual_payment_probe',dual:true}));
+test('no mezcla pagos con contexto',()=>assert.throws(()=>modularProfileFromArgs(['--dual-context','--dual-payment'])));
+
+test('estados ligeros seleccionan sondas independientes',()=>assert.deepEqual(modularProfile(modularProfileFromArgs(['--dual-lean'])),{core:'project_dual_lean_probe',specialist:'settlement_dual_lean_probe',dual:true}));
+test('no mezcla candidato ligero con pagos',()=>assert.throws(()=>modularProfileFromArgs(['--dual-payment','--dual-lean'])));

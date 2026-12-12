@@ -10,8 +10,9 @@ use cardano/transaction.{InlineDatum, Input, Output, OutputReference, Transactio
 use grantflow/identity.{CommitmentSeed, ObligationTokenSeed}
 use grantflow/dual_arithmetic.{max_u64}
 use grantflow/dual_settlement.{DualBatch, DualCommitment, AgreementPosition}
-use grantflow/dual_authorization.{AuthorizationContext, AuthorizedNeed, AuthorizedEffects, compose_authorized_effects}
+use grantflow/dual_authorization.{AuthorizationContext, AuthorizedNeed, AuthorizedEffects, compose_authorized_effects, compose_authorized_states}
 use grantflow/dual_time.{ledger_window}
+use grantflow/dual_receipt.{DualReceiptRequest, DualReceiptContent, CheckedDualReceipt, checked_dual_receipt_io, locate_split_receipt_io, split_receipt_content, locate_asset_receipt_io}
 
 // Dominios diferentes del perfil nominal. La clave económica no cambia.
 pub fn dual_commitment_token_name(seed: OutputReference) -> ByteArray {
@@ -117,26 +118,123 @@ fn exact_outputs(policy: PolicyId, wanted: List<ExpectedOutput>, actual: List<Ou
 // (raíz/registro/recibo). F3C debe integrar explícitamente esas excepciones
 // autenticadas, no filtrar arbitrariamente entradas. No valida pagos ni firmas,
 // procedencia del NFT, raíz/tasa/autoridades ni facultades de revisión.
-pub fn checked_dual_financial_io(policy: PolicyId, b: DualBatch, common: AuthorizationContext, ns: List<AuthorizedNeed>, seeds: List<OutputReference>, tx: Transaction) -> Option<AuthorizedEffects> {
-  if policy != b.context.project_policy || ledger_window(tx.validity_range) != Some(b.context.tx_window) ||
-    dict.to_pairs(assets.tokens(tx.mint, policy)) != [] {
+// Auxiliar privado: no permite al llamador elegir excepciones de custodia.
+fn checked_financial_sets(policy: PolicyId, b: DualBatch, common: AuthorizationContext, ns: List<AuthorizedNeed>, seeds: List<OutputReference>, tx: Transaction, inputs: List<Input>, outputs: List<Output>) -> Option<AuthorizedEffects> {
+  if policy != b.context.project_policy || ledger_window(tx.validity_range) != Some(b.context.tx_window) {
     None
   } else {
     when compose_authorized_effects(b, common, ns) is {
       None -> None
       Some(result) -> when (expected_outputs(policy, b.commitments, seeds, b.agreements, ns),
         expected_outputs(policy, result.effects.commitments, seeds, result.effects.agreements, result.needs)) is {
-        (Some(before), Some(after)) -> {
-          let inputs = list.filter(tx.inputs, fn(i) { protected(policy, i.output) })
-          let outputs = list.filter(tx.outputs, fn(o) { protected(policy, o) })
-          if unique_refs(inputs) && exact_outputs(policy, before, list.map(inputs, fn(i) { i.output })) &&
+        (Some(before), Some(after)) -> if unique_refs(inputs) && exact_outputs(policy, before, list.map(inputs, fn(i) { i.output })) &&
             exact_outputs(policy, after, outputs) { Some(result) } else { None }
-        }
         _ -> None
       }
     }
   }
 }
+pub fn checked_dual_financial_io(policy: PolicyId, b: DualBatch, common: AuthorizationContext, ns: List<AuthorizedNeed>, seeds: List<OutputReference>, tx: Transaction) -> Option<AuthorizedEffects> {
+  if dict.to_pairs(assets.tokens(tx.mint, policy)) != [] { None } else {
+    checked_financial_sets(policy, b, common, ns, seeds, tx,
+      list.filter(tx.inputs, fn(i) { protected(policy, i.output) }),
+      list.filter(tx.outputs, fn(o) { protected(policy, o) }))
+  }
+}
+// Única excepción: se verifica toda la inserción y el mint antes de excluir
+// esos tres objetos exactos. No se modifica ni simula el Transaction original.
+pub fn checked_dual_financial_io_with_receipt(policy: PolicyId, b: DualBatch, common: AuthorizationContext, ns: List<AuthorizedNeed>, seeds: List<OutputReference>, request: DualReceiptRequest, hash: ByteArray, tx: Transaction) -> Option<AuthorizedEffects> {
+  let content = DualReceiptContent { content_hash: hash, nominal_total: b.nominal_total, recognized_total: b.recognized_total }
+  when checked_dual_receipt_io(policy, request, content, tx) is {
+    None -> None
+    Some(CheckedDualReceipt { predecessor, successor, receipt }) -> checked_financial_sets(policy, b, common, ns, seeds, tx,
+      list.filter(tx.inputs, fn(i) { protected(policy, i.output) && i.output_reference != predecessor.output_reference }),
+      list.filter(tx.outputs, fn(o) { protected(policy, o) && o != successor && o != receipt }))
+  }
+}
 pub fn valid_dual_financial_io(policy: PolicyId, b: DualBatch, common: AuthorizationContext, ns: List<AuthorizedNeed>, seeds: List<OutputReference>, tx: Transaction) -> Bool {
   checked_dual_financial_io(policy, b, common, ns, seeds, tx) != None
+}
+
+// F3C3A: sólo para el Withdraw compuesto con Mint exacto y obligatorio.
+// Las exclusiones son objetos únicos localizados desde la transacción, nunca
+// posiciones o salidas elegidas libremente. Mint certifica su forma completa.
+pub fn checked_split_financial_io(policy: PolicyId, b: DualBatch, common: AuthorizationContext, ns: List<AuthorizedNeed>, seeds: List<OutputReference>, request: DualReceiptRequest, hash: ByteArray, tx: Transaction) -> Option<AuthorizedEffects> {
+  let content = DualReceiptContent { content_hash: hash, nominal_total: b.nominal_total, recognized_total: b.recognized_total }
+  when locate_split_receipt_io(policy, request, tx) is {
+    None -> None
+    Some(CheckedDualReceipt { predecessor, successor, receipt }) -> if split_receipt_content(receipt) != Some(content) {
+      None
+    } else {
+      checked_financial_sets(policy, b, common, ns, seeds, tx,
+        list.filter(tx.inputs, fn(i) { protected(policy, i.output) && i.output_reference != predecessor.output_reference }),
+        list.filter(tx.outputs, fn(o) { protected(policy, o) && o != successor && o != receipt }))
+    }
+  }
+}
+
+// F3C3B: Mint autentica el hash y la inserción. Withdraw sólo puede usar
+// este resultado cuando la emisión exacta obliga a ejecutar ese Mint.
+// El hash se obtiene del mismo recibo localizado; no se acepta del constructor.
+pub fn checked_context_split_financial_io(policy: PolicyId, b: DualBatch, common: AuthorizationContext, ns: List<AuthorizedNeed>, seeds: List<OutputReference>, request: DualReceiptRequest, tx: Transaction) -> Option<(AuthorizedEffects, ByteArray)> {
+  when locate_split_receipt_io(policy, request, tx) is {
+    None -> None
+    Some(CheckedDualReceipt { predecessor, successor, receipt }) -> when split_receipt_content(receipt) is {
+      None -> None
+      Some(content) -> if content.nominal_total != b.nominal_total || content.recognized_total != b.recognized_total {
+        None
+      } else {
+        when checked_financial_sets(policy, b, common, ns, seeds, tx,
+          list.filter(tx.inputs, fn(i) { protected(policy, i.output) && i.output_reference != predecessor.output_reference }),
+          list.filter(tx.outputs, fn(o) { protected(policy, o) && o != successor && o != receipt })) is {
+          None -> None
+          Some(result) -> Some((result, content.content_hash))
+        }
+      }
+    }
+  }
+}
+
+// C3C: el recibo y su contenido se verifican en Mint; la composición prueba
+// nominal_total y recognized_total del mismo lote. No leer su datum aquí.
+// Requiere política exacta con Mint obligatorio de registro y pagos.
+pub fn valid_payment_split_financial_io(policy: PolicyId, b: DualBatch, common: AuthorizationContext, ns: List<AuthorizedNeed>, seeds: List<OutputReference>, request: DualReceiptRequest, tx: Transaction) -> Bool {
+  when locate_asset_receipt_io(policy, request, tx) is {
+    None -> False
+    Some(CheckedDualReceipt { predecessor, successor, receipt }) -> checked_financial_sets(policy, b, common, ns, seeds, tx,
+      list.filter(tx.inputs, fn(i) { protected(policy, i.output) && i.output_reference != predecessor.output_reference }),
+      list.filter(tx.outputs, fn(o) { protected(policy, o) && o != successor && o != receipt })) != None
+  }
+}
+
+// C3D: con cardinalidad igual y tokens esperados únicos, pertenencia
+// por igualdad completa implica una biyección. No filtrar por token y luego
+// comparar: ninguna salida puede igualar dos esperados distintos.
+fn lean_exact_outputs(wanted: List<ExpectedOutput>, actual: List<Output>) -> Bool {
+  list.length(wanted) == list.length(actual) && unique_tokens(wanted) &&
+    list.all(wanted, fn(w) { list.has(actual, w.output) })
+}
+fn valid_lean_financial_sets(policy: PolicyId, b: DualBatch, common: AuthorizationContext, ns: List<AuthorizedNeed>, seeds: List<OutputReference>, tx: Transaction, inputs: List<Input>, outputs: List<Output>) -> Bool {
+  if policy != b.context.project_policy || ledger_window(tx.validity_range) != Some(b.context.tx_window) {
+    False
+  } else {
+    when compose_authorized_states(b, common, ns) is {
+      None -> False
+      Some(result) -> when (expected_outputs(policy, b.commitments, seeds, b.agreements, ns),
+        expected_outputs(policy, result.effects.commitments, seeds, result.effects.agreements, result.needs)) is {
+        (Some(before), Some(after)) -> unique_refs(inputs) && lean_exact_outputs(before, list.map(inputs, fn(i) { i.output })) &&
+            lean_exact_outputs(after, outputs)
+        _ -> False
+      }
+    }
+  }
+}
+
+pub fn valid_lean_financial_io(policy: PolicyId, b: DualBatch, common: AuthorizationContext, ns: List<AuthorizedNeed>, seeds: List<OutputReference>, request: DualReceiptRequest, tx: Transaction) -> Bool {
+  when locate_asset_receipt_io(policy, request, tx) is {
+    None -> False
+    Some(CheckedDualReceipt { predecessor, successor, receipt }) -> valid_lean_financial_sets(policy, b, common, ns, seeds, tx,
+      list.filter(tx.inputs, fn(i) { protected(policy, i.output) && i.output_reference != predecessor.output_reference }),
+      list.filter(tx.outputs, fn(o) { protected(policy, o) && o != successor && o != receipt }))
+  }
 }

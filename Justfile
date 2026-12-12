@@ -36,6 +36,7 @@ test-allocation:
     @node --test --test-reporter=spec off-chain/experiments/tests/modular-publication-audit.test.mjs
     @node --test --test-reporter=spec off-chain/experiments/tests/modular-settlement-check.test.mjs
     @node --test --test-reporter=spec off-chain/experiments/tests/modular-parameters.test.mjs
+    @node --test --test-reporter=spec off-chain/experiments/tests/modular-profile.test.mjs
     @node --test --test-reporter=spec off-chain/experiments/tests/dual-accounting-model.test.mjs
     @node --test --test-reporter=spec off-chain/experiments/tests/dual-arithmetic.test.mjs
     @node --test --test-reporter=spec off-chain/experiments/tests/dual-valuation.test.mjs
@@ -50,6 +51,26 @@ test-allocation:
 # Recompila y usa el blueprint publicado por el componente on-chain.
 check-modular-publication: build-on-chain
     @cd off-chain && node experiments/modular-publication-check.mjs ../blueprint/plutus.json "$(sha256sum ../blueprint/plutus.json | cut -d' ' -f1)"
+
+# Gate adicional para las sondas duales; no sustituye al nominal.
+check-dual-publication: build-on-chain
+    @cd off-chain && node experiments/modular-publication-check.mjs ../blueprint/plutus.json "$(sha256sum ../blueprint/plutus.json | cut -d ' ' -f1)" --dual
+
+# F3C3A: candidato separado, conserva F3C2 como control negativo.
+check-dual-split-publication: build-on-chain
+    @cd off-chain && node experiments/modular-publication-check.mjs ../blueprint/plutus.json "$(sha256sum ../blueprint/plutus.json | cut -d' ' -f1)" --dual-split
+
+# F3C3B: registro y contexto en Mint, economía en Withdraw.
+check-dual-context-publication: build-on-chain
+    @cd off-chain && node experiments/modular-publication-check.mjs ../blueprint/plutus.json "$(sha256sum ../blueprint/plutus.json | cut -d' ' -f1)" --dual-context
+
+# C3C: contexto, pagos y propósitos en Mint; economía/custodia en Withdraw.
+check-dual-payment-publication: build-on-chain
+    @cd off-chain && node experiments/modular-publication-check.mjs ../blueprint/plutus.json "$(sha256sum ../blueprint/plutus.json | cut -d' ' -f1)" --dual-payment
+
+# C3D: interfaz estrecha de efectos en Withdraw.
+check-dual-lean-publication: build-on-chain
+    @cd off-chain && node experiments/modular-publication-check.mjs ../blueprint/plutus.json "$(sha256sum ../blueprint/plutus.json | cut -d ' ' -f1)" --dual-lean
 
 test-off-chain: test-allocation
     @echo '{{BOLD + CYAN}}▶ off-chain · testing · MeshJS{{NORMAL}}'

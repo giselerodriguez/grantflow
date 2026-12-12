@@ -16,9 +16,10 @@ for(const c of cases())test(`vector F2B ${c.name}`,()=>{
     for(const x of r.needs){const before=c.s.needs.find(z=>z.state.identity.obligationKey===x.state.identity.obligationKey);assert.equal(x.state.paid,before.state.paid+x.recognized);assert.equal(x.authorizationResidualAfter,before.authorizedResidual-x.recognized);}
   }
 });
-test('generador determinista; 46 vectores comunes y 15 casos propios del contrato Aiken',()=>{
+test('generador determinista; 46 vectores comunes, 15 casos propios y 46 proyecciones de estados',()=>{
   const a=renderVectors(),b=renderVectors();assert.equal(a,b);
   assert.equal((a.match(/^test vector_/gm)??[]).length,46);
-  assert.equal((a.match(/^test /gm)??[]).length,61);
-  assert.equal(new Set([...a.matchAll(/^test (\w+)/gm)].map(x=>x[1])).size,61);
+  assert.equal((a.match(/^test lean_vector_/gm)??[]).length,46);
+  assert.equal((a.match(/^test /gm)??[]).length,107);
+  assert.equal(new Set([...a.matchAll(/^test (\w+)/gm)].map(x=>x[1])).size,107);
 });
