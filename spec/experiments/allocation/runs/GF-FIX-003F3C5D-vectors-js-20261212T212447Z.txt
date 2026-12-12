@@ -1,0 +1,9 @@
+✔ generador determinista; 46 vectores comunes, 15 casos propios y 46 proyecciones de estados por variante y 10 rechazos propios y un caso cruzado C5C y 60 vectores C5D (118.808048ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 216.090018

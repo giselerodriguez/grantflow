@@ -530,3 +530,88 @@ pub fn compose_dual_state_effects_fused(b: DualBatch) -> Option<DualStateEffects
     }
   }
 }
+
+// C5D: validar el vínculo con la necesidad al derivar el cargo del acuerdo.
+fn valid_line_agreement(l: DualLine, b: DualBatch, k: Int) -> Bool {
+  let c = list.find(b.commitments, fn(x) { x.commitment_id == l.commitment_id })
+  let a = list.find(b.agreements, fn(x) { x.state.identity.agreement_id == l.agreement_id })
+  when (c, a) is {
+    (Some(commitment), Some(agreement)) -> and {
+      commitment.agreement_id == l.agreement_id,
+      commitment.funder == agreement.state.identity.funder,
+      agreement.state.terms.version == l.agreement_version,
+      positive64(l.lovelace),
+      recognize(k, l.lovelace) == Some(l.quanta),
+    }
+    _ -> False
+  }
+}
+
+fn agreement_effect_resolved(a: AgreementPosition, b: DualBatch, k: Int) -> Option<AgreementPosition> {
+  let s = a.state
+  let terms = s.terms
+  if s.identity.project_policy != b.context.project_policy || !positive64(a.technical_deposit) ||
+    !within_window(b.context.tx_window, TimeWindow { valid_from: terms.valid_from, valid_until: terms.valid_until }) {
+    None
+  } else {
+    let relevant = list.filter(b.lines, fn(l) { l.agreement_id == s.identity.agreement_id })
+    // La necesidad se resuelve una sola vez para validar el vínculo y derivar la categoría.
+    when traverse(relevant, fn(l) {
+      when list.find(b.needs, fn(x) { x.state.identity.obligation_key == l.obligation_key }) is {
+        None -> None
+        Some(n) -> if n.state.valuation.version == l.valuation_version &&
+          n.state.identity.recipient == l.recipient &&
+          (n.state.identity.mode != FullRequired || list.has(b.selected_full, l.obligation_key)) {
+          Some(DualAgreementLine { obligation_key: l.obligation_key, category: n.state.identity.category, lovelace: l.lovelace })
+        } else { None }
+      }
+    }) is {
+      None -> None
+      Some(charges) -> when debit_dual_agreement_once(s, terms.version, k, charges) is {
+        Some(next) -> Some(AgreementPosition { ..a, state: next })
+        None -> None
+      }
+    }
+  }
+}
+
+pub fn compose_dual_state_effects_resolved(b: DualBatch) -> Option<DualStateEffects> {
+  if !(and {
+    b.lines != [], bounded_list(b.lines, max_order_lines),
+    bounded_list(b.commitments, max_order_lines), bounded_list(b.agreements, max_order_lines),
+    bounded_list(b.needs, max_order_lines), bounded_list(b.selected_full, max_order_lines),
+    valid_common(b.context), ordered_lines(b.lines, None),
+    sorted_ids(list.map(b.commitments, fn(c) { c.commitment_id }), 32, None),
+    sorted_ids(list.map(b.agreements, fn(a) { a.state.identity.agreement_id }), 32, None),
+    sorted_ids(list.map(b.needs, fn(n) { n.state.identity.obligation_key }), 32, None),
+    sorted_ids(b.selected_full, 32, None),
+    list.all(b.selected_full, fn(id) { list.any(b.needs, fn(n) { n.state.identity.obligation_key == id && n.state.identity.mode == FullRequired }) }),
+  }) { None } else {
+    when derive_rate(b.context.quantum, b.context.p, b.context.q) is {
+      None -> None
+      Some(k) -> if !list.all(b.lines, fn(l) { valid_line_agreement(l, b, k) }) { None } else {
+        let nominal = nominal_sum(b.lines)
+        let recognized = k * nominal
+        if nominal != b.nominal_total || recognized != b.recognized_total || recognized > max_quanta { None } else {
+          when (traverse(b.commitments, fn(c) { commitment_effect_fused(c, b) }),
+            traverse(b.agreements, fn(a) { agreement_effect_resolved(a, b, k) }),
+            traverse(b.needs, fn(n) { need_effect_fused(n, b, k) })) is {
+            (Some(cs), Some(next_agreements), Some(ns)) -> {
+              // Sólo después de validar las cotas estructurales de presupuestos.
+              if !list.all(b.needs, fn(n) { historical_consistency(n, b.agreements) }) { None } else {
+                let debit_total = sum_changes(b.commitments, cs, fn(c) { c.disbursed })
+                let agreement_total = sum_changes(b.agreements, next_agreements, fn(a) { a.state.budget.spent })
+                let need_total = sum_changes(b.needs, ns, fn(n) { n.state.paid })
+                if debit_total == nominal &&
+                  agreement_total == recognized && need_total == recognized {
+                  Some(DualStateEffects { commitments: cs, agreements: next_agreements, needs: ns })
+                } else { None }
+              }
+            }
+            _ -> None
+          }
+        }
+      }
+    }
+  }
+}

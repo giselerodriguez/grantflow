@@ -9,7 +9,7 @@ import {dualVerticalProfileFromArgs} from './lib/modular-profile.mjs';
 import {modularScripts} from './modular-size-check.mjs';
 import {dualFixture,prepareDualVertical,scenarioDimensions} from './lib/dual-vertical-fixture.mjs';
 import {fromCbor,normal,auditLinked} from './lib/linked-cbor-audit.mjs';
-import {compareModularParameters} from './lib/modular-parameters.mjs';
+import {compareModularParameters,costModelFingerprints} from './lib/modular-parameters.mjs';
 import {createPreprodReader} from './lib/preprod-reader.mjs';
 import {PREPROD_API_BASE,isPreprodProjectId,readPreprodProjectId,redactProjectId} from './lib/preprod-context.mjs';
 const blake=b=>Buffer.from(blake2b(b,{dkLen:32})).toString('hex');
@@ -19,7 +19,7 @@ const emit=(label,x)=>console.log(label+' '+JSON.stringify(x,(_,v)=>typeof v==='
 const reads={};let chainCalls=0,phase='arguments';
 async function main(){
  const [path,sha,scenario,...rest]=process.argv.slice(2);
- assert.ok(path&&sha,'Uso: node experiments/dual-vertical-check.mjs BLUEPRINT SHA256 ESCENARIO [--dual-lean|--dual-budget-once|--dual-budget-grouped|--dual-budget-fused]');
+ assert.ok(path&&sha,'Uso: node experiments/dual-vertical-check.mjs BLUEPRINT SHA256 ESCENARIO [--dual-lean|--dual-budget-once|--dual-budget-grouped|--dual-budget-fused|--dual-budget-resolved]');
  const profile=dualVerticalProfileFromArgs(rest);
  const dims=scenarioDimensions(scenario);
  if(!existsSync(path))throw Error('Blueprint ausente: ejecutar just build-on-chain');
@@ -31,6 +31,7 @@ async function main(){
  const raw=await reader.get('epochs/latest/parameters');chainCalls++;
  const chain=await new mesh.TxBuilder({network:'preprod',provider:new mesh.BlockfrostProvider(projectId)}).chain();assert.ok(chain.params&&chain.costModels);
  emit('PARAMETROS',compareModularParameters(chain.params,raw));
+ emit('COST_MODELS',costModelFingerprints(raw.cost_models,chain.costModels));
  const offline=new mesh.TxBuilder({network:'preprod',params:chain.params,costModels:chain.costModels});
  // Ventana histórica reproducible, no se pretende ejecutar en el tip actual.
  const slots={invalidBefore:130000000,invalidHereafter:130000060};

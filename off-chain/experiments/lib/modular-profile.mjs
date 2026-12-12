@@ -4,6 +4,7 @@ const profiles = Object.freeze({
   nominal: Object.freeze({core: 'project_modular_probe', specialist: 'settlement_modular_probe', dual: false}),
   dual: Object.freeze({core: 'project_dual_probe', specialist: 'settlement_dual_probe', dual: true}),
   'dual-budget-fused': Object.freeze({core: 'project_dual_fused_probe', specialist: 'settlement_dual_fused_probe', dual: true}),
+  'dual-budget-resolved': Object.freeze({core: 'project_dual_resolved_probe', specialist: 'settlement_dual_resolved_probe', dual: true}),
   'dual-budget-grouped': Object.freeze({core: 'project_dual_grouped_probe', specialist: 'settlement_dual_grouped_probe', dual: true}),
   'dual-budget-once': Object.freeze({core: 'project_dual_once_probe', specialist: 'settlement_dual_once_probe', dual: true}),
   'dual-lean': Object.freeze({core: 'project_dual_lean_probe', specialist: 'settlement_dual_lean_probe', dual: true}),
@@ -16,7 +17,7 @@ export function modularProfile(profile) {
   return profiles[profile];
 }
 export function modularProfileFromArgs(rest) {
-  assert.ok(rest.length === 0 || (rest.length === 1 && ['--dual', '--dual-split', '--dual-context', '--dual-payment', '--dual-lean', '--dual-budget-once', '--dual-budget-grouped', '--dual-budget-fused'].includes(rest[0])), 'Perfil: [--dual|--dual-split|--dual-context|--dual-payment|--dual-lean|--dual-budget-once|--dual-budget-grouped|--dual-budget-fused]');
+  assert.ok(rest.length === 0 || (rest.length === 1 && ['--dual', '--dual-split', '--dual-context', '--dual-payment', '--dual-lean', '--dual-budget-once', '--dual-budget-grouped', '--dual-budget-fused', '--dual-budget-resolved'].includes(rest[0])), 'Perfil: [--dual|--dual-split|--dual-context|--dual-payment|--dual-lean|--dual-budget-once|--dual-budget-grouped|--dual-budget-fused|--dual-budget-resolved]');
   return rest.length === 0 ? 'nominal' : rest[0].slice(2);
 }
 // Ledger payload = bytes usados para el hash con prefijo de versión.
@@ -33,6 +34,6 @@ export function scriptByteMetrics(code, decode) {
 
 // El laboratorio vertical sólo admite perfiles con ABI dual C3D compatible.
 export function dualVerticalProfileFromArgs(rest) {
-  assert.ok(rest.length === 0 || (rest.length === 1 && ['--dual-lean', '--dual-budget-once', '--dual-budget-grouped', '--dual-budget-fused'].includes(rest[0])), 'Perfil vertical: [--dual-lean|--dual-budget-once|--dual-budget-grouped|--dual-budget-fused]');
+  assert.ok(rest.length === 0 || (rest.length === 1 && ['--dual-lean', '--dual-budget-once', '--dual-budget-grouped', '--dual-budget-fused', '--dual-budget-resolved'].includes(rest[0])), 'Perfil vertical: [--dual-lean|--dual-budget-once|--dual-budget-grouped|--dual-budget-fused|--dual-budget-resolved]');
   return rest.length === 0 ? 'dual-lean' : rest[0].slice(2);
 }

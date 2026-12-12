@@ -1,0 +1,421 @@
+    Compiling grantflow/on-chain 0.0.0 (.)
+    Compiling aiken-lang/stdlib v4.0.0 (./build/packages/aiken-lang-stdlib)
+    Compiling input-output-hk/contracts-library-aiken v0.1.0 (./build/packages/input-output-hk-contracts-library-aiken)
+   Collecting test *resolved_split* within module(s): *grantflow/tests/dual_order_io_test*
+      Testing ...
+{
+  "seed": 2328075411,
+  "summary": {
+    "total": 43,
+    "passed": 43,
+    "failed": 0,
+    "kind": {
+      "unit": 43,
+      "property": 0
+    }
+  },
+  "modules": [
+    {
+      "name": "grantflow/tests/dual_order_io_test",
+      "summary": {
+        "total": 43,
+        "passed": 43,
+        "failed": 0,
+        "kind": {
+          "unit": 43,
+          "property": 0
+        }
+      },
+      "tests": [
+        {
+          "title": "resolved_split_withdraw_cost",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 6853951,
+            "cpu": 2826914051
+          }
+        },
+        {
+          "title": "resolved_split_equivalence_initial",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 27035456,
+            "cpu": 10738463683
+          }
+        },
+        {
+          "title": "resolved_split_equivalence_historical",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 30184015,
+            "cpu": 12213903753
+          }
+        },
+        {
+          "title": "resolved_split_equivalence_permutation",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 27062232,
+            "cpu": 10746171638
+          }
+        },
+        {
+          "title": "resolved_split_no_root",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 10932286,
+            "cpu": 4319828196
+          }
+        },
+        {
+          "title": "resolved_split_duplicate_root",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 11223388,
+            "cpu": 4409731461
+          }
+        },
+        {
+          "title": "resolved_split_root_mismatch",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 7485090,
+            "cpu": 2988533316
+          }
+        },
+        {
+          "title": "resolved_split_closing",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 10454713,
+            "cpu": 4131619852
+          }
+        },
+        {
+          "title": "resolved_split_rate_substitution",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 10639289,
+            "cpu": 4204105000
+          }
+        },
+        {
+          "title": "resolved_split_wrong_agreement",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 9933777,
+            "cpu": 3861784304
+          }
+        },
+        {
+          "title": "resolved_split_wrong_window",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 7006819,
+            "cpu": 2809355549
+          }
+        },
+        {
+          "title": "resolved_split_missing_authority",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 11281783,
+            "cpu": 4477249551
+          }
+        },
+        {
+          "title": "resolved_split_missing_funder",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 16571889,
+            "cpu": 6668434048
+          }
+        },
+        {
+          "title": "resolved_split_root_ref_replaced",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 13486946,
+            "cpu": 5498124896
+          }
+        },
+        {
+          "title": "resolved_split_hash_and_payment_adulterated",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 13837282,
+            "cpu": 5727676909
+          }
+        },
+        {
+          "title": "resolved_split_payment_missing",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 16590478,
+            "cpu": 6702637166
+          }
+        },
+        {
+          "title": "resolved_split_total_adulteration",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 13894476,
+            "cpu": 5832392834
+          }
+        },
+        {
+          "title": "resolved_split_historical_tampering",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 16755238,
+            "cpu": 6999457258
+          }
+        },
+        {
+          "title": "resolved_split_fake_mint",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 9647106,
+            "cpu": 4030540142
+          }
+        },
+        {
+          "title": "resolved_split_extra_mint",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 9692742,
+            "cpu": 4046249147
+          }
+        },
+        {
+          "title": "resolved_split_no_mint_redeemer",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 4792628,
+            "cpu": 2020565111
+          }
+        },
+        {
+          "title": "resolved_split_no_withdraw",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 4290261,
+            "cpu": 1754509215
+          }
+        },
+        {
+          "title": "resolved_split_no_withdraw_redeemer",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 4438435,
+            "cpu": 1844613834
+          }
+        },
+        {
+          "title": "resolved_split_positive_withdraw",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 4301309,
+            "cpu": 1763771175
+          }
+        },
+        {
+          "title": "resolved_split_wrong_mint_anchor",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 4810002,
+            "cpu": 2033478567
+          }
+        },
+        {
+          "title": "resolved_split_wrong_follower",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 10101237,
+            "cpu": 3964470321
+          }
+        },
+        {
+          "title": "resolved_split_registry_extra_financial_token",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 13110208,
+            "cpu": 5586263635
+          }
+        },
+        {
+          "title": "resolved_split_replay",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 11400828,
+            "cpu": 4934206295
+          }
+        },
+        {
+          "title": "resolved_split_extra_protected_output",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 20308078,
+            "cpu": 8081758534
+          }
+        },
+        {
+          "title": "resolved_split_forged_batch_and_receipt_totals",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 15352346,
+            "cpu": 6374796390
+          }
+        },
+        {
+          "title": "resolved_split_wrong_ledger_window",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 13047464,
+            "cpu": 5349400289
+          }
+        },
+        {
+          "title": "resolved_split_registry_input_extra_token",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 8714978,
+            "cpu": 3730144992
+          }
+        },
+        {
+          "title": "resolved_split_duplicate_payment",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 16951484,
+            "cpu": 6824766803
+          }
+        },
+        {
+          "title": "resolved_split_wrong_payment_amount",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 16886461,
+            "cpu": 6896468686
+          }
+        },
+        {
+          "title": "resolved_split_wrong_payment_recipient",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 16877386,
+            "cpu": 6883210974
+          }
+        },
+        {
+          "title": "resolved_split_declared_funder_not_authenticated",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 14793509,
+            "cpu": 5992349582
+          }
+        },
+        {
+          "title": "resolved_split_registry_no_datum",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 11776306,
+            "cpu": 4905567595
+          }
+        },
+        {
+          "title": "resolved_split_false_registry_asset",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 15909329,
+            "cpu": 6736563458
+          }
+        },
+        {
+          "title": "resolved_split_duplicate_registry_successor",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 11075157,
+            "cpu": 4442457342
+          }
+        },
+        {
+          "title": "resolved_split_duplicate_financial_replaces_other",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 11030773,
+            "cpu": 4329644390
+          }
+        },
+        {
+          "title": "resolved_split_wrong_value_same_token",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 11071975,
+            "cpu": 4340970609
+          }
+        },
+        {
+          "title": "resolved_split_authorized_successors_exact",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 5396595,
+            "cpu": 1930873629
+          }
+        },
+        {
+          "title": "resolved_split_authorization_wrong_version",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 177941,
+            "cpu": 82608228
+          }
+        }
+      ]
+    }
+  ]
+}
+      Summary 43 checks, 0 errors, 0 warnings

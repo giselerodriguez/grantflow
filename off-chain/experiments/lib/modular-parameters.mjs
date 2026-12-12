@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {serialize} from 'node:v8';
 
 // Comparar parámetros escalares, sin completar ausencias con defaults.
 // Los precios decimales se comparan por representación exacta normalizada.
@@ -38,4 +40,16 @@ export function compareModularParameters(mesh, rest){
   result[field]=String(rest[field]);
  }
  return result;
+}
+
+// Huellas de representación; no equivalencia semántica entre REST y Mesh.
+export function costModelFingerprints(rest, mesh) {
+ function fingerprint(value) {
+  assert.ok(value && typeof value === 'object', 'Cost model ausente');
+  const entries=value instanceof Map ? value.size : Object.keys(value).length;
+  assert.ok(entries>0,'Cost model vacio');
+  const bytes=serialize(value);
+  return {serialization:'node:v8.serialize',entries,bytes:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex')};
+ }
+ return {rest:fingerprint(rest),mesh:fingerprint(mesh),node:process.version,v8:process.versions.v8};
 }
