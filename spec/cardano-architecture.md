@@ -174,3 +174,7 @@ No se implementan extensiones de proporcionalidad, planificación dinámica, dep
 ### FIX-002B — Registro incremental de acuerdos
 
 El [contrato y evidencia de preparación](experiments/cardano/GF-FIX-002B.md) definen el alta autenticada mediante la política del proyecto, referencia PROJECT Open y registro ordenado existente. Los dominios de identidad y NFT del acuerdo son distintos de los de necesidades. Se añaden `RegisterAgreement` e `InsertAgreementNode` al final de sus enumeraciones. Se preserva la ABI de constructores históricos, pero el nuevo código cambia la identidad del script al compilar. Los estados de acuerdo aún carecen de transición de gasto, actualización o retiro; se prohíbe desplegar esta versión intermedia. Los compromisos, límites y proyecciones no están integrados.
+
+### FIX-002C — Elegibilidad cooperativa preparatoria
+
+[Contrato y pruebas de preparación](experiments/cardano/GF-FIX-002C.md): el registro de acuerdo exige categorías canónicas y conserva el conjunto en `AgreementState` formato 2. El nuevo datum `LinkedCommitmentState` y sus predicados separan el compromiso cooperativo del histórico; no hay handler de emisión ni de gasto para el tipo nuevo. Se preservan los constructores históricos, pero cambia el ABI provisional de acuerdo de FIX-002B. Falta integrar consumo de límites, transiciones y recuperación antes de habilitar custodia cooperativa. No desplegar esta versión.

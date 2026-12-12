@@ -132,3 +132,5 @@ Criterios de cada auditoría: arquitectura y fronteras, contratos, seguridad, si
 **Regla de alcance:** corregir todos los defectos del alcance acordado no significa ampliarlo indefinidamente. No abrir funcionalidades nuevas sin necesidad demostrada. Ninguna garantía se declara implementada hasta contar con código, pruebas y evidencia pertinentes. Mantener advertencia de no utilizar capital real.
 
 **Avance FIX-002B:** [registro autenticado del acuerdo](experiments/cardano/GF-FIX-002B.md), identidad estable y unicidad por política, financiador inicial y referencia económica. Registro compartido con necesidades y dominios separados. Compilación y pruebas Aiken pendientes; todavía no se vinculan compromisos ni se consumen límites.
+
+**Avance FIX-002C:** [categorías autenticadas y vínculo preparatorio](experiments/cardano/GF-FIX-002C.md). El acuerdo es fuente única de categorías para sus compromisos homogéneos. Cota provisional de 16, pendiente de medición. No se habilita emisión de compromisos vinculados antes de disponer de las transiciones financieras completas; compilación y pruebas Aiken pendientes.

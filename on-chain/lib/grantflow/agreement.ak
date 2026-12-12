@@ -1,4 +1,4 @@
-use aiken/builtin.{length_of_bytearray}
+use aiken/builtin.{length_of_bytearray, less_than_bytearray}
 use aiken/collection/dict
 use aiken/collection/list
 use aiken/collection/pairs
@@ -12,6 +12,31 @@ use grantflow/project_state.{valid_root}
 use grantflow/registry_state.{RegistryState, valid_registry_state, validate_insertion_outputs}
 use grantflow/types.{AgreementState, AgreementTerms, InsertAgreementNode, ProjectMintAction, ProjectState, RegisterAgreement}
 
+// Cota provisional del perfil: medir ExUnits antes de desplegar.
+pub const max_agreement_categories = 16
+
+fn valid_category(category: ByteArray) -> Bool {
+  length_of_bytearray(category) > 0 && length_of_bytearray(category) <= 32
+}
+
+// Orden estricto de bytes: una sola representación, sin duplicados.
+// La recursión se detiene al superar la cota, incluso para una lista hostil.
+fn valid_category_tail(previous: ByteArray, rest: List<ByteArray>, remaining: Int) -> Bool {
+  when rest is {
+    [] -> True
+    [next, ..tail] -> remaining > 0 && valid_category(next) &&
+      less_than_bytearray(previous, next) && valid_category_tail(next, tail, remaining - 1)
+  }
+}
+
+pub fn valid_allowed_categories(categories: List<ByteArray>) -> Bool {
+  when categories is {
+    [] -> False
+    [first, ..rest] -> valid_category(first) &&
+      valid_category_tail(first, rest, max_agreement_categories - 1)
+  }
+}
+
 // El hash documental no se interpreta como una autorización de gasto.
 pub fn valid_agreement_terms(terms: AgreementTerms) -> Bool {
   and {
@@ -19,6 +44,7 @@ pub fn valid_agreement_terms(terms: AgreementTerms) -> Bool {
     length_of_bytearray(terms.agreement_reference) > 0,
     length_of_bytearray(terms.agreement_reference) <= 128,
     length_of_bytearray(terms.terms_hash) == 32,
+    valid_allowed_categories(terms.allowed_categories),
     terms.registry_deposit > 0,
     terms.technical_deposit > 0,
   }
@@ -26,12 +52,13 @@ pub fn valid_agreement_terms(terms: AgreementTerms) -> Bool {
 
 pub fn initial_agreement(policy: PolicyId, terms: AgreementTerms) -> AgreementState {
   AgreementState {
-    profile_version: 1,
+    profile_version: 2,
     project_policy: policy,
     agreement_id: agreement_key(terms.funder, terms.agreement_reference),
     funder: terms.funder,
     agreement_reference: terms.agreement_reference,
     terms_hash: terms.terms_hash,
+    allowed_categories: terms.allowed_categories,
     technical_deposit: terms.technical_deposit,
   }
 }
@@ -41,12 +68,13 @@ pub fn initial_agreement(policy: PolicyId, terms: AgreementTerms) -> AgreementSt
 pub fn valid_agreement_output(output: Output, state: AgreementState, policy: PolicyId) -> Bool {
   let datum: Data = state
   and {
-    state.profile_version == 1,
+    state.profile_version == 2,
     state.project_policy == policy,
     length_of_bytearray(state.funder) == 28,
     length_of_bytearray(state.agreement_reference) > 0,
     length_of_bytearray(state.agreement_reference) <= 128,
     length_of_bytearray(state.terms_hash) == 32,
+    valid_allowed_categories(state.allowed_categories),
     state.agreement_id == agreement_key(state.funder, state.agreement_reference),
     state.technical_deposit > 0,
     output.address == address.from_script(policy),

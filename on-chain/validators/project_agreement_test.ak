@@ -1,12 +1,13 @@
 use cardano/address
 use cardano/assets
 use cardano/transaction.{InlineDatum, Input, Mint, NoDatum, Output, OutputReference, Spend, Transaction, placeholder}
-use grantflow/agreement.{initial_agreement, valid_agreement_output}
-use grantflow/identity.{agreement_key, agreement_token_name, need_token_name, obligation_key, registry_node_token_name}
+use grantflow/agreement.{initial_agreement, valid_agreement_output, valid_allowed_categories}
+use grantflow/identity.{agreement_key, agreement_token_name, commitment_token_name, linked_commitment_token_name, need_token_name, obligation_key, registry_node_token_name}
+use grantflow/linked_commitment.{initial_linked_commitment, valid_linked_commitment, valid_linked_commitment_output, valid_linked_eligibility}
 use grantflow/obligation_registry.{RegistryNode, empty_registry}
 use grantflow/registry_state.{RegistryState, node_token_name}
 use grantflow/tests/fixtures.{initial_state, root_output, test_agreement, test_deposit, test_opener, test_policy, test_seed}
-use grantflow/types.{AgreementState, AgreementTerms, Closing, InsertAgreementNode, InsertRegistryNode, OpenProject, ProjectState, RegisterAgreement, Refund}
+use grantflow/types.{AgreementState, AgreementTerms, Closing, InsertAgreementNode, InsertRegistryNode, LinkedCommitmentState, NeedState, OpenProject, ProjectState, RegisterAgreement, Refund}
 use project
 
 const predecessor_ref = OutputReference {
@@ -30,6 +31,7 @@ fn terms() -> AgreementTerms {
     funder,
     agreement_reference: "CONVENIO-42",
     terms_hash: test_agreement,
+    allowed_categories: ["EQUIP", "SOFTWARE"],
     registry_deposit: test_deposit,
     technical_deposit: test_deposit,
   }
@@ -362,4 +364,236 @@ test rejects_agreement_as_refundable_commitment() fail {
   let action: Data = Refund(0)
   let input = Input { output_reference: predecessor_ref, output: new_agreement(t) }
   project.project.spend(test_seed, test_opener, test_agreement, Some(raw), action, predecessor_ref, Transaction { ..placeholder, inputs: [input] })
+}
+
+
+test accepts_canonical_categories() {
+  valid_allowed_categories(["EQUIP", "SOFTWARE"])
+}
+
+test accepts_single_category() {
+  valid_allowed_categories(["EQUIP"])
+}
+
+test accepts_max_categories() {
+  valid_allowed_categories(["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P"])
+}
+
+test rejects_too_many_categories() {
+  !valid_allowed_categories(["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q"])
+}
+
+test rejects_empty_categories() fail {
+  let base = terms()
+  let t = AgreementTerms { ..base, allowed_categories: [] }
+  run_mint(registration_tx(empty_registry, t), t)
+}
+
+test rejects_duplicate_categories() fail {
+  let base = terms()
+  let t = AgreementTerms { ..base, allowed_categories: ["EQUIP", "EQUIP"] }
+  run_mint(registration_tx(empty_registry, t), t)
+}
+
+test rejects_unsorted_categories() fail {
+  let base = terms()
+  let t = AgreementTerms { ..base, allowed_categories: ["SOFTWARE", "EQUIP"] }
+  run_mint(registration_tx(empty_registry, t), t)
+}
+
+test rejects_empty_category_identifier() {
+  !valid_allowed_categories([""])
+}
+
+test rejects_overlong_category_identifier() {
+  !valid_allowed_categories(["123456789012345678901234567890123"])
+}
+
+test accepts_32_byte_category_identifier() {
+  valid_allowed_categories(["12345678901234567890123456789012"])
+}
+
+test category_change_does_not_change_agreement_identity() {
+  let t = terms()
+  key_of(t) == key_of(AgreementTerms { ..t, allowed_categories: ["SERVICES"] })
+}
+
+test rejects_category_change_in_output() fail {
+  let t = terms()
+  let tx = registration_tx(empty_registry, t)
+  let state = initial_agreement(test_policy, t)
+  let raw: Data = AgreementState { ..state, allowed_categories: ["EQUIP", "SERVICES", "SOFTWARE"] }
+  let out = new_agreement(t)
+  let wrong = Output { ..out, datum: InlineDatum(raw) }
+  run_mint(Transaction { ..tx, outputs: [next_predecessor(empty_registry, t), new_node(empty_registry, t), wrong] }, t)
+}
+
+
+fn linked() -> LinkedCommitmentState {
+  initial_linked_commitment(initial_agreement(test_policy, terms()), root_ref, 70_000_000, test_deposit)
+}
+
+fn linked_output(c: LinkedCommitmentState) -> Output {
+  let raw: Data = c
+  Output {
+    address: address.from_script(c.project_policy),
+    value: assets.from_lovelace(c.balance + c.technical_deposit) |> assets.add(c.project_policy, c.commitment_id, 1),
+    datum: InlineDatum(raw),
+    reference_script: None,
+  }
+}
+
+fn need(category: ByteArray) -> NeedState {
+  NeedState {
+    project_policy: test_policy,
+    obligation_key: obligation_key("PROJECT", category),
+    category,
+    approved_amount: 100_000_000,
+    paid: 0,
+    recipient: test_opener,
+    evidence_hash: test_agreement,
+    technical_deposit: test_deposit,
+  }
+}
+
+fn need_output(n: NeedState) -> Output {
+  let raw: Data = n
+  Output {
+    address: address.from_script(n.project_policy),
+    value: assets.from_lovelace(n.technical_deposit) |> assets.add(n.project_policy, need_token_name(n.obligation_key), 1),
+    datum: InlineDatum(raw),
+    reference_script: None,
+  }
+}
+
+fn eligible(c: LinkedCommitmentState, t: AgreementTerms, n: NeedState) -> Bool {
+  valid_linked_eligibility(linked_output(c), c, new_agreement(t), initial_agreement(test_policy, t), need_output(n), n, test_policy)
+}
+
+test one_commitment_eligible_for_two_categories() {
+  let c = linked()
+  eligible(c, terms(), need("EQUIP")) && eligible(c, terms(), need("SOFTWARE"))
+}
+
+test rejects_unlisted_category() {
+  !eligible(linked(), terms(), need("SERVICES"))
+}
+
+test rejects_category_prefix() {
+  !eligible(linked(), terms(), need("EQUI"))
+}
+
+test second_commitment_same_agreement_same_categories() {
+  let a = initial_agreement(test_policy, terms())
+  let c1 = linked()
+  let c2 = initial_linked_commitment(a, funding_ref, 60_000_000, test_deposit)
+  and {
+    c1.commitment_id != c2.commitment_id,
+    c1.agreement_id == c2.agreement_id,
+    eligible(c1, terms(), need("SOFTWARE")),
+    eligible(c2, terms(), need("SOFTWARE")),
+  }
+}
+
+test linked_commitment_domain_distinct_from_legacy() {
+  linked_commitment_token_name(root_ref) != commitment_token_name(root_ref)
+}
+
+test linked_commitment_initial_conservation() {
+  let c = linked()
+  valid_linked_commitment(c) && c.balance == c.contributed && c.refunded == 0 && c.disbursed == 0
+}
+
+test rejects_linked_commitment_wrong_version() {
+  let c = linked()
+  !valid_linked_commitment(LinkedCommitmentState { ..c, profile_version: 2 })
+}
+
+test rejects_linked_commitment_wrong_id() {
+  let c = linked()
+  !valid_linked_commitment(LinkedCommitmentState { ..c, commitment_id: high_key })
+}
+
+test rejects_linked_commitment_wrong_root_ref() {
+  let c = linked()
+  !valid_linked_commitment(LinkedCommitmentState { ..c, root_ref: funding_ref })
+}
+
+test rejects_linked_commitment_invented_principal() {
+  let c = linked()
+  !valid_linked_commitment(LinkedCommitmentState { ..c, balance: c.balance + 1 })
+}
+
+test rejects_linked_commitment_negative_balance() {
+  let c = linked()
+  !valid_linked_commitment(LinkedCommitmentState { ..c, balance: -1, disbursed: c.contributed + 1 })
+}
+
+test accepts_exhausted_linked_commitment_shape() {
+  let c = linked()
+  valid_linked_commitment(LinkedCommitmentState { ..c, balance: 0, disbursed: c.contributed })
+}
+
+test rejects_wrong_agreement_identity() {
+  let c = linked()
+  !eligible(LinkedCommitmentState { ..c, agreement_id: high_key }, terms(), need("EQUIP"))
+}
+
+test rejects_wrong_agreement_funder() {
+  let c = linked()
+  !eligible(LinkedCommitmentState { ..c, funder: test_opener }, terms(), need("EQUIP"))
+}
+
+test rejects_need_from_another_project() {
+  let n = need("EQUIP")
+  !eligible(linked(), terms(), NeedState { ..n, project_policy: test_opener })
+}
+
+test rejects_linked_commitment_from_another_project() {
+  let c = linked()
+  !eligible(LinkedCommitmentState { ..c, project_policy: test_opener }, terms(), need("EQUIP"))
+}
+
+test rejects_linked_output_without_nft() {
+  let c = linked()
+  let out = linked_output(c)
+  !valid_linked_commitment_output(Output { ..out, value: assets.from_lovelace(c.balance + c.technical_deposit) }, c, test_policy)
+}
+
+test rejects_linked_output_with_wrong_value() {
+  let c = linked()
+  let out = linked_output(c)
+  !valid_linked_commitment_output(Output { ..out, value: assets.add(out.value, test_policy, c.commitment_id, 1) }, c, test_policy)
+}
+
+test rejects_linked_output_with_legacy_nft() {
+  let c = linked()
+  let out = linked_output(c)
+  !valid_linked_commitment_output(Output { ..out, value: assets.from_lovelace(c.balance + c.technical_deposit) |> assets.add(test_policy, commitment_token_name(root_ref), 1) }, c, test_policy)
+}
+
+test rejects_forged_agreement_token_in_eligibility() {
+  let t = terms()
+  let c = linked()
+  let n = need("EQUIP")
+  let out = new_agreement(t)
+  let fake = Output { ..out, value: assets.from_lovelace(t.technical_deposit) |> assets.add(test_opener, agreement_token_name(key_of(t)), 1) }
+  !valid_linked_eligibility(linked_output(c), c, fake, initial_agreement(test_policy, t), need_output(n), n, test_policy)
+}
+
+test rejects_changed_agreement_categories_in_eligibility() {
+  let t = terms()
+  let c = linked()
+  let n = need("SERVICES")
+  let a = initial_agreement(test_policy, t)
+  !valid_linked_eligibility(linked_output(c), c, new_agreement(t), AgreementState { ..a, allowed_categories: ["EQUIP", "SERVICES", "SOFTWARE"] }, need_output(n), n, test_policy)
+}
+
+test rejects_forged_need_token_in_eligibility() {
+  let t = terms()
+  let c = linked()
+  let n = need("EQUIP")
+  let out = need_output(n)
+  let fake = Output { ..out, value: assets.from_lovelace(n.technical_deposit) }
+  !valid_linked_eligibility(linked_output(c), c, new_agreement(t), initial_agreement(test_policy, t), fake, n, test_policy)
 }

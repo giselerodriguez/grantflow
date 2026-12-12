@@ -69,3 +69,9 @@ pub fn agreement_token_name(key: ByteArray) -> ByteArray {
     |> cbor.serialise
     |> blake2b_256
 }
+
+// Dominio reservado para los compromisos cooperativos; no se acuña todavía.
+pub fn linked_commitment_token_name(root_ref: OutputReference) -> ByteArray {
+  CommitmentSeed { domain: "GRANTFLOW/LINKED-COMMITMENT/V1", root_ref }
+    |> cbor.serialise |> blake2b_256
+}

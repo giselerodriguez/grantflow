@@ -71,6 +71,7 @@ pub type AgreementTerms {
   funder: VerificationKeyHash,
   agreement_reference: ByteArray,
   terms_hash: ByteArray,
+  allowed_categories: List<ByteArray>,
   registry_deposit: Int,
   technical_deposit: Int,
 }
@@ -82,6 +83,23 @@ pub type AgreementState {
   funder: VerificationKeyHash,
   agreement_reference: ByteArray,
   terms_hash: ByteArray,
+  allowed_categories: List<ByteArray>,
+  technical_deposit: Int,
+}
+
+// Perfil cooperativo en preparación: distinto del datum histórico. No se
+// habilita su emisión hasta que existan las transiciones financieras completas.
+pub type LinkedCommitmentState {
+  profile_version: Int,
+  project_policy: PolicyId,
+  commitment_id: ByteArray,
+  root_ref: OutputReference,
+  agreement_id: ByteArray,
+  funder: VerificationKeyHash,
+  contributed: Int,
+  disbursed: Int,
+  refunded: Int,
+  balance: Int,
   technical_deposit: Int,
 }
 
