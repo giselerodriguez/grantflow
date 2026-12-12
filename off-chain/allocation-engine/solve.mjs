@@ -1,4 +1,4 @@
-import { min, readProblem, withContract } from './model.mjs';
+import { min, readProblem, withContract, OPERATING_LIMITS, requireBudget } from './model.mjs';
 import { verifyOptimality } from './verify.mjs';
 
 function addEdge(graph, from, to, capacity) {
@@ -11,13 +11,19 @@ function addEdge(graph, from, to, capacity) {
 
 // BFS sobre capacidades residuales positivas. La última búsqueda fallida
 // identifica los vértices alcanzables del lado fuente de un corte mínimo.
-function search(graph, sink) {
+function search(graph, sink, budget) {
+  // Cuenta inicialización de vértices y aristas examinadas, incluidas las inversas.
+  if (budget) {
+    budget.left -= graph.length;
+    requireBudget(budget.left >= 0, 'trabajo de búsqueda residual');
+  }
   const parent = Array(graph.length).fill(null);
   const queue = [0];
   parent[0] = { from: -1 };
   for (let head = 0; head < queue.length; head++) {
     const from = queue[head];
     for (const edge of graph[from]) {
+      if (budget && --budget.left < 0) requireBudget(false, 'trabajo de búsqueda residual');
       if (edge.residual === 0n || parent[edge.to] !== null) continue;
       parent[edge.to] = { from, edge };
       if (edge.to === sink) return parent;
@@ -40,9 +46,10 @@ function augment(graph, parent, sink) {
   return amount;
 }
 
-export function solve(problem) {
+function solveInternal(problem, limits) {
   return withContract(() => {
-    const { sources, demands, eligibility } = readProblem(problem);
+    const { sources, demands, eligibility } = readProblem(problem, limits);
+    const budget = limits ? { left: limits.work } : null;
     const sink = sources.size + demands.size + 1;
     const graph = Array.from({ length: sink + 1 }, () => []);
     const sourceNodes = new Map();
@@ -65,10 +72,10 @@ export function solve(problem) {
       }
     }
     let total = 0n;
-    let parent = search(graph, sink);
+    let parent = search(graph, sink, budget);
     while (parent[sink] !== null) {
       total += augment(graph, parent, sink);
-      parent = search(graph, sink);
+      parent = search(graph, sink, budget);
     }
     const allocations = [];
     for (const { sourceId, demandId, capacity, edge } of pairs) {
@@ -90,4 +97,14 @@ export function solve(problem) {
     }
     return result;
   });
+}
+
+// Compatibilidad del contrato matemático: sólo para datos internos de confianza.
+export function solve(problem) {
+  return solveInternal(problem, null);
+}
+
+// Entrada operativa acotada. No entrega asignaciones parciales al agotar recursos.
+export function solveBounded(problem) {
+  return solveInternal(problem, OPERATING_LIMITS);
 }

@@ -117,6 +117,8 @@ Sean m fuentes, n demandas, k relaciones permitidas, N=m+n+2 y M=m+n+k. La repre
 | Complejidad | No materializar relaciones inexistentes; evitar recorridos redundantes y algoritmos más generales sin necesidad. |
 | Recursos | Medir memoria, tiempo, tamaño de entrada y longitud de cantidades enteras. Los límites operativos serán explícitos. |
 
+La entrada operativa `solveBounded(problem)` establece límites de 512 fuentes, 512 demandas, 8192 relaciones, identificadores de hasta 128 unidades UTF-16 y cantidades individuales de hasta 256 bits. El presupuesto determinista de búsqueda es de 2 000 000 unidades (una por vértice inicializado en cada BFS y una por arista residual examinada). Los recorridos de construcción, aumento y verificación tienen costos adicionales; no es un límite de tiempo real. Si se excede una cota retorna `Unknown` sin asignación parcial. Los límites no son restricciones económicas ni prueban infactibilidad. `solve(problem)` conserva el contrato matemático sin estas cotas y se reserva a datos internos de confianza. El verificador independiente conserva su contrato original; una frontera externa deberá limitar también la entrada, el resultado y el costo de deserialización. Véase [GF-AE-002](experiments/allocation/GF-AE-002.md).
+
 Un perfil nuevo exige especificar su complejidad, límites y verificador. La existencia de una formulación matemática no garantiza resolución eficiente. No se establecen objetivos numéricos de rendimiento sin una línea base medida.
 
 ## 10. Casos de aceptación propuestos
