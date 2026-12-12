@@ -7,6 +7,7 @@ use cardano/address
 use cardano/address.{Script}
 use cardano/assets.{PolicyId}
 use cardano/transaction.{InlineDatum, Input, Mint, Output, Spend, Transaction}
+use grantflow/agreement_budget.{valid_budget, zero_budget}
 use grantflow/identity.{agreement_key, agreement_token_name, project_token_name, registry_node_token_name}
 use grantflow/project_state.{valid_root}
 use grantflow/registry_state.{RegistryState, valid_registry_state, validate_insertion_outputs}
@@ -45,6 +46,8 @@ pub fn valid_agreement_terms(terms: AgreementTerms) -> Bool {
     length_of_bytearray(terms.agreement_reference) <= 128,
     length_of_bytearray(terms.terms_hash) == 32,
     valid_allowed_categories(terms.allowed_categories),
+    valid_budget(terms.budget, terms.allowed_categories),
+    zero_budget(terms.budget),
     terms.registry_deposit > 0,
     terms.technical_deposit > 0,
   }
@@ -52,13 +55,14 @@ pub fn valid_agreement_terms(terms: AgreementTerms) -> Bool {
 
 pub fn initial_agreement(policy: PolicyId, terms: AgreementTerms) -> AgreementState {
   AgreementState {
-    profile_version: 2,
+    profile_version: 3,
     project_policy: policy,
     agreement_id: agreement_key(terms.funder, terms.agreement_reference),
     funder: terms.funder,
     agreement_reference: terms.agreement_reference,
     terms_hash: terms.terms_hash,
     allowed_categories: terms.allowed_categories,
+    budget: terms.budget,
     technical_deposit: terms.technical_deposit,
   }
 }
@@ -68,13 +72,14 @@ pub fn initial_agreement(policy: PolicyId, terms: AgreementTerms) -> AgreementSt
 pub fn valid_agreement_output(output: Output, state: AgreementState, policy: PolicyId) -> Bool {
   let datum: Data = state
   and {
-    state.profile_version == 2,
+    state.profile_version == 3,
     state.project_policy == policy,
     length_of_bytearray(state.funder) == 28,
     length_of_bytearray(state.agreement_reference) > 0,
     length_of_bytearray(state.agreement_reference) <= 128,
     length_of_bytearray(state.terms_hash) == 32,
     valid_allowed_categories(state.allowed_categories),
+    valid_budget(state.budget, state.allowed_categories),
     state.agreement_id == agreement_key(state.funder, state.agreement_reference),
     state.technical_deposit > 0,
     output.address == address.from_script(policy),

@@ -150,3 +150,5 @@ Seguir el roadmap de [GF-ECON-001](spec/GF-ECON-001.md): correcciones verticales
 [GF-FIX-002B](spec/experiments/cardano/GF-FIX-002B.md) incorpora el registro autenticado de identidades de acuerdo en el código Aiken, pendiente de compilación y pruebas locales. El perfil intermedio todavía no vincula compromisos ni controla consumos acumulados; no desplegar ni registrar acuerdos con fondos en esta versión.
 
 [GF-FIX-002C](spec/experiments/cardano/GF-FIX-002C.md) incorpora categorías explícitas y canónicas al registro autenticado de acuerdos y predicados preparatorios para compromisos vinculados. Pendiente de compilación Aiken; la emisión y liquidación de compromisos cooperativos siguen deshabilitadas hasta completar sus transiciones y límites. No desplegar esta versión intermedia.
+
+[GF-FIX-002D1](spec/experiments/cardano/GF-FIX-002D1.md) incorpora contadores nominales acumulados por acuerdo, categoría y necesidad, y predicados de sucesor exacto. Pendiente de compilación Aiken, integración de transiciones financieras y medición de costos; la custodia cooperativa sigue deshabilitada. No desplegar.

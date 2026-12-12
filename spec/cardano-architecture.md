@@ -178,3 +178,7 @@ El [contrato y evidencia de preparación](experiments/cardano/GF-FIX-002B.md) de
 ### FIX-002C — Elegibilidad cooperativa preparatoria
 
 [Contrato y pruebas de preparación](experiments/cardano/GF-FIX-002C.md): el registro de acuerdo exige categorías canónicas y conserva el conjunto en `AgreementState` formato 2. El nuevo datum `LinkedCommitmentState` y sus predicados separan el compromiso cooperativo del histórico; no hay handler de emisión ni de gasto para el tipo nuevo. Se preservan los constructores históricos, pero cambia el ABI provisional de acuerdo de FIX-002B. Falta integrar consumo de límites, transiciones y recuperación antes de habilitar custodia cooperativa. No desplegar esta versión.
+
+### FIX-002D1 — Contadores acumulados preparatorios
+
+[Contrato y evidencia de preparación](experiments/cardano/GF-FIX-002D1.md): `AgreementState` formato 3 autentica un presupuesto nominal con contadores coherentes total, por categoría y por necesidad. Las relaciones no declaradas no admiten cargos. El alta exige consumos cero; `valid_agreement_debit` comprueba el sucesor exacto de datos, no una transacción válida por sí sola. Sin nuevos handlers, ni emisión cooperativa habilitada. Cotas pendientes de medir, ABI provisional modificado y compilación Aiken pendiente. No desplegar esta versión intermedia.

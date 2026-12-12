@@ -65,6 +65,35 @@ pub type NeedState {
   technical_deposit: Int,
 }
 
+// Límites acumulados del perfil nominal preparatorio. Las unidades de este
+// formato son lovelace; FIX-003 definirá la contabilidad dual versionada.
+pub type CategoryBudget {
+  category: ByteArray,
+  limit: Int,
+  spent: Int,
+}
+
+pub type NeedBudget {
+  obligation_key: ByteArray,
+  category: ByteArray,
+  limit: Int,
+  spent: Int,
+}
+
+pub type AgreementBudget {
+  total_limit: Int,
+  spent: Int,
+  categories: List<CategoryBudget>,
+  needs: List<NeedBudget>,
+}
+
+// Datos internos: deben derivarse de líneas y necesidades autenticadas.
+pub type AgreementCharge {
+  obligation_key: ByteArray,
+  category: ByteArray,
+  amount: Int,
+}
+
 // Perfil incremental: registro de identidad, todavía sin autorización de gasto.
 // El titular del depósito nuevo es el financiador que firma el alta.
 pub type AgreementTerms {
@@ -72,6 +101,7 @@ pub type AgreementTerms {
   agreement_reference: ByteArray,
   terms_hash: ByteArray,
   allowed_categories: List<ByteArray>,
+  budget: AgreementBudget,
   registry_deposit: Int,
   technical_deposit: Int,
 }
@@ -84,6 +114,7 @@ pub type AgreementState {
   agreement_reference: ByteArray,
   terms_hash: ByteArray,
   allowed_categories: List<ByteArray>,
+  budget: AgreementBudget,
   technical_deposit: Int,
 }
 

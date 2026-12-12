@@ -1,13 +1,15 @@
+use aiken/builtin.{less_than_bytearray}
 use cardano/address
 use cardano/assets
 use cardano/transaction.{InlineDatum, Input, Mint, NoDatum, Output, OutputReference, Spend, Transaction, placeholder}
+use grantflow/agreement_budget.{debit_budget, valid_budget, valid_agreement_debit, max_budget_quantity}
 use grantflow/agreement.{initial_agreement, valid_agreement_output, valid_allowed_categories}
 use grantflow/identity.{agreement_key, agreement_token_name, commitment_token_name, linked_commitment_token_name, need_token_name, obligation_key, registry_node_token_name}
 use grantflow/linked_commitment.{initial_linked_commitment, valid_linked_commitment, valid_linked_commitment_output, valid_linked_eligibility}
 use grantflow/obligation_registry.{RegistryNode, empty_registry}
 use grantflow/registry_state.{RegistryState, node_token_name}
 use grantflow/tests/fixtures.{initial_state, root_output, test_agreement, test_deposit, test_opener, test_policy, test_seed}
-use grantflow/types.{AgreementState, AgreementTerms, Closing, InsertAgreementNode, InsertRegistryNode, LinkedCommitmentState, NeedState, OpenProject, ProjectState, RegisterAgreement, Refund}
+use grantflow/types.{AgreementBudget, AgreementCharge, CategoryBudget, NeedBudget, AgreementState, AgreementTerms, Closing, InsertAgreementNode, InsertRegistryNode, LinkedCommitmentState, NeedState, OpenProject, ProjectState, RegisterAgreement, Refund}
 use project
 
 const predecessor_ref = OutputReference {
@@ -27,11 +29,20 @@ const low_key = #"00000000000000000000000000000000000000000000000000000000000000
 const high_key = #"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
 
 fn terms() -> AgreementTerms {
+  let equip = NeedBudget { obligation_key: obligation_key("PROJECT", "EQUIP"), category: "EQUIP", limit: 100_000_000, spent: 0 }
+  let software = NeedBudget { obligation_key: obligation_key("PROJECT", "SOFTWARE"), category: "SOFTWARE", limit: 100_000_000, spent: 0 }
+  let needs = if less_than_bytearray(equip.obligation_key, software.obligation_key) { [equip, software] } else { [software, equip] }
   AgreementTerms {
     funder,
     agreement_reference: "CONVENIO-42",
     terms_hash: test_agreement,
     allowed_categories: ["EQUIP", "SOFTWARE"],
+    budget: AgreementBudget {
+      total_limit: 200_000_000,
+      spent: 0,
+      categories: [CategoryBudget { category: "EQUIP", limit: 100_000_000, spent: 0 }, CategoryBudget { category: "SOFTWARE", limit: 100_000_000, spent: 0 }],
+      needs,
+    },
     registry_deposit: test_deposit,
     technical_deposit: test_deposit,
   }
@@ -596,4 +607,320 @@ test rejects_forged_need_token_in_eligibility() {
   let out = need_output(n)
   let fake = Output { ..out, value: assets.from_lovelace(n.technical_deposit) }
   !valid_linked_eligibility(linked_output(c), c, new_agreement(t), initial_agreement(test_policy, t), fake, n, test_policy)
+}
+
+// FIX-002D1: límites nominales acumulados, todavía sin handler de débito.
+const middle_key = #"8080808080808080808080808080808080808080808080808080808080808080"
+
+fn budget_fixture() -> AgreementBudget {
+  AgreementBudget {
+    total_limit: 100,
+    spent: 0,
+    categories: [CategoryBudget { category: "EQUIP", limit: 60, spent: 0 }, CategoryBudget { category: "SOFTWARE", limit: 50, spent: 0 }],
+    needs: [NeedBudget { obligation_key: low_key, category: "EQUIP", limit: 40, spent: 0 }, NeedBudget { obligation_key: middle_key, category: "EQUIP", limit: 40, spent: 0 }, NeedBudget { obligation_key: high_key, category: "SOFTWARE", limit: 50, spent: 0 }],
+  }
+}
+
+fn charge(key: ByteArray, category: ByteArray, amount: Int) -> AgreementCharge {
+  AgreementCharge { obligation_key: key, category, amount }
+}
+
+fn charge_budget(b: AgreementBudget, charges: List<AgreementCharge>) -> Option<AgreementBudget> {
+  debit_budget(b, ["EQUIP", "SOFTWARE"], charges)
+}
+
+fn full_charges() -> List<AgreementCharge> {
+  [charge(low_key, "EQUIP", 40), charge(middle_key, "EQUIP", 10), charge(middle_key, "EQUIP", 10), charge(high_key, "SOFTWARE", 40)]
+}
+
+fn full_budget() -> AgreementBudget {
+  AgreementBudget {
+    total_limit: 100,
+    spent: 100,
+    categories: [CategoryBudget { category: "EQUIP", limit: 60, spent: 60 }, CategoryBudget { category: "SOFTWARE", limit: 50, spent: 40 }],
+    needs: [NeedBudget { obligation_key: low_key, category: "EQUIP", limit: 40, spent: 40 }, NeedBudget { obligation_key: middle_key, category: "EQUIP", limit: 40, spent: 20 }, NeedBudget { obligation_key: high_key, category: "SOFTWARE", limit: 50, spent: 40 }],
+  }
+}
+
+test budget_accepts_initial_state() {
+  valid_budget(budget_fixture(), ["EQUIP", "SOFTWARE"])
+}
+
+test budget_matches_shared_allocation_example() {
+  charge_budget(budget_fixture(), full_charges()) == Some(full_budget())
+}
+
+test budget_split_and_combined_charges_match() {
+  let b = budget_fixture()
+  charge_budget(b, full_charges()) == charge_budget(b, [charge(low_key, "EQUIP", 40), charge(middle_key, "EQUIP", 20), charge(high_key, "SOFTWARE", 40)])
+}
+
+test budget_permutation_preserves_consumption() {
+  charge_budget(budget_fixture(), [charge(high_key, "SOFTWARE", 40), charge(middle_key, "EQUIP", 20), charge(low_key, "EQUIP", 40)]) == Some(full_budget())
+}
+
+test budget_multiple_transactions_preserve_consumption() {
+  expect Some(first) = charge_budget(budget_fixture(), [charge(low_key, "EQUIP", 40), charge(middle_key, "EQUIP", 10)])
+  charge_budget(first, [charge(middle_key, "EQUIP", 10), charge(high_key, "SOFTWARE", 40)]) == Some(full_budget())
+}
+
+test budget_rejects_category_overrun_across_needs() {
+  charge_budget(budget_fixture(), [charge(low_key, "EQUIP", 40), charge(middle_key, "EQUIP", 21)]) == None
+}
+
+test budget_rejects_category_overrun_across_transactions() {
+  expect Some(first) = charge_budget(budget_fixture(), [charge(low_key, "EQUIP", 40)])
+  charge_budget(first, [charge(middle_key, "EQUIP", 21)]) == None
+}
+
+test budget_rejects_need_overrun_across_lines() {
+  charge_budget(budget_fixture(), [charge(low_key, "EQUIP", 21), charge(low_key, "EQUIP", 20)]) == None
+}
+
+test budget_rejects_need_overrun_across_transactions() {
+  expect Some(first) = charge_budget(budget_fixture(), [charge(low_key, "EQUIP", 40)])
+  charge_budget(first, [charge(low_key, "EQUIP", 1)]) == None
+}
+
+test budget_rejects_total_overrun_across_categories() {
+  charge_budget(budget_fixture(), [charge(low_key, "EQUIP", 40), charge(middle_key, "EQUIP", 20), charge(high_key, "SOFTWARE", 41)]) == None
+}
+
+test budget_rejects_after_total_exhausted() {
+  charge_budget(full_budget(), [charge(high_key, "SOFTWARE", 1)]) == None
+}
+
+test budget_rejects_category_spoofing() {
+  charge_budget(budget_fixture(), [charge(low_key, "SOFTWARE", 1)]) == None
+}
+
+test budget_rejects_unlisted_category() {
+  charge_budget(budget_fixture(), [charge(low_key, "PERSONAL", 1)]) == None
+}
+
+test budget_rejects_unlisted_need() {
+  charge_budget(budget_fixture(), [charge(test_agreement, "EQUIP", 1)]) == None
+}
+
+test budget_rejects_zero_charge() {
+  charge_budget(budget_fixture(), [charge(low_key, "EQUIP", 0)]) == None
+}
+
+test budget_rejects_negative_charge() {
+  charge_budget(budget_fixture(), [charge(low_key, "EQUIP", -1)]) == None
+}
+
+test budget_rejects_empty_batch() {
+  charge_budget(budget_fixture(), []) == None
+}
+
+test budget_rejects_reset_total_counter() {
+  let b = full_budget()
+  !valid_budget(AgreementBudget { ..b, spent: 0 }, ["EQUIP", "SOFTWARE"])
+}
+
+test budget_rejects_reset_need_counter() {
+  let b = full_budget()
+  expect [first, ..rest] = b.needs
+  !valid_budget(AgreementBudget { ..b, needs: [NeedBudget { ..first, spent: 0 }, ..rest] }, ["EQUIP", "SOFTWARE"])
+}
+
+test budget_rejects_category_relabeling() {
+  let b = full_budget()
+  expect [first, ..rest] = b.needs
+  !valid_budget(AgreementBudget { ..b, needs: [NeedBudget { ..first, category: "SOFTWARE" }, ..rest] }, ["EQUIP", "SOFTWARE"])
+}
+
+test budget_rejects_duplicate_need() {
+  let b = budget_fixture()
+  expect [first, ..rest] = b.needs
+  !valid_budget(AgreementBudget { ..b, needs: [first, first, ..rest] }, ["EQUIP", "SOFTWARE"])
+}
+
+test budget_rejects_unsorted_needs() {
+  let b = budget_fixture()
+  expect [first, second, third] = b.needs
+  !valid_budget(AgreementBudget { ..b, needs: [second, first, third] }, ["EQUIP", "SOFTWARE"])
+}
+
+test budget_rejects_missing_category_counter() {
+  let b = budget_fixture()
+  expect [first, _] = b.categories
+  !valid_budget(AgreementBudget { ..b, categories: [first] }, ["EQUIP", "SOFTWARE"])
+}
+
+test budget_rejects_negative_limit() {
+  let b = budget_fixture()
+  !valid_budget(AgreementBudget { ..b, total_limit: -1 }, ["EQUIP", "SOFTWARE"])
+}
+
+test budget_accepts_max_quantity() {
+  let b = budget_fixture()
+  valid_budget(AgreementBudget { ..b, total_limit: max_budget_quantity }, ["EQUIP", "SOFTWARE"])
+}
+
+test budget_rejects_excess_quantity() {
+  let b = budget_fixture()
+  !valid_budget(AgreementBudget { ..b, total_limit: max_budget_quantity + 1 }, ["EQUIP", "SOFTWARE"])
+}
+
+test budget_lowered_limit_preserves_history_and_blocks_debit() {
+  expect Some(first) = charge_budget(budget_fixture(), [charge(low_key, "EQUIP", 40)])
+  let lowered = AgreementBudget { ..first, total_limit: 30 }
+  valid_budget(lowered, ["EQUIP", "SOFTWARE"]) && charge_budget(lowered, [charge(high_key, "SOFTWARE", 1)]) == None
+}
+
+fn repeated_charges(count: Int) -> List<AgreementCharge> {
+  if count <= 0 { [] } else {
+    let rest = repeated_charges(count - 1)
+    [charge(low_key, "EQUIP", 1), ..rest]
+  }
+}
+
+test budget_accepts_sixteen_charges() {
+  expect Some(next) = charge_budget(budget_fixture(), repeated_charges(16))
+  next.spent == 16
+}
+
+test budget_rejects_seventeen_charges() {
+  charge_budget(budget_fixture(), repeated_charges(17)) == None
+}
+
+test budget_registration_rejects_preconsumed_limits() fail {
+  let base = terms()
+  let t = AgreementTerms { ..base, budget: full_budget() }
+  run_mint(registration_tx(empty_registry, t), t)
+}
+
+test budget_registration_rejects_forged_successor() fail {
+  let base = terms()
+  let t = AgreementTerms { ..base, budget: budget_fixture() }
+  let tx = registration_tx(empty_registry, t)
+  let initial = initial_agreement(test_policy, t)
+  let raw: Data = AgreementState { ..initial, budget: full_budget() }
+  let output = new_agreement(t)
+  let wrong = Output { ..output, datum: InlineDatum(raw) }
+  run_mint(Transaction { ..tx, outputs: [next_predecessor(empty_registry, t), new_node(empty_registry, t), wrong] }, t)
+}
+
+test budget_successor_exact() {
+  let base = terms()
+  let before = initial_agreement(test_policy, AgreementTerms { ..base, budget: budget_fixture() })
+  valid_agreement_debit(before, AgreementState { ..before, budget: full_budget() }, full_charges())
+}
+
+test budget_successor_rejects_reset() {
+  let base = terms()
+  let before = initial_agreement(test_policy, AgreementTerms { ..base, budget: budget_fixture() })
+  !valid_agreement_debit(before, before, full_charges())
+}
+
+test budget_successor_rejects_changed_terms() {
+  let base = terms()
+  let before = initial_agreement(test_policy, AgreementTerms { ..base, budget: budget_fixture() })
+  !valid_agreement_debit(before, AgreementState { ..before, budget: full_budget(), terms_hash: high_key }, full_charges())
+}
+
+test budget_successor_rejects_changed_deposit() {
+  let base = terms()
+  let before = initial_agreement(test_policy, AgreementTerms { ..base, budget: budget_fixture() })
+  !valid_agreement_debit(before, AgreementState { ..before, budget: full_budget(), technical_deposit: before.technical_deposit + 1 }, full_charges())
+}
+
+test budget_successor_rejects_changed_limits() {
+  let base = terms()
+  let before = initial_agreement(test_policy, AgreementTerms { ..base, budget: budget_fixture() })
+  let after_budget = full_budget()
+  let after = AgreementState { ..before, budget: AgreementBudget { ..after_budget, total_limit: 200 } }
+  !valid_agreement_debit(before, after, full_charges())
+}
+
+
+test budget_rejects_duplicate_category_counter() {
+  let b = budget_fixture()
+  expect [first, second] = b.categories
+  !valid_budget(AgreementBudget { ..b, categories: [first, first, second] }, ["EQUIP", "EQUIP", "SOFTWARE"])
+}
+
+test budget_rejects_need_without_registered_category() {
+  let b = budget_fixture()
+  expect [first, ..rest] = b.needs
+  !valid_budget(AgreementBudget { ..b, needs: [NeedBudget { ..first, category: "PERSONAL" }, ..rest] }, ["EQUIP", "SOFTWARE"])
+}
+
+test budget_empty_relationships_allow_no_spending() {
+  let b = budget_fixture()
+  let empty = AgreementBudget { ..b, needs: [] }
+  valid_budget(empty, ["EQUIP", "SOFTWARE"]) && charge_budget(empty, [charge(low_key, "EQUIP", 1)]) == None
+}
+
+test budget_lowered_category_blocks_only_that_category() {
+  expect Some(first) = charge_budget(budget_fixture(), [charge(low_key, "EQUIP", 40)])
+  expect [equip, software] = first.categories
+  let lowered = AgreementBudget { ..first, categories: [CategoryBudget { ..equip, limit: 30 }, software] }
+  and {
+    valid_budget(lowered, ["EQUIP", "SOFTWARE"]),
+    charge_budget(lowered, [charge(middle_key, "EQUIP", 1)]) == None,
+    charge_budget(lowered, [charge(high_key, "SOFTWARE", 1)]) != None,
+  }
+}
+
+test budget_lowered_need_blocks_only_that_need() {
+  expect Some(first) = charge_budget(budget_fixture(), [charge(low_key, "EQUIP", 20)])
+  expect [entry, ..rest] = first.needs
+  let lowered = AgreementBudget { ..first, needs: [NeedBudget { ..entry, limit: 10 }, ..rest] }
+  and {
+    valid_budget(lowered, ["EQUIP", "SOFTWARE"]),
+    charge_budget(lowered, [charge(low_key, "EQUIP", 1)]) == None,
+    charge_budget(lowered, [charge(middle_key, "EQUIP", 1)]) != None,
+  }
+}
+
+fn thirty_three_needs() -> List<NeedBudget> {
+  [
+    NeedBudget { obligation_key: #"0000000000000000000000000000000000000000000000000000000000000000", category: "EQUIP", limit: 1, spent: 0 },
+    NeedBudget { obligation_key: #"0000000000000000000000000000000000000000000000000000000000000001", category: "EQUIP", limit: 1, spent: 0 },
+    NeedBudget { obligation_key: #"0000000000000000000000000000000000000000000000000000000000000002", category: "EQUIP", limit: 1, spent: 0 },
+    NeedBudget { obligation_key: #"0000000000000000000000000000000000000000000000000000000000000003", category: "EQUIP", limit: 1, spent: 0 },
+    NeedBudget { obligation_key: #"0000000000000000000000000000000000000000000000000000000000000004", category: "EQUIP", limit: 1, spent: 0 },
+    NeedBudget { obligation_key: #"0000000000000000000000000000000000000000000000000000000000000005", category: "EQUIP", limit: 1, spent: 0 },
+    NeedBudget { obligation_key: #"0000000000000000000000000000000000000000000000000000000000000006", category: "EQUIP", limit: 1, spent: 0 },
+    NeedBudget { obligation_key: #"0000000000000000000000000000000000000000000000000000000000000007", category: "EQUIP", limit: 1, spent: 0 },
+    NeedBudget { obligation_key: #"0000000000000000000000000000000000000000000000000000000000000008", category: "EQUIP", limit: 1, spent: 0 },
+    NeedBudget { obligation_key: #"0000000000000000000000000000000000000000000000000000000000000009", category: "EQUIP", limit: 1, spent: 0 },
+    NeedBudget { obligation_key: #"000000000000000000000000000000000000000000000000000000000000000a", category: "EQUIP", limit: 1, spent: 0 },
+    NeedBudget { obligation_key: #"000000000000000000000000000000000000000000000000000000000000000b", category: "EQUIP", limit: 1, spent: 0 },
+    NeedBudget { obligation_key: #"000000000000000000000000000000000000000000000000000000000000000c", category: "EQUIP", limit: 1, spent: 0 },
+    NeedBudget { obligation_key: #"000000000000000000000000000000000000000000000000000000000000000d", category: "EQUIP", limit: 1, spent: 0 },
+    NeedBudget { obligation_key: #"000000000000000000000000000000000000000000000000000000000000000e", category: "EQUIP", limit: 1, spent: 0 },
+    NeedBudget { obligation_key: #"000000000000000000000000000000000000000000000000000000000000000f", category: "EQUIP", limit: 1, spent: 0 },
+    NeedBudget { obligation_key: #"0000000000000000000000000000000000000000000000000000000000000010", category: "EQUIP", limit: 1, spent: 0 },
+    NeedBudget { obligation_key: #"0000000000000000000000000000000000000000000000000000000000000011", category: "EQUIP", limit: 1, spent: 0 },
+    NeedBudget { obligation_key: #"0000000000000000000000000000000000000000000000000000000000000012", category: "EQUIP", limit: 1, spent: 0 },
+    NeedBudget { obligation_key: #"0000000000000000000000000000000000000000000000000000000000000013", category: "EQUIP", limit: 1, spent: 0 },
+    NeedBudget { obligation_key: #"0000000000000000000000000000000000000000000000000000000000000014", category: "EQUIP", limit: 1, spent: 0 },
+    NeedBudget { obligation_key: #"0000000000000000000000000000000000000000000000000000000000000015", category: "EQUIP", limit: 1, spent: 0 },
+    NeedBudget { obligation_key: #"0000000000000000000000000000000000000000000000000000000000000016", category: "EQUIP", limit: 1, spent: 0 },
+    NeedBudget { obligation_key: #"0000000000000000000000000000000000000000000000000000000000000017", category: "EQUIP", limit: 1, spent: 0 },
+    NeedBudget { obligation_key: #"0000000000000000000000000000000000000000000000000000000000000018", category: "EQUIP", limit: 1, spent: 0 },
+    NeedBudget { obligation_key: #"0000000000000000000000000000000000000000000000000000000000000019", category: "EQUIP", limit: 1, spent: 0 },
+    NeedBudget { obligation_key: #"000000000000000000000000000000000000000000000000000000000000001a", category: "EQUIP", limit: 1, spent: 0 },
+    NeedBudget { obligation_key: #"000000000000000000000000000000000000000000000000000000000000001b", category: "EQUIP", limit: 1, spent: 0 },
+    NeedBudget { obligation_key: #"000000000000000000000000000000000000000000000000000000000000001c", category: "EQUIP", limit: 1, spent: 0 },
+    NeedBudget { obligation_key: #"000000000000000000000000000000000000000000000000000000000000001d", category: "EQUIP", limit: 1, spent: 0 },
+    NeedBudget { obligation_key: #"000000000000000000000000000000000000000000000000000000000000001e", category: "EQUIP", limit: 1, spent: 0 },
+    NeedBudget { obligation_key: #"000000000000000000000000000000000000000000000000000000000000001f", category: "EQUIP", limit: 1, spent: 0 },
+    NeedBudget { obligation_key: #"0000000000000000000000000000000000000000000000000000000000000020", category: "EQUIP", limit: 1, spent: 0 },
+  ]
+}
+
+test budget_accepts_thirty_two_relationships() {
+  let b = budget_fixture()
+  expect [_, ..rest] = thirty_three_needs()
+  valid_budget(AgreementBudget { ..b, needs: rest }, ["EQUIP", "SOFTWARE"])
+}
+
+test budget_rejects_thirty_three_relationships() {
+  let b = budget_fixture()
+  !valid_budget(AgreementBudget { ..b, needs: thirty_three_needs() }, ["EQUIP", "SOFTWARE"])
 }
