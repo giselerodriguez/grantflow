@@ -10,7 +10,7 @@ use cardano/transaction.{InlineDatum, Input, Output, OutputReference, Transactio
 use grantflow/identity.{CommitmentSeed, ObligationTokenSeed}
 use grantflow/dual_arithmetic.{max_u64}
 use grantflow/dual_settlement.{DualBatch, DualCommitment, AgreementPosition}
-use grantflow/dual_authorization.{AuthorizationContext, AuthorizedNeed, compose_authorized_effects}
+use grantflow/dual_authorization.{AuthorizationContext, AuthorizedNeed, AuthorizedEffects, compose_authorized_effects}
 use grantflow/dual_time.{ledger_window}
 
 // Dominios diferentes del perfil nominal. La clave económica no cambia.
@@ -87,7 +87,7 @@ fn expected_outputs(policy: PolicyId, cs: List<DualCommitment>, seeds: List<Outp
     )))
   }
 }
-fn protected(policy: PolicyId, out: Output) -> Bool {
+pub fn protected(policy: PolicyId, out: Output) -> Bool {
   out.address.payment_credential == Script(policy) || dict.to_pairs(assets.tokens(out.value, policy)) != []
 }
 fn unique_tokens(xs: List<ExpectedOutput>) -> Bool {
@@ -117,23 +117,26 @@ fn exact_outputs(policy: PolicyId, wanted: List<ExpectedOutput>, actual: List<Ou
 // (raíz/registro/recibo). F3C debe integrar explícitamente esas excepciones
 // autenticadas, no filtrar arbitrariamente entradas. No valida pagos ni firmas,
 // procedencia del NFT, raíz/tasa/autoridades ni facultades de revisión.
-pub fn valid_dual_financial_io(policy: PolicyId, b: DualBatch, common: AuthorizationContext, ns: List<AuthorizedNeed>, seeds: List<OutputReference>, tx: Transaction) -> Bool {
+pub fn checked_dual_financial_io(policy: PolicyId, b: DualBatch, common: AuthorizationContext, ns: List<AuthorizedNeed>, seeds: List<OutputReference>, tx: Transaction) -> Option<AuthorizedEffects> {
   if policy != b.context.project_policy || ledger_window(tx.validity_range) != Some(b.context.tx_window) ||
     dict.to_pairs(assets.tokens(tx.mint, policy)) != [] {
-    False
+    None
   } else {
     when compose_authorized_effects(b, common, ns) is {
-      None -> False
+      None -> None
       Some(result) -> when (expected_outputs(policy, b.commitments, seeds, b.agreements, ns),
         expected_outputs(policy, result.effects.commitments, seeds, result.effects.agreements, result.needs)) is {
         (Some(before), Some(after)) -> {
           let inputs = list.filter(tx.inputs, fn(i) { protected(policy, i.output) })
           let outputs = list.filter(tx.outputs, fn(o) { protected(policy, o) })
-          unique_refs(inputs) && exact_outputs(policy, before, list.map(inputs, fn(i) { i.output })) &&
-            exact_outputs(policy, after, outputs)
+          if unique_refs(inputs) && exact_outputs(policy, before, list.map(inputs, fn(i) { i.output })) &&
+            exact_outputs(policy, after, outputs) { Some(result) } else { None }
         }
-        _ -> False
+        _ -> None
       }
     }
   }
+}
+pub fn valid_dual_financial_io(policy: PolicyId, b: DualBatch, common: AuthorizationContext, ns: List<AuthorizedNeed>, seeds: List<OutputReference>, tx: Transaction) -> Bool {
+  checked_dual_financial_io(policy, b, common, ns, seeds, tx) != None
 }
