@@ -1,3 +1,4 @@
+import { writeEvidenceReport, readVerifiedEvidence } from './lib/experiment-evidence.mjs';
 import {
   formatOutputRef as ref,
   pureAdaQuantity as coin,
@@ -18,7 +19,7 @@ import {
 } from './lib/preprod-context.mjs';
 import { createPreprodReader } from './lib/preprod-reader.mjs';
 import { createPublicKey, verify } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, writeFileSync, lstatSync, renameSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync, lstatSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { performance } from 'node:perf_hooks';
 import { BlockfrostProvider, MeshWallet, TxBuilder, spend, output, deserializeAddress } from '@meshsdk/core';
@@ -38,14 +39,16 @@ const reserveRef='7bfae219b704241a49912e783ada4ecc68473457354d711b1edddfd4e98daf
 const initial=9809825963n,operating=100000000n,collateral=10000000n;
 let file=resolve(runs,`preprod-funder-funding-${new Date().toISOString().replace(/[:.]/g,'-')}.json`);
 let report={experiment:'GF-PREPROD-P7-A',network:'preprod',networkMagic:1,startedAt:new Date().toISOString(),status:'preparing',signed:false,submitted:false,faucetRequested:false,reads:{},timingsMs:{},observationAttempts:[]};
-const save=()=>{const tmp=file+'.tmp';writeFileSync(tmp,stringify(report),{mode:0o600});renameSync(tmp,file);};
+const save = () => writeEvidenceReport(file, stringify(report));
 async function timed(n,fn){const t=performance.now();try{return await fn();}finally{report.timingsMs[n]=+(performance.now()-t).toFixed(3);}}
 const { get, live } = createPreprodReader({
   base,
   projectId: key,
   getReads: () => report.reads,
 });
-function load(name,digest){const b=readFileSync(resolve(runs,name));check(sha(b)===digest,`Evidencia distinta: ${name}`);return JSON.parse(b);}
+function load(name, digest) {
+    return readVerifiedEvidence(runs, name, digest);
+}
 
 // Decodificador pequeño y deliberadamente limitado a transacciones sin scripts.
 // Rechaza formatos no contemplados en lugar de autorizar una transacción desconocida.

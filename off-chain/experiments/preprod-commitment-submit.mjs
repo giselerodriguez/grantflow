@@ -1,3 +1,4 @@
+import { writeEvidenceReport, readVerifiedEvidence } from './lib/experiment-evidence.mjs';
 import { pollObservation } from './lib/preprod-observation.mjs';
 import {
   formatOutputRef as ref,
@@ -26,7 +27,7 @@ import {
 } from './lib/preprod-context.mjs';
 import { createPreprodReader } from './lib/preprod-reader.mjs';
 import { createPublicKey, verify } from 'node:crypto';
-import { readFileSync, writeFileSync, mkdirSync, renameSync, existsSync, lstatSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, lstatSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { performance } from 'node:perf_hooks';
 import { BlockfrostProvider, MeshWallet, deserializeAddress } from '@meshsdk/core';
@@ -43,7 +44,7 @@ const same=(a,b)=>stringify(a)===stringify(b);
 const deposit=5_000_000n;
 let file=resolve(runs,`preprod-commitment-submit-${new Date().toISOString().replace(/[:.]/g,'-')}.json`);
 let report={experiment:'GF-PREPROD-P4-B',network:'preprod',networkMagic:1,scriptMode:'reference_only',startedAt:new Date().toISOString(),status:'preparing',signed:false,submitted:false,faucetRequested:false,reads:{},timingsMs:{},observationAttempts:[]};
-const save=()=>{const t=file+'.tmp';writeFileSync(t,stringify(report),{mode:0o600});renameSync(t,file);};
+const save = () => writeEvidenceReport(file, stringify(report));
 async function timed(n,fn){const t=performance.now();try{return await fn();}finally{report.timingsMs[n]=+(performance.now()-t).toFixed(3);}}
 const { get, live } = createPreprodReader({
   base,
@@ -69,7 +70,9 @@ const p3Name='preprod-reference-publication-2026-12-11T14-45-25-768Z.json',p3Sha
 const p2bName='preprod-opening-submit-2026-12-11T14-38-43-631Z.json',p2bSha='feccb0a2cc6698af0723829dec8224d19d8dfc82c757af941cb64f5c52298afc';
 const p2Name='preprod-opening-evaluation-2026-12-11T14-31-06-926Z.json',p2Sha='57d99200994c9ba9a755a69cf143d516c07a9d270532fac3f7cf524308960cca';
 const principal=20_000_000n;
-function load(name,h){const b=readFileSync(resolve(runs,name));check(sha(b)===h,`Evidencia distinta: ${name}`);return JSON.parse(b);}
+function load(name, h) {
+    return readVerifiedEvidence(runs, name, h);
+}
 const equal=(a,b)=>stringify(a)===stringify(b);
 const cdata=x=>typeof x==='bigint'||typeof x==='number'?BigInt(x):typeof x==='string'?(['5000000','20000000'].includes(x)?BigInt(x):Buffer.from(x,'hex')):{tag:121n+BigInt(x.alternative),value:x.fields.map(cdata)};
 function vector(r){check(/^[0-9a-f]{64}$/.test(r.txHash)&&r.outputIndex===0,'Referencia raíz no prevista');const cbor='d8799f57'+hex('GRANTFLOW/COMMITMENT/V1')+'d8799f5820'+r.txHash+'00ffff';return {cbor,hash:hash(Buffer.from(cbor,'hex'),32)};}

@@ -1,3 +1,4 @@
+import { writeEvidenceReport, readVerifiedEvidence } from './lib/experiment-evidence.mjs';
 import { pollObservation } from './lib/preprod-observation.mjs';
 import {
   formatOutputRef as ref,
@@ -22,7 +23,7 @@ import {
 } from './lib/preprod-context.mjs';
 import { createPreprodReader } from './lib/preprod-reader.mjs';
 import { createPublicKey, verify } from 'node:crypto';
-import { readFileSync, writeFileSync, mkdirSync, renameSync, existsSync, lstatSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, lstatSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { performance } from 'node:perf_hooks';
 import { BlockfrostProvider, MeshWallet, deserializeAddress, TxBuilder, spend, output, minCoin, resolveScriptHash } from '@meshsdk/core';
@@ -44,7 +45,7 @@ const same=(a,b)=>stringify(a)===stringify(b);
 const deposit=49_383_980n;
 const p2bName="preprod-opening-submit-2026-12-11T14-38-43-631Z.json";
 const p2bSha="feccb0a2cc6698af0723829dec8224d19d8dfc82c757af941cb64f5c52298afc";
-const save=()=>{const t=file+'.tmp';writeFileSync(t,stringify(report),{mode:0o600});renameSync(t,file);};
+const save = () => writeEvidenceReport(file, stringify(report));
 async function timed(n,fn){const t=performance.now();try{return await fn();}finally{report.timingsMs[n]=+(performance.now()-t).toFixed(3);}}
 const { get, live } = createPreprodReader({
   base,
@@ -66,7 +67,9 @@ function decode(hex, dataOnly=false){
   check(take(1)[0]===0x84,'Se esperaba transacción de cuatro campos');const start=p,body=item(),bodyBytes=b.subarray(start,p),witness=item(),valid=item(),aux=item();check(p===b.length&&body instanceof Map&&witness instanceof Map&&valid===true&&aux===null,'Envoltorio no previsto');return {body,bodyBytes,witness,bytes:b.length};
 }
 function addressBytes(address){const abc='qpzry9x8gf2tvdw0s3jn54khce6mua7l';const i=address.lastIndexOf('1');check(address.slice(0,i)==='addr_test','Dirección fuera de testnet');let acc=0,bits=0;const bytes=[];for(const ch of address.slice(i+1,-6)){const v=abc.indexOf(ch);check(v>=0,'Bech32 inválido');acc=(acc<<5)|v;bits+=5;if(bits>=8){bits-=8;bytes.push((acc>>bits)&255);}}check(bits<5&&(acc&((1<<bits)-1))===0,'Padding inválido');return Buffer.from(bytes);}
-function load(name,expected){const b=readFileSync(resolve(runs,name));check(sha(b)===expected,`Evidencia distinta: ${name}`);return JSON.parse(b);}
+function load(name, expected) {
+    return readVerifiedEvidence(runs, name, expected);
+}
 function normalized(x){if(Buffer.isBuffer(x))return ['bytes',x.toString('hex')];if(typeof x==='bigint')return ['integer',String(x)];if(x instanceof Map)return ['map',[...x].map(([k,v])=>[normalized(k),normalized(v)]).sort((a,b)=>JSON.stringify(a[0]).localeCompare(JSON.stringify(b[0])))];if(Array.isArray(x))return x.map(normalized);if(x&&typeof x==='object')return Object.fromEntries(Object.keys(x).sort().map(k=>[k,normalized(x[k])]));return x;}
 const equivalent=(a,b)=>JSON.stringify(normalized(a))===JSON.stringify(normalized(b));
 function valueOf(u){return Object.fromEntries(u.amount.map(x=>[x.unit,String(x.quantity)]).sort((a,b)=>a[0].localeCompare(b[0])));}

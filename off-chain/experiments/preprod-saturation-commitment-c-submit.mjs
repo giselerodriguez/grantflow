@@ -1,3 +1,4 @@
+import { writeEvidenceReport, readVerifiedEvidence } from './lib/experiment-evidence.mjs';
 import { pollObservation } from './lib/preprod-observation.mjs';
 import {
   sha256Hex as sha,
@@ -13,7 +14,7 @@ import {
   redactProjectId,
 } from './lib/preprod-context.mjs';
 import { createPreprodReader } from './lib/preprod-reader.mjs';
-import { readFileSync, writeFileSync, mkdirSync, lstatSync, existsSync, renameSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, lstatSync, existsSync } from 'node:fs';
 import { resolve, basename } from 'node:path';
 import { performance } from 'node:perf_hooks';
 import { BlockfrostProvider, MeshWallet, deserializeAddress } from '@meshsdk/core';
@@ -34,8 +35,12 @@ const p3Name='preprod-reference-publication-2026-12-11T14-45-25-768Z.json', p3Sh
 const p2Name='preprod-opening-evaluation-2026-12-11T14-31-06-926Z.json', p2Sha='57d99200994c9ba9a755a69cf143d516c07a9d270532fac3f7cf524308960cca';
 let file=resolve(runs,`preprod-saturation-commitment-c-submit-${new Date().toISOString().replace(/[:.]/g,'-')}.json`);
 let report={experiment:'GF-PREPROD-P9-A2-C-B',network:'preprod',networkMagic:1,startedAt:new Date().toISOString(),status:'preparing',signed:false,submitted:false,faucetRequested:false,reads:{},timingsMs:{},observationAttempts:[],candidateSha,previousSha};
-function save(){const tmp=file+'.tmp';writeFileSync(tmp,stringify(report),{mode:0o600});renameSync(tmp,file);}
-function load(name,digest){const raw=readFileSync(resolve(runs,name));check(sha(raw)===digest,`Evidencia distinta: ${name}`);return JSON.parse(raw);}
+function save() {
+    writeEvidenceReport(file, stringify(report));
+}
+function load(name, digest) {
+    return readVerifiedEvidence(runs, name, digest);
+}
 async function timed(name,fn){const t=performance.now();try{return await fn();}finally{report.timingsMs[name]=+(performance.now()-t).toFixed(3);}}
 const { get, live } = createPreprodReader({
   base,

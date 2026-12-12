@@ -1,3 +1,4 @@
+import { writeEvidenceReport, readVerifiedEvidence } from './lib/experiment-evidence.mjs';
 import { instrumentBuilder } from './lib/preprod-builder-trace.mjs';
 import {
   formatOutputRef as ref,
@@ -17,7 +18,7 @@ import {
   redactProjectId,
 } from './lib/preprod-context.mjs';
 import { createPreprodReader } from './lib/preprod-reader.mjs';
-import { readFileSync, writeFileSync, mkdirSync, renameSync } from 'node:fs';
+import { readFileSync, mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { performance } from 'node:perf_hooks';
 import { BlockfrostProvider, TxBuilder, spend, mint, guard, collateral, output, resolveScriptHash, deserializeAddress } from '@meshsdk/core';
@@ -31,7 +32,7 @@ const blueprintSha = '81f7eedbeb58312aed7d36268a3a28e3ee6e75bf889716aca36549a5db
 const deposit = 5000000n;
 const file = resolve(runs, `preprod-saturation-commitment-c-evaluation-${new Date().toISOString().replace(/[:.]/g, '-')}.json`);
 const report = { experiment: 'GF-PREPROD-P9-A2-C-A', network: 'preprod', networkMagic: 1, scriptMode: 'reference_only', startedAt: new Date().toISOString(), status: 'preparing', signed: false, submitted: false, faucetRequested: false, reads: {}, timingsMs: {}, serializationCalls: [], evaluatorCalls: [] };
-const save = () => { const t = file + '.tmp'; writeFileSync(t, stringify(report), { mode: 0o600 }); renameSync(t, file); };
+const save = () => writeEvidenceReport(file, stringify(report));
 async function timed(n, fn) { const t = performance.now(); try {
     return await fn();
 }
@@ -47,7 +48,9 @@ const clean = e => redactProjectId(String(e?.message ?? 'error'), key);
 const p3Name = 'preprod-reference-publication-2026-12-11T14-45-25-768Z.json', p3Sha = '0e943ef656cac175c13ddc8c73fa8f0df529521da263ef5bb9575aa61deaf040';
 const p2Name = 'preprod-opening-evaluation-2026-12-11T14-31-06-926Z.json', p2Sha = '57d99200994c9ba9a755a69cf143d516c07a9d270532fac3f7cf524308960cca';
 const principal = 40000000n;
-function load(name, h) { const b = readFileSync(resolve(runs, name)); check(sha(b) === h, `Evidencia distinta: ${name}`); return JSON.parse(b); }
+function load(name, h) {
+    return readVerifiedEvidence(runs, name, h);
+}
 const equal = (a, b) => stringify(a) === stringify(b);
 try {
     mkdirSync(runs, { recursive: true });

@@ -1,3 +1,4 @@
+import { writeEvidenceReport, readVerifiedEvidence } from './lib/experiment-evidence.mjs';
 import { instrumentBuilder } from './lib/preprod-builder-trace.mjs';
 import {
   readPreprodProjectId,
@@ -8,7 +9,7 @@ import {
   redactProjectId,
 } from './lib/preprod-context.mjs';
 import { createPreprodReader } from './lib/preprod-reader.mjs';
-import {readFileSync,writeFileSync,renameSync} from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import {performance} from 'node:perf_hooks';
 import {BlockfrostProvider,TxBuilder,referenceInput,spend,mint,guard,collateral,output,deserializeAddress,resolveScriptHash} from '@meshsdk/core';
@@ -21,10 +22,10 @@ const key = readPreprodProjectId();
 const clean=e=>redactProjectId(String(e?.message??'error'), key);
 const args=process.argv.slice(2);
 check(args.length===9&&args[0]==='--evaluate-sweep'&&args[1]==='--plan'&&args[3]==='--plan-sha'&&args[5]==='--pilot'&&args[7]==='--pilot-sha'&&/^preprod-saturation-plan-[0-9TZ-]+\.json$/.test(args[2])&&args[4]===planSha&&args[6]==='preprod-saturation-pilot-2026-12-11T21-05-19-616Z.json'&&args[8]===pilotSha,'Uso: --evaluate-sweep --plan archivo --plan-sha SHA fijado --pilot archivo --pilot-sha SHA fijado');
-const load=(n,h)=>{const bytes=readFileSync(resolve(runs,n));check(sha(bytes)===h,'Evidencia distinta: '+n);return JSON.parse(bytes);};
+const load = (n, h) => readVerifiedEvidence(runs, n, h);
 const file=resolve(runs,`preprod-saturation-sweep-${new Date().toISOString().replace(/[:.]/g,'-')}.json`);
 const r={experiment:'GF-PREPROD-P9-C-SWEEP',status:'preparing',network:'preprod',networkMagic:1,planName:args[2],planSha,pilotName:args[6],pilotSha,baselineName,baselineSha,signed:false,submitted:false,startedAt:new Date().toISOString(),reads:{},restResponseBytes:0,cases:[]};
-const save=()=>{writeFileSync(file+'.tmp',json(r),{mode:0o600});renameSync(file+'.tmp',file);};
+const save = () => writeEvidenceReport(file, json(r));
 const has=(u,x)=>u.tx_hash===x.txHash&&u.output_index===x.outputIndex;
 const fail=e=>({message:clean(e),code:typeof e?.code==='string'?clean({message:e.code}):null});
 const { get, live } = createPreprodReader({

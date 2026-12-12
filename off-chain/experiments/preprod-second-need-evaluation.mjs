@@ -1,3 +1,4 @@
+import { writeEvidenceReport, readVerifiedEvidence } from './lib/experiment-evidence.mjs';
 import { instrumentBuilder } from './lib/preprod-builder-trace.mjs';
 import {
   formatOutputRef as ref,
@@ -21,7 +22,7 @@ import {
   redactProjectId,
 } from './lib/preprod-context.mjs';
 import { createPreprodReader } from './lib/preprod-reader.mjs';
-import { readFileSync, writeFileSync, mkdirSync, renameSync } from 'node:fs';
+import { readFileSync, mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { performance } from 'node:perf_hooks';
 import { BlockfrostProvider, referenceInput, TxBuilder, spend, mint, guard, collateral, output, resolveScriptHash, deserializeAddress, mConStr0, mConStr1, mConStr2 } from '@meshsdk/core';
@@ -36,7 +37,7 @@ const same = (a, b) => stringify(a) === stringify(b);
 const deposit = 5000000n;
 const file = resolve(runs, `preprod-second-need-evaluation-${new Date().toISOString().replace(/[:.]/g, '-')}.json`);
 const report = { experiment: 'GF-PREPROD-P7-C-A', network: 'preprod', networkMagic: 1, scriptMode: 'reference_only', startedAt: new Date().toISOString(), status: 'preparing', signed: false, submitted: false, faucetRequested: false, reads: {}, timingsMs: {}, serializationCalls: [], evaluatorCalls: [] };
-const save = () => { const t = file + '.tmp'; writeFileSync(t, stringify(report), { mode: 0o600 }); renameSync(t, file); };
+const save = () => writeEvidenceReport(file, stringify(report));
 async function timed(n, fn) { const t = performance.now(); try {
     return await fn();
 }
@@ -63,9 +64,7 @@ const p5aName = 'preprod-need-evaluation-2026-12-11T15-28-08-038Z.json';
 const p5aSha = '8c05e77578b30997d1e8f5e41085382d28484ab1b975569f2731d0f792dd71e8';
 const approved = 12000000n;
 function load(name, expectedHash) {
-    const bytes = readFileSync(resolve(runs, name));
-    check(sha(bytes) === expectedHash, `Evidencia distinta: ${name}`);
-    return JSON.parse(bytes);
+    return readVerifiedEvidence(runs, name, expectedHash);
 }
 const equal = (a, b) => stringify(a) === stringify(b);
 try {

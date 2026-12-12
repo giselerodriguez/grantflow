@@ -1,3 +1,4 @@
+import { writeEvidenceReport, readVerifiedEvidence } from './lib/experiment-evidence.mjs';
 import { pollObservation } from './lib/preprod-observation.mjs';
 import {
   formatOutputRef as ref,
@@ -26,7 +27,7 @@ import {
 } from './lib/preprod-context.mjs';
 import { createPreprodReader } from './lib/preprod-reader.mjs';
 import { createPublicKey, verify } from 'node:crypto';
-import { readFileSync, writeFileSync, mkdirSync, renameSync, existsSync, lstatSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, lstatSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { performance } from 'node:perf_hooks';
 import { BlockfrostProvider, MeshWallet, deserializeAddress } from '@meshsdk/core';
@@ -43,7 +44,7 @@ const same=(a,b)=>stringify(a)===stringify(b);
 const deposit=5_000_000n;
 let file=resolve(runs,`preprod-need-submit-${new Date().toISOString().replace(/[:.]/g,'-')}.json`);
 let report={experiment:'GF-PREPROD-P5-B',network:'preprod',networkMagic:1,scriptMode:'reference_only',startedAt:new Date().toISOString(),status:'preparing',signed:false,submitted:false,faucetRequested:false,reads:{},timingsMs:{},observationAttempts:[]};
-const save=()=>{const t=file+'.tmp';writeFileSync(t,stringify(report),{mode:0o600});renameSync(t,file);};
+const save = () => writeEvidenceReport(file, stringify(report));
 async function timed(n,fn){const t=performance.now();try{return await fn();}finally{report.timingsMs[n]=+(performance.now()-t).toFixed(3);}}
 const { get, live } = createPreprodReader({
   base,
@@ -71,7 +72,9 @@ const p2Name='preprod-opening-evaluation-2026-12-11T14-31-06-926Z.json',p2Sha='5
 const approved=12_000_000n;
 const p4aName='preprod-commitment-evaluation-2026-12-11T14-52-41-237Z.json',p4aSha='ca38b8426a0327fad533ea32acfd6c1a21e5ee60e6ac8a26f8613c46c3d35d8a';
 const p4bName='preprod-commitment-submit-2026-12-11T15-00-01-799Z.json',p4bSha='35015dbd3cc7fa2664db0335a0ab8d75c09ba6537b0a41848eb205450bf0d7c8';
-function load(name,h){const b=readFileSync(resolve(runs,name));check(sha(b)===h,`Evidencia distinta: ${name}`);return JSON.parse(b);}
+function load(name, h) {
+    return readVerifiedEvidence(runs, name, h);
+}
 const equal=(a,b)=>stringify(a)===stringify(b);
 const cdata=x=>typeof x==='bigint'||typeof x==='number'?BigInt(x):typeof x==='string'?(['5000000','12000000'].includes(x)?BigInt(x):Buffer.from(x,'hex')):{tag:121n+BigInt(x.alternative),value:x.fields.map(cdata)};
 const cborBytes=h=>{const n=h.length/2;check(Number.isInteger(n)&&n<256,'Longitud inválida');return (n<24?(0x40+n).toString(16):'58'+n.toString(16).padStart(2,'0'))+h;};

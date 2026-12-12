@@ -1,3 +1,4 @@
+import { writeEvidenceReport, readVerifiedEvidence } from './lib/experiment-evidence.mjs';
 import { instrumentBuilder } from './lib/preprod-builder-trace.mjs';
 import {
   formatOutputRef as ref,
@@ -17,7 +18,7 @@ import {
   redactProjectId,
 } from './lib/preprod-context.mjs';
 import { createPreprodReader } from './lib/preprod-reader.mjs';
-import { readFileSync, writeFileSync, mkdirSync, renameSync } from 'node:fs';
+import { readFileSync, mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { performance } from 'node:perf_hooks';
 import { BlockfrostProvider, referenceInput, TxBuilder, spend, mint, guard, collateral, output, resolveScriptHash, deserializeAddress } from '@meshsdk/core';
@@ -32,7 +33,7 @@ const same = (a, b) => stringify(a) === stringify(b);
 const deposit = 5000000n;
 const file = resolve(runs, `preprod-saturation-need-${id}-evaluation-${new Date().toISOString().replace(/[:.]/g, '-')}.json`);
 const report = { experiment: `GF-PREPROD-P9-B-${id}-A`, network: 'preprod', networkMagic: 1, scriptMode: 'reference_only', startedAt: new Date().toISOString(), status: 'preparing', signed: false, submitted: false, faucetRequested: false, reads: {}, timingsMs: {}, serializationCalls: [], evaluatorCalls: [] };
-const save = () => { const t = file + '.tmp'; writeFileSync(t, stringify(report), { mode: 0o600 }); renameSync(t, file); };
+const save = () => writeEvidenceReport(file, stringify(report));
 async function timed(n, fn) { const t = performance.now(); try {
     return await fn();
 }
@@ -51,7 +52,9 @@ const p2Name = 'preprod-opening-evaluation-2026-12-11T14-31-06-926Z.json';
 const p2Sha = '57d99200994c9ba9a755a69cf143d516c07a9d270532fac3f7cf524308960cca';
 const fundingName='preprod-saturation-funding-submit-2026-12-11T17-52-26-859Z.json';
 const fundingSha='849d2a6281d14f88f210e0c4cf3c52363dfd30f11625c10300863a8acaad5290';
-function load(name,h){const bytes=readFileSync(resolve(runs,name));check(sha(bytes)===h,`Evidencia distinta: ${name}`);return JSON.parse(bytes);}
+function load(name, h) {
+    return readVerifiedEvidence(runs, name, h);
+}
 try {
     mkdirSync(runs,{recursive:true});
     check(isPreprodProjectId(key),'Configurar BLOCKFROST_PROJECT_ID de preprod');

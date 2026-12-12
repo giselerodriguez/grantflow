@@ -1,3 +1,4 @@
+import { writeEvidenceReport, readVerifiedEvidence } from './lib/experiment-evidence.mjs';
 import { instrumentBuilder } from './lib/preprod-builder-trace.mjs';
 import {
   sha256Hex as sha,
@@ -12,7 +13,7 @@ import {
   redactProjectId,
 } from './lib/preprod-context.mjs';
 import { createPreprodReader } from './lib/preprod-reader.mjs';
-import {readFileSync,writeFileSync,renameSync} from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import {performance} from 'node:perf_hooks';
 import {BlockfrostProvider,TxBuilder,referenceInput,spend,mint,guard,collateral,output,deserializeAddress,resolveScriptHash} from '@meshsdk/core';
@@ -25,10 +26,10 @@ const key = readPreprodProjectId();
 const clean=e=>redactProjectId(String(e?.message??'error'), key);
 const expectedPlanSha='6fc8e2d755f0f678b5c1a7abae89e2ab1c6bdaf4b7183f0f2e2a390f5b9c87d5';
 const args=process.argv.slice(2);check(args.length===5&&args[0]==='--evaluate-pilot'&&args[1]==='--plan'&&args[3]==='--plan-sha'&&/^preprod-saturation-plan-[0-9TZ-]+\.json$/.test(args[2])&&args[4]===expectedPlanSha,'Uso: --evaluate-pilot --plan archivo --plan-sha SHA fijado');
-const load=(n,h)=>{const bytes=readFileSync(resolve(runs,n));check(sha(bytes)===h,'Evidencia distinta: '+n);return JSON.parse(bytes);};
+const load = (n, h) => readVerifiedEvidence(runs, n, h);
 const file=resolve(runs,`preprod-saturation-pilot-${new Date().toISOString().replace(/[:.]/g,'-')}.json`);
 const r={experiment:'GF-PREPROD-P9-C-PILOT',status:'preparing',network:'preprod',networkMagic:1,planName:args[2],planSha:expectedPlanSha,baselineName,baselineSha,signed:false,submitted:false,startedAt:new Date().toISOString(),reads:{},serializationCalls:[],evaluatorCalls:[]};
-const save=()=>{writeFileSync(file+'.tmp',json(r),{mode:0o600});renameSync(file+'.tmp',file);};
+const save = () => writeEvidenceReport(file, json(r));
 const has=(u,x)=>u.tx_hash===x.txHash&&u.output_index===x.outputIndex;
 const sameBlocks=(a,b)=>Object.keys(a).every(k=>{const byRef=new Map(b[k].map(u=>[u.tx_hash+'#'+u.output_index,u.block]));return a[k].every(u=>typeof u.block==='string'&&byRef.get(u.tx_hash+'#'+u.output_index)===u.block);});
 const { get, live } = createPreprodReader({

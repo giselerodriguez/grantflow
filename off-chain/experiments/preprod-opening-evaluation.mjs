@@ -1,3 +1,4 @@
+import { writeEvidenceReport } from './lib/experiment-evidence.mjs';
 import { instrumentBuilder } from './lib/preprod-builder-trace.mjs';
 import {
   formatOutputRef as ref,
@@ -20,7 +21,7 @@ import {
   redactProjectId,
 } from './lib/preprod-context.mjs';
 import { createPreprodReader } from './lib/preprod-reader.mjs';
-import { readFileSync, writeFileSync, mkdirSync, renameSync } from 'node:fs';
+import { readFileSync, mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { performance } from 'node:perf_hooks';
 import { BlockfrostProvider, TxBuilder, spend, mint, guard, collateral, output, applyParamsToScript, resolveScriptHash, deserializeAddress, mConStr0, mConStr1 } from '@meshsdk/core';
@@ -37,7 +38,7 @@ const same=(a,b)=>stringify(a)===stringify(b);
 const deposit=5_000_000n;
 const file=resolve(runs,`preprod-opening-evaluation-${new Date().toISOString().replace(/[:.]/g,'-')}.json`);
 const report={experiment:'GF-PREPROD-P2-A',network:'preprod',networkMagic:1,scriptMode:'inline_witness',startedAt:new Date().toISOString(),status:'preparing',signed:false,submitted:false,faucetRequested:false,reads:{},timingsMs:{},serializationCalls:[],evaluatorCalls:[]};
-const save=()=>{const t=file+'.tmp';writeFileSync(t,stringify(report),{mode:0o600});renameSync(t,file);};
+const save = () => writeEvidenceReport(file, stringify(report));
 async function timed(n,fn){const t=performance.now();try{return await fn();}finally{report.timingsMs[n]=+(performance.now()-t).toFixed(3);}}
 const { get, live } = createPreprodReader({
   base,

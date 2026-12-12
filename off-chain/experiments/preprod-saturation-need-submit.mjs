@@ -1,3 +1,4 @@
+import { writeEvidenceReport, readVerifiedEvidence } from './lib/experiment-evidence.mjs';
 import { pollObservation } from './lib/preprod-observation.mjs';
 import {
   formatOutputRef as ref,
@@ -16,7 +17,7 @@ import {
   redactProjectId,
 } from './lib/preprod-context.mjs';
 import { createPreprodReader } from './lib/preprod-reader.mjs';
-import { readFileSync, writeFileSync, mkdirSync, renameSync, existsSync, lstatSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, lstatSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { performance } from 'node:perf_hooks';
 import { BlockfrostProvider, MeshWallet, deserializeAddress } from '@meshsdk/core';
@@ -32,9 +33,7 @@ const blueprintSha = '81f7eedbeb58312aed7d36268a3a28e3ee6e75bf889716aca36549a5db
 let file = resolve(runs, `preprod-saturation-need-${id}-submit-${new Date().toISOString().replace(/[:.]/g, '-')}.json`);
 let report = { experiment: `GF-PREPROD-P9-B-${id}-B`, network: 'preprod', networkMagic: 1, scriptMode: 'reference_only', startedAt: new Date().toISOString(), status: 'preparing', signed: false, submitted: false, faucetRequested: false, reads: {}, timingsMs: {}, observationAttempts: [] };
 function save() {
-    const temporary = file + '.tmp';
-    writeFileSync(temporary, stringify(report), {mode:0o600});
-    renameSync(temporary,file);
+    writeEvidenceReport(file, stringify(report));
 }
 async function timed(name, operation) {
     const start = performance.now();
@@ -52,7 +51,9 @@ const { get, live } = createPreprodReader({
 const clean = e => redactProjectId(String(e?.message ?? 'error'), key);
 const p3Name = 'preprod-reference-publication-2026-12-11T14-45-25-768Z.json', p3Sha = '0e943ef656cac175c13ddc8c73fa8f0df529521da263ef5bb9575aa61deaf040';
 const p2Name = 'preprod-opening-evaluation-2026-12-11T14-31-06-926Z.json', p2Sha = '57d99200994c9ba9a755a69cf143d516c07a9d270532fac3f7cf524308960cca';
-function load(name, h) { const b = readFileSync(resolve(runs, name)); check(sha(b) === h, `Evidencia distinta: ${name}`); return JSON.parse(b); }
+function load(name, h) {
+    return readVerifiedEvidence(runs, name, h);
+}
 const equal = (a, b) => stringify(a) === stringify(b);
 const fundingName='preprod-saturation-funding-submit-2026-12-11T17-52-26-859Z.json';
 const fundingSha='849d2a6281d14f88f210e0c4cf3c52363dfd30f11625c10300863a8acaad5290';

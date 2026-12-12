@@ -1,3 +1,4 @@
+import { writeEvidenceReport, readVerifiedEvidence } from './lib/experiment-evidence.mjs';
 import { pollObservation } from './lib/preprod-observation.mjs';
 import {
   formatOutputRef as ref,
@@ -22,7 +23,7 @@ import {
 } from './lib/preprod-context.mjs';
 import { createPreprodReader } from './lib/preprod-reader.mjs';
 import { createPublicKey, verify } from 'node:crypto';
-import { readFileSync, writeFileSync, mkdirSync, renameSync, existsSync, lstatSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, lstatSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { performance } from 'node:perf_hooks';
 import { BlockfrostProvider, MeshWallet, deserializeAddress } from '@meshsdk/core';
@@ -42,7 +43,7 @@ const hash=(b,n)=>Buffer.from(blake2b(b,{dkLen:n})).toString('hex');
 const check=(ok,msg)=>{if(!ok)throw new Error(msg);};
 const same=(a,b)=>stringify(a)===stringify(b);
 const deposit=5_000_000n;
-const save=()=>{const t=file+'.tmp';writeFileSync(t,stringify(report),{mode:0o600});renameSync(t,file);};
+const save = () => writeEvidenceReport(file, stringify(report));
 async function timed(n,fn){const t=performance.now();try{return await fn();}finally{report.timingsMs[n]=+(performance.now()-t).toFixed(3);}}
 const { get, live } = createPreprodReader({
   base,
@@ -97,7 +98,9 @@ function audit(tx,definition,params,fee,txHash){
  return {bodyHex:t.bodyBytes.toString('hex'),change:String(change),collateralTotal:String(col),exUnits:{mem:String(mem),steps:String(steps)},unsignedBytes:t.bytes,estimatedSignedBytes:t.bytes+106};
 }
 
-function load(name,expected){const b=readFileSync(resolve(runs,name));check(sha(b)===expected,`Evidencia distinta: ${name}`);return JSON.parse(b);}
+function load(name, expected) {
+    return readVerifiedEvidence(runs, name, expected);
+}
 function normalized(x){if(Buffer.isBuffer(x))return ['bytes',x.toString('hex')];if(typeof x==='bigint')return ['integer',String(x)];if(x instanceof Map)return ['map',[...x].map(([k,v])=>[normalized(k),normalized(v)]).sort((a,b)=>JSON.stringify(a[0]).localeCompare(JSON.stringify(b[0])))];if(Array.isArray(x))return x.map(normalized);if(x&&typeof x==='object')return Object.fromEntries(Object.keys(x).sort().map(k=>[k,normalized(x[k])]));return x;}
 const equivalent=(a,b)=>JSON.stringify(normalized(a))===JSON.stringify(normalized(b));
 function verifySigned(signed,a){const u=decode(a.unsignedCbor),s=decode(signed);check(s.bodyBytes.equals(u.bodyBytes),'La firma modificó el cuerpo');check(s.witness.size===3&&s.witness.has(0n)&&[5n,7n].every(k=>equivalent(s.witness.get(k),u.witness.get(k))),'Testigos de script modificados');const ws=s.witness.get(0n);check(ws.length===1&&ws[0].length===2,'Cantidad de firmas distinta');const [pub,sig]=ws[0];check(Buffer.isBuffer(pub)&&Buffer.isBuffer(sig)&&pub.length===32&&sig.length===64&&hash(pub,28)===a.definition.opener,'Firmante distinto');const pk=createPublicKey({key:Buffer.concat([Buffer.from('302a300506032b6570032100','hex'),pub]),format:'der',type:'spki'});check(verify(null,Buffer.from(a.txHash,'hex'),pk,sig),'Firma Ed25519 inválida');check(s.bytes===a.cborAudit.estimatedSignedBytes,'Tamaño firmado distinto del auditado');const p=a.parameters,m=BigInt(a.cborAudit.exUnits.mem),cpu=BigInt(a.cborAudit.exUnits.steps);check(String(p.price_mem)==='0.0577'&&String(p.price_step)==='0.0000721','Precios no previstos');const execution=(m*577000n+cpu*721n+9999999n)/10000000n;check(BigInt(a.fee)===BigInt(p.min_fee_b)+BigInt(p.min_fee_a)*BigInt(s.bytes)+execution,'Comisión distinta');return s;}

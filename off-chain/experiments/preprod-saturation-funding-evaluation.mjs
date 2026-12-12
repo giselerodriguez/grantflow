@@ -1,3 +1,4 @@
+import { writeEvidenceReport } from './lib/experiment-evidence.mjs';
 import {
   sha256Hex as sha,
   stringifyBigIntReport as stringify,
@@ -12,7 +13,7 @@ import {
   redactProjectId,
 } from './lib/preprod-context.mjs';
 import { createPreprodReader } from './lib/preprod-reader.mjs';
-import { readFileSync, writeFileSync, mkdirSync, lstatSync, existsSync, renameSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, lstatSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { performance } from 'node:perf_hooks';
 import { BlockfrostProvider, MeshWallet, TxBuilder, spend, output, deserializeAddress } from '@meshsdk/core';
@@ -26,7 +27,9 @@ const previousName='preprod-security-financial-2026-12-11T17-27-17-421Z.json';
 const previousSha='e0194efec5c63234b55ddbe0bcc90efb74592424efd5250a62b69bbf424ad5cd';
 const file=resolve(runs,`preprod-saturation-funding-evaluation-${new Date().toISOString().replace(/[:.]/g,'-')}.json`);
 const report={experiment:'GF-PREPROD-P9-A1-A',network:'preprod',networkMagic:1,startedAt:new Date().toISOString(),status:'preparing',signed:false,submitted:false,faucetRequested:false,reads:{},timingsMs:{},previousSha};
-function save(){const temporary=file+'.tmp';writeFileSync(temporary,stringify(report),{mode:0o600});renameSync(temporary,file);}
+function save() {
+    writeEvidenceReport(file, stringify(report));
+}
 async function timed(name,fn){const start=performance.now();try{return await fn();}finally{report.timingsMs[name]=+(performance.now()-start).toFixed(3);}}
 const { get, live } = createPreprodReader({
   base,
