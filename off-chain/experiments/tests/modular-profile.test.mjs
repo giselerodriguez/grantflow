@@ -38,3 +38,8 @@ test('C5C rechaza perfiles mezclados y opciones sin prefijo',()=>{for(const f of
 test('C5D selecciona sondas independientes',()=>assert.deepEqual(modularProfile(modularProfileFromArgs(['--dual-budget-resolved'])),{core:'project_dual_resolved_probe',specialist:'settlement_dual_resolved_probe',dual:true}));
 test('vertical admite C5D y preserva C5C',()=>{assert.equal(dualVerticalProfileFromArgs(['--dual-budget-resolved']),'dual-budget-resolved');assert.equal(dualVerticalProfileFromArgs(['--dual-budget-fused']),'dual-budget-fused');assert.equal(dualVerticalProfileFromArgs([]),'dual-lean');});
 test('C5D rechaza perfiles mezclados y opciones sin prefijo',()=>{for(const f of [modularProfileFromArgs,dualVerticalProfileFromArgs])for(const a of [['--dual-budget-fused','--dual-budget-resolved'],['dual-budget-resolved']])assert.throws(()=>f(a));});
+
+// C5E: selección explícita, ABI compatible, sin cambiar defaults.
+test('C5E selecciona sondas independientes',()=>assert.deepEqual(modularProfile(modularProfileFromArgs(['--dual-budget-paired'])),{core:'project_dual_paired_probe',specialist:'settlement_dual_paired_probe',dual:true}));
+test('vertical admite C5E y preserva C5D',()=>{assert.equal(dualVerticalProfileFromArgs(['--dual-budget-paired']),'dual-budget-paired');assert.equal(dualVerticalProfileFromArgs(['--dual-budget-resolved']),'dual-budget-resolved');assert.equal(dualVerticalProfileFromArgs([]),'dual-lean');});
+test('C5E rechaza perfiles mezclados y opciones sin prefijo',()=>{for(const f of [modularProfileFromArgs,dualVerticalProfileFromArgs])for(const a of [['--dual-budget-resolved','--dual-budget-paired'],['dual-budget-paired']])assert.throws(()=>f(a));});

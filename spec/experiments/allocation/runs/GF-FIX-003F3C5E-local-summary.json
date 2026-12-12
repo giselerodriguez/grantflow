@@ -1,0 +1,736 @@
+{
+  "status": "ACCEPTED_INTERMEDIATE_CANDIDATE",
+  "profile": "dual-budget-paired",
+  "selected_intermediate_profile": "dual-budget-paired",
+  "base_profile": "dual-budget-resolved",
+  "fallback_smaller_profile": "dual-budget-resolved",
+  "base_commit": "151303d9e5f04e2e0c1a2b7ac6cd4291875dab33",
+  "blueprint_sha256": "c3afa01b085dc745c9114c125f9b4514b1911061948ed8911304f168885ba5a7",
+  "core": "95cd1d8a51fda8ff6ea360ff335b765be13305fe8318cc77566f899b",
+  "specialist": "cca6e33a32e90a0089a33732107453b250088fa88e4f957a9282cd70",
+  "parameters": {
+    "epoch": "331",
+    "max_tx_size": "16384",
+    "min_fee_a": "44",
+    "min_fee_b": "155381",
+    "coins_per_utxo_size": "4310",
+    "key_deposit": "2000000",
+    "max_tx_ex_mem": "17500000",
+    "max_tx_ex_steps": "10000000000",
+    "max_val_size": "5000",
+    "collateral_percent": "150",
+    "max_collateral_inputs": "3",
+    "price_mem": "0.0577",
+    "price_step": "0.0000721",
+    "min_fee_ref_script_cost_per_byte": "15"
+  },
+  "cost_models": {
+    "rest": {
+      "serialization": "node:v8.serialize",
+      "entries": 3,
+      "bytes": 40106,
+      "sha256": "aed82b37620f820255773fda6cc2372a0cfe2509d01e6d917dfcac5abbecb676"
+    },
+    "mesh": {
+      "serialization": "node:v8.serialize",
+      "entries": 3,
+      "bytes": 6021,
+      "sha256": "602823bba18aa2e2a95a5e142e686419196bced16db485cd77b171e89b5d5b43"
+    },
+    "node": "v24.16.0",
+    "v8": "13.6.233.17-node.49"
+  },
+  "tests": {
+    "js_selector": 3,
+    "aiken_custody": 9,
+    "aiken_integration": 46,
+    "total_passed": 58,
+    "failed": 0,
+    "build_errors": 0,
+    "build_warnings": 0
+  },
+  "controls": {
+    "nominal": {
+      "profile": "nominal",
+      "core": "760ce6240837bfb8b28db437f0230bda5f860481072f58b6c9d16164",
+      "specialist": "e91475002e35a8378c800736f9b3e083dcc67a9227c47b1745fdfad4",
+      "core_bytes": 14495,
+      "specialist_bytes": 11094,
+      "original": "9c924632a832c58deff7a5398fdbbfee58041b9736c8a3bad7cfea6c"
+    },
+    "dual-lean": {
+      "profile": "dual-lean",
+      "core": "d552c14b3f8f2ee9daafc6a1ee17af2f5fb05a45d5b29dccd6961d54",
+      "specialist": "68251cbeb8f64d4e14cf69b1d7ac1ea89f66a799c5c05ad8db6cf2ec",
+      "core_bytes": 9405,
+      "specialist_bytes": 15957
+    },
+    "dual-budget-once": {
+      "profile": "dual-budget-once",
+      "core": "9d468e79e5ed6edbf730c60b934c95d6a05c8c7c727c817bb331cd39",
+      "specialist": "6991105b78fc8acd1fdd427d141b90a7eac1e884fe610c5a339d71b1",
+      "core_bytes": 9405,
+      "specialist_bytes": 15927
+    },
+    "dual-budget-grouped": {
+      "profile": "dual-budget-grouped",
+      "core": "eed39f27bcf485999fb6eb74558a7616b2c1f18a0f01023db55cf201",
+      "specialist": "95cc2d4597c60bff1a9c10b29dbdb6a855afece4dc9018ac4131c37f",
+      "core_bytes": 9405,
+      "specialist_bytes": 16105
+    },
+    "dual-budget-fused": {
+      "profile": "dual-budget-fused",
+      "core": "d2298fac3e3d3a366f3480db65b85a0225cd457ec310bfd6a3961fc8",
+      "specialist": "667e9e4b4fd94b94de128c3e5aa47b141ba4d973e0de6ec05da42529",
+      "core_bytes": 9405,
+      "specialist_bytes": 15910
+    },
+    "dual-budget-resolved": {
+      "profile": "dual-budget-resolved",
+      "core": "fa975ddd8d126d3b43df11bab97e068eb7549bbdf66181fe4036faba",
+      "specialist": "88fb2872e70887fc8a3c44659d9a9d40590b1ea946abc777be074d7e",
+      "core_bytes": 9405,
+      "specialist_bytes": 15878
+    }
+  },
+  "control_identity_preserved": true,
+  "size": {
+    "blueprint_sha256": "c3afa01b085dc745c9114c125f9b4514b1911061948ed8911304f168885ba5a7",
+    "profile": "dual-budget-paired",
+    "reference_max_tx_size": 16384,
+    "modular_core": {
+      "bytes": 9405,
+      "ledger_script_bytes": 9402,
+      "transport_bytes": 9405,
+      "transport_overhead_bytes": 3,
+      "hash": "95cd1d8a51fda8ff6ea360ff335b765be13305fe8318cc77566f899b",
+      "remaining_raw_bytes": 6979
+    },
+    "settlement_specialist": {
+      "bytes": 15934,
+      "ledger_script_bytes": 15931,
+      "transport_bytes": 15934,
+      "transport_overhead_bytes": 3,
+      "hash": "cca6e33a32e90a0089a33732107453b250088fa88e4f957a9282cd70",
+      "remaining_raw_bytes": 450
+    }
+  },
+  "publication": {
+    "core": {
+      "script_hash": "95cd1d8a51fda8ff6ea360ff335b765be13305fe8318cc77566f899b",
+      "script_bytes": 9405,
+      "ledger_script_bytes": 9402,
+      "transport_bytes": 9405,
+      "transport_overhead_bytes": 3,
+      "unsigned_bytes": 9543,
+      "estimated_signed_upper_bytes": 9669,
+      "margin_bytes": 6715,
+      "fee_lovelace": "579937",
+      "tx_hash": "439ac201bfa2ab701d22b9c6b5b4c971513d900668f6af7bde2f63774a0997f3",
+      "deposit_lovelace": "41427720",
+      "change_lovelace": "457992343",
+      "extra_over_plain_lovelace": "40578650",
+      "occupancy_percent": "59.01"
+    },
+    "specialist": {
+      "script_hash": "cca6e33a32e90a0089a33732107453b250088fa88e4f957a9282cd70",
+      "script_bytes": 15934,
+      "ledger_script_bytes": 15931,
+      "transport_bytes": 15934,
+      "transport_overhead_bytes": 3,
+      "unsigned_bytes": 16072,
+      "estimated_signed_upper_bytes": 16198,
+      "margin_bytes": 186,
+      "fee_lovelace": "867213",
+      "tx_hash": "0a6c70928880549fa5901efcdc594bdcdc765104702cb791d703a1a9849a7c1c",
+      "deposit_lovelace": "69567710",
+      "change_lovelace": "429565077",
+      "extra_over_plain_lovelace": "68718640",
+      "occupancy_percent": "98.86"
+    },
+    "inline_registration": {
+      "reward_address": "stake_test17rx2dce6xt5s5qyf5vmnyyr52we9qzy04z8yl9t6j2pv6uqhgawjl",
+      "unsigned_bytes": 16212,
+      "estimated_signed_upper_bytes": 16338,
+      "margin_bytes": 46,
+      "fee_lovelace": "874663",
+      "tx_hash": "4b9a01e2d784aa5ee356edca92405b9ae6befb881c7d0867bb34c79b88291bc6",
+      "stake_deposit_lovelace": "2000000",
+      "collateral_lovelace": "1311995",
+      "mem": "16313",
+      "steps": "4833499",
+      "change_lovelace": "497125337"
+    },
+    "total": {
+      "blueprint_sha256": "c3afa01b085dc745c9114c125f9b4514b1911061948ed8911304f168885ba5a7",
+      "profile": "dual-budget-paired",
+      "reference_deposits_lovelace": "110995430",
+      "stake_deposit_lovelace": "2000000",
+      "fees_lovelace": "2321813",
+      "rest_reads": {
+        "genesis": 1,
+        "epochs": 1
+      },
+      "mesh_chain_calls": 1,
+      "signed": false,
+      "submitted": false
+    }
+  },
+  "distributed_6": {
+    "parameters": {
+      "epoch": "331",
+      "max_tx_size": "16384",
+      "min_fee_a": "44",
+      "min_fee_b": "155381",
+      "coins_per_utxo_size": "4310",
+      "key_deposit": "2000000",
+      "max_tx_ex_mem": "17500000",
+      "max_tx_ex_steps": "10000000000",
+      "max_val_size": "5000",
+      "collateral_percent": "150",
+      "max_collateral_inputs": "3",
+      "price_mem": "0.0577",
+      "price_step": "0.0000721",
+      "min_fee_ref_script_cost_per_byte": "15"
+    },
+    "cost_models": {
+      "rest": {
+        "serialization": "node:v8.serialize",
+        "entries": 3,
+        "bytes": 40106,
+        "sha256": "aed82b37620f820255773fda6cc2372a0cfe2509d01e6d917dfcac5abbecb676"
+      },
+      "mesh": {
+        "serialization": "node:v8.serialize",
+        "entries": 3,
+        "bytes": 6021,
+        "sha256": "602823bba18aa2e2a95a5e142e686419196bced16db485cd77b171e89b5d5b43"
+      },
+      "node": "v24.16.0",
+      "v8": "13.6.233.17-node.49"
+    },
+    "shape": {
+      "scenario": "distributed-6",
+      "lines": 6,
+      "commitments": 1,
+      "agreements": 1,
+      "needs": 6,
+      "recipients": 1,
+      "full": false,
+      "extended": true
+    },
+    "fixture": {
+      "scenario": "distributed-6",
+      "profile": "dual-budget-paired",
+      "blueprint_sha256": "c3afa01b085dc745c9114c125f9b4514b1911061948ed8911304f168885ba5a7",
+      "core": "95cd1d8a51fda8ff6ea360ff335b765be13305fe8318cc77566f899b",
+      "specialist": "cca6e33a32e90a0089a33732107453b250088fa88e4f957a9282cd70",
+      "slots": {
+        "invalidBefore": 130000000,
+        "invalidHereafter": 130000060
+      },
+      "txWindow": {
+        "validFrom": "1785683200000",
+        "validUntil": "1785683260000"
+      },
+      "principal": "60000000",
+      "recognized": "420000000",
+      "content_hash": "3771972ad9c03cdc4415b213fffcfcef0b03cbac37804bb24dbf47212b8cb8ae",
+      "financial_inputs": 8,
+      "spends": 9,
+      "mint": 1,
+      "withdraw": 1,
+      "outputs": 11,
+      "signers": 3
+    },
+    "budget": {
+      "unsigned_bytes": 11515,
+      "estimated_signed_bytes": 11971,
+      "fee_lovelace": "2541359",
+      "mem": "16697723",
+      "steps": "7242186021",
+      "tx_hash": "45682bc1e806b84f6ce403f22ef2dfa62597ff9cd0d45e49503a88c661979430",
+      "budgets": [
+        {
+          "id": "0:0",
+          "mem": "212448",
+          "steps": "108632571",
+          "role": "spend-follower",
+          "ref": "0000000000000000000000000000000000000000000000000000000000000028#0"
+        },
+        {
+          "id": "0:2",
+          "mem": "1141421",
+          "steps": "404642448",
+          "role": "spend-anchor",
+          "ref": "00000000000000000000000000000000000000000000000000000000000003e8#0"
+        },
+        {
+          "id": "0:3",
+          "mem": "225030",
+          "steps": "122892288",
+          "role": "spend-follower",
+          "ref": "000000000000000000000000000000000000000000000000000000000000044c#0"
+        },
+        {
+          "id": "0:4",
+          "mem": "229224",
+          "steps": "122135169",
+          "role": "spend-follower",
+          "ref": "00000000000000000000000000000000000000000000000000000000000004b0#0"
+        },
+        {
+          "id": "0:5",
+          "mem": "233418",
+          "steps": "124760646",
+          "role": "spend-follower",
+          "ref": "00000000000000000000000000000000000000000000000000000000000004b1#0"
+        },
+        {
+          "id": "0:6",
+          "mem": "237612",
+          "steps": "127386123",
+          "role": "spend-follower",
+          "ref": "00000000000000000000000000000000000000000000000000000000000004b2#0"
+        },
+        {
+          "id": "0:7",
+          "mem": "241806",
+          "steps": "130011600",
+          "role": "spend-follower",
+          "ref": "00000000000000000000000000000000000000000000000000000000000004b3#0"
+        },
+        {
+          "id": "0:8",
+          "mem": "246000",
+          "steps": "132637077",
+          "role": "spend-follower",
+          "ref": "00000000000000000000000000000000000000000000000000000000000004b4#0"
+        },
+        {
+          "id": "0:9",
+          "mem": "250194",
+          "steps": "135262554",
+          "role": "spend-follower",
+          "ref": "00000000000000000000000000000000000000000000000000000000000004b5#0"
+        },
+        {
+          "id": "1:0",
+          "mem": "3356837",
+          "steps": "1499631362",
+          "role": "mint"
+        },
+        {
+          "id": "3:0",
+          "mem": "10323733",
+          "steps": "4334194183",
+          "role": "withdraw"
+        }
+      ]
+    },
+    "measurement": {
+      "scenario": "distributed-6",
+      "profile": "dual-budget-paired",
+      "unsigned_bytes": 11515,
+      "estimated_signed_bytes": 11971,
+      "fee_lovelace": "2541359",
+      "mem": "16697723",
+      "steps": "7242186021",
+      "tx_hash": "45682bc1e806b84f6ce403f22ef2dfa62597ff9cd0d45e49503a88c661979430",
+      "budgets": [
+        {
+          "id": "0:0",
+          "mem": "212448",
+          "steps": "108632571"
+        },
+        {
+          "id": "0:2",
+          "mem": "1141421",
+          "steps": "404642448"
+        },
+        {
+          "id": "0:3",
+          "mem": "225030",
+          "steps": "122892288"
+        },
+        {
+          "id": "0:4",
+          "mem": "229224",
+          "steps": "122135169"
+        },
+        {
+          "id": "0:5",
+          "mem": "233418",
+          "steps": "124760646"
+        },
+        {
+          "id": "0:6",
+          "mem": "237612",
+          "steps": "127386123"
+        },
+        {
+          "id": "0:7",
+          "mem": "241806",
+          "steps": "130011600"
+        },
+        {
+          "id": "0:8",
+          "mem": "246000",
+          "steps": "132637077"
+        },
+        {
+          "id": "0:9",
+          "mem": "250194",
+          "steps": "135262554"
+        },
+        {
+          "id": "1:0",
+          "mem": "3356837",
+          "steps": "1499631362"
+        },
+        {
+          "id": "3:0",
+          "mem": "10323733",
+          "steps": "4334194183"
+        }
+      ],
+      "build_ms": 5031,
+      "margin_bytes": 4413,
+      "margin_mem": "802277",
+      "margin_steps": "2757813979"
+    },
+    "reads": {
+      "rest": {
+        "genesis": 1,
+        "epochs": 1
+      },
+      "mesh_chain_calls": 1,
+      "signed": false,
+      "submitted": false,
+      "ledger_phase1": false
+    }
+  },
+  "shared_7": {
+    "parameters": {
+      "epoch": "331",
+      "max_tx_size": "16384",
+      "min_fee_a": "44",
+      "min_fee_b": "155381",
+      "coins_per_utxo_size": "4310",
+      "key_deposit": "2000000",
+      "max_tx_ex_mem": "17500000",
+      "max_tx_ex_steps": "10000000000",
+      "max_val_size": "5000",
+      "collateral_percent": "150",
+      "max_collateral_inputs": "3",
+      "price_mem": "0.0577",
+      "price_step": "0.0000721",
+      "min_fee_ref_script_cost_per_byte": "15"
+    },
+    "cost_models": {
+      "rest": {
+        "serialization": "node:v8.serialize",
+        "entries": 3,
+        "bytes": 40106,
+        "sha256": "aed82b37620f820255773fda6cc2372a0cfe2509d01e6d917dfcac5abbecb676"
+      },
+      "mesh": {
+        "serialization": "node:v8.serialize",
+        "entries": 3,
+        "bytes": 6021,
+        "sha256": "602823bba18aa2e2a95a5e142e686419196bced16db485cd77b171e89b5d5b43"
+      },
+      "node": "v24.16.0",
+      "v8": "13.6.233.17-node.49"
+    },
+    "shape": {
+      "scenario": "shared-7",
+      "lines": 7,
+      "commitments": 7,
+      "agreements": 1,
+      "needs": 1,
+      "recipients": 1,
+      "full": false,
+      "extended": true
+    },
+    "fixture": {
+      "scenario": "shared-7",
+      "profile": "dual-budget-paired",
+      "blueprint_sha256": "c3afa01b085dc745c9114c125f9b4514b1911061948ed8911304f168885ba5a7",
+      "core": "95cd1d8a51fda8ff6ea360ff335b765be13305fe8318cc77566f899b",
+      "specialist": "cca6e33a32e90a0089a33732107453b250088fa88e4f957a9282cd70",
+      "slots": {
+        "invalidBefore": 130000000,
+        "invalidHereafter": 130000060
+      },
+      "txWindow": {
+        "validFrom": "1785683200000",
+        "validUntil": "1785683260000"
+      },
+      "principal": "70000000",
+      "recognized": "490000000",
+      "content_hash": "e023c75c78e4a07fa2636a21336840fd107712a291537fb2790ab9577a606ca4",
+      "financial_inputs": 9,
+      "spends": 10,
+      "mint": 1,
+      "withdraw": 1,
+      "outputs": 12,
+      "signers": 3
+    },
+    "budget": {
+      "unsigned_bytes": 9450,
+      "estimated_signed_bytes": 9906,
+      "fee_lovelace": "2319498",
+      "mem": "14890934",
+      "steps": "6871181441",
+      "tx_hash": "b3dde3f587edbc535300227a3acd3b56fe8b0590124fa1fcc9b2a8b79614e310",
+      "budgets": [
+        {
+          "id": "0:0",
+          "mem": "221600",
+          "steps": "114191804",
+          "role": "spend-follower",
+          "ref": "0000000000000000000000000000000000000000000000000000000000000028#0"
+        },
+        {
+          "id": "0:2",
+          "mem": "229988",
+          "steps": "120943103",
+          "role": "spend-follower",
+          "ref": "00000000000000000000000000000000000000000000000000000000000003e8#0"
+        },
+        {
+          "id": "0:3",
+          "mem": "234182",
+          "steps": "123568580",
+          "role": "spend-follower",
+          "ref": "00000000000000000000000000000000000000000000000000000000000003e9#0"
+        },
+        {
+          "id": "0:4",
+          "mem": "238376",
+          "steps": "126194057",
+          "role": "spend-follower",
+          "ref": "00000000000000000000000000000000000000000000000000000000000003ea#0"
+        },
+        {
+          "id": "0:5",
+          "mem": "242570",
+          "steps": "128819534",
+          "role": "spend-follower",
+          "ref": "00000000000000000000000000000000000000000000000000000000000003eb#0"
+        },
+        {
+          "id": "0:6",
+          "mem": "246764",
+          "steps": "131445011",
+          "role": "spend-follower",
+          "ref": "00000000000000000000000000000000000000000000000000000000000003ec#0"
+        },
+        {
+          "id": "0:7",
+          "mem": "877359",
+          "steps": "326773830",
+          "role": "spend-anchor",
+          "ref": "00000000000000000000000000000000000000000000000000000000000003ed#0"
+        },
+        {
+          "id": "0:8",
+          "mem": "255152",
+          "steps": "136695965",
+          "role": "spend-follower",
+          "ref": "00000000000000000000000000000000000000000000000000000000000003ee#0"
+        },
+        {
+          "id": "0:9",
+          "mem": "259346",
+          "steps": "140521718",
+          "role": "spend-follower",
+          "ref": "000000000000000000000000000000000000000000000000000000000000044c#0"
+        },
+        {
+          "id": "0:10",
+          "mem": "263540",
+          "steps": "143447264",
+          "role": "spend-follower",
+          "ref": "00000000000000000000000000000000000000000000000000000000000004b0#0"
+        },
+        {
+          "id": "1:0",
+          "mem": "3373739",
+          "steps": "1553901365",
+          "role": "mint"
+        },
+        {
+          "id": "3:0",
+          "mem": "8448318",
+          "steps": "3824679210",
+          "role": "withdraw"
+        }
+      ]
+    },
+    "measurement": {
+      "scenario": "shared-7",
+      "profile": "dual-budget-paired",
+      "unsigned_bytes": 9450,
+      "estimated_signed_bytes": 9906,
+      "fee_lovelace": "2319498",
+      "mem": "14890934",
+      "steps": "6871181441",
+      "tx_hash": "b3dde3f587edbc535300227a3acd3b56fe8b0590124fa1fcc9b2a8b79614e310",
+      "budgets": [
+        {
+          "id": "0:0",
+          "mem": "221600",
+          "steps": "114191804"
+        },
+        {
+          "id": "0:2",
+          "mem": "229988",
+          "steps": "120943103"
+        },
+        {
+          "id": "0:3",
+          "mem": "234182",
+          "steps": "123568580"
+        },
+        {
+          "id": "0:4",
+          "mem": "238376",
+          "steps": "126194057"
+        },
+        {
+          "id": "0:5",
+          "mem": "242570",
+          "steps": "128819534"
+        },
+        {
+          "id": "0:6",
+          "mem": "246764",
+          "steps": "131445011"
+        },
+        {
+          "id": "0:7",
+          "mem": "877359",
+          "steps": "326773830"
+        },
+        {
+          "id": "0:8",
+          "mem": "255152",
+          "steps": "136695965"
+        },
+        {
+          "id": "0:9",
+          "mem": "259346",
+          "steps": "140521718"
+        },
+        {
+          "id": "0:10",
+          "mem": "263540",
+          "steps": "143447264"
+        },
+        {
+          "id": "1:0",
+          "mem": "3373739",
+          "steps": "1553901365"
+        },
+        {
+          "id": "3:0",
+          "mem": "8448318",
+          "steps": "3824679210"
+        }
+      ],
+      "build_ms": 2483,
+      "margin_bytes": 6478,
+      "margin_mem": "2609066",
+      "margin_steps": "3128818559"
+    },
+    "reads": {
+      "rest": {
+        "genesis": 1,
+        "epochs": 1
+      },
+      "mesh_chain_calls": 1,
+      "signed": false,
+      "submitted": false,
+      "ledger_phase1": false
+    }
+  },
+  "delta_vs_c5d": {
+    "specialist_bytes_saved": -56,
+    "publication_margin_bytes_lost": 56,
+    "registration_margin_bytes_lost": 56,
+    "distributed_6": {
+      "mem_saved": 171391,
+      "steps_saved": 53016940,
+      "fee_lovelace_saved": 12872,
+      "non_withdraw_budgets_identical": true,
+      "signed_estimated_size_identical": true
+    },
+    "shared_7": {
+      "mem_saved": 214969,
+      "steps_saved": 67157646,
+      "fee_lovelace_saved": 16405,
+      "non_withdraw_budgets_identical": true,
+      "signed_estimated_size_identical": true
+    }
+  },
+  "distributed_7": "NOT_MEASURED",
+  "c5e_per_execution_fingerprints_match": true,
+  "full_differential_matrix_pending": true,
+  "reference_registration_pending": true,
+  "operational_margin_pending": true,
+  "latency_percentiles_pending": true,
+  "signed": false,
+  "submitted": false,
+  "ledger_phase1": false,
+  "deployable": false,
+  "logs": {
+    "selector": {
+      "path": "spec/experiments/allocation/runs/GF-FIX-003F3C5E-selector-20261212T213813Z.txt",
+      "sha256": "4c8ebdcdc8897645d6fc62bc04f012cedeac926ab97f7774ffce3a6379f5770b",
+      "bytes": 290
+    },
+    "custody-aiken": {
+      "path": "spec/experiments/allocation/runs/GF-FIX-003F3C5E-custody-aiken-20261212T213819Z.txt",
+      "sha256": "e437fbccf4b7858a6811df00b3cb5a29688f7bf2f8adc80e13a2c0ae2d43d567",
+      "bytes": 2988
+    },
+    "split-aiken": {
+      "path": "spec/experiments/allocation/runs/GF-FIX-003F3C5E-split-aiken-20261212T213903Z.txt",
+      "sha256": "282f9c16862877580a20baf58e9b8e156946b571ae7d1a450861d4b58a2aa078",
+      "bytes": 12312
+    },
+    "build": {
+      "path": "spec/experiments/allocation/runs/GF-FIX-003F3C5E-build-20261212T214152Z.txt",
+      "sha256": "308027a5b4a812a8a2db81bbec21e96328bda157533734fcef8701280331d261",
+      "bytes": 371
+    },
+    "controls": {
+      "path": "spec/experiments/allocation/runs/GF-FIX-003F3C5E-controls-20261212T214313Z.txt",
+      "sha256": "d604348fc69c6e6e98fd88503bcae98ef99674939e9154ecfa01bd47c62c5ac8",
+      "bytes": 1526
+    },
+    "size": {
+      "path": "spec/experiments/allocation/runs/GF-FIX-003F3C5E-size-20261212T214322Z.txt",
+      "sha256": "0269c84bfab1b13df23779961be8f083ca3f06f8a205e5122dcf2a0d188a725f",
+      "bytes": 810
+    },
+    "publication": {
+      "path": "spec/experiments/allocation/runs/GF-FIX-003F3C5E-publication-20261212T214331Z.txt",
+      "sha256": "183e422c1c416da296586c974d61ceae0f66654bce47aca75237fa2e56768211",
+      "bytes": 3118
+    },
+    "distributed-6": {
+      "path": "spec/experiments/allocation/runs/GF-FIX-003F3C5E-distributed-6-20261212T214350Z.txt",
+      "sha256": "a727d5b3b115575d4310bcc57feb588031071ee8cbbe9c57cf9ab60d95011191",
+      "bytes": 4238
+    },
+    "shared-7": {
+      "path": "spec/experiments/allocation/runs/GF-FIX-003F3C5E-shared-7-20261212T214359Z.txt",
+      "sha256": "88b87f1ffc3a7156f6ca24efd35bf5213f0f48ccee5bb7cb0a8eba69844cadc4",
+      "bytes": 4414
+    }
+  }
+}

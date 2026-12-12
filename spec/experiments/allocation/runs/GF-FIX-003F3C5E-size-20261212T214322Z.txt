@@ -1,0 +1,23 @@
+PASS hash especialista: CIP-57, BLAKE2b-224 y Mesh coinciden
+{
+  "blueprint_sha256": "c3afa01b085dc745c9114c125f9b4514b1911061948ed8911304f168885ba5a7",
+  "profile": "dual-budget-paired",
+  "reference_max_tx_size": 16384,
+  "modular_core": {
+    "bytes": 9405,
+    "ledger_script_bytes": 9402,
+    "transport_bytes": 9405,
+    "transport_overhead_bytes": 3,
+    "hash": "95cd1d8a51fda8ff6ea360ff335b765be13305fe8318cc77566f899b",
+    "remaining_raw_bytes": 6979
+  },
+  "settlement_specialist": {
+    "bytes": 15934,
+    "ledger_script_bytes": 15931,
+    "transport_bytes": 15934,
+    "transport_overhead_bytes": 3,
+    "hash": "cca6e33a32e90a0089a33732107453b250088fa88e4f957a9282cd70",
+    "remaining_raw_bytes": 450
+  }
+}
+Sólo tamaños brutos; no prueba publicación ni ejecución sobre ledger. SIN ENVÍO.

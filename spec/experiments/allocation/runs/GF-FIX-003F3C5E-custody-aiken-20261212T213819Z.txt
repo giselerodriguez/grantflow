@@ -1,0 +1,115 @@
+    Compiling grantflow/on-chain 0.0.0 (.)
+    Compiling aiken-lang/stdlib v4.0.0 (./build/packages/aiken-lang-stdlib)
+    Compiling input-output-hk/contracts-library-aiken v0.1.0 (./build/packages/input-output-hk-contracts-library-aiken)
+   Collecting test *paired_custody* within module(s): *grantflow/dual_custody*
+      Testing ...
+{
+  "seed": 1716752468,
+  "summary": {
+    "total": 9,
+    "passed": 9,
+    "failed": 0,
+    "kind": {
+      "unit": 9,
+      "property": 0
+    }
+  },
+  "modules": [
+    {
+      "name": "grantflow/dual_custody",
+      "summary": {
+        "total": 9,
+        "passed": 9,
+        "failed": 0,
+        "kind": {
+          "unit": 9,
+          "property": 0
+        }
+      },
+      "tests": [
+        {
+          "title": "paired_custody_empty",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 15352,
+            "cpu": 3802091
+          }
+        },
+        {
+          "title": "paired_custody_permuted",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 298650,
+            "cpu": 121727927
+          }
+        },
+        {
+          "title": "paired_custody_duplicate_expected_token",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 122738,
+            "cpu": 34894020
+          }
+        },
+        {
+          "title": "paired_custody_changed_token",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 78095,
+            "cpu": 21016443
+          }
+        },
+        {
+          "title": "paired_custody_duplicate_actual_before",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 130184,
+            "cpu": 49344902
+          }
+        },
+        {
+          "title": "paired_custody_duplicate_actual_after",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 111217,
+            "cpu": 40592655
+          }
+        },
+        {
+          "title": "paired_custody_wrong_value",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 93183,
+            "cpu": 31521514
+          }
+        },
+        {
+          "title": "paired_custody_cardinality",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 80659,
+            "cpu": 22861841
+          }
+        },
+        {
+          "title": "paired_custody_expected_order_mismatch",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 88177,
+            "cpu": 24436272
+          }
+        }
+      ]
+    }
+  ]
+}
+      Summary 9 checks, 0 errors, 0 warnings

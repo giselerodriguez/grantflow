@@ -1,0 +1,8 @@
+BLUEPRINT c3afa01b085dc745c9114c125f9b4514b1911061948ed8911304f168885ba5a7
+PASS CONTROL {"profile":"nominal","core":"760ce6240837bfb8b28db437f0230bda5f860481072f58b6c9d16164","specialist":"e91475002e35a8378c800736f9b3e083dcc67a9227c47b1745fdfad4","core_bytes":14495,"specialist_bytes":11094,"original":"9c924632a832c58deff7a5398fdbbfee58041b9736c8a3bad7cfea6c"}
+PASS CONTROL {"profile":"dual-lean","core":"d552c14b3f8f2ee9daafc6a1ee17af2f5fb05a45d5b29dccd6961d54","specialist":"68251cbeb8f64d4e14cf69b1d7ac1ea89f66a799c5c05ad8db6cf2ec","core_bytes":9405,"specialist_bytes":15957}
+PASS CONTROL {"profile":"dual-budget-once","core":"9d468e79e5ed6edbf730c60b934c95d6a05c8c7c727c817bb331cd39","specialist":"6991105b78fc8acd1fdd427d141b90a7eac1e884fe610c5a339d71b1","core_bytes":9405,"specialist_bytes":15927}
+PASS CONTROL {"profile":"dual-budget-grouped","core":"eed39f27bcf485999fb6eb74558a7616b2c1f18a0f01023db55cf201","specialist":"95cc2d4597c60bff1a9c10b29dbdb6a855afece4dc9018ac4131c37f","core_bytes":9405,"specialist_bytes":16105}
+PASS CONTROL {"profile":"dual-budget-fused","core":"d2298fac3e3d3a366f3480db65b85a0225cd457ec310bfd6a3961fc8","specialist":"667e9e4b4fd94b94de128c3e5aa47b141ba4d973e0de6ec05da42529","core_bytes":9405,"specialist_bytes":15910}
+PASS CONTROL {"profile":"dual-budget-resolved","core":"fa975ddd8d126d3b43df11bab97e068eb7549bbdf66181fe4036faba","specialist":"88fb2872e70887fc8a3c44659d9a9d40590b1ea946abc777be074d7e","core_bytes":9405,"specialist_bytes":15878}
+PASS IDENTIDAD DE TODOS LOS CONTROLES

@@ -7,7 +7,7 @@ use cardano/address.{Credential, Script}
 use cardano/assets
 use cardano/transaction.{InlineDatum, Mint, Spend, OutputReference, Transaction}
 use grantflow/dual_forwarding.{DualForward, DualOrder, DualSpendAction, ExecuteDualOrder, FollowDualOrder, RecordDualOrder, require_dual_forward}
-use grantflow/dual_custody.{protected, valid_payment_split_financial_io, valid_lean_financial_io, valid_once_financial_io, valid_grouped_financial_io, valid_fused_financial_io, valid_resolved_financial_io}
+use grantflow/dual_custody.{protected, valid_payment_split_financial_io, valid_lean_financial_io, valid_once_financial_io, valid_grouped_financial_io, valid_fused_financial_io, valid_resolved_financial_io, valid_paired_financial_io}
 use grantflow/dual_receipt.{valid_split_receipt_mint}
 use grantflow/dual_order_io.{valid_split_dual_order, valid_context_split_mint_order, valid_context_split_withdraw_order, valid_payment_split_mint_order}
 
@@ -178,5 +178,13 @@ pub fn validate_resolved_withdraw(f: DualForward, account: Credential, tx: Trans
   when anchored_order(specialist, f, tx) is {
     None -> False
     Some(order) -> valid_resolved_financial_io(f.policy, order.batch, order.common, order.needs, order.seeds, order.receipt, tx)
+  }
+}
+
+pub fn validate_paired_withdraw(f: DualForward, account: Credential, tx: Transaction) -> Bool {
+  expect Script(specialist) = account
+  when anchored_order(specialist, f, tx) is {
+    None -> False
+    Some(order) -> valid_paired_financial_io(f.policy, order.batch, order.common, order.needs, order.seeds, order.receipt, tx)
   }
 }

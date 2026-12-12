@@ -338,3 +338,104 @@ pub fn valid_resolved_financial_io(policy: PolicyId, b: DualBatch, common: Autho
       list.filter(tx.outputs, fn(o) { protected(policy, o) && o != successor && o != receipt }))
   }
 }
+
+
+// C5E: las listas esperadas siguen el orden de estados económicos, no el de
+// la transacción. La igualdad de tokens entre extremos permite probar su
+// unicidad una sola vez, sin presuponerla ni debilitar la igualdad de Output.
+fn paired_membership(before: List<ExpectedOutput>, after: List<ExpectedOutput>, actual_before: List<Output>, actual_after: List<Output>) -> Bool {
+  when (before, after) is {
+    ([], []) -> True
+    ([b, ..bt], [a, ..at]) -> b.token == a.token &&
+      !list.any(bt, fn(x) { x.token == b.token }) &&
+      list.has(actual_before, b.output) && list.has(actual_after, a.output) &&
+      paired_membership(bt, at, actual_before, actual_after)
+    _ -> False
+  }
+}
+fn paired_exact_outputs(before: List<ExpectedOutput>, after: List<ExpectedOutput>, actual_before: List<Output>, actual_after: List<Output>) -> Bool {
+  let count = list.length(before)
+  count == list.length(actual_before) && count == list.length(actual_after) &&
+    paired_membership(before, after, actual_before, actual_after)
+}
+
+fn valid_paired_financial_sets(policy: PolicyId, b: DualBatch, common: AuthorizationContext, ns: List<AuthorizedNeed>, seeds: List<OutputReference>, tx: Transaction, inputs: List<Input>, outputs: List<Output>) -> Bool {
+  if policy != b.context.project_policy || ledger_window(tx.validity_range) != Some(b.context.tx_window) {
+    False
+  } else {
+    when compose_authorized_states_resolved(b, common, ns) is {
+      None -> False
+      Some(result) -> when (expected_outputs(policy, b.commitments, seeds, b.agreements, ns),
+        expected_outputs(policy, result.effects.commitments, seeds, result.effects.agreements, result.needs)) is {
+        (Some(before), Some(after)) -> unique_refs(inputs) && paired_exact_outputs(before, after, list.map(inputs, fn(i) { i.output }), outputs)
+        _ -> False
+      }
+    }
+  }
+}
+
+pub fn valid_paired_financial_io(policy: PolicyId, b: DualBatch, common: AuthorizationContext, ns: List<AuthorizedNeed>, seeds: List<OutputReference>, request: DualReceiptRequest, tx: Transaction) -> Bool {
+  when locate_asset_receipt_io(policy, request, tx) is {
+    None -> False
+    Some(CheckedDualReceipt { predecessor, successor, receipt }) -> valid_paired_financial_sets(policy, b, common, ns, seeds, tx,
+      list.filter(tx.inputs, fn(i) { protected(policy, i.output) && i.output_reference != predecessor.output_reference }),
+      list.filter(tx.outputs, fn(o) { protected(policy, o) && o != successor && o != receipt }))
+  }
+}
+
+
+// Pruebas del predicado privado con tokens y valores sintéticos, no UTxO reales.
+fn paired_fixture(name: ByteArray, amount: Int) -> ExpectedOutput {
+  let policy = #"01010101010101010101010101010101010101010101010101010101"
+  let raw: Data = amount
+  ExpectedOutput { token: name, output: Output { address: address.from_script(policy),
+    value: assets.from_lovelace(amount) |> assets.add(policy, name, 1),
+    datum: InlineDatum(raw), reference_script: None } }
+}
+test paired_custody_empty() { paired_exact_outputs([], [], [], []) }
+test paired_custody_permuted() {
+  let b = paired_fixture("A", 10)
+  let c = paired_fixture("B", 20)
+  let a = paired_fixture("A", 9)
+  let d = paired_fixture("B", 21)
+  paired_exact_outputs([b, c], [a, d], [c.output, b.output], [d.output, a.output]) &&
+    lean_exact_outputs([b, c], [c.output, b.output]) && lean_exact_outputs([a, d], [d.output, a.output])
+}
+test paired_custody_duplicate_expected_token() {
+  let b = paired_fixture("A", 10)
+  let c = paired_fixture("A", 20)
+  !paired_exact_outputs([b, c], [b, c], [b.output, c.output], [b.output, c.output]) &&
+    !lean_exact_outputs([b, c], [b.output, c.output])
+}
+test paired_custody_changed_token() {
+  let b = paired_fixture("A", 10)
+  let a = paired_fixture("B", 10)
+  !paired_exact_outputs([b], [a], [b.output], [a.output])
+}
+test paired_custody_duplicate_actual_before() {
+  let b = paired_fixture("A", 10)
+  let c = paired_fixture("B", 20)
+  !paired_exact_outputs([b, c], [b, c], [b.output, b.output], [b.output, c.output])
+}
+test paired_custody_duplicate_actual_after() {
+  let b = paired_fixture("A", 10)
+  let c = paired_fixture("B", 20)
+  !paired_exact_outputs([b, c], [b, c], [b.output, c.output], [c.output, c.output])
+}
+test paired_custody_wrong_value() {
+  let b = paired_fixture("A", 10)
+  let c = paired_fixture("A", 11)
+  !paired_exact_outputs([b], [b], [b.output], [c.output])
+}
+test paired_custody_cardinality() {
+  let b = paired_fixture("A", 10)
+  !paired_exact_outputs([b], [], [b.output], [b.output]) &&
+    !paired_exact_outputs([b], [b], [], [b.output]) &&
+    !paired_exact_outputs([b], [b], [b.output], [b.output, b.output])
+}
+
+test paired_custody_expected_order_mismatch() {
+  let b = paired_fixture("A", 10)
+  let c = paired_fixture("B", 20)
+  !paired_exact_outputs([b, c], [c, b], [b.output, c.output], [c.output, b.output])
+}
