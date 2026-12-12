@@ -37,7 +37,7 @@ Para objetivos lexicográficos se optimiza f_1, luego f_2 restringiendo el espac
 | Perfil | Restricciones y objetivos | Estado de alcance |
 |---|---|---|
 | `max-flow/v1` | Capacidades por fuente, demanda residual, elegibilidad binaria y maximización de cantidad total | Único perfil comprometido para la primera entrega |
-| `max-flow/v2` | Límites residuales por acuerdo, categoría disjunta y relación acuerdo-necesidad; fuentes homogéneas por acuerdo | Implementado en memoria en FIX-002A; integración SP e intercambio v2 pendientes |
+| `max-flow/v2` | Límites residuales por acuerdo, categoría disjunta y relación acuerdo-necesidad; fuentes homogéneas por acuerdo | Implementado en memoria en FIX-002A; intercambio v2 en FIX-002E1; integración real SP pendiente |
 | Flujo de costo mínimo | Costos lineales por unidad y cobertura fijada cuando esta sea prioritaria | Candidato |
 | Optimización lineal/entera | Límites agregados, proporciones, variables auxiliares | Candidato; preservar unidades enteras |
 | Optimización entera mixta | Condiciones, activación de fuentes, cobertura íntegra y costos fijos | Candidato |
@@ -205,3 +205,5 @@ Casos de aceptación adicionales (futuros; en el perfil base, la solicitud que i
 ## Extensión implementada: FIX-002A (`max-flow/v2`)
 
 El mismo algoritmo admite una red jerárquica de capacidades residuales de una única unidad. El perfil base y sus vectores canónicos no cambian. Véase [GF-FIX-002A](experiments/allocation/GF-FIX-002A.md) para contrato exacto, condiciones de aplicabilidad, demostración de equivalencia, resultados y límites. El nuevo perfil no autentica saldos, acuerdos, vigencias ni reglas; la proyección debe acreditar que las fuentes de un acuerdo son intercambiables respecto de todas las restricciones aplicables. Si no se puede demostrar, no se permite proyectarlas a este perfil. La salida no constituye una orden ni una autorización. `allocation-exchange/v1` sigue limitado a `max-flow/v1`.
+
+**FIX-002E1:** el adaptador `shared-exchange.mjs` implementa `allocation-exchange/v2` con el mismo esquema de cantidades exactas y canonicalización; véase [intercambio AE](allocation-exchange.md) y [evidencia FIX-002E1](experiments/allocation/GF-FIX-002E1.md). Las primitivas compartidas no cambian los vectores v1. `off-chain/coordination/nominal-projection.mjs` proyecta datos normalizados por la aplicación; AE no autentica entradas del ledger ni reserva fondos.

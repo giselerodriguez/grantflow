@@ -1,79 +1,22 @@
 // Adaptador de intercambio AE, no contrato de firma ni identidad de orden SP.
-import { createHash } from 'node:crypto';
 import {
-  PROFILE, OPERATING_LIMITS, ContractError, array, record, readProblem,
-  quantity, requireBudget, requireValid,
+  PROFILE, OPERATING_LIMITS, ContractError, record, readProblem,
+  requireValid,
 } from './model.mjs';
 import { verifyFeasibility, verifyOptimality } from './verify.mjs';
 
+import { compare, byId, byPair, identity, decimal, integer, boundedArray,
+  textEnvelope, parseEnvelope, readAmounts, sha256 } from './exchange-codec.mjs';
+export { MAX_MESSAGE_BYTES } from './exchange-codec.mjs';
+
 export const EXCHANGE_VERSION = 'allocation-exchange/v1';
-export const MAX_MESSAGE_BYTES = 16 * 1024 * 1024;
-const MAX_TOTAL = BigInt(OPERATING_LIMITS.sources) * ((1n << 256n) - 1n);
-const compare = (a, b) => a < b ? -1 : a > b ? 1 : 0;
-const byId = (a, b) => compare(a.id, b.id);
-const byPair = (a, b) => compare(a.sourceId, b.sourceId) || compare(a.demandId, b.demandId);
-
-function identity(id) {
-  requireValid(typeof id === 'string' && id.length > 0 && id.isWellFormed(), 'identidad Unicode inválida');
-  requireBudget(id.length <= OPERATING_LIMITS.identityLength, 'longitud de identidad');
-  return id;
-}
-
-function decimal(value) {
-  return quantity(value, 'cantidad').toString(10);
-}
-
-function integer(value) {
-  requireValid(typeof value === 'string', 'cantidad JSON debe ser cadena decimal');
-  requireBudget(value.length <= MAX_TOTAL.toString().length, 'longitud decimal');
-  requireValid(/^(?:0|[1-9][0-9]*)$/.test(value) && !/\s/.test(value), 'decimal no canónico');
-  const result = BigInt(value);
-  requireBudget(result <= MAX_TOTAL, 'magnitud decimal');
-  return result;
-}
-
-function boundedArray(value, max, label) {
-  const entries = array(value, label);
-  requireBudget(entries.length <= max, label);
-  return entries;
-}
-
-function textEnvelope(kind, payload) {
-  const text = JSON.stringify({ version: EXCHANGE_VERSION, kind, ...payload });
-  requireBudget(Buffer.byteLength(text, 'utf8') <= MAX_MESSAGE_BYTES, 'tamaño del mensaje');
-  return text;
-}
-
-function parseEnvelope(text, kind, fields) {
-  requireValid(typeof text === 'string', 'se esperaba texto JSON');
-  requireBudget(text.length <= MAX_MESSAGE_BYTES && Buffer.byteLength(text, 'utf8') <= MAX_MESSAGE_BYTES,
-    'tamaño del mensaje');
-  requireValid(text.isWellFormed(), 'texto Unicode inválido');
-  let envelope;
-  try { envelope = JSON.parse(text); } catch (error) {
-    if (!(error instanceof SyntaxError)) throw error;
-    throw new ContractError('InvalidInput', 'JSON inválido');
-  }
-  record(envelope, ['version', 'kind', ...fields], 'mensaje');
-  if (envelope.version !== EXCHANGE_VERSION) throw new ContractError('Unsupported', 'versión de intercambio no soportada');
-  requireValid(envelope.kind === kind, 'tipo de mensaje incorrecto');
-  return envelope;
-}
-
-function readAmounts(entries, field, max, unknownStatus = 'InvalidInput') {
-  return boundedArray(entries, max, 'cantidades').map(entry => {
-    record(entry, ['id', field], 'cantidad', unknownStatus);
-    return { id: identity(entry.id), [field]: integer(entry[field]) };
-  });
-}
-
 export function encodeProblem(problem) {
   const { sources, demands, eligibility } = readProblem(problem, OPERATING_LIMITS);
   const relations = [];
   for (const [sourceId, neighbors] of eligibility) {
     for (const demandId of neighbors) relations.push({ sourceId: identity(sourceId), demandId: identity(demandId) });
   }
-  return textEnvelope('problem', { problem: {
+  return textEnvelope(EXCHANGE_VERSION, 'problem', { problem: {
     profile: PROFILE,
     sources: [...sources].map(([id, capacity]) => ({ id: identity(id), capacity: decimal(capacity) })).sort(byId),
     demands: [...demands].map(([id, amount]) => ({ id: identity(id), amount: decimal(amount) })).sort(byId),
@@ -82,7 +25,7 @@ export function encodeProblem(problem) {
 }
 
 export function decodeProblem(text) {
-  const { problem } = parseEnvelope(text, 'problem', ['problem']);
+  const { problem } = parseEnvelope(EXCHANGE_VERSION, text, 'problem', ['problem']);
   record(problem, ['profile', 'sources', 'demands', 'eligibility'], 'problem', 'Unsupported');
   const decoded = {
     profile: problem.profile,
@@ -96,10 +39,6 @@ export function decodeProblem(text) {
   // La igualdad byte a byte también rechaza claves duplicadas que JSON.parse descartaría.
   requireValid(encodeProblem(decoded) === text, 'mensaje no canónico');
   return decoded;
-}
-
-function sha256(text) {
-  return createHash('sha256').update(text, 'utf8').digest('hex');
 }
 
 export function problemHash(problem) {
@@ -136,7 +75,7 @@ function encodeVerifiedSolution(problem, solution, hash) {
     sourceIds: [...solution.certificate.sourceIds].sort(compare),
     demandIds: [...solution.certificate.demandIds].sort(compare),
   };
-  return textEnvelope('solution', { problemHash: hash, solution: result });
+  return textEnvelope(EXCHANGE_VERSION, 'solution', { problemHash: hash, solution: result });
 }
 
 export function encodeSolution(problem, solution) {
@@ -144,7 +83,7 @@ export function encodeSolution(problem, solution) {
 }
 
 export function decodeSolution(problem, text) {
-  const envelope = parseEnvelope(text, 'solution', ['problemHash', 'solution']);
+  const envelope = parseEnvelope(EXCHANGE_VERSION, text, 'solution', ['problemHash', 'solution']);
   const hash = problemHash(problem);
   requireValid(envelope.problemHash === hash, 'huella de problema diferente');
   const solution = envelope.solution;

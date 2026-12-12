@@ -43,3 +43,25 @@ Para reproducir una propuesta con la misma versión del solucionador, usar `solv
 ## 5. Garantías y no garantías
 
 Las operaciones son puras respecto al estado financiero, no consultan red ni persistencia, y no adquieren locks. Canonicalizar cuesta O((m+n+k+a) log(m+n+k+a)) comparaciones en el peor caso habitual de ordenación, más validación, serialización y hashing lineales en tamaño; la comparación de identidades está acotada por longitud. Se materializan texto y objetos temporales proporcionales al mensaje. No se incluye latencia de red ni se garantiza un p99 de servicio. La implementación no cambia los contratos SP ni GM, no autoriza una liquidación y no sustituye los hashes específicos de Cardano.
+
+## 6. Extensión `allocation-exchange/v2` (FIX-002E1)
+
+El módulo `off-chain/allocation-engine/shared-exchange.mjs` exporta las mismas seis funciones que v1, pero sólo admite `max-flow/v2`. Los dos módulos comparten primitivas en `exchange-codec.mjs`; no se modifica el sobre ni los vectores v1. No hay degradación automática entre perfiles. Se conservan cadenas decimales, UTF-8, orden UTF-16, límite de 16 MiB y recodificación exacta. Los errores usan `ContractError`. No se intercambian errores como soluciones.
+
+Vector canónico de problema (sin salto final):
+
+```json
+{"version":"allocation-exchange/v2","kind":"problem","problem":{"profile":"max-flow/v2","sources":[{"id":"A","agreementId":"G","capacity":"5"}],"demands":[{"id":"N","categoryId":"E","amount":"6"}],"agreements":[{"id":"G","capacity":"4","categories":[{"id":"E","capacity":"3"}]}],"eligibility":[{"agreementId":"G","demandId":"N","capacity":"2"}]}}
+```
+
+SHA-256: `163dcf2a9d629411e7a8677f9906324e0fa12930890a3a195a6e54fb88fe8335`.
+
+Vector canónico de solución (sin salto final):
+
+```json
+{"version":"allocation-exchange/v2","kind":"solution","problemHash":"163dcf2a9d629411e7a8677f9906324e0fa12930890a3a195a6e54fb88fe8335","solution":{"status":"Optimal","allocations":[{"sourceId":"A","demandId":"N","amount":"2"}],"total":"2","remainingSources":[{"id":"A","amount":"3"}],"uncoveredDemands":[{"id":"N","amount":"4"}],"certificate":{"agreementIds":["G"],"categories":[{"agreementId":"G","categoryId":"E"}],"demandIds":[]}}}
+```
+
+SHA-256: `8c48a9aee3e79f0e1f108acb2401a1db30913cbc36513fcf79fabada7d4eada5`.
+
+Fuentes, demandas y acuerdos se ordenan por `id`, categorías de cada acuerdo por `id`, relaciones por `(agreementId,demandId)`, asignaciones por `(sourceId,demandId)`, residuos por `id`; los vértices de corte se ordenan por identidad y las categorías del corte por `(agreementId,categoryId)`. `Feasible` omite el certificado. El verificador v2 comprueba los cinco ámbitos y el corte sin resolver nuevamente el problema. Se acotan acuerdos a 512, categorías totales a 8192 y relaciones a 8192, además de las cotas de v1. El sobre admite hasta 8704 asignaciones (8192 relaciones más 512 compromisos); la desagregación con cursor monotónico del solucionador produce a lo sumo ese número, pero una solución factible arbitraria más densa puede quedar fuera de esta política operativa. No se confunde esta cota con los 16 movimientos de una transacción SP ni con su presupuesto real. Una huella AE no es una firma ni un compromiso sobre la totalidad del estado económico observado.

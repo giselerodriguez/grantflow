@@ -30,6 +30,7 @@ test-allocation:
     @node --test --test-reporter=spec off-chain/experiments/tests/allocation-exchange.test.mjs
     @node --test --test-reporter=spec off-chain/experiments/tests/allocation-audit.test.mjs
     @node --test --test-reporter=spec off-chain/experiments/tests/allocation-shared.test.mjs
+    @node --test --test-reporter=spec off-chain/experiments/tests/allocation-projection.test.mjs
 
 test-off-chain: test-allocation
     @echo '{{BOLD + CYAN}}▶ off-chain · testing · MeshJS{{NORMAL}}'
