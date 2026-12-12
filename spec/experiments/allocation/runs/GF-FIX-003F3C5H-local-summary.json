@@ -1,0 +1,122 @@
+{
+  "status": "REFERENCE_REGISTRATION_SYNTHETIC_PASS",
+  "profile": "dual-budget-paired",
+  "core": "95cd1d8a51fda8ff6ea360ff335b765be13305fe8318cc77566f899b",
+  "specialist": "cca6e33a32e90a0089a33732107453b250088fa88e4f957a9282cd70",
+  "blueprint_sha256": "4ff960134803a44b34a06a702aac74cbfd1d561998d4b7f7a2f1b610c9a746bc",
+  "mesh_core_version": "2.0.1",
+  "mesh_transaction_version": "2.0.1",
+  "parameters": {
+    "epoch": "331",
+    "max_tx_size": "16384",
+    "min_fee_a": "44",
+    "min_fee_b": "155381",
+    "coins_per_utxo_size": "4310",
+    "key_deposit": "2000000",
+    "max_tx_ex_mem": "17500000",
+    "max_tx_ex_steps": "10000000000",
+    "max_val_size": "5000",
+    "collateral_percent": "150",
+    "max_collateral_inputs": "3",
+    "price_mem": "0.0577",
+    "price_step": "0.0000721",
+    "min_fee_ref_script_cost_per_byte": "15"
+  },
+  "cost_models": {
+    "rest": {
+      "serialization": "node:v8.serialize",
+      "entries": 3,
+      "bytes": 40106,
+      "sha256": "aed82b37620f820255773fda6cc2372a0cfe2509d01e6d917dfcac5abbecb676"
+    },
+    "mesh": {
+      "serialization": "node:v8.serialize",
+      "entries": 3,
+      "bytes": 6021,
+      "sha256": "602823bba18aa2e2a95a5e142e686419196bced16db485cd77b171e89b5d5b43"
+    },
+    "node": "v24.16.0",
+    "v8": "13.6.233.17-node.49"
+  },
+  "fixture": {
+    "blueprint_sha256": "4ff960134803a44b34a06a702aac74cbfd1d561998d4b7f7a2f1b610c9a746bc",
+    "profile": "dual-budget-paired",
+    "specialist": "cca6e33a32e90a0089a33732107453b250088fa88e4f957a9282cd70",
+    "reference": {
+      "txHash": "0000000000000000000000000000000000000000000000000000000000000195",
+      "outputIndex": 0
+    },
+    "reference_deposit": "69567710",
+    "stake_deposit": "2000000",
+    "signed": false,
+    "submitted": false
+  },
+  "reads": {
+    "genesis": 1,
+    "epochs": 1
+  },
+  "mesh_chain_calls_instrumented": false,
+  "inline_registration": {
+    "reward_address": "stake_test17rx2dce6xt5s5qyf5vmnyyr52we9qzy04z8yl9t6j2pv6uqhgawjl",
+    "unsigned_bytes": 16212,
+    "estimated_signed_upper_bytes": 16338,
+    "margin_bytes": 46,
+    "fee_lovelace": "874663",
+    "tx_hash": "4b9a01e2d784aa5ee356edca92405b9ae6befb881c7d0867bb34c79b88291bc6",
+    "stake_deposit_lovelace": "2000000",
+    "collateral_lovelace": "1311995",
+    "mem": "16313",
+    "steps": "4833499",
+    "change_lovelace": "497125337"
+  },
+  "reference_registration": {
+    "reward_address": "stake_test17rx2dce6xt5s5qyf5vmnyyr52we9qzy04z8yl9t6j2pv6uqhgawjl",
+    "tx_hash": "6f701184fc30ac07625663f418bbed051ada6e1be557f26ea0cd1be7c09d53d5",
+    "unsigned_bytes": 314,
+    "estimated_signed_upper_bytes": 440,
+    "margin_bytes": 15944,
+    "bytes_saved_vs_inline": 15898,
+    "fee_lovelace": "414191",
+    "fee_delta_vs_inline": "-460472",
+    "reference_fee_lower_bound": "238965",
+    "mem": "16313",
+    "steps": "4833499",
+    "collateral_lovelace": "621287",
+    "change_lovelace": "497585809",
+    "stake_deposit_lovelace": "2000000",
+    "inline_script": false,
+    "signed": false,
+    "submitted": false,
+    "ledger_phase1": false
+  },
+  "registration_method": "conway_certificate_7_reference_script",
+  "certifying_redeemer_pointer": [
+    2,
+    0
+  ],
+  "execution_units_identical": true,
+  "source": {
+    "path": "off-chain/experiments/modular-reference-registration-check.mjs",
+    "sha256": "bafa819f2d1099f588bacf7d1d22ebdc6da8102d91fbaf8ba97fdc805609dc0b",
+    "original_inline_source_sha256": "c5398e92c150f81f64c6edf27136fc5d13e6e20e7f7e8be84457c697c561895e",
+    "relocated_imports": 6,
+    "relocated_source_syntax_checked": true,
+    "relocated_source_reexecuted": false,
+    "working_directory": "off-chain"
+  },
+  "log": {
+    "path": "spec/experiments/allocation/runs/GF-FIX-003F3C5H-reference-registration-20261212T221535Z.txt",
+    "sha256": "6921a3a1b64c7e124cac3c495d9d11778a6078152281eaab492832115537d5b9",
+    "bytes": 1836
+  },
+  "specialist_publication_margin_bytes": 186,
+  "reference_lifecycle_pending": true,
+  "deregistration_pending": true,
+  "full_ledger_minimum_fee_verification_pending": true,
+  "production_integration_pending": true,
+  "experimental_variants_cleanup_pending": true,
+  "signed": false,
+  "submitted": false,
+  "ledger_phase1": false,
+  "deployable": false
+}

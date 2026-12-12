@@ -32,3 +32,6 @@
 
 # Evidencia original de consolidacion C5G.
 /spec/experiments/allocation/runs/GF-FIX-003F3C5G-*.txt -text !eol
+
+# Evidencia original C5H.
+/spec/experiments/allocation/runs/GF-FIX-003F3C5H-*.txt -text !eol
