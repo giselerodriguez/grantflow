@@ -41,6 +41,7 @@ test-allocation:
     @node --test --test-reporter=spec off-chain/experiments/tests/dual-valuation.test.mjs
     @node --test --test-reporter=spec off-chain/experiments/tests/dual-agreement.test.mjs
     @node --test --test-reporter=spec off-chain/experiments/tests/dual-time.test.mjs
+    @node --test --test-reporter=spec off-chain/experiments/tests/dual-projection.test.mjs
 
 # Gate experimental explícito: sólo lecturas Preprod y construcción sintética.
 # Recompila y usa el blueprint publicado por el componente on-chain.
