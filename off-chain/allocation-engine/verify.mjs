@@ -1,4 +1,6 @@
 import { array, min, quantity, readProblem, record, requireValid, withContract } from './model.mjs';
+import { SHARED_PROFILE } from './shared-model.mjs';
+import { verifySharedFeasibility, verifySharedOptimality } from './shared-verify.mjs';
 
 function checkBalances(entries, remaining, label) {
   const seen = new Set();
@@ -68,10 +70,12 @@ function checkCut(model, certificate, total) {
 }
 
 export function verifyFeasibility(problem, solution) {
+  if (problem?.profile === SHARED_PROFILE) return verifySharedFeasibility(problem, solution);
   return withContract(() => ({ status: 'Feasible', total: checkFeasibility(readProblem(problem), solution) }));
 }
 
 export function verifyOptimality(problem, solution) {
+  if (problem?.profile === SHARED_PROFILE) return verifySharedOptimality(problem, solution);
   return withContract(() => {
     const model = readProblem(problem);
     const total = checkFeasibility(model, solution);

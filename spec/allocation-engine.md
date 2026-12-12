@@ -37,7 +37,7 @@ Para objetivos lexicográficos se optimiza f_1, luego f_2 restringiendo el espac
 | Perfil | Restricciones y objetivos | Estado de alcance |
 |---|---|---|
 | `max-flow/v1` | Capacidades por fuente, demanda residual, elegibilidad binaria y maximización de cantidad total | Único perfil comprometido para la primera entrega |
-| Flujo con cotas por par | Añade límites individuales sobre asignaciones | Extensión candidata; no presumir soporte en v1 |
+| `max-flow/v2` | Límites residuales por acuerdo, categoría disjunta y relación acuerdo-necesidad; fuentes homogéneas por acuerdo | Implementado en memoria en FIX-002A; integración SP e intercambio v2 pendientes |
 | Flujo de costo mínimo | Costos lineales por unidad y cobertura fijada cuando esta sea prioritaria | Candidato |
 | Optimización lineal/entera | Límites agregados, proporciones, variables auxiliares | Candidato; preservar unidades enteras |
 | Optimización entera mixta | Condiciones, activación de fuentes, cobertura íntegra y costos fijos | Candidato |
@@ -201,3 +201,7 @@ Casos de aceptación adicionales (futuros; en el perfil base, la solicitud que i
 - Posponer la interfaz genérica de restricciones, el selector de solucionadores, objetivos secundarios, dependencias funcionales, planificación temporal y escenarios hasta contar con requisitos y verificadores. No incorporar variables temporales o binarias al perfil de flujo máximo inicial.
 - Definir en GM la proporcionalidad contractual, grupos, historial y prioridades; en integración, el formato versionado y el rechazo estricto de capacidades no soportadas.
 - El perfil inicial en memoria tiene revisión de trazabilidad, pruebas y presupuestos provisionales documentados en [GF-AE-004](experiments/allocation/GF-AE-004.md). No constituye verificación formal ni certificación de producción. Las extensiones y la integración conservan sus propias obligaciones de aceptación.
+
+## Extensión implementada: FIX-002A (`max-flow/v2`)
+
+El mismo algoritmo admite una red jerárquica de capacidades residuales de una única unidad. El perfil base y sus vectores canónicos no cambian. Véase [GF-FIX-002A](experiments/allocation/GF-FIX-002A.md) para contrato exacto, condiciones de aplicabilidad, demostración de equivalencia, resultados y límites. El nuevo perfil no autentica saldos, acuerdos, vigencias ni reglas; la proyección debe acreditar que las fuentes de un acuerdo son intercambiables respecto de todas las restricciones aplicables. Si no se puede demostrar, no se permite proyectarlas a este perfil. La salida no constituye una orden ni una autorización. `allocation-exchange/v1` sigue limitado a `max-flow/v1`.

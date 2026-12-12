@@ -142,3 +142,7 @@ spec/                         Especificaciones, informes y evidencias
 ## Próximos pasos
 
 Seguir el roadmap de [GF-ECON-001](spec/GF-ECON-001.md): correcciones verticales de elegibilidad y límites, adaptación, recuperación, cierre, ejecutabilidad y concurrencia; auditoría de regresión; GM e integración. Investigar ContractsLibrary desde el comienzo y completar Devnet, Preprod, frontend y entrega. El AE inicial ya cuenta con benchmark y auditoría; los nuevos perfiles y la integración no están implementados.
+
+### Avance de la adecuación cooperativa
+
+[GF-FIX-002A](spec/experiments/allocation/GF-FIX-002A.md) incorpora al AE el perfil `max-flow/v2` con límites residuales compartidos por acuerdo, categoría y necesidad, y desagregación por compromiso. No cambia el validador histórico ni acredita que esos límites ya sean ejecutables en Cardano. El intercambio v1 conserva su alcance y rechaza v2; la proyección autenticada y su integración financiera siguen pendientes.
