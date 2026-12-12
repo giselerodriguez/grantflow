@@ -1,0 +1,7 @@
+PARAMETROS {"epoch":"331","max_tx_size":"16384","min_fee_a":"44","min_fee_b":"155381","coins_per_utxo_size":"4310","key_deposit":"2000000","max_tx_ex_mem":"17500000","max_tx_ex_steps":"10000000000","max_val_size":"5000","collateral_percent":"150","max_collateral_inputs":"3","price_mem":"0.0577","price_step":"0.0000721","min_fee_ref_script_cost_per_byte":"15"}
+COST_MODELS_REST {"serialization":"node:v8.serialize","entries":3,"bytes":40106,"sha256":"aed82b37620f820255773fda6cc2372a0cfe2509d01e6d917dfcac5abbecb676"}
+COST_MODELS_MESH {"serialization":"node:v8.serialize","entries":3,"bytes":6021,"sha256":"602823bba18aa2e2a95a5e142e686419196bced16db485cd77b171e89b5d5b43"}
+NODE v24.16.0
+V8 13.6.233.17-node.49
+LECTURAS {"genesis":1,"epochs":1}
+PASS ENVIRONMENT

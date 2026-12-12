@@ -10,7 +10,7 @@ use cardano/transaction.{InlineDatum, Input, Output, OutputReference, Transactio
 use grantflow/identity.{CommitmentSeed, ObligationTokenSeed}
 use grantflow/dual_arithmetic.{max_u64}
 use grantflow/dual_settlement.{DualBatch, DualCommitment, AgreementPosition}
-use grantflow/dual_authorization.{AuthorizationContext, AuthorizedNeed, AuthorizedEffects, compose_authorized_effects, compose_authorized_states, compose_authorized_states_once, compose_authorized_states_grouped}
+use grantflow/dual_authorization.{AuthorizationContext, AuthorizedNeed, AuthorizedEffects, compose_authorized_effects, compose_authorized_states, compose_authorized_states_once, compose_authorized_states_grouped, compose_authorized_states_fused}
 use grantflow/dual_time.{ledger_window}
 use grantflow/dual_receipt.{DualReceiptRequest, DualReceiptContent, CheckedDualReceipt, checked_dual_receipt_io, locate_split_receipt_io, split_receipt_content, locate_asset_receipt_io}
 
@@ -284,6 +284,31 @@ pub fn valid_grouped_financial_io(policy: PolicyId, b: DualBatch, common: Author
   when locate_asset_receipt_io(policy, request, tx) is {
     None -> False
     Some(CheckedDualReceipt { predecessor, successor, receipt }) -> valid_grouped_financial_sets(policy, b, common, ns, seeds, tx,
+      list.filter(tx.inputs, fn(i) { protected(policy, i.output) && i.output_reference != predecessor.output_reference }),
+      list.filter(tx.outputs, fn(o) { protected(policy, o) && o != successor && o != receipt }))
+  }
+}
+
+fn valid_fused_financial_sets(policy: PolicyId, b: DualBatch, common: AuthorizationContext, ns: List<AuthorizedNeed>, seeds: List<OutputReference>, tx: Transaction, inputs: List<Input>, outputs: List<Output>) -> Bool {
+  if policy != b.context.project_policy || ledger_window(tx.validity_range) != Some(b.context.tx_window) {
+    False
+  } else {
+    when compose_authorized_states_fused(b, common, ns) is {
+      None -> False
+      Some(result) -> when (expected_outputs(policy, b.commitments, seeds, b.agreements, ns),
+        expected_outputs(policy, result.effects.commitments, seeds, result.effects.agreements, result.needs)) is {
+        (Some(before), Some(after)) -> unique_refs(inputs) && lean_exact_outputs(before, list.map(inputs, fn(i) { i.output })) &&
+            lean_exact_outputs(after, outputs)
+        _ -> False
+      }
+    }
+  }
+}
+
+pub fn valid_fused_financial_io(policy: PolicyId, b: DualBatch, common: AuthorizationContext, ns: List<AuthorizedNeed>, seeds: List<OutputReference>, request: DualReceiptRequest, tx: Transaction) -> Bool {
+  when locate_asset_receipt_io(policy, request, tx) is {
+    None -> False
+    Some(CheckedDualReceipt { predecessor, successor, receipt }) -> valid_fused_financial_sets(policy, b, common, ns, seeds, tx,
       list.filter(tx.inputs, fn(i) { protected(policy, i.output) && i.output_reference != predecessor.output_reference }),
       list.filter(tx.outputs, fn(o) { protected(policy, o) && o != successor && o != receipt }))
   }

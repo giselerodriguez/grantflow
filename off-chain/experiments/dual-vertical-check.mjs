@@ -19,7 +19,7 @@ const emit=(label,x)=>console.log(label+' '+JSON.stringify(x,(_,v)=>typeof v==='
 const reads={};let chainCalls=0,phase='arguments';
 async function main(){
  const [path,sha,scenario,...rest]=process.argv.slice(2);
- assert.ok(path&&sha,'Uso: node experiments/dual-vertical-check.mjs BLUEPRINT SHA256 ESCENARIO [--dual-lean|--dual-budget-once|--dual-budget-grouped]');
+ assert.ok(path&&sha,'Uso: node experiments/dual-vertical-check.mjs BLUEPRINT SHA256 ESCENARIO [--dual-lean|--dual-budget-once|--dual-budget-grouped|--dual-budget-fused]');
  const profile=dualVerticalProfileFromArgs(rest);
  const dims=scenarioDimensions(scenario);
  if(!existsSync(path))throw Error('Blueprint ausente: ejecutar just build-on-chain');

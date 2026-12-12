@@ -1,6 +1,6 @@
 // Generado por off-chain/experiments/dual-settlement-vectors.mjs. No editar a mano.
 // Resultados de referencia JS; ejecución Aiken independiente requerida.
-use grantflow/dual_settlement.{DualCommitment, AgreementPosition, NeedPosition, DualLine, DualContext, DualBatch, NominalPayment, DualEffects, DualStateEffects, compose_dual_effects, compose_dual_state_effects, compose_dual_state_effects_once, compose_dual_state_effects_grouped, valid_dual_effects}
+use grantflow/dual_settlement.{DualCommitment, AgreementPosition, NeedPosition, DualLine, DualContext, DualBatch, NominalPayment, DualEffects, DualStateEffects, compose_dual_effects, compose_dual_state_effects, compose_dual_state_effects_once, compose_dual_state_effects_grouped, compose_dual_state_effects_fused, valid_dual_effects}
 use grantflow/dual_agreement.{DualAgreementIdentity, DualAgreementTerms, DualAgreement}
 use grantflow/dual_valuation.{DualNeedIdentity, NeedValuation, DualNeed, FullRequired, PartialAllowed}
 use grantflow/dual_time.{TimeWindow}
@@ -4759,4 +4759,322 @@ test grouped_vector_inconsistent_category() {
 test grouped_vector_empty_order() {
   let batch = fixture_dual_batch_340()
   compose_dual_state_effects_grouped(batch) == None
+}
+
+test fused_vector_single() {
+  let batch = single_batch()
+  let e = single_effects()
+  compose_dual_state_effects_fused(batch) == Some(DualStateEffects { commitments: e.commitments, agreements: e.agreements, needs: e.needs })
+}
+
+test fused_vector_shared_agreement() {
+  let batch = fixture_dual_batch_34()
+  let e = fixture_dual_effects_48()
+  compose_dual_state_effects_fused(batch) == Some(DualStateEffects { commitments: e.commitments, agreements: e.agreements, needs: e.needs })
+}
+
+test fused_vector_full_cooperative() {
+  let batch = fixture_dual_batch_58()
+  let e = fixture_dual_effects_71()
+  compose_dual_state_effects_fused(batch) == Some(DualStateEffects { commitments: e.commitments, agreements: e.agreements, needs: e.needs })
+}
+
+test fused_vector_distinct_recipients() {
+  let batch = fixture_dual_batch_77()
+  let e = fixture_dual_effects_94()
+  compose_dual_state_effects_fused(batch) == Some(DualStateEffects { commitments: e.commitments, agreements: e.agreements, needs: e.needs })
+}
+
+test fused_vector_historical_rate() {
+  let batch = fixture_dual_batch_105()
+  let e = fixture_dual_effects_114()
+  compose_dual_state_effects_fused(batch) == Some(DualStateEffects { commitments: e.commitments, agreements: e.agreements, needs: e.needs })
+}
+
+test fused_vector_exact_time_boundaries() {
+  let batch = fixture_dual_batch_117()
+  let e = fixture_dual_effects_127()
+  compose_dual_state_effects_fused(batch) == Some(DualStateEffects { commitments: e.commitments, agreements: e.agreements, needs: e.needs })
+}
+
+test fused_vector_exact_agreement_limit() {
+  let batch = fixture_dual_batch_131()
+  let e = fixture_dual_effects_135()
+  compose_dual_state_effects_fused(batch) == Some(DualStateEffects { commitments: e.commitments, agreements: e.agreements, needs: e.needs })
+}
+
+test fused_vector_maximum_line() {
+  let batch = fixture_dual_batch_148()
+  let e = fixture_dual_effects_158()
+  compose_dual_state_effects_fused(batch) == Some(DualStateEffects { commitments: e.commitments, agreements: e.agreements, needs: e.needs })
+}
+
+test fused_vector_aggregate_above_u64() {
+  let batch = fixture_dual_batch_168()
+  let e = fixture_dual_effects_180()
+  compose_dual_state_effects_fused(batch) == Some(DualStateEffects { commitments: e.commitments, agreements: e.agreements, needs: e.needs })
+}
+
+test fused_vector_sixteen_lines() {
+  let batch = fixture_dual_batch_222()
+  let e = fixture_dual_effects_247()
+  compose_dual_state_effects_fused(batch) == Some(DualStateEffects { commitments: e.commitments, agreements: e.agreements, needs: e.needs })
+}
+
+test fused_vector_seventeen_lines() {
+  let batch = fixture_dual_batch_250()
+  compose_dual_state_effects_fused(batch) == None
+}
+
+test fused_vector_full_partial() {
+  let batch = fixture_dual_batch_252()
+  compose_dual_state_effects_fused(batch) == None
+}
+
+test fused_vector_full_not_selected() {
+  let batch = fixture_dual_batch_253()
+  compose_dual_state_effects_fused(batch) == None
+}
+
+test fused_vector_full_omitted() {
+  let batch = fixture_dual_batch_255()
+  compose_dual_state_effects_fused(batch) == None
+}
+
+test fused_vector_global_demand() {
+  let batch = fixture_dual_batch_259()
+  compose_dual_state_effects_fused(batch) == None
+}
+
+test fused_vector_global_authorization() {
+  let batch = fixture_dual_batch_261()
+  compose_dual_state_effects_fused(batch) == None
+}
+
+test fused_vector_shared_total() {
+  let batch = fixture_dual_batch_264()
+  compose_dual_state_effects_fused(batch) == None
+}
+
+test fused_vector_shared_category() {
+  let batch = fixture_dual_batch_268()
+  compose_dual_state_effects_fused(batch) == None
+}
+
+test fused_vector_shared_relation() {
+  let batch = fixture_dual_batch_274()
+  compose_dual_state_effects_fused(batch) == None
+}
+
+test fused_vector_shared_balance() {
+  let batch = fixture_dual_batch_278()
+  compose_dual_state_effects_fused(batch) == None
+}
+
+test fused_vector_invalid_conservation() {
+  let batch = fixture_dual_batch_280()
+  compose_dual_state_effects_fused(batch) == None
+}
+
+test fused_vector_wrong_funder() {
+  let batch = fixture_dual_batch_282()
+  compose_dual_state_effects_fused(batch) == None
+}
+
+test fused_vector_wrong_project() {
+  let batch = fixture_dual_batch_286()
+  compose_dual_state_effects_fused(batch) == None
+}
+
+test fused_vector_wrong_recipient() {
+  let batch = fixture_dual_batch_288()
+  compose_dual_state_effects_fused(batch) == None
+}
+
+test fused_vector_wrong_agreement_version() {
+  let batch = fixture_dual_batch_290()
+  compose_dual_state_effects_fused(batch) == None
+}
+
+test fused_vector_wrong_valuation_version() {
+  let batch = fixture_dual_batch_292()
+  compose_dual_state_effects_fused(batch) == None
+}
+
+test fused_vector_wrong_quanta() {
+  let batch = fixture_dual_batch_294()
+  compose_dual_state_effects_fused(batch) == None
+}
+
+test fused_vector_wrong_total() {
+  let batch = fixture_dual_batch_295()
+  compose_dual_state_effects_fused(batch) == None
+}
+
+test fused_vector_duplicate_line() {
+  let batch = fixture_dual_batch_296()
+  compose_dual_state_effects_fused(batch) == None
+}
+
+test fused_vector_noncanonical_lines() {
+  let batch = fixture_dual_batch_298()
+  compose_dual_state_effects_fused(batch) == None
+}
+
+test fused_vector_zero_line() {
+  let batch = fixture_dual_batch_300()
+  compose_dual_state_effects_fused(batch) == None
+}
+
+test fused_vector_negative_line() {
+  let batch = fixture_dual_batch_302()
+  compose_dual_state_effects_fused(batch) == None
+}
+
+test fused_vector_oversize_line() {
+  let batch = fixture_dual_batch_304()
+  compose_dual_state_effects_fused(batch) == None
+}
+
+test fused_vector_expired_commitment() {
+  let batch = fixture_dual_batch_307()
+  compose_dual_state_effects_fused(batch) == None
+}
+
+test fused_vector_expired_agreement() {
+  let batch = fixture_dual_batch_311()
+  compose_dual_state_effects_fused(batch) == None
+}
+
+test fused_vector_expired_valuation() {
+  let batch = fixture_dual_batch_315()
+  compose_dual_state_effects_fused(batch) == None
+}
+
+test fused_vector_expired_authorization() {
+  let batch = fixture_dual_batch_317()
+  compose_dual_state_effects_fused(batch) == None
+}
+
+test fused_vector_expired_rate() {
+  let batch = fixture_dual_batch_319()
+  compose_dual_state_effects_fused(batch) == None
+}
+
+test fused_vector_expired_project() {
+  let batch = fixture_dual_batch_321()
+  compose_dual_state_effects_fused(batch) == None
+}
+
+test fused_vector_expired_authority() {
+  let batch = fixture_dual_batch_323()
+  compose_dual_state_effects_fused(batch) == None
+}
+
+test fused_vector_expired_rules() {
+  let batch = fixture_dual_batch_325()
+  compose_dual_state_effects_fused(batch) == None
+}
+
+test fused_vector_nonreduced_rate() {
+  let batch = fixture_dual_batch_328()
+  compose_dual_state_effects_fused(batch) == None
+}
+
+test fused_vector_nonrepresentable_rate() {
+  let batch = fixture_dual_batch_331()
+  compose_dual_state_effects_fused(batch) == None
+}
+
+test fused_vector_inconsistent_history() {
+  let batch = fixture_dual_batch_335()
+  compose_dual_state_effects_fused(batch) == None
+}
+
+test fused_vector_inconsistent_category() {
+  let batch = fixture_dual_batch_339()
+  compose_dual_state_effects_fused(batch) == None
+}
+
+test fused_vector_empty_order() {
+  let batch = fixture_dual_batch_340()
+  compose_dual_state_effects_fused(batch) == None
+}
+
+// Pruebas propias del contrato de estados tocados, no del snapshot F1.
+test fused_vector_rejects_duplicate_commitment() {
+  let b = single_batch()
+  expect [c] = b.commitments
+  compose_dual_state_effects_fused(DualBatch { ..b, commitments: [c, c] }) == None
+}
+test fused_vector_rejects_duplicate_agreement() {
+  let b = single_batch()
+  expect [a] = b.agreements
+  compose_dual_state_effects_fused(DualBatch { ..b, agreements: [a, a] }) == None
+}
+test fused_vector_rejects_duplicate_need() {
+  let b = single_batch()
+  expect [n] = b.needs
+  compose_dual_state_effects_fused(DualBatch { ..b, needs: [n, n] }) == None
+}
+test fused_vector_rejects_unused_commitment() {
+  let b = single_batch()
+  expect [c] = b.commitments
+  let extra = DualCommitment { ..c, commitment_id: #"0000000000000000000000000000000000000000000000000000000000000064" }
+  compose_dual_state_effects_fused(DualBatch { ..b, commitments: [c, extra] }) == None
+}
+test fused_vector_rejects_unused_agreement() {
+  let b = single_batch()
+  expect [a] = b.agreements
+  let s = a.state
+  let i = s.identity
+  let extra = AgreementPosition { ..a, state: DualAgreement { ..s, identity: DualAgreementIdentity { ..i, agreement_id: #"0000000000000000000000000000000000000000000000000000000000000064" } } }
+  compose_dual_state_effects_fused(DualBatch { ..b, agreements: [a, extra] }) == None
+}
+test fused_vector_rejects_unused_need() {
+  let b = single_batch()
+  expect [n] = b.needs
+  let s = n.state
+  let i = s.identity
+  let extra = NeedPosition { ..n, state: DualNeed { ..s, identity: DualNeedIdentity { ..i, obligation_key: #"0000000000000000000000000000000000000000000000000000000000000064" } } }
+  compose_dual_state_effects_fused(DualBatch { ..b, needs: [n, extra] }) == None
+}
+test fused_vector_rejects_missing_commitment() {
+  let b = single_batch()
+  compose_dual_state_effects_fused(DualBatch { ..b, commitments: [] }) == None
+}
+test fused_vector_rejects_missing_agreement() {
+  let b = single_batch()
+  compose_dual_state_effects_fused(DualBatch { ..b, agreements: [] }) == None
+}
+test fused_vector_rejects_missing_need() {
+  let b = single_batch()
+  compose_dual_state_effects_fused(DualBatch { ..b, needs: [] }) == None
+}
+test fused_vector_rejects_selected_partial() {
+  let b = single_batch()
+  compose_dual_state_effects_fused(DualBatch { ..b, selected_full: [#"000000000000000000000000000000000000000000000000000000000000001e"] }) == None
+}
+
+test fused_vector_interleaved_four_lines() {
+  let b = single_batch()
+  expect [c] = b.commitments
+  expect [n] = b.needs
+  expect [l] = b.lines
+  let c2 = DualCommitment { ..c, commitment_id: #"0000000000000000000000000000000000000000000000000000000000000015" }
+  let s = n.state
+  let ident = s.identity
+  let n2 = NeedPosition { ..n, state: DualNeed { ..s, identity: DualNeedIdentity { ..ident, obligation_key: #"000000000000000000000000000000000000000000000000000000000000001f" } } }
+  let batch = DualBatch { ..b, commitments: [c, c2], needs: [n, n2],
+    lines: [l, DualLine { ..l, obligation_key: #"000000000000000000000000000000000000000000000000000000000000001f", lovelace: 3, quanta: 21 },
+      DualLine { ..l, commitment_id: #"0000000000000000000000000000000000000000000000000000000000000015", lovelace: 4, quanta: 28 },
+      DualLine { ..l, commitment_id: #"0000000000000000000000000000000000000000000000000000000000000015", obligation_key: #"000000000000000000000000000000000000000000000000000000000000001f", lovelace: 5, quanta: 35 }],
+    nominal_total: 14, recognized_total: 98 }
+  expect Some(effects) = compose_dual_state_effects_fused(batch)
+  expect [c_first, c_second] = effects.commitments
+  expect [n_first, n_second] = effects.needs
+  expect [a] = effects.agreements
+  Some(effects) == compose_dual_state_effects_once(batch) &&
+    c_first.disbursed == 5 && c_second.disbursed == 9 &&
+    n_first.state.paid == 42 && n_second.state.paid == 56 && a.state.budget.spent == 98
 }

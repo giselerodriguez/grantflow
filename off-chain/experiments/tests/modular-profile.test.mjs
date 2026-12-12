@@ -28,3 +28,8 @@ test('vertical rechaza perfiles ajenos o ambiguos',()=>{for(const x of [['--dual
 test('C5B selecciona sondas independientes',()=>assert.deepEqual(modularProfile(modularProfileFromArgs(['--dual-budget-grouped'])),{core:'project_dual_grouped_probe',specialist:'settlement_dual_grouped_probe',dual:true}));
 test('vertical admite C5B sin cambiar controles',()=>{assert.equal(dualVerticalProfileFromArgs([]),'dual-lean');assert.equal(dualVerticalProfileFromArgs(['--dual-budget-once']),'dual-budget-once');assert.equal(dualVerticalProfileFromArgs(['--dual-budget-grouped']),'dual-budget-grouped');});
 test('C5B no admite mezclar perfiles',()=>{for(const f of [modularProfileFromArgs,dualVerticalProfileFromArgs])assert.throws(()=>f(['--dual-budget-once','--dual-budget-grouped']));});
+
+// C5C: perfil explícito y compatible con los laboratorios anteriores.
+test('C5C selecciona sondas independientes',()=>assert.deepEqual(modularProfile(modularProfileFromArgs(['--dual-budget-fused'])),{core:'project_dual_fused_probe',specialist:'settlement_dual_fused_probe',dual:true}));
+test('vertical admite C5C y conserva C5A/C5B y los defaults',()=>{assert.equal(modularProfileFromArgs([]),'nominal');assert.equal(dualVerticalProfileFromArgs([]),'dual-lean');for(const p of ['dual-budget-once','dual-budget-grouped','dual-budget-fused'])assert.equal(dualVerticalProfileFromArgs(['--'+p]),p);});
+test('C5C rechaza perfiles mezclados y opciones sin prefijo',()=>{for(const f of [modularProfileFromArgs,dualVerticalProfileFromArgs])for(const a of [['--dual-budget-once','--dual-budget-fused'],['--dual-budget-fused','--dual-budget-grouped'],['dual-budget-fused']])assert.throws(()=>f(a));});

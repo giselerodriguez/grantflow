@@ -94,7 +94,7 @@ function batchLit({s,p}){const cs=new Set(p.lines.map(l=>l.commitmentId)),as=new
 function effectsLit(r){return record('DualEffects',{commitments:arr(r.commitments,c=>commitmentLit(c.state)),agreements:arr(r.agreements,agreementLit),needs:arr(r.needs,n=>needLit({...n,authorizedResidual:n.authorizationResidualAfter})),payments:arr(r.payments,p=>record('NominalPayment',vals(p,['recipient','lovelace']))),requiredFunders:arr(r.requiredFunderSigners,bytes),k:num(r.receiptDraft.k),nominalTotal:num(r.receiptDraft.nominalTotal),recognizedTotal:num(r.receiptDraft.recognizedTotal)});}
 export function renderVectors(){
   pool=new Map();
-  const header=`// Generado por off-chain/experiments/dual-settlement-vectors.mjs. No editar a mano.\n// Resultados de referencia JS; ejecución Aiken independiente requerida.\nuse grantflow/dual_settlement.{DualCommitment, AgreementPosition, NeedPosition, DualLine, DualContext, DualBatch, NominalPayment, DualEffects, DualStateEffects, compose_dual_effects, compose_dual_state_effects, compose_dual_state_effects_once, compose_dual_state_effects_grouped, valid_dual_effects}\nuse grantflow/dual_agreement.{DualAgreementIdentity, DualAgreementTerms, DualAgreement}\nuse grantflow/dual_valuation.{DualNeedIdentity, NeedValuation, DualNeed, FullRequired, PartialAllowed}\nuse grantflow/dual_time.{TimeWindow}\nuse grantflow/types.{AgreementBudget, CategoryBudget, NeedBudget}\n`;
+  const header=`// Generado por off-chain/experiments/dual-settlement-vectors.mjs. No editar a mano.\n// Resultados de referencia JS; ejecución Aiken independiente requerida.\nuse grantflow/dual_settlement.{DualCommitment, AgreementPosition, NeedPosition, DualLine, DualContext, DualBatch, NominalPayment, DualEffects, DualStateEffects, compose_dual_effects, compose_dual_state_effects, compose_dual_state_effects_once, compose_dual_state_effects_grouped, compose_dual_state_effects_fused, valid_dual_effects}\nuse grantflow/dual_agreement.{DualAgreementIdentity, DualAgreementTerms, DualAgreement}\nuse grantflow/dual_valuation.{DualNeedIdentity, NeedValuation, DualNeed, FullRequired, PartialAllowed}\nuse grantflow/dual_time.{TimeWindow}\nuse grantflow/types.{AgreementBudget, CategoryBudget, NeedBudget}\n`;
   const all=cases();const single=all[0],expected=evaluate(single);
   const helpers=`\nfn single_batch() -> DualBatch { ${batchLit(single)} }\nfn single_effects() -> DualEffects { ${effectsLit(expected)} }\n`;
   const extra=`
@@ -175,6 +175,31 @@ test rejects_effects_signers() {
 `;
   const tests=helpers+all.map(c=>{const r=evaluate(c);if((r!==null)!==c.accepted)throw new Error(`unexpected reference result ${c.name}`);return `\ntest vector_${c.name}() {\n  let batch = ${c===single?'single_batch()':batchLit(c)}\n  compose_dual_effects(batch) == ${r===null?'None':`Some(${c===single?'single_effects()':effectsLit(r)})`}\n}\n`;}).join('')+extra;
   const leanTests=all.map(c=>{const r=evaluate(c);return `\ntest lean_vector_${c.name}() {\n  let batch = ${c===single?'single_batch()':batchLit(c)}\n  ${r===null?'compose_dual_state_effects(batch) == None':`let e = ${c===single?'single_effects()':effectsLit(r)}\n  compose_dual_state_effects(batch) == Some(DualStateEffects { commitments: e.commitments, agreements: e.agreements, needs: e.needs })`}\n}\n`;}).join('');
-  return header+[...pool].map(([literal,{name,type}])=>`\nfn ${name}() -> ${type} {\n  ${literal.replaceAll('\n','\n  ')}\n}\n`).join('')+tests+leanTests+leanTests.replaceAll('lean_vector_', 'once_vector_').replaceAll('compose_dual_state_effects(', 'compose_dual_state_effects_once(')+leanTests.replaceAll('lean_vector_', 'grouped_vector_').replaceAll('compose_dual_state_effects(', 'compose_dual_state_effects_grouped(');
+  // C5C: cada compromiso paga dos necesidades y cada necesidad recibe dos cargos no contiguos.
+  const fusedExtra=`
+test fused_vector_interleaved_four_lines() {
+  let b = single_batch()
+  expect [c] = b.commitments
+  expect [n] = b.needs
+  expect [l] = b.lines
+  let c2 = DualCommitment { ..c, commitment_id: #"${D}" }
+  let s = n.state
+  let ident = s.identity
+  let n2 = NeedPosition { ..n, state: DualNeed { ..s, identity: DualNeedIdentity { ..ident, obligation_key: #"${M}" } } }
+  let batch = DualBatch { ..b, commitments: [c, c2], needs: [n, n2],
+    lines: [l, DualLine { ..l, obligation_key: #"${M}", lovelace: 3, quanta: 21 },
+      DualLine { ..l, commitment_id: #"${D}", lovelace: 4, quanta: 28 },
+      DualLine { ..l, commitment_id: #"${D}", obligation_key: #"${M}", lovelace: 5, quanta: 35 }],
+    nominal_total: 14, recognized_total: 98 }
+  expect Some(effects) = compose_dual_state_effects_fused(batch)
+  expect [c_first, c_second] = effects.commitments
+  expect [n_first, n_second] = effects.needs
+  expect [a] = effects.agreements
+  Some(effects) == compose_dual_state_effects_once(batch) &&
+    c_first.disbursed == 5 && c_second.disbursed == 9 &&
+    n_first.state.paid == 42 && n_second.state.paid == 56 && a.state.budget.spent == 98
+}
+`;
+  return header+[...pool].map(([literal,{name,type}])=>`\nfn ${name}() -> ${type} {\n  ${literal.replaceAll('\n','\n  ')}\n}\n`).join('')+tests+leanTests+leanTests.replaceAll('lean_vector_', 'once_vector_').replaceAll('compose_dual_state_effects(', 'compose_dual_state_effects_once(')+leanTests.replaceAll('lean_vector_', 'grouped_vector_').replaceAll('compose_dual_state_effects(', 'compose_dual_state_effects_grouped(')+leanTests.replaceAll('lean_vector_', 'fused_vector_').replaceAll('compose_dual_state_effects(', 'compose_dual_state_effects_fused(')+extra.slice(0,extra.indexOf('test exact_effects()')).replaceAll('test rejects_', 'test fused_vector_rejects_').replaceAll('compose_dual_effects(', 'compose_dual_state_effects_fused(')+fusedExtra;
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href)process.stdout.write(renderVectors());

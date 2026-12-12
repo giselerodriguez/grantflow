@@ -83,6 +83,10 @@ check-dual-budget-once-publication: build-on-chain
 check-dual-budget-grouped-publication: build-on-chain
     @cd off-chain && node experiments/modular-publication-check.mjs ../blueprint/plutus.json "$(sha256sum ../blueprint/plutus.json | cut -d' ' -f1)" --dual-budget-grouped
 
+# C5C: acumulación nominal sin listas filtradas intermedias.
+check-dual-budget-fused-publication: build-on-chain
+    @cd off-chain && node experiments/modular-publication-check.mjs ../blueprint/plutus.json "$(sha256sum ../blueprint/plutus.json | cut -d' ' -f1)" --dual-budget-fused
+
 test-off-chain: test-allocation
     @echo '{{BOLD + CYAN}}▶ off-chain · testing · MeshJS{{NORMAL}}'
     @just -f off-chain/Justfile test

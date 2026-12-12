@@ -462,3 +462,71 @@ pub fn compose_dual_state_effects_grouped(b: DualBatch) -> Option<DualStateEffec
     }
   }
 }
+
+// C5C: acumular por estado sin materializar sublistas; conserva el débito C5A.
+fn commitment_effect_fused(c: DualCommitment, b: DualBatch) -> Option<DualCommitment> {
+  let amount = list.foldl(b.lines, 0, fn(l, acc) {
+    if l.commitment_id == c.commitment_id { acc + l.lovelace } else { acc }
+  })
+  if valid_commitment(c, b.context) && amount > 0 && amount <= c.balance && c.disbursed + amount <= max_u64 {
+    Some(DualCommitment { ..c, disbursed: c.disbursed + amount, balance: c.balance - amount })
+  } else { None }
+}
+
+fn need_effect_fused(n: NeedPosition, b: DualBatch, k: Int) -> Option<NeedPosition> {
+  let s = n.state
+  let v = s.valuation
+  let amount = list.foldl(b.lines, 0, fn(l, acc) {
+    if l.obligation_key == s.identity.obligation_key { acc + l.lovelace } else { acc }
+  })
+  if s.identity.project_policy != b.context.project_policy || !positive64(n.technical_deposit) ||
+    !within_window(b.context.tx_window, TimeWindow { valid_from: v.valid_from, valid_until: v.valid_until }) {
+    None
+  } else {
+    when credit_dual_need(s, v.version, k, amount, n.authorized_residual) is {
+      Some(next) -> Some(NeedPosition { ..n, state: next, authorized_residual: n.authorized_residual - (next.paid - s.paid) })
+      None -> None
+    }
+  }
+}
+
+pub fn compose_dual_state_effects_fused(b: DualBatch) -> Option<DualStateEffects> {
+  if !(and {
+    b.lines != [], bounded_list(b.lines, max_order_lines),
+    bounded_list(b.commitments, max_order_lines), bounded_list(b.agreements, max_order_lines),
+    bounded_list(b.needs, max_order_lines), bounded_list(b.selected_full, max_order_lines),
+    valid_common(b.context), ordered_lines(b.lines, None),
+    sorted_ids(list.map(b.commitments, fn(c) { c.commitment_id }), 32, None),
+    sorted_ids(list.map(b.agreements, fn(a) { a.state.identity.agreement_id }), 32, None),
+    sorted_ids(list.map(b.needs, fn(n) { n.state.identity.obligation_key }), 32, None),
+    sorted_ids(b.selected_full, 32, None),
+    list.all(b.selected_full, fn(id) { list.any(b.needs, fn(n) { n.state.identity.obligation_key == id && n.state.identity.mode == FullRequired }) }),
+  }) { None } else {
+    when derive_rate(b.context.quantum, b.context.p, b.context.q) is {
+      None -> None
+      Some(k) -> if !list.all(b.lines, fn(l) { valid_line(l, b, k) }) { None } else {
+        let nominal = nominal_sum(b.lines)
+        let recognized = k * nominal
+        if nominal != b.nominal_total || recognized != b.recognized_total || recognized > max_quanta { None } else {
+          when (traverse(b.commitments, fn(c) { commitment_effect_fused(c, b) }),
+            traverse(b.agreements, fn(a) { agreement_effect_once(a, b, k) }),
+            traverse(b.needs, fn(n) { need_effect_fused(n, b, k) })) is {
+            (Some(cs), Some(next_agreements), Some(ns)) -> {
+              // Sólo después de validar las cotas estructurales de presupuestos.
+              if !list.all(b.needs, fn(n) { historical_consistency(n, b.agreements) }) { None } else {
+                let debit_total = sum_changes(b.commitments, cs, fn(c) { c.disbursed })
+                let agreement_total = sum_changes(b.agreements, next_agreements, fn(a) { a.state.budget.spent })
+                let need_total = sum_changes(b.needs, ns, fn(n) { n.state.paid })
+                if debit_total == nominal &&
+                  agreement_total == recognized && need_total == recognized {
+                  Some(DualStateEffects { commitments: cs, agreements: next_agreements, needs: ns })
+                } else { None }
+              }
+            }
+            _ -> None
+          }
+        }
+      }
+    }
+  }
+}

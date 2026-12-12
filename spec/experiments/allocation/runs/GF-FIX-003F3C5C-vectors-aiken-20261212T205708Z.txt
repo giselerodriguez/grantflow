@@ -1,0 +1,547 @@
+    Compiling grantflow/on-chain 0.0.0 (.)
+    Compiling aiken-lang/stdlib v4.0.0 (./build/packages/aiken-lang-stdlib)
+    Compiling input-output-hk/contracts-library-aiken v0.1.0 (./build/packages/input-output-hk-contracts-library-aiken)
+   Collecting test *fused_vector* within module(s): *grantflow/tests/dual_settlement_vectors_test*
+      Testing ...
+{
+  "seed": 3997565054,
+  "summary": {
+    "total": 57,
+    "passed": 57,
+    "failed": 0,
+    "kind": {
+      "unit": 57,
+      "property": 0
+    }
+  },
+  "modules": [
+    {
+      "name": "grantflow/tests/dual_settlement_vectors_test",
+      "summary": {
+        "total": 57,
+        "passed": 57,
+        "failed": 0,
+        "kind": {
+          "unit": 57,
+          "property": 0
+        }
+      },
+      "tests": [
+        {
+          "title": "fused_vector_single",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1460812,
+            "cpu": 510782275
+          }
+        },
+        {
+          "title": "fused_vector_shared_agreement",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 2285979,
+            "cpu": 804823139
+          }
+        },
+        {
+          "title": "fused_vector_full_cooperative",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 2323083,
+            "cpu": 820124407
+          }
+        },
+        {
+          "title": "fused_vector_distinct_recipients",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 2699129,
+            "cpu": 950955602
+          }
+        },
+        {
+          "title": "fused_vector_historical_rate",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1458709,
+            "cpu": 510185552
+          }
+        },
+        {
+          "title": "fused_vector_exact_time_boundaries",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1461012,
+            "cpu": 510814275
+          }
+        },
+        {
+          "title": "fused_vector_exact_agreement_limit",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 2285979,
+            "cpu": 804823139
+          }
+        },
+        {
+          "title": "fused_vector_maximum_line",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1454544,
+            "cpu": 509822947
+          }
+        },
+        {
+          "title": "fused_vector_aggregate_above_u64",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 2319604,
+            "cpu": 819790880
+          }
+        },
+        {
+          "title": "fused_vector_sixteen_lines",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 9824017,
+            "cpu": 3469004500
+          }
+        },
+        {
+          "title": "fused_vector_seventeen_lines",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 191477,
+            "cpu": 58192833
+          }
+        },
+        {
+          "title": "fused_vector_full_partial",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 2050581,
+            "cpu": 711741887
+          }
+        },
+        {
+          "title": "fused_vector_full_not_selected",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 500064,
+            "cpu": 166783339
+          }
+        },
+        {
+          "title": "fused_vector_full_omitted",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 339976,
+            "cpu": 111565845
+          }
+        },
+        {
+          "title": "fused_vector_global_demand",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 2003574,
+            "cpu": 693804327
+          }
+        },
+        {
+          "title": "fused_vector_global_authorization",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 2003574,
+            "cpu": 693804327
+          }
+        },
+        {
+          "title": "fused_vector_shared_total",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1963081,
+            "cpu": 677559222
+          }
+        },
+        {
+          "title": "fused_vector_shared_category",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1978973,
+            "cpu": 683110000
+          }
+        },
+        {
+          "title": "fused_vector_shared_relation",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1696160,
+            "cpu": 587993026
+          }
+        },
+        {
+          "title": "fused_vector_shared_balance",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1877715,
+            "cpu": 647662710
+          }
+        },
+        {
+          "title": "fused_vector_invalid_conservation",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1245545,
+            "cpu": 426332413
+          }
+        },
+        {
+          "title": "fused_vector_wrong_funder",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 412697,
+            "cpu": 136068748
+          }
+        },
+        {
+          "title": "fused_vector_wrong_project",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1050110,
+            "cpu": 362062721
+          }
+        },
+        {
+          "title": "fused_vector_wrong_recipient",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 431259,
+            "cpu": 143529244
+          }
+        },
+        {
+          "title": "fused_vector_wrong_agreement_version",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 418343,
+            "cpu": 138298527
+          }
+        },
+        {
+          "title": "fused_vector_wrong_valuation_version",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 424453,
+            "cpu": 140755632
+          }
+        },
+        {
+          "title": "fused_vector_wrong_quanta",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 455246,
+            "cpu": 154009594
+          }
+        },
+        {
+          "title": "fused_vector_wrong_total",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 473374,
+            "cpu": 160052575
+          }
+        },
+        {
+          "title": "fused_vector_duplicate_line",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 269924,
+            "cpu": 91086185
+          }
+        },
+        {
+          "title": "fused_vector_noncanonical_lines",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 280083,
+            "cpu": 93838545
+          }
+        },
+        {
+          "title": "fused_vector_zero_line",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 441434,
+            "cpu": 148384000
+          }
+        },
+        {
+          "title": "fused_vector_negative_line",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 441434,
+            "cpu": 148384000
+          }
+        },
+        {
+          "title": "fused_vector_oversize_line",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 441835,
+            "cpu": 148491837
+          }
+        },
+        {
+          "title": "fused_vector_expired_commitment",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1273596,
+            "cpu": 436627103
+          }
+        },
+        {
+          "title": "fused_vector_expired_agreement",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 935754,
+            "cpu": 320456968
+          }
+        },
+        {
+          "title": "fused_vector_expired_valuation",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1085451,
+            "cpu": 374709880
+          }
+        },
+        {
+          "title": "fused_vector_expired_authorization",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 185024,
+            "cpu": 61885262
+          }
+        },
+        {
+          "title": "fused_vector_expired_rate",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 157060,
+            "cpu": 52169413
+          }
+        },
+        {
+          "title": "fused_vector_expired_project",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 129096,
+            "cpu": 42453564
+          }
+        },
+        {
+          "title": "fused_vector_expired_authority",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 212988,
+            "cpu": 71601111
+          }
+        },
+        {
+          "title": "fused_vector_expired_rules",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 240952,
+            "cpu": 81316960
+          }
+        },
+        {
+          "title": "fused_vector_nonreduced_rate",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 348496,
+            "cpu": 114161689
+          }
+        },
+        {
+          "title": "fused_vector_nonrepresentable_rate",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 339983,
+            "cpu": 111762756
+          }
+        },
+        {
+          "title": "fused_vector_inconsistent_history",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1352989,
+            "cpu": 466217569
+          }
+        },
+        {
+          "title": "fused_vector_inconsistent_category",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1240029,
+            "cpu": 424348025
+          }
+        },
+        {
+          "title": "fused_vector_empty_order",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 33602,
+            "cpu": 9539687
+          }
+        },
+        {
+          "title": "fused_vector_rejects_duplicate_commitment",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 290148,
+            "cpu": 96482417
+          }
+        },
+        {
+          "title": "fused_vector_rejects_duplicate_agreement",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 313172,
+            "cpu": 103796792
+          }
+        },
+        {
+          "title": "fused_vector_rejects_duplicate_need",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 334504,
+            "cpu": 110371707
+          }
+        },
+        {
+          "title": "fused_vector_rejects_unused_commitment",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1418468,
+            "cpu": 487926780
+          }
+        },
+        {
+          "title": "fused_vector_rejects_unused_agreement",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1437721,
+            "cpu": 494663449
+          }
+        },
+        {
+          "title": "fused_vector_rejects_unused_need",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1462262,
+            "cpu": 502028634
+          }
+        },
+        {
+          "title": "fused_vector_rejects_missing_commitment",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 379628,
+            "cpu": 124753693
+          }
+        },
+        {
+          "title": "fused_vector_rejects_missing_agreement",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 378874,
+            "cpu": 124126637
+          }
+        },
+        {
+          "title": "fused_vector_rejects_missing_need",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 381736,
+            "cpu": 125092164
+          }
+        },
+        {
+          "title": "fused_vector_rejects_selected_partial",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 349869,
+            "cpu": 116446070
+          }
+        },
+        {
+          "title": "fused_vector_interleaved_four_lines",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 5809825,
+            "cpu": 2042351656
+          }
+        }
+      ]
+    }
+  ]
+}
+      Summary 57 checks, 0 errors, 0 warnings
