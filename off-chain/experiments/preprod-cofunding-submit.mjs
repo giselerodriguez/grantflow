@@ -1,3 +1,4 @@
+import { pollObservation } from './lib/preprod-observation.mjs';
 import {
   formatOutputRef as ref,
   normalizeSortedAssetSnapshot as normal,
@@ -57,7 +58,6 @@ const privateDir = preprodPrivateDirectory();
 const marker = resolve(privateDir, 'p7b-commitment-b.submission.json');
 const candidateName = 'preprod-cofunding-evaluation-2026-12-11T16-13-40-095Z.json';
 const candidateSha = 'd81da7e6e038ec02cfc79587abeb85ca9bbf6794ed9e3b4bf8fe1b05e6867a90';
-const sleep = ms => new Promise(r => setTimeout(r, ms));
 const stateEqual = (a, b) => equal(normal(a), normal(b));
 
 function auditCandidate(a, p7a, p3, p2) {
@@ -120,42 +120,42 @@ async function observe(a, p6) {
     const retainedMatch = (us, old) => old.every(e => us.some(u => u.tx_hash === e.tx_hash && sameOutput(u, e)));
     const liveMatch = (u,e) => u.tx_hash === a.txHash && sameOutput(u,e);
     try {
-        do {
-            attempt.polls++;
-            const tx = await get(`txs/${a.txHash}`, true);
-            if (tx) {
-                report.firstIndexedAt ??= new Date().toISOString();
-                report.indexedTransaction = tx;
-                check(tx.hash === a.txHash && tx.valid_contract === true && String(tx.fees) === a.fee && Number(tx.redeemer_count) === 2, 'Transacción observada distinta');
-                const utxos = await get(`txs/${a.txHash}/utxos`);
-                report.indexedUtxos = utxos;
-                const ins = utxos.inputs.filter(u => !u.collateral && !u.reference);
-                const refs = utxos.inputs.filter(u => u.reference && !u.collateral);
-                const cols = utxos.inputs.filter(u => u.collateral && !u.reference);
-                const outs = utxos.outputs.filter(u => !u.collateral);
-                check(utxos.inputs.length === 4 && ins.length === 2 && retainedMatch(ins, [a.before.project.find(u => hasRef(u,d.root)), a.before.wallet.find(u => hasRef(u,d.funding))]), 'Entradas distintas');
-                check(refs.length === 1 && hasRef(refs[0],d.reference) && cols.length === 1 && hasRef(cols[0],d.collateral), 'Referencia o colateral distinto');
-                check(outs.length === 3 && expected.every(e => outs.some(o => sameOutput(o,e))), 'Salidas distintas');
-                const states = await readStates(a,p6);
-                Object.assign(report, { walletAfter: states.wallet, openerWalletAfter: states.openerWallet, projectAfter: states.project, recipientAfter: states.recipient });
-                const walletOk = states.wallet.length === retainedWallet.length + 1 && retainedMatch(states.wallet,retainedWallet) && states.wallet.some(u => liveMatch(u,expected[2]));
-                const projectOk = states.project.length === retainedProject.length + 2 && retainedMatch(states.project,retainedProject) && expected.slice(0,2).every(e => states.project.some(u => liveMatch(u,e)));
-                const openerOk = stateEqual(states.openerWallet,a.before.openerWallet);
-                const recipientOk = stateEqual(states.recipient,a.before.recipient);
-                report.checks = { valid:true, exactInputs:true, exactOutputs:true, feeExact:true, signaturesVerified:true, funderReconciled:walletOk, openerUnchanged:openerOk, eightStatesLive:projectOk, recipientUnchanged:recipientOk };
-                report.status = 'observed_pending_reconciliation';
-                save();
-                if (Object.values(report.checks).every(Boolean)) {
-                    report.status = 'observed_and_checked';
-                    report.submitted = true;
-                    report.submissionObserved = true;
-                    report.roles = Object.fromEntries(['PROJECT','COMMITMENT','change'].map((name,i) => [name,{txHash:a.txHash,outputIndex:i,lovelace:['5000000','25000000',a.cborAudit.change][i]}]));
-                    return;
-                }
+        await pollObservation({
+          attempt,
+          readTransaction: () => get(`txs/${a.txHash}`, true),
+          hasTimeRemaining: () => performance.now() < deadline,
+          timeoutMessage: 'Observación o conciliación pendiente; no reenviar',
+          onTransaction: async tx => {
+            report.firstIndexedAt ??= new Date().toISOString();
+            report.indexedTransaction = tx;
+            check(tx.hash === a.txHash && tx.valid_contract === true && String(tx.fees) === a.fee && Number(tx.redeemer_count) === 2, 'Transacción observada distinta');
+            const utxos = await get(`txs/${a.txHash}/utxos`);
+            report.indexedUtxos = utxos;
+            const ins = utxos.inputs.filter(u => !u.collateral && !u.reference);
+            const refs = utxos.inputs.filter(u => u.reference && !u.collateral);
+            const cols = utxos.inputs.filter(u => u.collateral && !u.reference);
+            const outs = utxos.outputs.filter(u => !u.collateral);
+            check(utxos.inputs.length === 4 && ins.length === 2 && retainedMatch(ins, [a.before.project.find(u => hasRef(u,d.root)), a.before.wallet.find(u => hasRef(u,d.funding))]), 'Entradas distintas');
+            check(refs.length === 1 && hasRef(refs[0],d.reference) && cols.length === 1 && hasRef(cols[0],d.collateral), 'Referencia o colateral distinto');
+            check(outs.length === 3 && expected.every(e => outs.some(o => sameOutput(o,e))), 'Salidas distintas');
+            const states = await readStates(a,p6);
+            Object.assign(report, { walletAfter: states.wallet, openerWalletAfter: states.openerWallet, projectAfter: states.project, recipientAfter: states.recipient });
+            const walletOk = states.wallet.length === retainedWallet.length + 1 && retainedMatch(states.wallet,retainedWallet) && states.wallet.some(u => liveMatch(u,expected[2]));
+            const projectOk = states.project.length === retainedProject.length + 2 && retainedMatch(states.project,retainedProject) && expected.slice(0,2).every(e => states.project.some(u => liveMatch(u,e)));
+            const openerOk = stateEqual(states.openerWallet,a.before.openerWallet);
+            const recipientOk = stateEqual(states.recipient,a.before.recipient);
+            report.checks = { valid:true, exactInputs:true, exactOutputs:true, feeExact:true, signaturesVerified:true, funderReconciled:walletOk, openerUnchanged:openerOk, eightStatesLive:projectOk, recipientUnchanged:recipientOk };
+            report.status = 'observed_pending_reconciliation';
+            save();
+            if (Object.values(report.checks).every(Boolean)) {
+                report.status = 'observed_and_checked';
+                report.submitted = true;
+                report.submissionObserved = true;
+                report.roles = Object.fromEntries(['PROJECT','COMMITMENT','change'].map((name,i) => [name,{txHash:a.txHash,outputIndex:i,lovelace:['5000000','25000000',a.cborAudit.change][i]}]));
+                return true;
             }
-            await sleep(5000);
-        } while (performance.now() < deadline);
-        throw new Error('Observación o conciliación pendiente; no reenviar');
+          },
+        });
     } finally {
         attempt.finishedAt = new Date().toISOString();
         attempt.elapsedMs = +(performance.now()-start).toFixed(3);

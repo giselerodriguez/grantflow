@@ -1,3 +1,4 @@
+import { pollObservation } from './lib/preprod-observation.mjs';
 import {
   formatOutputRef as ref,
 } from './lib/preprod-utxo.mjs';
@@ -57,7 +58,6 @@ const fundingName='preprod-saturation-funding-submit-2026-12-11T17-52-26-859Z.js
 const fundingSha='849d2a6281d14f88f210e0c4cf3c52363dfd30f11625c10300863a8acaad5290';
 const privateDir = preprodPrivateDirectory();
 const marker=resolve(privateDir,`p9-saturation-need-${id}.submission.json`);
-const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function readStates(a){
  const states={};
  for(const [k,us] of Object.entries(a.before)){
@@ -84,32 +84,32 @@ async function observe(a) {
     const start = performance.now(), deadline = start + 300000;
 
     try {
-        do {
-            attempt.polls++;
-            const tx = await get(`txs/${a.txHash}`, true);
-            if (tx) {
-                report.firstIndexedAt ??= new Date().toISOString();
-                report.indexedTransaction = tx;
-                check(tx.hash === a.txHash && tx.valid_contract === true && String(tx.fees) === a.fee && Number(tx.redeemer_count) === 2 && [report.signedBytes,report.signedBytes-1].includes(Number(tx.size)), 'Transacción observada distinta');
-                const utxos = await get(`txs/${a.txHash}/utxos`);
-                report.indexedUtxos = utxos;
-                verifyIndexed(a,utxos);
-                const states=await readStates(a);
-                report.after=states;
-                report.checks={valid:true,exactInputs:true,exactOutputs:true,feeExact:true,signatureVerified:true,...reconcile(a,states)};
-                report.status = 'observed_pending_reconciliation';
-                save();
-                if (Object.values(report.checks).every(Boolean)) {
-                    report.status = 'observed_and_checked';
-                    report.submitted = true;
-                    report.submissionObserved = true;
-                    report.roles = Object.fromEntries(['REGISTRY_PREDECESSOR','REGISTRY_NODE','NEED','change'].map((name,i) => [name,{txHash:a.txHash,outputIndex:i,lovelace:['5000000','5000000','5000000',a.cborAudit.change][i]}]));
-                    return;
-                }
+        await pollObservation({
+          attempt,
+          readTransaction: () => get(`txs/${a.txHash}`, true),
+          hasTimeRemaining: () => performance.now() < deadline,
+          timeoutMessage: 'Observación o conciliación pendiente; no reenviar',
+          onTransaction: async tx => {
+            report.firstIndexedAt ??= new Date().toISOString();
+            report.indexedTransaction = tx;
+            check(tx.hash === a.txHash && tx.valid_contract === true && String(tx.fees) === a.fee && Number(tx.redeemer_count) === 2 && [report.signedBytes,report.signedBytes-1].includes(Number(tx.size)), 'Transacción observada distinta');
+            const utxos = await get(`txs/${a.txHash}/utxos`);
+            report.indexedUtxos = utxos;
+            verifyIndexed(a,utxos);
+            const states=await readStates(a);
+            report.after=states;
+            report.checks={valid:true,exactInputs:true,exactOutputs:true,feeExact:true,signatureVerified:true,...reconcile(a,states)};
+            report.status = 'observed_pending_reconciliation';
+            save();
+            if (Object.values(report.checks).every(Boolean)) {
+                report.status = 'observed_and_checked';
+                report.submitted = true;
+                report.submissionObserved = true;
+                report.roles = Object.fromEntries(['REGISTRY_PREDECESSOR','REGISTRY_NODE','NEED','change'].map((name,i) => [name,{txHash:a.txHash,outputIndex:i,lovelace:['5000000','5000000','5000000',a.cborAudit.change][i]}]));
+                return true;
             }
-            await sleep(5000);
-        } while (performance.now() < deadline);
-        throw new Error('Observación o conciliación pendiente; no reenviar');
+          },
+        });
     } finally {
         attempt.finishedAt = new Date().toISOString();
         attempt.elapsedMs = +(performance.now()-start).toFixed(3);

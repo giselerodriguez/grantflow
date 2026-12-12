@@ -1,3 +1,4 @@
+import { pollObservation } from './lib/preprod-observation.mjs';
 import {
   formatOutputRef as ref,
   pureAdaQuantity as coin,
@@ -102,7 +103,6 @@ const privateDir = preprodPrivateDirectory();
 const marker=resolve(privateDir,'p5-need-a.submission.json');
 const p5Name='preprod-need-evaluation-2026-12-11T15-28-08-038Z.json';
 const p5Sha='8c05e77578b30997d1e8f5e41085382d28484ab1b975569f2731d0f792dd71e8';
-const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 function normalized(x){if(Buffer.isBuffer(x))return ['bytes',x.toString('hex')];if(typeof x==='bigint')return ['integer',String(x)];if(x instanceof Map)return ['map',[...x].map(([k,v])=>[normalized(k),normalized(v)]).sort((a,b)=>JSON.stringify(a[0]).localeCompare(JSON.stringify(b[0])))];if(Array.isArray(x))return x.map(normalized);if(x&&typeof x==='object')return Object.fromEntries(Object.keys(x).sort().map(k=>[k,normalized(x[k])]));return x;}
 const equivalent=(a,b)=>JSON.stringify(normalized(a))===JSON.stringify(normalized(b));
 function verifySigned(signed,a){const u=decode(a.unsignedCbor),s=decode(signed);check(s.bodyBytes.equals(u.bodyBytes),'La firma modificó el cuerpo');check(s.witness.size===2&&s.witness.has(0n)&&[5n].every(k=>equivalent(s.witness.get(k),u.witness.get(k))),'Testigos de script modificados');const ws=s.witness.get(0n);check(ws.length===1&&ws[0].length===2,'Cantidad de firmas distinta');const [pub,sig]=ws[0];check(Buffer.isBuffer(pub)&&Buffer.isBuffer(sig)&&pub.length===32&&sig.length===64&&hash(pub,28)===a.definition.opener,'Firmante distinto');const pk=createPublicKey({key:Buffer.concat([Buffer.from('302a300506032b6570032100','hex'),pub]),format:'der',type:'spki'});check(verify(null,Buffer.from(a.txHash,'hex'),pk,sig),'Firma Ed25519 inválida');check(s.bytes===a.cborAudit.estimatedSignedBytes,'Tamaño firmado distinto del auditado');const p=a.parameters,m=BigInt(a.cborAudit.exUnits.mem),cpu=BigInt(a.cborAudit.exUnits.steps);check(String(p.price_mem)==='0.0577'&&String(p.price_step)==='0.0000721','Precios no previstos');const execution=(m*577000n+cpu*721n+9999999n)/10000000n;check(BigInt(a.fee)===BigInt(p.min_fee_b)+BigInt(p.min_fee_a)*BigInt(s.bytes)+execution+11225n*BigInt(p.min_fee_ref_script_cost_per_byte),'Comisión distinta');return s;}
@@ -116,23 +116,29 @@ async function observe(a){
  const retainedWallet=a.before.wallet.filter(u=>!hasRef(u,d.funding)),retainedProject=a.before.project.filter(u=>!hasRef(u,d.predecessor));
  const liveMatch=(u,e)=>u.tx_hash===a.txHash&&sameOutput(u,e);
  const retainedMatch=(us,old)=>old.every(e=>us.some(u=>u.tx_hash===e.tx_hash&&sameOutput(u,e)));
- try{do{attempt.polls++;const tx=await get(`txs/${a.txHash}`,true);if(tx){
-  if(!report.firstIndexedAt)report.firstIndexedAt=new Date().toISOString();report.indexedTransaction=tx;
-  check(tx.hash===a.txHash&&tx.valid_contract===true&&BigInt(tx.fees)===BigInt(a.fee)&&Number(tx.redeemer_count)===2,'Transacción observada distinta o inválida');
-  const utxos=await get(`txs/${a.txHash}/utxos`);report.indexedUtxos=utxos;
-  const ins=utxos.inputs.filter(x=>!x.collateral&&!x.reference),outs=utxos.outputs.filter(x=>!x.collateral);
-  const old=[a.before.project.find(u=>hasRef(u,d.predecessor)),a.before.wallet.find(u=>hasRef(u,d.funding))];
-  check(ins.length===2&&retainedMatch(ins,old),'Entradas indexadas distintas');
-  const cols=utxos.inputs.filter(u=>u.collateral),refs=utxos.inputs.filter(u=>u.reference);
-  check(cols.length===1&&hasRef(cols[0],d.collateral)&&refs.length===2&&[d.root,d.reference].every(r=>refs.some(u=>hasRef(u,r))),'Colateral o referencia indexados distintos');
-  check(retainedMatch(refs,[a.before.project.find(u=>hasRef(u,d.root)),a.before.wallet.find(u=>hasRef(u,d.reference))])&&retainedMatch(cols,[a.before.wallet.find(u=>hasRef(u,d.collateral))]),'Contenido de referencia o colateral distinto');
-  check(outs.length===4&&expected.every(e=>outs.some(o=>sameOutput(o,e))),'Salidas indexadas distintas');
-  const wallet=await live(d.address),project=await live(d.scriptAddress);report.walletAfter=wallet;report.projectAfter=project;
-  const walletOk=wallet.length===5&&retainedMatch(wallet,retainedWallet)&&wallet.some(u=>liveMatch(u,expected[3]));
-  const projectOk=project.length===6&&retainedMatch(project,retainedProject)&&expected.slice(0,3).every(e=>project.some(u=>liveMatch(u,e)));
-  report.checks={valid:true,exactInputs:true,exactOutputs:true,feeExact:true,signatureVerified:true,referenceAndCollateralPreserved:walletOk,sixStatesLive:projectOk};report.status='observed_pending_reconciliation';save();
-  if(walletOk&&projectOk){report.status='observed_and_checked';report.submitted=true;report.submissionObserved=true;report.roles=Object.fromEntries(['REGISTRY','REGISTRY_NODE','NEED','change'].map((n,i)=>[n,{txHash:a.txHash,outputIndex:i,lovelace:['5000000','5000000','5000000',a.cborAudit.change][i]}]));return;}
- }await sleep(5000);}while(performance.now()<deadline);throw new Error('Observación o conciliación pendiente; no reenviar');}finally{attempt.finishedAt=new Date().toISOString();attempt.elapsedMs=+(performance.now()-start).toFixed(3);save();}}
+ try{await pollObservation({
+      attempt,
+      readTransaction: () => get(`txs/${a.txHash}`, true),
+      hasTimeRemaining: () => performance.now()<deadline,
+      timeoutMessage: 'Observación o conciliación pendiente; no reenviar',
+      onTransaction: async tx => {
+        if(!report.firstIndexedAt)report.firstIndexedAt=new Date().toISOString();report.indexedTransaction=tx;
+        check(tx.hash===a.txHash&&tx.valid_contract===true&&BigInt(tx.fees)===BigInt(a.fee)&&Number(tx.redeemer_count)===2,'Transacción observada distinta o inválida');
+        const utxos=await get(`txs/${a.txHash}/utxos`);report.indexedUtxos=utxos;
+        const ins=utxos.inputs.filter(x=>!x.collateral&&!x.reference),outs=utxos.outputs.filter(x=>!x.collateral);
+        const old=[a.before.project.find(u=>hasRef(u,d.predecessor)),a.before.wallet.find(u=>hasRef(u,d.funding))];
+        check(ins.length===2&&retainedMatch(ins,old),'Entradas indexadas distintas');
+        const cols=utxos.inputs.filter(u=>u.collateral),refs=utxos.inputs.filter(u=>u.reference);
+        check(cols.length===1&&hasRef(cols[0],d.collateral)&&refs.length===2&&[d.root,d.reference].every(r=>refs.some(u=>hasRef(u,r))),'Colateral o referencia indexados distintos');
+        check(retainedMatch(refs,[a.before.project.find(u=>hasRef(u,d.root)),a.before.wallet.find(u=>hasRef(u,d.reference))])&&retainedMatch(cols,[a.before.wallet.find(u=>hasRef(u,d.collateral))]),'Contenido de referencia o colateral distinto');
+        check(outs.length===4&&expected.every(e=>outs.some(o=>sameOutput(o,e))),'Salidas indexadas distintas');
+        const wallet=await live(d.address),project=await live(d.scriptAddress);report.walletAfter=wallet;report.projectAfter=project;
+        const walletOk=wallet.length===5&&retainedMatch(wallet,retainedWallet)&&wallet.some(u=>liveMatch(u,expected[3]));
+        const projectOk=project.length===6&&retainedMatch(project,retainedProject)&&expected.slice(0,3).every(e=>project.some(u=>liveMatch(u,e)));
+        report.checks={valid:true,exactInputs:true,exactOutputs:true,feeExact:true,signatureVerified:true,referenceAndCollateralPreserved:walletOk,sixStatesLive:projectOk};report.status='observed_pending_reconciliation';save();
+        if(walletOk&&projectOk){report.status='observed_and_checked';report.submitted=true;report.submissionObserved=true;report.roles=Object.fromEntries(['REGISTRY','REGISTRY_NODE','NEED','change'].map((n,i)=>[n,{txHash:a.txHash,outputIndex:i,lovelace:['5000000','5000000','5000000',a.cborAudit.change][i]}]));return true;}
+      },
+    });}finally{attempt.finishedAt=new Date().toISOString();attempt.elapsedMs=+(performance.now()-start).toFixed(3);save();}}
 
 try{
  mkdirSync(runs,{recursive:true});const mode=process.argv.slice(2).join(' ');check(['--register-preprod','--observe-preprod'].includes(mode),'Usar --register-preprod o --observe-preprod');check(isPreprodProjectId(key),'Configurar BLOCKFROST_PROJECT_ID de preprod');

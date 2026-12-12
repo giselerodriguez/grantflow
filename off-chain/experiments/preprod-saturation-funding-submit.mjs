@@ -1,3 +1,4 @@
+import { pollObservation } from './lib/preprod-observation.mjs';
 import {
   sha256Hex as sha,
   stringifyBigIntReport as stringify,
@@ -60,23 +61,23 @@ async function observe(a,previous){
     const attempt={startedAt:new Date().toISOString(),polls:0};report.observationAttempts.push(attempt);
     const start=performance.now();
     try{
-        do{
-            attempt.polls++;
-            const tx=await get(`txs/${a.txHash}`,true);
-            if(tx){
-                report.firstIndexedAt??=new Date().toISOString();report.indexedTransaction=tx;
-                const utxos=await get(`txs/${a.txHash}/utxos`);report.indexedUtxos=utxos;
-                verifyIndexed(a,tx,utxos);
-                report.after=await snapshot(a,previous);
-                report.checks={valid:true,exactInputs:true,exactOutputs:true,feeExact:true,signatureVerified:true,...reconcile(a,report.after)};
-                report.status='observed_pending_reconciliation';save();
-                if(Object.values(report.checks).every(Boolean)){
-                    report.status='observed_and_checked';report.submitted=true;report.submissionObserved=true;return;
-                }
+        await pollObservation({
+          attempt,
+          readTransaction: () => get(`txs/${a.txHash}`, true),
+          hasTimeRemaining: () => performance.now()-start<300000,
+          timeoutMessage: 'Observación pendiente; no reenviar',
+          onTransaction: async tx => {
+            report.firstIndexedAt??=new Date().toISOString();report.indexedTransaction=tx;
+            const utxos=await get(`txs/${a.txHash}/utxos`);report.indexedUtxos=utxos;
+            verifyIndexed(a,tx,utxos);
+            report.after=await snapshot(a,previous);
+            report.checks={valid:true,exactInputs:true,exactOutputs:true,feeExact:true,signatureVerified:true,...reconcile(a,report.after)};
+            report.status='observed_pending_reconciliation';save();
+            if(Object.values(report.checks).every(Boolean)){
+                report.status='observed_and_checked';report.submitted=true;report.submissionObserved=true;return true;
             }
-            await new Promise(r=>setTimeout(r,5000));
-        }while(performance.now()-start<300000);
-        throw new Error('Observación pendiente; no reenviar');
+          },
+        });
     }finally{attempt.finishedAt=new Date().toISOString();attempt.elapsedMs=+(performance.now()-start).toFixed(3);save();}
 }
 try{

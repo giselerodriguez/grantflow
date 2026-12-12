@@ -1,3 +1,4 @@
+import { pollObservation } from './lib/preprod-observation.mjs';
 import {
   formatOutputRef as ref,
   pureAdaQuantity as coin,
@@ -65,7 +66,6 @@ function decode(hex, dataOnly=false){
   check(take(1)[0]===0x84,'Se esperaba transacción de cuatro campos');const start=p,body=item(),bodyBytes=b.subarray(start,p),witness=item(),valid=item(),aux=item();check(p===b.length&&body instanceof Map&&witness instanceof Map&&valid===true&&aux===null,'Envoltorio no previsto');return {body,bodyBytes,witness,bytes:b.length};
 }
 function addressBytes(address){const abc='qpzry9x8gf2tvdw0s3jn54khce6mua7l';const i=address.lastIndexOf('1');check(address.slice(0,i)==='addr_test','Dirección fuera de testnet');let acc=0,bits=0;const bytes=[];for(const ch of address.slice(i+1,-6)){const v=abc.indexOf(ch);check(v>=0,'Bech32 inválido');acc=(acc<<5)|v;bits+=5;if(bits>=8){bits-=8;bytes.push((acc>>bits)&255);}}check(bits<5&&(acc&((1<<bits)-1))===0,'Padding inválido');return Buffer.from(bytes);}
-const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 function load(name,expected){const b=readFileSync(resolve(runs,name));check(sha(b)===expected,`Evidencia distinta: ${name}`);return JSON.parse(b);}
 function normalized(x){if(Buffer.isBuffer(x))return ['bytes',x.toString('hex')];if(typeof x==='bigint')return ['integer',String(x)];if(x instanceof Map)return ['map',[...x].map(([k,v])=>[normalized(k),normalized(v)]).sort((a,b)=>JSON.stringify(a[0]).localeCompare(JSON.stringify(b[0])))];if(Array.isArray(x))return x.map(normalized);if(x&&typeof x==='object')return Object.fromEntries(Object.keys(x).sort().map(k=>[k,normalized(x[k])]));return x;}
 const equivalent=(a,b)=>JSON.stringify(normalized(a))===JSON.stringify(normalized(b));
@@ -96,19 +96,25 @@ async function before(a,b){const wallet=await live(a.definition.address),project
 async function observe(a,b,funding){
  const audited=audit(report.signedCbor,a,funding,report.txHash,BigInt(report.fee),true),expected=audited.expected;
  const attempt={startedAt:new Date().toISOString(),polls:0};report.observationAttempts.push(attempt);const start=performance.now();
- try{do{attempt.polls++;const tx=await get(`txs/${report.txHash}`,true);if(tx){
-  if(!report.firstIndexedAt)report.firstIndexedAt=new Date().toISOString();report.indexedTransaction=tx;
-  check(tx.hash===report.txHash&&tx.valid_contract===true&&String(tx.fees)===report.fee&&tx.redeemer_count===0&&tx.asset_mint_or_burn_count===0,'Transacción indexada distinta');
-  const indexed=await get(`txs/${report.txHash}/utxos`);report.indexedUtxos=indexed;
-  check(indexed.inputs.length===1&&indexed.inputs[0].tx_hash===funding.tx_hash&&sameOutput(indexed.inputs[0],funding)&&pure(indexed.inputs[0]),'Entrada indexada distinta');
-  check(indexed.outputs.length===2&&expected.every(e=>indexed.outputs.some(u=>sameOutput(u,e)&&!u.collateral)),'Salidas indexadas distintas');
-  const wallet=await live(a.definition.address),project=await live(a.definition.scriptAddress);report.walletAfter=wallet;report.projectAfter=project;
-  const retained=b.walletAfter.filter(u=>ref(u.tx_hash,u.output_index)!==ref(funding.tx_hash,funding.output_index));
-  const walletOk=wallet.length===retained.length+2&&retained.every(e=>wallet.some(u=>u.tx_hash===e.tx_hash&&sameOutput(u,e)))&&expected.every(e=>wallet.some(u=>u.tx_hash===report.txHash&&sameOutput(u,e)));
-  const projectOk=equivalent(normal(project),normal(b.projectAfter));
-  report.checks={valid:true,exactInput:true,exactOutputs:true,feeExact:true,signatureVerified:true,noPlutus:true,conservation:true,walletReconciled:walletOk,projectUnchanged:projectOk};report.status='observed_pending_reconciliation';save();
-  if(walletOk&&projectOk){const reference=expected.find(o=>o.reference_script_hash);report.reference={txHash:report.txHash,outputIndex:reference.output_index,scriptHash:reference.reference_script_hash,lovelace:String(deposit)};report.change={txHash:report.txHash,outputIndex:expected.find(o=>!o.reference_script_hash).output_index,lovelace:String(80_000_000n-deposit-BigInt(report.fee))};report.stateUnchanged=true;report.submitted=true;report.status='observed_and_checked';return;}
- }await sleep(5000);}while(performance.now()-start<300000);throw new Error('Observación pendiente; no reenviar');}
+ try{await pollObservation({
+      attempt,
+      readTransaction: () => get(`txs/${report.txHash}`, true),
+      hasTimeRemaining: () => performance.now()-start<300000,
+      timeoutMessage: 'Observación pendiente; no reenviar',
+      onTransaction: async tx => {
+        if(!report.firstIndexedAt)report.firstIndexedAt=new Date().toISOString();report.indexedTransaction=tx;
+        check(tx.hash===report.txHash&&tx.valid_contract===true&&String(tx.fees)===report.fee&&tx.redeemer_count===0&&tx.asset_mint_or_burn_count===0,'Transacción indexada distinta');
+        const indexed=await get(`txs/${report.txHash}/utxos`);report.indexedUtxos=indexed;
+        check(indexed.inputs.length===1&&indexed.inputs[0].tx_hash===funding.tx_hash&&sameOutput(indexed.inputs[0],funding)&&pure(indexed.inputs[0]),'Entrada indexada distinta');
+        check(indexed.outputs.length===2&&expected.every(e=>indexed.outputs.some(u=>sameOutput(u,e)&&!u.collateral)),'Salidas indexadas distintas');
+        const wallet=await live(a.definition.address),project=await live(a.definition.scriptAddress);report.walletAfter=wallet;report.projectAfter=project;
+        const retained=b.walletAfter.filter(u=>ref(u.tx_hash,u.output_index)!==ref(funding.tx_hash,funding.output_index));
+        const walletOk=wallet.length===retained.length+2&&retained.every(e=>wallet.some(u=>u.tx_hash===e.tx_hash&&sameOutput(u,e)))&&expected.every(e=>wallet.some(u=>u.tx_hash===report.txHash&&sameOutput(u,e)));
+        const projectOk=equivalent(normal(project),normal(b.projectAfter));
+        report.checks={valid:true,exactInput:true,exactOutputs:true,feeExact:true,signatureVerified:true,noPlutus:true,conservation:true,walletReconciled:walletOk,projectUnchanged:projectOk};report.status='observed_pending_reconciliation';save();
+        if(walletOk&&projectOk){const reference=expected.find(o=>o.reference_script_hash);report.reference={txHash:report.txHash,outputIndex:reference.output_index,scriptHash:reference.reference_script_hash,lovelace:String(deposit)};report.change={txHash:report.txHash,outputIndex:expected.find(o=>!o.reference_script_hash).output_index,lovelace:String(80_000_000n-deposit-BigInt(report.fee))};report.stateUnchanged=true;report.submitted=true;report.status='observed_and_checked';return true;}
+      },
+    });}
  finally{attempt.finishedAt=new Date().toISOString();attempt.elapsedMs=+(performance.now()-start).toFixed(3);save();}
 }
 try{
