@@ -42,7 +42,7 @@ pub fn validate_begin_closing(
   }
 }
 
-fn is_protected_input(input: Input, policy_id: PolicyId) -> Bool {
+pub fn is_protected_input(input: Input, policy_id: PolicyId) -> Bool {
   when input.output.address.payment_credential is {
     Script(_) -> True
     VerificationKey(_) ->

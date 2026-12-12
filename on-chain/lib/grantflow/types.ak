@@ -70,6 +70,7 @@ pub type ProjectMintAction {
   RegisterCommitment(CommitmentTerms)
   RegisterNeed(NeedTerms)
   RecordSettlement(OutputReference)
+  BurnCommitment(OutputReference)
 }
 
 // Las referencias consumidas vinculan el consentimiento a esta ejecución.
@@ -109,4 +110,6 @@ pub type ProjectSpendAction {
   FollowSettlement(OutputReference)
   BeginClosing
   Refund(Int)
+  RetireCommitment(OutputReference, Int)
+  FollowRetirement(OutputReference)
 }
