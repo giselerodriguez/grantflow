@@ -33,6 +33,15 @@ test-allocation:
     @node --test --test-reporter=spec off-chain/experiments/tests/allocation-projection.test.mjs
     @node --test --test-reporter=spec off-chain/experiments/tests/linked-settlement-builder.test.mjs
 
+    @node --test --test-reporter=spec off-chain/experiments/tests/modular-publication-audit.test.mjs
+    @node --test --test-reporter=spec off-chain/experiments/tests/modular-settlement-check.test.mjs
+    @node --test --test-reporter=spec off-chain/experiments/tests/modular-parameters.test.mjs
+
+# Gate experimental explícito: sólo lecturas Preprod y construcción sintética.
+# Recompila y usa el blueprint publicado por el componente on-chain.
+check-modular-publication: build-on-chain
+    @cd off-chain && node experiments/modular-publication-check.mjs ../blueprint/plutus.json "$(sha256sum ../blueprint/plutus.json | cut -d' ' -f1)"
+
 test-off-chain: test-allocation
     @echo '{{BOLD + CYAN}}▶ off-chain · testing · MeshJS{{NORMAL}}'
     @just -f off-chain/Justfile test

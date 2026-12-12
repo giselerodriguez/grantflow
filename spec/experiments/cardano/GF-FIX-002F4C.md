@@ -1,6 +1,6 @@
 # GF-FIX-002F4C — Comparación nominal modular (laboratorio)
 
-**Estado:** preparación y regresión JavaScript con dobles. Evaluación con Mesh 2.0.1 pendiente de ejecución en el entorno local. No autoriza despliegue, registro ni custodia.
+**Estado vigente:** 39/39 pruebas y evaluación comparativa Mesh 2.0.1 sintética aprobadas según salida local aportada por la operadora. Véase [cierre F5](GF-FIX-002F5.md) y [registro textual](runs/GF-FIX-002F4C-local.txt). No autoriza despliegue, registro ni custodia.
 
 ## Evidencia anterior aportada por la operadora
 
@@ -24,7 +24,7 @@ Los dos escenarios se reconstruyen con su identidad propia: mismos 70+60 ADA, mi
 
 El CBOR debe contener exactamente seis spends de script, input de fondeo, dos referencias de lectura en el original y tres en el modular (raíz y códigos), colateral, firmas requeridas, emisión del recibo, nueve salidas explícitas y cambio; en el modular una retirada cero de la credencial de script y ocho redeemers (6 spend, 1 mint, 1 withdraw); el original siete. No se aceptan certificados, testigos vkey, código inline, referencias extra, cambio o valores alterados. Se verifican los datums, hash del cuerpo, índices, ExUnits positivos y totales, colateral y retorno, cota de tamaño firmado y cota lineal inferior de fee. Se comprueba minCoin de las salidas explícitas con Mesh. La comisión impresa es la del constructor, no una verificación independiente completa de tarifas de referencia ni un costo definitivo del ledger. El máximo observado era 16384 bytes, memoria 17500000 y pasos 10000000000 (se usan los parámetros leídos en cada ejecución).
 
-Las 39 pruebas nuevas usan dobles y estructuras CBOR decodificadas fabricadas; no prueban la serialización real de Mesh. Regresiones ejecutadas individualmente con Node 22.16.0: 46 + 15 + 29 + 3 + 42 + 60 + 33 + 30 + 39 = 297/297 aprobadas. API de retiro cero y registro consultada en https://meshjs.dev/apis/txbuilder/migration/staking y https://github.com/cardano-foundation/cardano-dev-skills/blob/main/skills/build-transaction/SKILL.md; la forma de referencia concreta debe confirmarse con Mesh instalado. No se relajarán controles si el SDK omite el retiro cero o el script referenciado.
+Las 39 pruebas nuevas usan dobles y estructuras CBOR decodificadas fabricadas; no prueban la serialización real de Mesh. Regresiones ejecutadas individualmente con Node 22.16.0: 46 + 15 + 29 + 3 + 42 + 60 + 33 + 30 + 39 = 297/297 aprobadas. API de retiro cero y registro consultada en https://meshjs.dev/apis/txbuilder/migration/staking y https://github.com/cardano-foundation/cardano-dev-skills/blob/main/skills/build-transaction/SKILL.md; la forma de referencia concreta quedó comprobada en la ejecución sintética local archivada en F5. No se relajarán controles si el SDK omite el retiro cero o el script referenciado.
 
 ## Reproducción local
 

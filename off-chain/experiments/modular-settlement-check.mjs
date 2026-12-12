@@ -1,5 +1,6 @@
 // Comparación nominal sintética: no consulta UTxOs, no firma y no envía.
 import assert from 'node:assert/strict';
+import {compareModularParameters} from './lib/modular-parameters.mjs';
 import {readFileSync} from 'node:fs';
 import * as mesh from '@meshsdk/core';
 import {blake2b} from '@noble/hashes/blake2b';
@@ -42,8 +43,8 @@ async function main(){
  const raw=await reader.get('epochs/latest/parameters');
  const chain=await new mesh.TxBuilder({network:'preprod',provider:new mesh.BlockfrostProvider(projectId)}).chain();assert.ok(chain.params&&chain.costModels);
  const p=chain.params;
- for(const [actual,want] of [[p.maxTxSize,raw.max_tx_size],[p.minFeeA,raw.min_fee_a],[p.minFeeB,raw.min_fee_b],[p.coinsPerUtxoSize??p.coinsPerUTxOSize,raw.coins_per_utxo_size]])assert.equal(String(actual),String(want),'Parámetros Mesh/REST diferentes');
- emit('PARAMETROS',Object.fromEntries(['epoch','max_tx_size','max_tx_ex_mem','max_tx_ex_steps','min_fee_ref_script_cost_per_byte','collateral_percent'].map(k=>[k,raw[k]])));
+ const verified=compareModularParameters(p,raw);
+ emit('PARAMETROS',verified);
  console.log('Evaluación local, referencias y credencial ficticias. SIN FIRMA NI ENVÍO.');
  const results={};
  for(const [name,fixture,plan] of [['original',old,a],['modular',modular,b]]){

@@ -1,5 +1,6 @@
 // Laboratorio estrictamente sin firma, sin envío y sin wallets. Inputs inventados.
 import assert from 'node:assert/strict';
+import {compareModularParameters} from './lib/modular-parameters.mjs';
 import {readFileSync} from 'node:fs';
 import * as mesh from '@meshsdk/core';
 import {blake2b} from '@noble/hashes/blake2b';
@@ -27,11 +28,12 @@ async function main(){
  const chain=await new mesh.TxBuilder({network:'preprod',provider:new mesh.BlockfrostProvider(projectId)}).chain();
  assert.ok(chain.params&&chain.costModels);
  const p=chain.params;
- for(const [actual,want] of [[p.maxTxSize,raw.max_tx_size],[p.minFeeA,raw.min_fee_a],[p.minFeeB,raw.min_fee_b],[p.coinsPerUtxoSize??p.coinsPerUTxOSize,raw.coins_per_utxo_size],[p.keyDeposit,raw.key_deposit]]){
-  assert.ok(actual!==undefined&&want!==undefined,'Parámetro ausente');assert.equal(String(actual),String(want),'Parámetros Mesh/REST diferentes');
+ const verified=compareModularParameters(p,raw);
+ for(const [name,item] of [['core',core],['specialist',specialist]]) {
+  assert.ok(item.script.code.length/2 < Number(raw.max_tx_size), `Script bruto no publicable: ${name}`);
  }
  const offline=new mesh.TxBuilder({network:'preprod',params:p,costModels:chain.costModels});
- emit('PARAMETROS',Object.fromEntries(['epoch','max_tx_size','min_fee_a','min_fee_b','coins_per_utxo_size','key_deposit','collateral_percent','max_tx_ex_mem','max_tx_ex_steps'].map(k=>[k,raw[k]])));
+ emit('PARAMETROS',verified);
  console.log('Sólo lecturas de parámetros Preprod. Inputs ficticios. SIN FIRMA NI ENVÍO.');
  const minPlain=minimumCoin(value=>mesh.output({address,value}),mesh.minCoin,p);
  const results=[];
@@ -41,7 +43,8 @@ async function main(){
   const deposit=minimumCoin(part,mesh.minCoin,p);assert.ok(deposit>minPlain);
   const built=await offline.build([mesh.spend.pubKey({utxo:funding}),part({lovelace:deposit})],payer(funding));
   const result=auditPublication(decode(built.tx),{funding:funding.input,fundingCoin,address:addressBytes,code:item.script.code,deposit,fee:BigInt(built.fee),txHash:built.txHash},raw,hashBody);
-  results.push(result);emit('PASS PUBLICACION '+name,{script_hash:item.hash,script_bytes:item.script.code.length/2,...result,extra_over_plain_lovelace:String(deposit-minPlain)});
+  results.push(result);emit('PASS PUBLICACION '+name,{script_hash:item.hash,script_bytes:item.script.code.length/2,...result,extra_over_plain_lovelace:String(deposit-minPlain),occupancy_percent:(100*result.estimated_signed_upper_bytes/Number(raw.max_tx_size)).toFixed(2)});
+  if(result.estimated_signed_upper_bytes*100>=Number(raw.max_tx_size)*90)console.warn('RIESGO ARQUITECTONICO '+name+': ocupación >=90%');
  }
  // Registro Conway tipo 7 con script inline: independiente de la publicación.
  // Sin asumir que el especialista realmente está registrado o que su saldo es cero.
