@@ -135,7 +135,7 @@ fn debit_agreement(before: AgreementState, economic: List<LinkedEconomicLine>, p
 
 // Un ancla valida la orden completa; todos los inputs de la política o del
 // script se clasifican exactamente una vez, salvo el predecesor del recibo.
-// No habilita la emisión de compromisos vinculados (FIX-002D3).
+// El alta y el retiro se validan en linked_lifecycle.
 pub fn validate_linked_batch(own_input: Input, terms: OrderTerms, lines: List<SettlementLine>, agreement_hash: ByteArray, tx: Transaction) -> Bool {
   expect Script(policy) = own_input.output.address.payment_credential
   let anchor = own_input.output_reference

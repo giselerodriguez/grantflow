@@ -186,3 +186,7 @@ El [contrato y evidencia de preparación](experiments/cardano/GF-FIX-002B.md) de
 ### FIX-002D2 — Ancla de liquidación cooperativa nominal
 
 [Contrato y pruebas preparadas](experiments/cardano/GF-FIX-002D2.md): `LinkedBatchSettlement` (spend índice 10) comparte el registro antirreplay y los seguidores del perfil histórico. Exige consumir cada acuerdo utilizado y preservar un sucesor exacto con cargos derivados de las líneas autenticadas. Se mantiene el perfil nominal en lovelace y la emisión de compromisos vinculados deshabilitada. Compilación, costos, alta y recuperación pendientes. No desplegar esta versión intermedia.
+
+### FIX-002D3 — Alta y retiro terminal de compromisos vinculados
+
+[Contrato y pruebas preparadas](experiments/cardano/GF-FIX-002D3.md): el alta utiliza raíz Open consumida, acuerdo autenticado referenciado y firmas del opener y financiador; emite un NFT nuevo y aumenta el contador existente. El retiro consume raíz Closing y compromiso, quema el NFT, reduce el contador y paga saldo más depósito al financiador en una salida etiquetada. Los campos de principal y depósito permanecen diferenciados en la etiqueta. El acuerdo y su consumo no se modifican en ninguna de estas dos transiciones. Se añaden mint índices 6 y 7, spend índices 11 a 13. Este incremento nominal adelanta el retiro combinado sin habilitar la recuperación independiente del opener; faltan compilación, constructores, pruebas de ledger, vencimientos, mínimos ADA y contabilidad dual. No desplegar.

@@ -118,8 +118,7 @@ pub type AgreementState {
   technical_deposit: Int,
 }
 
-// Perfil cooperativo en preparación: distinto del datum histórico. No se
-// habilita su emisión hasta que existan las transiciones financieras completas.
+// Perfil cooperativo nominal experimental, distinto del datum histórico.
 pub type LinkedCommitmentState {
   profile_version: Int,
   project_policy: PolicyId,
@@ -134,6 +133,22 @@ pub type LinkedCommitmentState {
   technical_deposit: Int,
 }
 
+// Alta nominal: el acuerdo se autentica por su referencia vigente.
+pub type LinkedCommitmentTerms {
+  agreement_ref: OutputReference,
+  principal: Int,
+  technical_deposit: Int,
+}
+
+pub type LinkedRetirementPayment {
+  domain: ByteArray,
+  project_policy: PolicyId,
+  commitment_ref: OutputReference,
+  commitment_id: ByteArray,
+  principal: Int,
+  technical_deposit: Int,
+}
+
 pub type ProjectMintAction {
   OpenProject
   RegisterCommitment(CommitmentTerms)
@@ -141,6 +156,8 @@ pub type ProjectMintAction {
   RecordSettlement(OutputReference)
   BurnCommitment(OutputReference)
   RegisterAgreement(AgreementTerms)
+  RegisterLinkedCommitment(LinkedCommitmentTerms)
+  BurnLinkedCommitment(OutputReference)
 }
 
 // Las referencias consumidas vinculan el consentimiento a esta ejecución.
@@ -185,4 +202,7 @@ pub type ProjectSpendAction {
   FinishClosing
   InsertAgreementNode(ByteArray)
   LinkedBatchSettlement(OrderTerms, List<SettlementLine>)
+  RegisterLinkedCommitmentState
+  RetireLinkedCommitment(OutputReference, Int)
+  FollowLinkedRetirement(OutputReference)
 }

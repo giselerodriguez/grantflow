@@ -8,8 +8,8 @@ use grantflow/policy.{linked_category_eligible}
 use grantflow/settlement_outputs.{valid_need_output}
 use grantflow/types.{AgreementState, LinkedCommitmentState, NeedState}
 
-// Predicados preparatorios. No hay handler de emisión/gasto de este estado.
-// El llamador futuro debe autenticar el acuerdo y exigir su consentimiento.
+// Predicados compartidos por el alta y las transiciones financieras.
+// El llamador autentica el acuerdo y exige el consentimiento correspondiente.
 pub fn initial_linked_commitment(agreement: AgreementState, root_ref: OutputReference, principal: Int, deposit: Int) -> LinkedCommitmentState {
   LinkedCommitmentState {
     profile_version: 1,
@@ -56,7 +56,7 @@ pub fn valid_linked_commitment_output(out: Output, state: LinkedCommitmentState,
 }
 
 // Comprueba la forma y custodia de los tres estados y su vínculo. La prueba
-// de procedencia de los NFT depende de las futuras ramas de mint auténtico.
+// de procedencia de los NFT depende de las ramas de mint auténtico.
 // No es un predicado suficiente para liquidar: faltan límites y autorización.
 pub fn valid_linked_eligibility(commitment_out: Output, commitment: LinkedCommitmentState, agreement_out: Output, agreement: AgreementState, need_out: Output, need: NeedState, policy: PolicyId) -> Bool {
   and {
