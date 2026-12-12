@@ -83,8 +83,13 @@ export function readLinkedSnapshot(input,c,codec){
  const projection=projectNominal(snapshot);return {snapshot,projection,detail,seen};
 }
 export function prepareLinkedSettlement(input,mesh,codec){
+ return composeLinkedSettlement(input,mesh,codec,linkedContext(input,mesh));
+}
+// Composición interna experimental: c debe derivarse del blueprint verificado,
+// nunca de un snapshot ni de una propuesta externa. No autentica el ledger.
+export function composeLinkedSettlement(input,mesh,codec,c){
  check([1,42].includes(input.networkMagic),'Sólo testnet experimental');
- const c=linkedContext(input,mesh),I=identities(codec.blake),{snapshot,detail,seen}=readLinkedSnapshot(input,c,codec);
+ const I=identities(codec.blake),{snapshot,detail,seen}=readLinkedSnapshot(input,c,codec);
  const {lines}=prepareNominalLines(snapshot,input.contextHash,input.solution);
  check(lines.length>0&&lines.length<=16,'Orden vacía o supera 16 líneas: no se divide');
  const byRef=m=>new Map([...m.values()].map(x=>[key(x.u.input),x]));const cs=byRef(detail.commitments),ns=byRef(detail.needs);

@@ -202,3 +202,7 @@ El límite de publicación observado obliga a evaluar un perfil modular. Ver [GF
 ### FIX-002F4B — Presupuesto de infraestructura
 
 [GF-FIX-002F4B](experiments/cardano/GF-FIX-002F4B.md) registra las 49 pruebas Aiken aprobadas y tamaños brutos informados (Core 14.495 B y especialista 11.094 B). Añade un laboratorio de publicación y registro de credencial Conway sin firma ni envío. Los mínimos de UTxO de código, depósito de registro y comisiones son infraestructura, no principal. La sonda no admite desregistro: su depósito no es recuperable con el código actual, y su política definitiva requiere decisión explícita. Las referencias son reemplazables por código del mismo hash; se debe evitar una dependencia de disponibilidad de un solo titular. Publicabilidad y ejecución modular integral pendientes; no desplegar.
+
+### FIX-002F4C — Comparación de liquidación modular
+
+[GF-FIX-002F4C](experiments/cardano/GF-FIX-002F4C.md) conserva la evidencia sintética de publicación/registro aportada por la operadora y prepara la comparación de la misma orden de 130 ADA con el validador original y la sonda modular. Se reutiliza la lógica de composición nominal y se añade un retiro cero autenticado por el hash fijado; el auditor exige ambos scripts referenciados, ocho redeemers y ausencia de otras operaciones. El contexto experimental sólo admite la fixture fijada y no acredita autenticidad de UTxOs. Evaluación con Mesh pendiente; fase 1, disponibilidad de credencial y ledger no demostrados. No desplegar.

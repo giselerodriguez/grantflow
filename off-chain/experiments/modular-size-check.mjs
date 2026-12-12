@@ -49,7 +49,7 @@ const opener = '11'.repeat(28), agreementHash = '55'.repeat(32);
 const coreCode = mesh.applyParamsToScript(core.compiledCode, [con(0, [seed.txHash, 0n]), opener, agreementHash, specialistHash]);
 const coreHash = mesh.resolveScriptHash(coreCode, 'V3');
 const original = linkedContext({blueprintBytes, expectedBlueprintSha256: expected, seed, opener, agreementHash}, mesh);
-return {original: {script: original.script, hash: original.policy},
+return {blueprintSha256: expected, original: {script: original.script, hash: original.policy},
   core: {script: {code: coreCode, version: 'V3'}, hash: coreHash},
   specialist: {script: {code: specialistCode, version: 'V3'}, hash: specialistHash}};
 }

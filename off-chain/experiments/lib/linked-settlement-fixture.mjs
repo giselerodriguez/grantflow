@@ -4,10 +4,10 @@ import {con,hex,dataRef,identities,linkedContext,readLinkedSnapshot} from '../..
 import {solve} from '../../allocation-engine/solve.mjs';
 export const ref=n=>({txHash:n.toString(16).padStart(64,'0'),outputIndex:0});
 export const ada=1_000_000n;
-export function linkedFixture(blueprintBytes,mesh,codec,encodeData){
+export function linkedFixture(blueprintBytes,mesh,codec,encodeData,contextFactory=linkedContext){
  const I=identities(codec.blake),funder='22'.repeat(28),payer='33'.repeat(28),recipient='44'.repeat(28),deposit=5n*ada;
  const input={blueprintBytes,expectedBlueprintSha256:createHash('sha256').update(blueprintBytes).digest('hex'),seed:ref(100),opener:'11'.repeat(28),agreementHash:'55'.repeat(32),networkMagic:1,namespace:hex('LAB'),orderReference:hex('ORDER-001'),receiptDeposit:deposit,changeAddress:mesh.serializeAddressObj(mesh.pubKeyAddress(payer),0)};
- const c=linkedContext(input,mesh),p=c.policy;
+ const c=contextFactory(input,mesh),p=c.policy;
  const utxo=(n,address,coin,token,d)=>({input:ref(n),output:{address,amount:[{unit:'lovelace',quantity:String(coin)},...(token?[{unit:p+token,quantity:'1'}]:[])],...(d?{plutusData:encodeData(d)}:{})}});
  const st=(n,coin,token,d)=>utxo(n,c.address,coin,token,con(0,d));
  const catE=hex('E'),catS=hex('S'),n1='01'.repeat(32),n2='02'.repeat(32),agreementRef=hex('AGREEMENT-001'),g=I.agreement(funder,agreementRef);
