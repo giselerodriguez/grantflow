@@ -1,0 +1,15 @@
+# GF-FIX-005B-ARCH-B3A — Infraestructura y genesis P/C
+
+## Alcance
+
+Primera campaña transaccional del candidato ARCH-B2, sin cambios on-chain. No selecciona arquitectura. Se fija el SHA del blueprint acreditado y se reconstruyen los cinco programas mediante el orden I/S/M, C, P; se contrastan los hashes de código y los tamaños con el resumen B2. Se usa el manifest fundacional histórico. No se hace firma, envío, publicación efectiva, registro efectivo ni fase 1 de ledger.
+
+Se construyen cinco publicaciones sintéticas (Settlement primero por el margen proyectado de 94 bytes), tres registros sintéticos (I/S/M) y un genesis sintético. Policy y Custody no tienen propósito Publish: no se registran. Los nueve escenarios son independientes y sus UTxOs son ficticios; el genesis no desciende de las publicaciones. Los holders se reconstruyen con min-ADA, no se consultan UTxOs reales. Los datos económicos de genesis se conservan (cuatro depósitos de 10 ADA, no mínimo de constitución); sus NFTs pertenecen a P y todos los estados se localizan en C. La referencia de Custody no es necesaria durante genesis. El Mint es constructor 0 y el Forward de genesis constructor 0 con P, C, seed, acuerdo y manifest. Se reutiliza la comprobación CBOR de B2B sobre el intent nuevo, sin transformar transacciones reales. Los registros reutilizan el auditor de registro por referencia, con alias interno del rol y etiqueta externa exacta.
+
+## Mediciones y controles
+
+Cada ejecución compara los parámetros REST/Mesh y los modelos de costo con 004C2R. Solo se permiten las lecturas de parámetros y red; si el entorno difiere se detiene la comparación histórica sin fingir equivalencia. Publicación: conservación, referencia exacta, min-ADA independiente por longitud CBOR, tamaño de valor, cota histórica +126 bytes y perfil canónico de un testigo +106 bytes, fee mínimo. Registro: certificado exacto, colateral, coste, ExUnits y reevaluación Scalus. Genesis: semilla, referencias, autoridades, NFT/datum/dirección exactos, integridad de script data, conservación y reevaluación final de los dos propósitos. Reserva de producción no seleccionada. Si una publicación excede la cota o Mesh rechaza el tamaño, se registra la clasificación y se detiene la campaña.
+
+## Costos y limitaciones
+
+Los costos medidos se separarán en depósitos recuperables y comisiones; no deben sumarse como una única pérdida. Se registra la cantidad de llamadas REST y Mesh y, en genesis, latencias locales de preparación, construcción y auditoría/evaluación. No representan p95/p99, latencia de usuario, contención de red ni SQL. No se usa un registro global mutable. Los 31 tests JS utilizan dobles y CBOR generado localmente; una prueba usa Python para Blake2b real del manifest. No acreditan Mesh/Scalus ni la semántica del ledger. No se cambian AE, GM, SP matemático ni validadores. Altas, fase, extinción, recuperación, mantenimiento y settlement bajo el ABI nuevo siguen pendientes de construcción/evaluación efectiva. No se usa el candidato para custodia real. ARCH-B3A es un corte por riesgo de publicación, no una selección definitiva de arquitectura.

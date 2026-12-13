@@ -1,0 +1,39 @@
+✔ manifest real coincide con identidad B2R (18.925679ms)
+✔ forma split del fixture genesis y cuatro depósitos (3.552246ms)
+✔ partes Mesh y recursos con doble (1.007991ms)
+✔ auditor CBOR válido (5.788375ms)
+✔ rechaza direccion P en vez de C (4.513048ms)
+✔ rechaza mint constructor historico (10.018295ms)
+✔ rechaza withdraw con C falso (2.315275ms)
+✔ rechaza semilla incorrecta (2.238667ms)
+✔ rechaza holder duplicado (1.697811ms)
+✔ rechaza holder omitido (1.889266ms)
+✔ rechaza certificado extra (5.127239ms)
+✔ rechaza firma ausente (1.753255ms)
+✔ rechaza firma duplicada (1.260849ms)
+✔ rechaza withdraw positivo (1.442244ms)
+✔ rechaza withdraw cruzado (1.419578ms)
+✔ rechaza token faltante (1.271271ms)
+✔ rechaza token cantidad distinta (1.488406ms)
+✔ rechaza output omitido (1.297217ms)
+✔ rechaza titular alterado (2.111498ms)
+✔ rechaza balance alterado (2.377052ms)
+✔ rechaza colateral insuficiente (1.787862ms)
+✔ rechaza fee sobre cap (1.342828ms)
+✔ rechaza fee insuficiente (1.625654ms)
+✔ rechaza redeemer alterado (1.918761ms)
+✔ rechaza presupuesto cero (1.956638ms)
+✔ rechaza redeemer ausente (1.262324ms)
+✔ rechaza testigo adicional (0.994818ms)
+✔ rechaza ventana alterada (1.665346ms)
+✔ verifica evaluación final de ambos propósitos (0.830741ms)
+✔ separa P, C e I en todo el intent (0.33266ms)
+✔ rechaza identidades repetidas (0.227155ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 190.878653
