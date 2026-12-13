@@ -1,0 +1,34 @@
+✔ manifest real coincide con identidad B2R (17.096712ms)
+✔ forma del fixture genesis y cuatro depósitos (3.773424ms)
+✔ partes Mesh y recursos con doble (0.964819ms)
+✔ auditor CBOR válido (6.408182ms)
+✔ rechaza semilla incorrecta (4.426979ms)
+✔ rechaza holder duplicado (6.004206ms)
+✔ rechaza holder omitido (3.61561ms)
+✔ rechaza certificado extra (5.448088ms)
+✔ rechaza firma ausente (1.55508ms)
+✔ rechaza firma duplicada (1.887315ms)
+✔ rechaza withdraw positivo (1.846069ms)
+✔ rechaza withdraw cruzado (1.152107ms)
+✔ rechaza token faltante (1.474306ms)
+✔ rechaza token cantidad distinta (1.376592ms)
+✔ rechaza output omitido (1.142017ms)
+✔ rechaza titular alterado (2.092195ms)
+✔ rechaza balance alterado (1.592109ms)
+✔ rechaza colateral insuficiente (1.774835ms)
+✔ rechaza fee sobre cap (1.661229ms)
+✔ rechaza fee insuficiente (1.255731ms)
+✔ rechaza redeemer alterado (1.880345ms)
+✔ rechaza presupuesto cero (2.219116ms)
+✔ rechaza redeemer ausente (0.883935ms)
+✔ rechaza testigo adicional (0.655074ms)
+✔ rechaza ventana alterada (1.056852ms)
+✔ verifica evaluación final de ambos propósitos (0.563682ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 177.18501
