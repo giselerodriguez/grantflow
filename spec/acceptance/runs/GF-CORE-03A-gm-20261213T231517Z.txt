@@ -1,0 +1,89 @@
+TAP version 13
+# Subtest: máximos residuales exactos e identidad opaca
+ok 1 - máximos residuales exactos e identidad opaca
+  ---
+  duration_ms: 2.606671
+  type: 'test'
+  ...
+# Subtest: reducción bajo consumo conserva histórico y bloquea gasto
+ok 2 - reducción bajo consumo conserva histórico y bloquea gasto
+  ---
+  duration_ms: 0.178123
+  type: 'test'
+  ...
+# Subtest: vigencia semiabierta
+ok 3 - vigencia semiabierta
+  ---
+  duration_ms: 0.228097
+  type: 'test'
+  ...
+# Subtest: aislamiento de proyecto, escenario y unidad
+ok 4 - aislamiento de proyecto, escenario y unidad
+  ---
+  duration_ms: 0.375155
+  type: 'test'
+  ...
+# Subtest: rechaza categorías y necesidades duplicadas o huérfanas
+ok 5 - rechaza categorías y necesidades duplicadas o huérfanas
+  ---
+  duration_ms: 0.189373
+  type: 'test'
+  ...
+# Subtest: rechaza inconsistencias entre los tres agregados
+ok 6 - rechaza inconsistencias entre los tres agregados
+  ---
+  duration_ms: 0.177312
+  type: 'test'
+  ...
+# Subtest: no omite reglas desconocidas ni acepta floats
+ok 7 - no omite reglas desconocidas ni acepta floats
+  ---
+  duration_ms: 0.153107
+  type: 'test'
+  ...
+# Subtest: revisión amplía ámbitos sin reiniciar consumo
+ok 8 - revisión amplía ámbitos sin reiniciar consumo
+  ---
+  duration_ms: 0.318425
+  type: 'test'
+  ...
+# Subtest: revisión no cambia identidad ni reutiliza versión o evidencia
+ok 9 - revisión no cambia identidad ni reutiliza versión o evidencia
+  ---
+  duration_ms: 0.36686
+  type: 'test'
+  ...
+# Subtest: rechaza reinicio de consumo, eliminación o reclasificación
+ok 10 - rechaza reinicio de consumo, eliminación o reclasificación
+  ---
+  duration_ms: 0.362336
+  type: 'test'
+  ...
+# Subtest: no altera entradas y no concede autorización
+ok 11 - no altera entradas y no concede autorización
+  ---
+  duration_ms: 0.359994
+  type: 'test'
+  ...
+# Subtest: vertical: GM deriva límites y AE verifica máximos 0 y 2
+ok 12 - vertical: GM deriva límites y AE verifica máximos 0 y 2
+  ---
+  duration_ms: 1.964886
+  type: 'test'
+  ...
+# Subtest: rechaza ids malformados, getters y arrays dispersos
+ok 13 - rechaza ids malformados, getters y arrays dispersos
+  ---
+  duration_ms: 0.25921
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 85.90161
+EXIT_CODE=0
