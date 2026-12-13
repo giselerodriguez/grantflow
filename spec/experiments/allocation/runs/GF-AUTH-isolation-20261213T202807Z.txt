@@ -1,0 +1,19 @@
+    Compiling grantflow/on-chain 0.0.0 (.)
+        Error aiken::parser
+
+  × While parsing files...
+  ╰─▶ I found an unexpected token 'trace'.
+      
+     ╭─[./validators/project_auth_probe_test.ak:149:4]
+ 147 │ // Forward trace uses actual outputs of preceding accepted transitions. References
+ 148 │ // are synthetic handles; phase 1 and one-shot consumption remain ledger assumptions.
+ 149 │ fn trace(p:ByteArray) -> Bool {
+     ·    ──┬──
+     ·      ╰── not what I expected
+ 150 │  let g=genesis(p)
+ 151 │  expect [gr,_]=g.outputs
+     ╰────
+  help: Try removing it!
+
+      Summary 1 error, 0 warnings
+EXIT_CODE=1

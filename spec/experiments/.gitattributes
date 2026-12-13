@@ -121,3 +121,6 @@
 
 # Evidencia original FIX-005B4B4C.
 /allocation/runs/GF-FIX-005B4B4C-*.txt -text !eol
+
+# Evidencia original y R1 GF-AUTH.
+/allocation/runs/GF-AUTH-*.txt -text !eol

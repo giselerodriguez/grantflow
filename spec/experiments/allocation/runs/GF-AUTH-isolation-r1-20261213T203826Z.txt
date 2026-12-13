@@ -1,0 +1,808 @@
+    Compiling grantflow/on-chain 0.0.0 (.)
+    Compiling aiken-lang/stdlib v4.0.0 (./build/packages/aiken-lang-stdlib)
+    Compiling input-output-hk/contracts-library-aiken v0.1.0 (./build/packages/input-output-hk-contracts-library-aiken)
+   Collecting all tests scenarios within module(s): *project_auth_probe_test*
+      Testing ...
+{
+  "seed": 3677922626,
+  "summary": {
+    "total": 65,
+    "passed": 65,
+    "failed": 0,
+    "kind": {
+      "unit": 65,
+      "property": 0
+    }
+  },
+  "modules": [
+    {
+      "name": "project_auth_probe_test",
+      "summary": {
+        "total": 65,
+        "passed": 65,
+        "failed": 0,
+        "kind": {
+          "unit": 65,
+          "property": 0
+        }
+      },
+      "tests": [
+        {
+          "title": "accept_genesis_p1",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 418998,
+            "cpu": 155697335
+          }
+        },
+        {
+          "title": "accept_genesis_p2",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 419399,
+            "cpu": 155790390
+          }
+        },
+        {
+          "title": "accept_issue_p1",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 957145,
+            "cpu": 373873551
+          }
+        },
+        {
+          "title": "accept_issue_p2",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 957546,
+            "cpu": 373966606
+          }
+        },
+        {
+          "title": "accept_close",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 610107,
+            "cpu": 229839171
+          }
+        },
+        {
+          "title": "accept_retire_p1_sponsor_only",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1604400,
+            "cpu": 657358966
+          }
+        },
+        {
+          "title": "accept_retire_p2_sponsor_only",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1604801,
+            "cpu": 657452021
+          }
+        },
+        {
+          "title": "accept_keep_without_root",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 495661,
+            "cpu": 193883943
+          }
+        },
+        {
+          "title": "accept_authentic_root_reference",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 677058,
+            "cpu": 256341345
+          }
+        },
+        {
+          "title": "accept_reordered",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1650640,
+            "cpu": 672172422
+          }
+        },
+        {
+          "title": "diagnostic_foreign_self_contained",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 495661,
+            "cpu": 193883943
+          }
+        },
+        {
+          "title": "diagnostic_foreign_mint_own_asset",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 129470,
+            "cpu": 36757269
+          }
+        },
+        {
+          "title": "diagnostic_unreachable_peer_address",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 724820,
+            "cpu": 269731624
+          }
+        },
+        {
+          "title": "diagnostic_mint_only_wrong_counter",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 869380,
+            "cpu": 332301553
+          }
+        },
+        {
+          "title": "reject_genesis_wrong_seed",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 169400,
+            "cpu": 51466926
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True=run(Transaction { ..t,inputs:[funding(seed(p2))] })"
+          ]
+        },
+        {
+          "title": "reject_genesis_wrong_custody",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 445483,
+            "cpu": 163590824
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True=run(Transaction { ..t,outputs:[root_output(ch,initial_root(p1,owner)),change(coin)] })"
+          ]
+        },
+        {
+          "title": "reject_genesis_extra_mint",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 210984,
+            "cpu": 65408688
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True=run(Transaction { ..t,mint:assets.add(t.mint,p1,capital_token,1) })"
+          ]
+        },
+        {
+          "title": "reject_genesis_foreign_datum",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 424029,
+            "cpu": 157797652
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True=run(Transaction { ..t,outputs:[Output { ..r,datum:InlineDatum(raw) },c] })"
+          ]
+        },
+        {
+          "title": "reject_issue_wrong_capital_custody",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 699676,
+            "cpu": 263026941
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True=run(Transaction { ..t,outputs:[r,capital_output(rh,cstate(p1)),chg] })"
+          ]
+        },
+        {
+          "title": "reject_issue_missing_root",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 254268,
+            "cpu": 74141454
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect [i] = list.filter(inputs,fn(i) { i.output_reference == ref })"
+          ]
+        },
+        {
+          "title": "reject_issue_cross_instance_root",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 382247,
+            "cpu": 120040318
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True=run(Transaction { ..t,inputs:[inp(rf(2),root_output(rh,initial_root(p2,owner))),funding(rf(4))] })"
+          ]
+        },
+        {
+          "title": "reject_issue_fake_root",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 382247,
+            "cpu": 120040318
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True=run(Transaction { ..t,inputs:[inp(rf(2),root_output(rh,initial_root(pf,owner))),funding(rf(4))] })"
+          ]
+        },
+        {
+          "title": "reject_issue_repeated_after_retire",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 911972,
+            "cpu": 345008775
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True=run(Transaction { ..t,inputs:[inp(rf(2),root_output(rh,RootState { ..rstate(p1,True),live:False })),funding(rf(4))] })"
+          ]
+        },
+        {
+          "title": "reject_issue_already_issued_open",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 911973,
+            "cpu": 345142189
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True=run(Transaction { ..t,inputs:[inp(rf(2),root_output(rh,rstate(p1,False))),funding(rf(4))] })"
+          ]
+        },
+        {
+          "title": "reject_issue_missing_root_owner",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 869914,
+            "cpu": 335576035
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True=run(Transaction { ..t,extra_signatories:[sponsor,funder] })"
+          ]
+        },
+        {
+          "title": "reject_close_missing_owner",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 340551,
+            "cpu": 116403476
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True=run(Transaction { ..t,extra_signatories:[sponsor] })"
+          ]
+        },
+        {
+          "title": "reject_close_moved_root",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 657807,
+            "cpu": 242479968
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True=run(Transaction { ..t,outputs:[root_output(ch,rstate(p1,True)),change(0)] })"
+          ]
+        },
+        {
+          "title": "reject_close_changed_owner",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 658063,
+            "cpu": 243059899
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True=run(Transaction { ..t,outputs:[root_output(rh,RootState { ..rstate(p1,True),owner:sponsor }),change(0)] })"
+          ]
+        },
+        {
+          "title": "reject_retire_open",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 1081523,
+            "cpu": 419826315
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True=run(Transaction { ..t,inputs:[inp(rf(2),root_output(rh,rstate(p1,False))),c,f] })"
+          ]
+        },
+        {
+          "title": "reject_retire_cross_instance",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 531176,
+            "cpu": 176048672
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True=run(Transaction { ..t,inputs:[r,inp(rf(3),capital_output(ch,cstate(p2))),f] })"
+          ]
+        },
+        {
+          "title": "reject_retire_fake_capital",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 531176,
+            "cpu": 176048672
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True=run(Transaction { ..t,inputs:[r,inp(rf(3),capital_output(ch,cstate(pf))),f] })"
+          ]
+        },
+        {
+          "title": "reject_retire_false_datum_on_genuine_nft",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 509947,
+            "cpu": 170223820
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = length_of_bytearray(c.policy) == 28 && length_of_bytearray(c.owner) == 28 && i.output == capital_output(hash,c)"
+          ]
+        },
+        {
+          "title": "reject_retire_fake_nft_genuine_datum",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 551683,
+            "cpu": 180357810
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = length_of_bytearray(c.policy) == 28 && length_of_bytearray(c.owner) == 28 && i.output == capital_output(hash,c)"
+          ]
+        },
+        {
+          "title": "reject_retire_wrong_capital_address",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 552012,
+            "cpu": 183995614
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True=run(Transaction { ..t,inputs:[r,inp(rf(3),capital_output(fake,cstate(p1))),f] })"
+          ]
+        },
+        {
+          "title": "reject_retire_wrong_root_address",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 552080,
+            "cpu": 183105210
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True=run(Transaction { ..t,inputs:[inp(rf(2),root_output(ch,rstate(p1,True))),c,f] })"
+          ]
+        },
+        {
+          "title": "reject_retire_fake_mint",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 575589,
+            "cpu": 203882977
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True=run(Transaction { ..t,mint:assets.from_asset(pf,capital_token,-1),redeemers:[Pair(Mint(pf),m),r,c] })"
+          ]
+        },
+        {
+          "title": "reject_retire_missing_mint",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 533464,
+            "cpu": 187720714
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True=run(Transaction { ..t,mint:assets.zero,redeemers:[r,c] })"
+          ]
+        },
+        {
+          "title": "reject_retire_wrong_root_route",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 574202,
+            "cpu": 203000669
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True=run(Transaction { ..t,redeemers:[m,Pair(Spend(rf(2)),s),c] })"
+          ]
+        },
+        {
+          "title": "reject_retire_wrong_capital_route",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 595266,
+            "cpu": 215101142
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True=run(Transaction { ..t,redeemers:[m,r,Pair(Spend(rf(3)),s)] })"
+          ]
+        },
+        {
+          "title": "reject_retire_wrong_anchor",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 595458,
+            "cpu": 215868851
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True=run(Transaction { ..t,redeemers:[m,r,Pair(Spend(rf(3)),s)] })"
+          ]
+        },
+        {
+          "title": "reject_retire_missing_spend",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 531658,
+            "cpu": 181491237
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True=run(Transaction { ..t,redeemers:[m,r] })"
+          ]
+        },
+        {
+          "title": "reject_retire_extra_foreign_input",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 659529,
+            "cpu": 245500605
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = tx.withdrawals == [] && no_other_effects(tx) && tx.fee >= 0 && list.length(tx.inputs) == list.length(refs)+1"
+          ]
+        },
+        {
+          "title": "reject_retire_extra_foreign_mint",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 551892,
+            "cpu": 186790823
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True=run(Transaction { ..t,mint:assets.add(t.mint,pf,capital_token,1) })"
+          ]
+        },
+        {
+          "title": "reject_retire_wrong_counter",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 1272331,
+            "cpu": 505194791
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True=run(Transaction { ..t,outputs:[root_output(rh,rstate(p1,True)),pay,chg] })"
+          ]
+        },
+        {
+          "title": "reject_retire_wrong_payment",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 1611932,
+            "cpu": 659628830
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True=run(Transaction { ..t,outputs:[r,Output { ..pay,address:address.from_verification_key(sponsor) },chg] })"
+          ]
+        },
+        {
+          "title": "reject_retire_duplicate_payment",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 827191,
+            "cpu": 322279126
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True=run(Transaction { ..t,outputs:[r,pay,pay] })"
+          ]
+        },
+        {
+          "title": "reject_retire_recreate_capital",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 1633380,
+            "cpu": 666282114
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True=run(Transaction { ..t,outputs:[r,capital_output(ch,cstate(p1)),chg] })"
+          ]
+        },
+        {
+          "title": "reject_retire_changed_fee",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 826937,
+            "cpu": 321515079
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True=run(Transaction { ..t,fee:t.fee+1 })"
+          ]
+        },
+        {
+          "title": "reject_retire_funding_unsigned",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 722162,
+            "cpu": 279833129
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = key_funding(funding,tx)"
+          ]
+        },
+        {
+          "title": "reject_retire_withdraw",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 574274,
+            "cpu": 210970136
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = tx.withdrawals == [] && no_other_effects(tx) && tx.fee >= 0 && list.length(tx.inputs) == list.length(refs)+1"
+          ]
+        },
+        {
+          "title": "reject_keep_wrong_destination",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 530307,
+            "cpu": 203036856
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True=run(Transaction { ..t,outputs:[capital_output(rh,cstate(p1)),change(0)] })"
+          ]
+        },
+        {
+          "title": "reject_keep_foreign_successor",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 530307,
+            "cpu": 203036856
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True=run(Transaction { ..t,outputs:[capital_output(ch,cstate(pf)),change(0)] })"
+          ]
+        },
+        {
+          "title": "reject_keep_forged_datum",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 234685,
+            "cpu": 80523563
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = length_of_bytearray(c.policy) == 28 && length_of_bytearray(c.owner) == 28 && i.output == capital_output(hash,c)"
+          ]
+        },
+        {
+          "title": "reject_observe_other_instance",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 404796,
+            "cpu": 143608112
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True=run(observe(p1,p2))"
+          ]
+        },
+        {
+          "title": "reject_observe_foreign_policy",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 404796,
+            "cpu": 143608112
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True=run(observe(p1,pf))"
+          ]
+        },
+        {
+          "title": "reject_observe_foreign_nft_claims_p1",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 468391,
+            "cpu": 158028485
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = length_of_bytearray(r.policy) == 28 && length_of_bytearray(r.owner) == 28 && (!r.live || r.issued) && i.output == root_output(hash,r)"
+          ]
+        },
+        {
+          "title": "reject_observe_missing_root",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 319161,
+            "cpu": 107443185
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect [ri] = tx.reference_inputs"
+          ]
+        },
+        {
+          "title": "reject_observe_wrong_class",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 382731,
+            "cpu": 125707830
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect Root(r) = state"
+          ]
+        },
+        {
+          "title": "reject_observe_extra_root",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 362023,
+            "cpu": 120124666
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect [ri] = tx.reference_inputs"
+          ]
+        },
+        {
+          "title": "accept_forward_trace_p1",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 3624435,
+            "cpu": 1432767309
+          }
+        },
+        {
+          "title": "accept_forward_trace_p2",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 3625638,
+            "cpu": 1433046474
+          }
+        },
+        {
+          "title": "diagnostic_root_only_wrong_payment",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 630586,
+            "cpu": 235385851
+          }
+        },
+        {
+          "title": "diagnostic_capital_only_wrong_counter",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 647661,
+            "cpu": 240026000
+          }
+        },
+        {
+          "title": "reject_issue_fake_mint_effective_policy",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 426561,
+            "cpu": 148439639
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True=run(Transaction { ..t,mint:assets.from_asset(pf,capital_token,1),redeemers:[Pair(Mint(pf),m),s] })"
+          ]
+        },
+        {
+          "title": "reject_keep_missing_owner",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 255562,
+            "cpu": 89542342
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True=run(Transaction { ..t,extra_signatories:[sponsor] })"
+          ]
+        }
+      ]
+    }
+  ]
+}
+      Summary 65 checks, 0 errors, 0 warnings
+EXIT_CODE=0
