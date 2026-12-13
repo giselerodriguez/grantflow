@@ -1,0 +1,39 @@
+✔ refund completo separa principal, depósito y suplemento (3.059831ms)
+✔ topup no modifica contabilidad económica (0.362749ms)
+✔ refund sin suplemento conserva representación histórica 2 (0.400231ms)
+✔ sólo suplemento de pago (0.32334ms)
+✔ sólo incremento de depósito (0.247323ms)
+✔ topup con saldo cero (0.243767ms)
+✔ rechaza sin sponsor (1.125551ms)
+✔ rechaza sponsor inválido (0.254563ms)
+✔ rechaza suplemento negativo (0.180659ms)
+✔ rechaza incremento negativo (0.273906ms)
+✔ rechaza Number (0.198436ms)
+✔ rechaza overflow (0.228683ms)
+✔ rechaza pago sin refund (0.204845ms)
+✔ rechaza topup vacío (0.116822ms)
+✔ rechaza sponsor sobrante (0.244897ms)
+✔ refund saldo cero (0.230998ms)
+✔ cambio exacto (0.146303ms)
+✔ cambio cero (0.08704ms)
+✔ fondeo insuficiente (0.142224ms)
+✔ sin modificar objetos observados (0.33035ms)
+✔ constructor sintético refund (10.042377ms)
+✔ constructor sintético topup (3.457894ms)
+✔ constructor sintético refund-topup (2.613468ms)
+✔ auditor de forma refund (2.776459ms)
+✔ auditor de forma topup (2.012235ms)
+✔ auditor de forma refund-topup (2.181064ms)
+✔ auditor rechaza ausencia de consentimiento (2.557349ms)
+✔ auditor rechaza retiro especialista (1.7943ms)
+✔ auditor rechaza principal alterado (2.469996ms)
+✔ auditor rechaza referencia ausente (1.801605ms)
+✔ auditor rechaza cambio ajeno (2.345575ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 136.181368
