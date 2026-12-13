@@ -68,7 +68,7 @@ fn tagged_for(out: Output, policy: PolicyId, ref: OutputReference) -> Bool {
 // Perfil deliberadamente cerrado: todos los inputs ordinarios pertenecen al
 // aportante identificado y son ADA puro. Su cambio también es exacto.
 // La firma explícita no se infiere de que el balance global cuadre.
-fn sponsor_funding(sponsor: ByteArray, own_ref: OutputReference, successor: Output, payment: Option<Output>, increase: Int, supplement: Int, tx: Transaction) -> Bool {
+pub fn sponsor_funding(sponsor: ByteArray, own_ref: OutputReference, successor: Output, payment: Option<Output>, increase: Int, supplement: Int, tx: Transaction) -> Bool {
   expect True = valid_deposit_owner(sponsor) && list.has(tx.extra_signatories, sponsor)
   let funding = list.filter(tx.inputs, fn(i) { i.output_reference != own_ref })
   expect True = funding != [] && list.all(funding, fn(i) {

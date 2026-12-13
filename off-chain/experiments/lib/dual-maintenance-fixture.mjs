@@ -59,7 +59,7 @@ export function auditMaintenance(t,built,p,params,{blake,decodeData,addressBytes
  if(b.has(15n))assert.equal(b.get(15n),0n);
  assert.deepEqual((b.get(14n)??[]).map(k=>k.toString('hex')),p.sponsored?[p.payer]:[]);
  assert.deepEqual(b.get(0n).map(keyDecoded).sort(),[key(p.commitment.input),key(p.funding.input)].sort());
- assert.deepEqual(b.get(18n).map(keyDecoded).sort(),[key(p.root.input),key(p.holder.input)].sort());
+ assert.deepEqual(b.get(18n).map(keyDecoded).sort(),[...(p.root?[key(p.root.input)]:[]),key(p.holder.input)].sort());
  assert.deepEqual(b.get(13n).map(keyDecoded),[key(p.collateral.input)]);
  assert.equal(b.get(3n),BigInt(p.slots.invalidHereafter));assert.equal(b.get(8n),BigInt(p.slots.invalidBefore));
  assert.equal(blake(t.bodyBytes),built.txHash);

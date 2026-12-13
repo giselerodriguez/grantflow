@@ -54,7 +54,7 @@ fn valid_content(c: DualReceiptContent) -> Bool {
   length_of_bytearray(c.content_hash) == 32 && c.nominal_total > 0 && c.nominal_total <= max_quanta &&
     c.recognized_total > 0 && c.recognized_total <= max_quanta
 }
-fn valid_node(s: DualOrderNode, policy: PolicyId) -> Bool {
+pub fn valid_node(s: DualOrderNode, policy: PolicyId) -> Bool {
   let identity = when (s.node.key, s.receipt) is {
     (None, None) -> True
     (Some(id), Some(c)) -> length_of_bytearray(id) == 32 && valid_content(c)

@@ -1,0 +1,15 @@
+    Compiling grantflow/on-chain 0.0.0 (.)
+    Compiling aiken-lang/stdlib v4.0.0 (./build/packages/aiken-lang-stdlib)
+    Compiling input-output-hk/contracts-library-aiken v0.1.0 (./build/packages/input-output-hk-contracts-library-aiken)
+   Generating project's blueprint (./plutus.json)
+
+  ⚠ I found a record update using all fields; thus redundant.
+     ╭─[./lib/grantflow/tests/dual_state_maintenance_test.ak:276:96]
+ 275 │  let b = s.budget
+ 276 │  let o = owned_financial_output(dual_financial_output(policy(),DualAgreementDatum { agreement: AgreementPosition { ..a, technical_deposit: 7, state: DualAgreement { ..s, budget: AgreementBudget { ..b, spent: 1 } } } }),owner)
+     ·                                                                                                ────────────────────────────────────────────────────────────┬───────────────────────────────────────────────────────────
+     ·                                                                                                                                                            ╰── redundant record update
+ 277 │  expect True = run(replace_output(tx(1),o),act(1))
+     ╰────
+
+      Summary 0 errors, 1 warning
