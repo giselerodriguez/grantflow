@@ -1,0 +1,137 @@
+TAP version 13
+# Subtest: API versionada y residual inicial exacto
+ok 1 - API versionada y residual inicial exacto
+  ---
+  duration_ms: 1.750981
+  type: 'test'
+  ...
+# Subtest: revalorar conserva pago e invalida autorización anterior
+ok 2 - revalorar conserva pago e invalida autorización anterior
+  ---
+  duration_ms: 0.405442
+  type: 'test'
+  ...
+# Subtest: nueva autorización restaura capacidad sin borrar histórico
+ok 3 - nueva autorización restaura capacidad sin borrar histórico
+  ---
+  duration_ms: 0.261421
+  type: 'test'
+  ...
+# Subtest: valoración reducida bajo consumo conserva exceso
+ok 4 - valoración reducida bajo consumo conserva exceso
+  ---
+  duration_ms: 0.246819
+  type: 'test'
+  ...
+# Subtest: máximo autorizado inferior al pago conserva demanda
+ok 5 - máximo autorizado inferior al pago conserva demanda
+  ---
+  duration_ms: 0.190905
+  type: 'test'
+  ...
+# Subtest: máximo y valoración son límites independientes
+ok 6 - máximo y valoración son límites independientes
+  ---
+  duration_ms: 0.200532
+  type: 'test'
+  ...
+# Subtest: ventanas de valoración y autorización independientes y semiabiertas
+ok 7 - ventanas de valoración y autorización independientes y semiabiertas
+  ---
+  duration_ms: 0.365537
+  type: 'test'
+  ...
+# Subtest: FULL_REQUIRED no admite autorización insuficiente
+ok 8 - FULL_REQUIRED no admite autorización insuficiente
+  ---
+  duration_ms: 0.125667
+  type: 'test'
+  ...
+# Subtest: revisión rechaza alterar identidad destinatario autoridad o histórico
+ok 9 - revisión rechaza alterar identidad destinatario autoridad o histórico
+  ---
+  duration_ms: 0.54114
+  type: 'test'
+  ...
+# Subtest: revisión rechaza saltos evidencia reutilizada prórroga y retroactividad
+ok 10 - revisión rechaza saltos evidencia reutilizada prórroga y retroactividad
+  ---
+  duration_ms: 0.497818
+  type: 'test'
+  ...
+# Subtest: no permite revisar valoración y autorización en el mismo predicado
+ok 11 - no permite revisar valoración y autorización en el mismo predicado
+  ---
+  duration_ms: 0.227035
+  type: 'test'
+  ...
+# Subtest: revisión de autorización exige nueva versión y valoración vigente
+ok 12 - revisión de autorización exige nueva versión y valoración vigente
+  ---
+  duration_ms: 0.45349
+  type: 'test'
+  ...
+# Subtest: rechaza ámbitos cruzados y modo efectivo
+ok 13 - rechaza ámbitos cruzados y modo efectivo
+  ---
+  duration_ms: 0.153664
+  type: 'test'
+  ...
+# Subtest: rechaza cantidades inválidas getters y vínculos de versión falsos
+ok 14 - rechaza cantidades inválidas getters y vínculos de versión falsos
+  ---
+  duration_ms: 0.323462
+  type: 'test'
+  ...
+# Subtest: no modifica estados ni contexto
+ok 15 - no modifica estados ni contexto
+  ---
+  duration_ms: 1.094638
+  type: 'test'
+  ...
+# Subtest: fórmulas exactas fijo porcentaje y porcentaje con tope
+ok 16 - fórmulas exactas fijo porcentaje y porcentaje con tope
+  ---
+  duration_ms: 0.514378
+  type: 'test'
+  ...
+# Subtest: obligación y máximo coexisten con redondeos distintos sin disponer capital
+ok 17 - obligación y máximo coexisten con redondeos distintos sin disponer capital
+  ---
+  duration_ms: 0.192034
+  type: 'test'
+  ...
+# Subtest: fórmula exige base agregada versionada y vigencia
+ok 18 - fórmula exige base agregada versionada y vigencia
+  ---
+  duration_ms: 0.267563
+  type: 'test'
+  ...
+# Subtest: rechaza razones no reducidas fuera de rango y exigibilidad incompleta
+ok 19 - rechaza razones no reducidas fuera de rango y exigibilidad incompleta
+  ---
+  duration_ms: 0.334361
+  type: 'test'
+  ...
+# Subtest: porcentaje exacto al límite de 256 bits
+ok 20 - porcentaje exacto al límite de 256 bits
+  ---
+  duration_ms: 0.160766
+  type: 'test'
+  ...
+# Subtest: vertical: demanda permanece visible con autorización obsoleta o insuficiente
+ok 21 - vertical: demanda permanece visible con autorización obsoleta o insuficiente
+  ---
+  duration_ms: 3.38905
+  type: 'test'
+  ...
+1..21
+# tests 21
+# suites 0
+# pass 21
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 94.605197
+EXIT_CODE=0
