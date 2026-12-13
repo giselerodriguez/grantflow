@@ -1,0 +1,2 @@
+# Preservar evidencia original de aceptacion.
+/runs/*.txt -text !eol

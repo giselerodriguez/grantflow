@@ -4,6 +4,8 @@ Esta carpeta contiene la intención técnica del protocolo, sus invariantes, las
 
 ## Núcleos y contratos
 
+- [GF-ECON-002: frontera económica agnóstica y modalidades](GF-ECON-002.md): suplemento objetivo de ECON-001 para el desarrollo independiente de infraestructura; no modifica perfiles históricos. [Caso de aceptación GF-CORE-01](acceptance/GF-CORE-01-acceptance.md).
+
 - [GF-ECON-001: modelo económico cooperativo y contratos transversales](GF-ECON-001.md): alcance objetivo acordado y roadmap de correcciones. Los contratos siguientes conservan la línea base hasta su actualización vertical; no acreditan las nuevas capacidades.
 
 - [Motor de asignación (AE)](allocation-engine.md): restricciones, objetivos, flujo máximo y verificación independiente.

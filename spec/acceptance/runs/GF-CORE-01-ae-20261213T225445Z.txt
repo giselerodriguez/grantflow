@@ -1,0 +1,15 @@
+✔ inicial: 8 M, déficit 2 M, remanente 4 M (4.279303ms)
+✔ ampliación hipotética previa: 10 M, déficit 0, remanente 2 M (2.083406ms)
+✔ después de O1 y revaloración: 0 M, déficit 3 M, remanente 4 M (0.621469ms)
+✔ rama con revisión de acuerdo A: 2 M, déficit 1 M, remanente 2 M (0.358327ms)
+✔ el límite agregado A no se duplica por dos compromisos (1.038522ms)
+✔ certificado adulterado no acredita optimalidad (0.691407ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 87.552239
+EXIT_CODE=0
