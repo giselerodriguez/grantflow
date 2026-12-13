@@ -1,0 +1,580 @@
+    Compiling grantflow/on-chain 0.0.0 (.)
+    Compiling aiken-lang/stdlib v4.0.0 (./build/packages/aiken-lang-stdlib)
+    Compiling input-output-hk/contracts-library-aiken v0.1.0 (./build/packages/input-output-hk-contracts-library-aiken)
+   Collecting all tests scenarios within module(s): *grantflow/tests/dual_recovery_test*
+      Testing ...
+{
+  "seed": 16065042,
+  "summary": {
+    "total": 46,
+    "passed": 46,
+    "failed": 0,
+    "kind": {
+      "unit": 46,
+      "property": 0
+    }
+  },
+  "modules": [
+    {
+      "name": "grantflow/tests/dual_recovery_test",
+      "summary": {
+        "total": 46,
+        "passed": 46,
+        "failed": 0,
+        "kind": {
+          "unit": 46,
+          "property": 0
+        }
+      },
+      "tests": [
+        {
+          "title": "recovery_open_at_expiry_without_discretionary_signatures",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1058671,
+            "cpu": 436336402
+          }
+        },
+        {
+          "title": "recovery_after_expiry",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1076349,
+            "cpu": 441850328
+          }
+        },
+        {
+          "title": "recovery_after_root_expiry",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1076349,
+            "cpu": 441850328
+          }
+        },
+        {
+          "title": "recovery_closing_before_commitment_expiry",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1024662,
+            "cpu": 423727652
+          }
+        },
+        {
+          "title": "recovery_payment_supplement_external",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1058671,
+            "cpu": 436336402
+          }
+        },
+        {
+          "title": "recovery_root_reference_replacement",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1069767,
+            "cpu": 439967604
+          }
+        },
+        {
+          "title": "recovery_preserves_nominal_history",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 107471,
+            "cpu": 48393105
+          }
+        },
+        {
+          "title": "recovery_no_second_refund",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 132453,
+            "cpu": 54713513
+          }
+        },
+        {
+          "title": "recovery_bad_conservation",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 80406,
+            "cpu": 36169526
+          }
+        },
+        {
+          "title": "recovery_negative_history",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 47555,
+            "cpu": 23973643
+          }
+        },
+        {
+          "title": "recovery_deposit_overflow",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 70178,
+            "cpu": 31739313
+          }
+        },
+        {
+          "title": "recovery_bad_window",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 94560,
+            "cpu": 40905520
+          }
+        },
+        {
+          "title": "recovery_legacy_follower_encoding",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 6685,
+            "cpu": 3016481
+          }
+        },
+        {
+          "title": "recovery_reject_early_open",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 900789,
+            "cpu": 364384336
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = and {\n    valid_ref(root_input.output_reference),\n    root_input.output_reference != own_ref,\n    root.project_policy == policy,\n    length_of_bytearray(agreement_hash) == 32,\n    root.agreement_hash == agreement_hash,\n    positive64(root.version), positive64(root.live_commitments),\n    positive64(root.technical_deposit),\n    valid_window(root.project_window),\n    assets.quantity_of(root_input.output.value, policy, project_token_name) == 1,\n    root_input.output == dual_project_output(root),\n    root.phase == Open || root.phase == Closing,\n    ledger_window(tx.validity_range) != None,\n    root.phase == Closing || ledger_expiry_time_reached(tx.validity_range, before.window),\n  }"
+          ]
+        },
+        {
+          "title": "recovery_reject_crosses_expiry",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 900789,
+            "cpu": 364384336
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = and {\n    valid_ref(root_input.output_reference),\n    root_input.output_reference != own_ref,\n    root.project_policy == policy,\n    length_of_bytearray(agreement_hash) == 32,\n    root.agreement_hash == agreement_hash,\n    positive64(root.version), positive64(root.live_commitments),\n    positive64(root.technical_deposit),\n    valid_window(root.project_window),\n    assets.quantity_of(root_input.output.value, policy, project_token_name) == 1,\n    root_input.output == dual_project_output(root),\n    root.phase == Open || root.phase == Closing,\n    ledger_window(tx.validity_range) != None,\n    root.phase == Closing || ledger_expiry_time_reached(tx.validity_range, before.window),\n  }"
+          ]
+        },
+        {
+          "title": "recovery_reject_infinite_upper",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 814504,
+            "cpu": 333658146
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = and {\n    valid_ref(root_input.output_reference),\n    root_input.output_reference != own_ref,\n    root.project_policy == policy,\n    length_of_bytearray(agreement_hash) == 32,\n    root.agreement_hash == agreement_hash,\n    positive64(root.version), positive64(root.live_commitments),\n    positive64(root.technical_deposit),\n    valid_window(root.project_window),\n    assets.quantity_of(root_input.output.value, policy, project_token_name) == 1,\n    root_input.output == dual_project_output(root),\n    root.phase == Open || root.phase == Closing,\n    ledger_window(tx.validity_range) != None,\n    root.phase == Closing || ledger_expiry_time_reached(tx.validity_range, before.window),\n  }"
+          ]
+        },
+        {
+          "title": "recovery_reject_closed_project",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 792518,
+            "cpu": 325348808
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = and {\n    valid_ref(root_input.output_reference),\n    root_input.output_reference != own_ref,\n    root.project_policy == policy,\n    length_of_bytearray(agreement_hash) == 32,\n    root.agreement_hash == agreement_hash,\n    positive64(root.version), positive64(root.live_commitments),\n    positive64(root.technical_deposit),\n    valid_window(root.project_window),\n    assets.quantity_of(root_input.output.value, policy, project_token_name) == 1,\n    root_input.output == dual_project_output(root),\n    root.phase == Open || root.phase == Closing,\n    ledger_window(tx.validity_range) != None,\n    root.phase == Closing || ledger_expiry_time_reached(tx.validity_range, before.window),\n  }"
+          ]
+        },
+        {
+          "title": "recovery_reject_zero_counter",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 707615,
+            "cpu": 290119504
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = and {\n    valid_ref(root_input.output_reference),\n    root_input.output_reference != own_ref,\n    root.project_policy == policy,\n    length_of_bytearray(agreement_hash) == 32,\n    root.agreement_hash == agreement_hash,\n    positive64(root.version), positive64(root.live_commitments),\n    positive64(root.technical_deposit),\n    valid_window(root.project_window),\n    assets.quantity_of(root_input.output.value, policy, project_token_name) == 1,\n    root_input.output == dual_project_output(root),\n    root.phase == Open || root.phase == Closing,\n    ledger_window(tx.validity_range) != None,\n    root.phase == Closing || ledger_expiry_time_reached(tx.validity_range, before.window),\n  }"
+          ]
+        },
+        {
+          "title": "recovery_reject_wrong_agreement",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 707064,
+            "cpu": 288414358
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = and {\n    valid_ref(root_input.output_reference),\n    root_input.output_reference != own_ref,\n    root.project_policy == policy,\n    length_of_bytearray(agreement_hash) == 32,\n    root.agreement_hash == agreement_hash,\n    positive64(root.version), positive64(root.live_commitments),\n    positive64(root.technical_deposit),\n    valid_window(root.project_window),\n    assets.quantity_of(root_input.output.value, policy, project_token_name) == 1,\n    root_input.output == dual_project_output(root),\n    root.phase == Open || root.phase == Closing,\n    ledger_window(tx.validity_range) != None,\n    root.phase == Closing || ledger_expiry_time_reached(tx.validity_range, before.window),\n  }"
+          ]
+        },
+        {
+          "title": "recovery_reject_no_root",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 559758,
+            "cpu": 242392449
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect [root_input] = list.filter(tx.reference_inputs, fn(i) { protected(policy, i.output) })"
+          ]
+        },
+        {
+          "title": "recovery_reject_duplicate_root",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 581620,
+            "cpu": 252750513
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect [root_input] = list.filter(tx.reference_inputs, fn(i) { protected(policy, i.output) })"
+          ]
+        },
+        {
+          "title": "recovery_reject_root_wrong_value",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 750864,
+            "cpu": 305160981
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = and {\n    valid_ref(root_input.output_reference),\n    root_input.output_reference != own_ref,\n    root.project_policy == policy,\n    length_of_bytearray(agreement_hash) == 32,\n    root.agreement_hash == agreement_hash,\n    positive64(root.version), positive64(root.live_commitments),\n    positive64(root.technical_deposit),\n    valid_window(root.project_window),\n    assets.quantity_of(root_input.output.value, policy, project_token_name) == 1,\n    root_input.output == dual_project_output(root),\n    root.phase == Open || root.phase == Closing,\n    ledger_window(tx.validity_range) != None,\n    root.phase == Closing || ledger_expiry_time_reached(tx.validity_range, before.window),\n  }"
+          ]
+        },
+        {
+          "title": "recovery_reject_wrong_commitment_seed",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 495141,
+            "cpu": 203648718
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = and {\n    valid_ref(own_ref), valid_ref(seed),\n    before.project_policy == policy,\n    before.commitment_id == dual_commitment_token_name(seed),\n    input.output == dual_financial_output(policy, financial),\n    uint64(supplement), uint64(before.balance + supplement),\n  }"
+          ]
+        },
+        {
+          "title": "recovery_reject_wrong_commitment_value",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 538195,
+            "cpu": 229454074
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = and {\n    valid_ref(own_ref), valid_ref(seed),\n    before.project_policy == policy,\n    before.commitment_id == dual_commitment_token_name(seed),\n    input.output == dual_financial_output(policy, financial),\n    uint64(supplement), uint64(before.balance + supplement),\n  }"
+          ]
+        },
+        {
+          "title": "recovery_reject_wrong_commitment_address",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 323902,
+            "cpu": 138783507
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect Script(policy) = input.output.address.payment_credential"
+          ]
+        },
+        {
+          "title": "recovery_reject_no_datum",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 302552,
+            "cpu": 129182821
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect Some(raw) = datum"
+          ]
+        },
+        {
+          "title": "recovery_reject_additional_protected_input",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 537217,
+            "cpu": 218872479
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect [only] = list.filter(tx.inputs, fn(i) { is_protected_input(i, policy) })"
+          ]
+        },
+        {
+          "title": "recovery_reject_other_script_input",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 558115,
+            "cpu": 223292070
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect [only] = list.filter(tx.inputs, fn(i) { is_protected_input(i, policy) })"
+          ]
+        },
+        {
+          "title": "recovery_reject_additional_protected_output",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 986157,
+            "cpu": 397098884
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect [successor] = list.filter(tx.outputs, fn(o) { protected(policy, o) })"
+          ]
+        },
+        {
+          "title": "recovery_reject_wrong_successor_deposit",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 1180327,
+            "cpu": 492674455
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = run(replace_successor(tx(), c_output(DualCommitment { ..c, technical_deposit: c.technical_deposit - 1 })), 0)"
+          ]
+        },
+        {
+          "title": "recovery_reject_wrong_successor_history",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 1180361,
+            "cpu": 492748925
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = run(replace_successor(tx(), c_output(DualCommitment { ..c, disbursed: c.disbursed - 1, refunded: c.refunded + 1 })), 0)"
+          ]
+        },
+        {
+          "title": "recovery_reject_wrong_successor_funder",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 1179429,
+            "cpu": 490448295
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = run(replace_successor(tx(), c_output(DualCommitment { ..c, funder: operator })), 0)"
+          ]
+        },
+        {
+          "title": "recovery_reject_payment_wrong_destination",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 1093706,
+            "cpu": 456968764
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = run(replace_payment(tx(), Output { ..o, address: address.from_verification_key(operator) }), 0)"
+          ]
+        },
+        {
+          "title": "recovery_reject_payment_short",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 1115052,
+            "cpu": 470265758
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = run(replace_payment(tx(), Output { ..o, value: assets.from_lovelace(commitment().balance - 1) }), 0)"
+          ]
+        },
+        {
+          "title": "recovery_reject_payment_duplicate",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 1091753,
+            "cpu": 441283534
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect [payment] = list.filter(tx.outputs, fn(o) { tagged_for(o, policy, own_ref) })"
+          ]
+        },
+        {
+          "title": "recovery_reject_payment_wrong_tag",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 1136166,
+            "cpu": 482707524
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = run(replace_payment(tx(), Output { ..o, datum: InlineDatum(raw) }), 0)"
+          ]
+        },
+        {
+          "title": "recovery_reject_negative_supplement",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 473580,
+            "cpu": 196233358
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = and {\n    valid_ref(own_ref), valid_ref(seed),\n    before.project_policy == policy,\n    before.commitment_id == dual_commitment_token_name(seed),\n    input.output == dual_financial_output(policy, financial),\n    uint64(supplement), uint64(before.balance + supplement),\n  }"
+          ]
+        },
+        {
+          "title": "recovery_reject_wrong_redeemer",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 537409,
+            "cpu": 224758166
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = and {\n    only == input,\n    tx.redeemers == [Pair(Spend(own_ref), action)],\n    tx.mint == assets.zero,\n    tx.withdrawals == [], tx.certificates == [],\n    tx.votes == [], tx.proposal_procedures == [],\n    tx.current_treasury_amount == None, tx.treasury_donation == None,\n  }"
+          ]
+        },
+        {
+          "title": "recovery_reject_additional_mint",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 557669,
+            "cpu": 229798992
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = and {\n    only == input,\n    tx.redeemers == [Pair(Spend(own_ref), action)],\n    tx.mint == assets.zero,\n    tx.withdrawals == [], tx.certificates == [],\n    tx.votes == [], tx.proposal_procedures == [],\n    tx.current_treasury_amount == None, tx.treasury_donation == None,\n  }"
+          ]
+        },
+        {
+          "title": "recovery_reject_additional_treasury_donation",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 580814,
+            "cpu": 248126259
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = and {\n    only == input,\n    tx.redeemers == [Pair(Spend(own_ref), action)],\n    tx.mint == assets.zero,\n    tx.withdrawals == [], tx.certificates == [],\n    tx.votes == [], tx.proposal_procedures == [],\n    tx.current_treasury_amount == None, tx.treasury_donation == None,\n  }"
+          ]
+        },
+        {
+          "title": "recovery_reject_additional_withdraw",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 537637,
+            "cpu": 228347727
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = and {\n    only == input,\n    tx.redeemers == [Pair(Spend(own_ref), action)],\n    tx.mint == assets.zero,\n    tx.withdrawals == [], tx.certificates == [],\n    tx.votes == [], tx.proposal_procedures == [],\n    tx.current_treasury_amount == None, tx.treasury_donation == None,\n  }"
+          ]
+        },
+        {
+          "title": "recovery_reject_follow_without_specialist",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 302746,
+            "cpu": 125998691
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = validate_recovery_spend(ref(0), agreement_hash, specialist, Some(raw), RecoveryFollow(ref(9)), ref(2), t)"
+          ]
+        },
+        {
+          "title": "recovery_reject_cross_policy_root",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 580665,
+            "cpu": 250628394
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect [root_input] = list.filter(tx.reference_inputs, fn(i) { protected(policy, i.output) })"
+          ]
+        },
+        {
+          "title": "recovery_reject_datum_argument_mismatch",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 452376,
+            "cpu": 176806238
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect Some(after) = refund_successor(before)"
+          ]
+        },
+        {
+          "title": "recovery_reject_zero_balance_transaction",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 451804,
+            "cpu": 169340114
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect Some(after) = refund_successor(before)"
+          ]
+        },
+        {
+          "title": "recovery_reject_inclusive_upper_bound",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 835727,
+            "cpu": 340334265
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = and {\n    valid_ref(root_input.output_reference),\n    root_input.output_reference != own_ref,\n    root.project_policy == policy,\n    length_of_bytearray(agreement_hash) == 32,\n    root.agreement_hash == agreement_hash,\n    positive64(root.version), positive64(root.live_commitments),\n    positive64(root.technical_deposit),\n    valid_window(root.project_window),\n    assets.quantity_of(root_input.output.value, policy, project_token_name) == 1,\n    root_input.output == dual_project_output(root),\n    root.phase == Open || root.phase == Closing,\n    ledger_window(tx.validity_range) != None,\n    root.phase == Closing || ledger_expiry_time_reached(tx.validity_range, before.window),\n  }"
+          ]
+        }
+      ]
+    }
+  ]
+}
+      Summary 46 checks, 0 errors, 0 warnings
