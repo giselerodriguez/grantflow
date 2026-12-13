@@ -55,3 +55,6 @@ test('precio con salto final no es decimal canónico',()=>{const x=setup();x.env
 test('entero de parámetros con salto final no es canónico',()=>{const x=setup();x.environment.parameters.epoch='331\n';bind(x);bad(x);});
 test('dictamen ligado a evidencia y política, además de intención y bytes',()=>{const x=setup(),a=run(x);x.policy.reserveMem=1n;const b=run(x);assert.notEqual(a.policyDigest,b.policyDigest);assert.equal(a.evidenceDigest,b.evidenceDigest);x.evidence.minimumFee++;assert.notEqual(b.evidenceDigest,run(x).evidenceDigest);});
 test('cota de tamaño firmada participa en la comisión, no sólo bytes sin firma',()=>{const x=setup(),a=run(x);x.evidence.witnessKeyHashes.push(pk(100));const b=run(x);assert.equal(b.signedUpperBytes-a.signedUpperBytes,110n);assert.equal(b.feeFloor-a.feeFloor,4840n);});
+
+test('modo histórico no permite eludir tarifa escalonada',()=>{const x=setup();x.evidence.referenceScriptBytes=25601n;bad(x);});
+test('modo canónico rechaza referencias fuera del tope soportado',()=>{const x=setup();x.environment.protocolMajor=11;bind(x);x.evidence.witnessMode='VKEY_ONLY_CANONICAL';x.evidence.referenceScriptBytes=204801n;bad(x);});

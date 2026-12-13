@@ -4,6 +4,7 @@
 // no autentican evidencia ni reemplazan la auditoría semántica del adaptador.
 import {createHash} from 'node:crypto';
 import {MAX_U64} from './dual-arithmetic.mjs';
+import {tieredReferenceFee,MAX_REFERENCE_BYTES,REFERENCE_STRIDE} from './reference-script-fee.mjs';
 
 export class AdmissionEvidenceError extends Error {
   constructor(message){super(message);this.name='AdmissionEvidenceError';}
@@ -107,9 +108,13 @@ export function admitDualSettlement(intent,cborHex,evidence,environment,policy){
   check(positive(evidence.fee)&&positive(evidence.minimumFee)&&positive(evidence.referenceScriptBytes),'comisión o tamaño de referencia inválido');
   const [mn,md]=p.price_mem,[sn,sd]=p.price_step,[rn,rd]=p.min_fee_ref_script_cost_per_byte;
   const executionFee=ceil(mem*mn*sd+steps*sn*md,md*sd);
-  // Cota base independiente (no calcula escalones de tarifa de referencia).
-  // minimumFee DEBE incluir el mínimo integral sobre la cota firmada anterior.
-  const feeFloor=p.min_fee_b+p.min_fee_a*signedUpperBytes+executionFee+ceil(evidence.referenceScriptBytes*rn,rd);
+  // Modo histórico conserva su cota lineal. En el modo canónico versionado
+  // la tarifa Conway exacta se comprueba también en el gate, no sólo adaptador.
+  // minimumFee DEBE incluir el mínimo integral sobre la cota firmada.
+  const canonicalFee=evidence.witnessMode==='VKEY_ONLY_CANONICAL';
+  check(evidence.referenceScriptBytes<=(canonicalFee?MAX_REFERENCE_BYTES:REFERENCE_STRIDE),'referencias fuera del perfil de tarifa');
+  const referenceFee=canonicalFee?tieredReferenceFee(evidence.referenceScriptBytes,rn,rd):ceil(evidence.referenceScriptBytes*rn,rd);
+  const feeFloor=p.min_fee_b+p.min_fee_a*signedUpperBytes+executionFee+referenceFee;
   check(evidence.minimumFee>=feeFloor,'mínimo integral declarado inferior a cota independiente');floor('FEE',evidence.fee,evidence.minimumFee);
   const c=evidence.collateral;shape(c,['inputs','total','return'],'colateral inválido');check(positive(c.total),'total de colateral inválido');
   let available=0n;for(const i of array(c.inputs,64,'inputs de colateral inválidos')){shape(i,['ref','coin'],'input de colateral inválido');add(i.ref);check(positive(i.coin),'moneda de colateral inválida');available+=i.coin;}

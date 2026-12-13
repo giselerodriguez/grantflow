@@ -1,0 +1,487 @@
+    Compiling grantflow/on-chain 0.0.0 (.)
+    Compiling aiken-lang/stdlib v4.0.0 (./build/packages/aiken-lang-stdlib)
+    Compiling input-output-hk/contracts-library-aiken v0.1.0 (./build/packages/input-output-hk-contracts-library-aiken)
+   Collecting all tests scenarios within module(s): *grantflow/tests/dual_owned_compact_test*
+      Testing ...
+{
+  "seed": 1168456461,
+  "summary": {
+    "total": 37,
+    "passed": 37,
+    "failed": 0,
+    "kind": {
+      "unit": 37,
+      "property": 0
+    }
+  },
+  "modules": [
+    {
+      "name": "grantflow/tests/dual_owned_compact_test",
+      "summary": {
+        "total": 37,
+        "passed": 37,
+        "failed": 0,
+        "kind": {
+          "unit": 37,
+          "property": 0
+        }
+      },
+      "tests": [
+        {
+          "title": "owned_settlement_full_without_technical_owner_signatures",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 11839442,
+            "cpu": 4725987596
+          }
+        },
+        {
+          "title": "owned_settlement_permuted_outputs",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 11866218,
+            "cpu": 4733695551
+          }
+        },
+        {
+          "title": "owned_settlement_reject_missing_owner",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 8526531,
+            "cpu": 3290468533
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect [owner, ..ot] = owners"
+          ]
+        },
+        {
+          "title": "owned_settlement_reject_extra_owner",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 8589897,
+            "cpu": 3353757875
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = withdraw_ok(set_order(t, OwnedOrder { ..o, owners: [owner_c, owner_a, owner_n, owner_r] }))"
+          ]
+        },
+        {
+          "title": "owned_settlement_reject_swapped_owner",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 8462339,
+            "cpu": 3247630345
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = b.token == a.token && valid_deposit_owner(owner) &&\n        !list.any(bt, fn(x) { x.token == b.token }) &&\n        list.has(actual_before, owned_financial_output(b.output, owner)) &&\n        list.has(actual_after, owned_financial_output(a.output, owner))"
+          ]
+        },
+        {
+          "title": "owned_settlement_reject_wrong_root_owner",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 6358158,
+            "cpu": 2463156885
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect Some(root) = owned_root_ref(f.policy, o, tx)"
+          ]
+        },
+        {
+          "title": "owned_settlement_reject_legacy_root",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 5583624,
+            "cpu": 2232936997
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect Some(root) = owned_root_ref(f.policy, o, tx)"
+          ]
+        },
+        {
+          "title": "owned_settlement_reject_legacy_order",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 3356349,
+            "cpu": 1491768270
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect action: OwnedSpendAction = raw"
+          ]
+        },
+        {
+          "title": "owned_settlement_reject_commitment_owner_change",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 10788425,
+            "cpu": 4407621552
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = b.token == a.token && valid_deposit_owner(owner) &&\n        !list.any(bt, fn(x) { x.token == b.token }) &&\n        list.has(actual_before, owned_financial_output(b.output, owner)) &&\n        list.has(actual_after, owned_financial_output(a.output, owner))"
+          ]
+        },
+        {
+          "title": "owned_settlement_reject_agreement_owner_change",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 10851623,
+            "cpu": 4449479737
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = b.token == a.token && valid_deposit_owner(owner) &&\n        !list.any(bt, fn(x) { x.token == b.token }) &&\n        list.has(actual_before, owned_financial_output(b.output, owner)) &&\n        list.has(actual_after, owned_financial_output(a.output, owner))"
+          ]
+        },
+        {
+          "title": "owned_settlement_reject_need_owner_change",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 10894663,
+            "cpu": 4499123251
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = b.token == a.token && valid_deposit_owner(owner) &&\n        !list.any(bt, fn(x) { x.token == b.token }) &&\n        list.has(actual_before, owned_financial_output(b.output, owner)) &&\n        list.has(actual_after, owned_financial_output(a.output, owner))"
+          ]
+        },
+        {
+          "title": "owned_settlement_reject_legacy_financial_output",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 10766087,
+            "cpu": 4397773158
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = b.token == a.token && valid_deposit_owner(owner) &&\n        !list.any(bt, fn(x) { x.token == b.token }) &&\n        list.has(actual_before, owned_financial_output(b.output, owner)) &&\n        list.has(actual_after, owned_financial_output(a.output, owner))"
+          ]
+        },
+        {
+          "title": "owned_refund_no_discretionary_signatures",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1231811,
+            "cpu": 505327926
+          }
+        },
+        {
+          "title": "owned_refund_reject_early",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 1076085,
+            "cpu": 437349477
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = and {\n    valid_deposit_owner(root_owner), valid_ref(root_input.output_reference), root_input.output_reference != own_ref,\n    root.project_policy == policy, length_of_bytearray(agreement_hash) == 32, root.agreement_hash == agreement_hash,\n    positive64(root.version), positive64(root.live_commitments), positive64(root.technical_deposit), valid_window(root.project_window),\n    assets.quantity_of(root_input.output.value, policy, project_token_name) == 1,\n    root_input.output == owned_root_output(dual_project_output(root), root_owner),\n    root.phase == Open || root.phase == Closing, ledger_window(tx.validity_range) != None,\n    root.phase == Closing || ledger_expiry_time_reached(tx.validity_range, before.window),\n  }"
+          ]
+        },
+        {
+          "title": "owned_refund_reject_owner_change",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 1354975,
+            "cpu": 561693176
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = refund_ok(Transaction { ..t, outputs: [out,p] })"
+          ]
+        },
+        {
+          "title": "owned_refund_reject_legacy_input",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 497014,
+            "cpu": 206579168
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect owned: OwnedDatum = raw"
+          ]
+        },
+        {
+          "title": "owned_refund_reject_short_owner",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 668653,
+            "cpu": 264630940
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = and {\n    valid_deposit_owner(deposit_owner), valid_ref(own_ref), valid_ref(seed),\n    before.project_policy == policy, before.commitment_id == dual_commitment_token_name(seed),\n    input.output == owned_financial_output(dual_financial_output(policy, financial), deposit_owner),\n    uint64(supplement), uint64(before.balance + supplement),\n  }"
+          ]
+        },
+        {
+          "title": "owned_refund_reject_legacy_root",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 820574,
+            "cpu": 341604792
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect owned_root: OwnedDatum = root_raw"
+          ]
+        },
+        {
+          "title": "owned_creation_consent_explicit",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 18100,
+            "cpu": 4485179
+          }
+        },
+        {
+          "title": "owned_settlement_reject_owner_change_order_and_successor",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 11627889,
+            "cpu": 4651821520
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = b.token == a.token && valid_deposit_owner(owner) &&\n        !list.any(bt, fn(x) { x.token == b.token }) &&\n        list.has(actual_before, owned_financial_output(b.output, owner)) &&\n        list.has(actual_after, owned_financial_output(a.output, owner))"
+          ]
+        },
+        {
+          "title": "owned_settlement_reject_legacy_financial_input",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 10744771,
+            "cpu": 4385237968
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = b.token == a.token && valid_deposit_owner(owner) &&\n        !list.any(bt, fn(x) { x.token == b.token }) &&\n        list.has(actual_before, owned_financial_output(b.output, owner)) &&\n        list.has(actual_after, owned_financial_output(a.output, owner))"
+          ]
+        },
+        {
+          "title": "owned_refund_reject_deposit_change",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 1376321,
+            "cpu": 568173617
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = refund_ok(Transaction { ..t, outputs: [out,p] })"
+          ]
+        },
+        {
+          "title": "owned_refund_reject_legacy_successor",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 1354269,
+            "cpu": 559795599
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = refund_ok(Transaction { ..t, outputs: [dual_financial_output(policy(), DualCommitmentDatum { seed: seed(), commitment: next }),p] })"
+          ]
+        },
+        {
+          "title": "compact_reject_nonzero_withdraw",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 4159080,
+            "cpu": 1712708446
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = require_dual_forward(specialist, f, tx) && pairs.get_first(tx.redeemers, Mint(f.policy)) == Some(mint_action)"
+          ]
+        },
+        {
+          "title": "compact_reject_missing_mint_redeemer",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 4329245,
+            "cpu": 1797106477
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = require_dual_forward(specialist, f, tx) && pairs.get_first(tx.redeemers, Mint(f.policy)) == Some(mint_action)"
+          ]
+        },
+        {
+          "title": "compact_reject_missing_mint",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 5085428,
+            "cpu": 2022031431
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = assets.tokens(tx.mint, policy) == assets.tokens(assets.from_asset(policy, receipt_name, 1), policy)"
+          ]
+        },
+        {
+          "title": "compact_reject_duplicate_registry_output",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 5293886,
+            "cpu": 2088645725
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect [successor] = list.filter(tx.outputs, fn(o) { assets.quantity_of(o.value, policy, name) != 0 })"
+          ]
+        },
+        {
+          "title": "compact_reject_duplicate_predecessor",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 5127972,
+            "cpu": 2044669007
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect [input] = list.filter(tx.inputs, fn(i) { i.output_reference == request.predecessor })"
+          ]
+        },
+        {
+          "title": "compact_reject_missing_seed",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 8059720,
+            "cpu": 3070521847
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect [seed, ..st] = seeds"
+          ]
+        },
+        {
+          "title": "compact_reject_extra_seed",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 8144102,
+            "cpu": 3102486973
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = seeds == []"
+          ]
+        },
+        {
+          "title": "compact_reject_wrong_seed",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 8101306,
+            "cpu": 3088437926
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = length_of_bytearray(seed.transaction_id) == 32 && seed.output_index >= 0 && seed.output_index <= max_u64 && c.commitment_id == name"
+          ]
+        },
+        {
+          "title": "compact_reject_extra_protected_output",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 7471188,
+            "cpu": 2917532790
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = withdraw_ok(Transaction { ..t, outputs: [c, ..t.outputs] })"
+          ]
+        },
+        {
+          "title": "compact_reject_duplicate_input_ref",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 7430140,
+            "cpu": 2900794746
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = withdraw_ok(Transaction { ..t, inputs: [c, a, Input { ..n, output_reference: a.output_reference }, r] })"
+          ]
+        },
+        {
+          "title": "compact_differential_original_fixture",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 11578041,
+            "cpu": 4575215104
+          }
+        },
+        {
+          "title": "compact_differential_permutation",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 11604817,
+            "cpu": 4582923059
+          }
+        },
+        {
+          "title": "compact_reject_altered_value",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 7726799,
+            "cpu": 3030980904
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = b.token == a.token && valid_deposit_owner(owner) &&\n        !list.any(bt, fn(x) { x.token == b.token }) &&\n        list.has(actual_before, owned_financial_output(b.output, owner)) &&\n        list.has(actual_after, owned_financial_output(a.output, owner))"
+          ]
+        },
+        {
+          "title": "compact_shared_technical_owner_allowed",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 22848279,
+            "cpu": 9268162821
+          }
+        }
+      ]
+    }
+  ]
+}
+      Summary 37 checks, 0 errors, 0 warnings

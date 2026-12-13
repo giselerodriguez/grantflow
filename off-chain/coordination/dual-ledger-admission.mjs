@@ -1,15 +1,16 @@
 // F4D2: puente interno. No aceptar plan, built, entorno ni evaluador de HTTP.
 import assert from 'node:assert/strict';
+import {tieredReferenceFee} from './reference-script-fee.mjs';
 import {measureDualCbor,ledgerScriptBytes} from './dual-cbor-metrics.mjs';
 import {admitDualSettlement,orderIntentDigest,unsignedTransactionDigest,admissionEnvironmentDigest} from './dual-sp-admission.mjs';
 const ceil=(n,d)=>(n+d-1n)/d;
 function decimal(s){const m=/^(\d+)(?:\.(\d+))?(?:[eE]([+-]?\d+))?$/.exec(s);assert.ok(m&&m[0]===s&&s.length<=80);const e=Number(m[3]??0)-(m[2]?.length??0);assert.ok(Number.isSafeInteger(e)&&Math.abs(e)<=64);const n=BigInt(m[1]+(m[2]??''));return e<0?[n,10n**BigInt(-e)]:[n*10n**BigInt(e),1n];}
 export function minimumDualFee(params,bytes,mem,steps,referenceBytes){
- // Perfil C5E: sólo dos scripts V3 y primer escalón Conway. No extrapolar.
- assert.ok(referenceBytes>0n&&referenceBytes<=25600n,'Tarifa de referencia fuera del perfil soportado');
+ // Perfil restringido de dos scripts V3; tarifa Conway escalonada exacta.
+ assert.ok(typeof referenceBytes==='bigint'&&referenceBytes>0n,'Referencias ausentes');
  const [mn,md]=decimal(params.price_mem),[sn,sd]=decimal(params.price_step),[rn,rd]=decimal(params.min_fee_ref_script_cost_per_byte);
  const base=BigInt(params.min_fee_b)+BigInt(params.min_fee_a)*bytes;
- const execution=ceil(mem*mn*sd+steps*sn*md,md*sd),reference=ceil(referenceBytes*rn,rd);
+ const execution=ceil(mem*mn*sd+steps*sn*md,md*sd),reference=tieredReferenceFee(referenceBytes,rn,rd);
  return {base,execution,reference,total:base+execution+reference};
 }
 const ref=([h,i])=>{assert.ok(Buffer.isBuffer(h)&&h.length===32&&typeof i==='bigint'&&i>=0n&&i<=65535n);return {txHash:h.toString('hex'),outputIndex:Number(i)};};
