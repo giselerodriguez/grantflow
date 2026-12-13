@@ -103,3 +103,6 @@
 
 # Evidencia original FIX-005B4A.
 /allocation/runs/GF-FIX-005B4A-*.txt -text !eol
+
+# Evidencia original FIX-005B4B1.
+/allocation/runs/GF-FIX-005B4B1-*.txt -text !eol
