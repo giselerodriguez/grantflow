@@ -1,0 +1,747 @@
+    Compiling grantflow/on-chain 0.0.0 (.)
+    Compiling aiken-lang/stdlib v4.0.0 (./build/packages/aiken-lang-stdlib)
+    Compiling input-output-hk/contracts-library-aiken v0.1.0 (./build/packages/input-output-hk-contracts-library-aiken)
+   Collecting all tests scenarios within module(s): *project_dual_lifecycle_forward_test*
+      Testing ...
+{
+  "seed": 3372243149,
+  "summary": {
+    "total": 57,
+    "passed": 57,
+    "failed": 0,
+    "kind": {
+      "unit": 57,
+      "property": 0
+    }
+  },
+  "modules": [
+    {
+      "name": "project_dual_lifecycle_forward_test",
+      "summary": {
+        "total": 57,
+        "passed": 57,
+        "failed": 0,
+        "kind": {
+          "unit": 57,
+          "property": 0
+        }
+      },
+      "tests": [
+        {
+          "title": "accept_genesis",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1674229,
+            "cpu": 723801123
+          }
+        },
+        {
+          "title": "accept_reordered_outputs",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1698277,
+            "cpu": 730722909
+          }
+        },
+        {
+          "title": "reject_missing_seed",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 854203,
+            "cpu": 355124331
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect [_] = list.filter(tx.inputs, fn(i) { i.output_reference == seed })"
+          ]
+        },
+        {
+          "title": "reject_duplicate_seed",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 853979,
+            "cpu": 356813311
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect [_] = list.filter(tx.inputs, fn(i) { i.output_reference == seed })"
+          ]
+        },
+        {
+          "title": "reject_missing_opener",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 939038,
+            "cpu": 407215166
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = and {\n    length_of_bytearray(policy) == 28,\n    lifecycle_manifest_matches(p.manifest, seed, agreement_hash, manifest_hash),\n    owner_accepts_creation(p.manifest.opener, signers),\n    owner_accepts_creation(r.order_authority, signers),\n    owner_accepts_creation(p.root_owner, signers),\n    accepted(p.agreements, signers), accepted(p.needs, signers), accepted(p.orders, signers),\n    r.project_policy == policy, r.agreement_hash == agreement_hash,\n    r.phase == Open, r.version == 1, r.rate_version == 1, r.live_commitments == 0,\n    positive(r.technical_deposit), length_of_bytearray(r.currency) == 3,\n    length_of_bytearray(r.rate_evidence) == 32, length_of_bytearray(r.authority_evidence) == 32, length_of_bytearray(r.rules_evidence) == 32,\n    derive_rate(r.quantum, r.p, r.q) != None,\n    within_window(window, r.project_window), valid_window(r.rate_window), valid_window(r.authority_window), valid_window(r.rules_window),\n    tx.mint == genesis_mint(policy),\n    require_genesis_forward(hash, policy, seed, agreement_hash, manifest_hash, raw, tx),\n    tx.certificates == [], tx.votes == [], tx.proposal_procedures == [],\n    tx.current_treasury_amount == None, tx.treasury_donation == None,\n    list.all(tx.inputs, fn(i) {\n      let out = i.output\n      when out.address.payment_credential is {\n        VerificationKey(key) -> out.address == address.from_verification_key(key) &&\n          owner_accepts_creation(key, signers) && out.value == assets.from_lovelace(assets.lovelace_of(out.value)) &&\n          positive(assets.lovelace_of(out.value)) && out.datum == NoDatum && out.reference_script == None\n        _ -> False\n      }\n    }),\n    valid_genesis_references(policy, hash, tx),\n  }"
+          ]
+        },
+        {
+          "title": "reject_missing_payer",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 1323535,
+            "cpu": 566067095
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = and {\n    length_of_bytearray(policy) == 28,\n    lifecycle_manifest_matches(p.manifest, seed, agreement_hash, manifest_hash),\n    owner_accepts_creation(p.manifest.opener, signers),\n    owner_accepts_creation(r.order_authority, signers),\n    owner_accepts_creation(p.root_owner, signers),\n    accepted(p.agreements, signers), accepted(p.needs, signers), accepted(p.orders, signers),\n    r.project_policy == policy, r.agreement_hash == agreement_hash,\n    r.phase == Open, r.version == 1, r.rate_version == 1, r.live_commitments == 0,\n    positive(r.technical_deposit), length_of_bytearray(r.currency) == 3,\n    length_of_bytearray(r.rate_evidence) == 32, length_of_bytearray(r.authority_evidence) == 32, length_of_bytearray(r.rules_evidence) == 32,\n    derive_rate(r.quantum, r.p, r.q) != None,\n    within_window(window, r.project_window), valid_window(r.rate_window), valid_window(r.authority_window), valid_window(r.rules_window),\n    tx.mint == genesis_mint(policy),\n    require_genesis_forward(hash, policy, seed, agreement_hash, manifest_hash, raw, tx),\n    tx.certificates == [], tx.votes == [], tx.proposal_procedures == [],\n    tx.current_treasury_amount == None, tx.treasury_donation == None,\n    list.all(tx.inputs, fn(i) {\n      let out = i.output\n      when out.address.payment_credential is {\n        VerificationKey(key) -> out.address == address.from_verification_key(key) &&\n          owner_accepts_creation(key, signers) && out.value == assets.from_lovelace(assets.lovelace_of(out.value)) &&\n          positive(assets.lovelace_of(out.value)) && out.datum == NoDatum && out.reference_script == None\n        _ -> False\n      }\n    }),\n    valid_genesis_references(policy, hash, tx),\n  }"
+          ]
+        },
+        {
+          "title": "reject_missing_owner",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 960192,
+            "cpu": 413998477
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = and {\n    length_of_bytearray(policy) == 28,\n    lifecycle_manifest_matches(p.manifest, seed, agreement_hash, manifest_hash),\n    owner_accepts_creation(p.manifest.opener, signers),\n    owner_accepts_creation(r.order_authority, signers),\n    owner_accepts_creation(p.root_owner, signers),\n    accepted(p.agreements, signers), accepted(p.needs, signers), accepted(p.orders, signers),\n    r.project_policy == policy, r.agreement_hash == agreement_hash,\n    r.phase == Open, r.version == 1, r.rate_version == 1, r.live_commitments == 0,\n    positive(r.technical_deposit), length_of_bytearray(r.currency) == 3,\n    length_of_bytearray(r.rate_evidence) == 32, length_of_bytearray(r.authority_evidence) == 32, length_of_bytearray(r.rules_evidence) == 32,\n    derive_rate(r.quantum, r.p, r.q) != None,\n    within_window(window, r.project_window), valid_window(r.rate_window), valid_window(r.authority_window), valid_window(r.rules_window),\n    tx.mint == genesis_mint(policy),\n    require_genesis_forward(hash, policy, seed, agreement_hash, manifest_hash, raw, tx),\n    tx.certificates == [], tx.votes == [], tx.proposal_procedures == [],\n    tx.current_treasury_amount == None, tx.treasury_donation == None,\n    list.all(tx.inputs, fn(i) {\n      let out = i.output\n      when out.address.payment_credential is {\n        VerificationKey(key) -> out.address == address.from_verification_key(key) &&\n          owner_accepts_creation(key, signers) && out.value == assets.from_lovelace(assets.lovelace_of(out.value)) &&\n          positive(assets.lovelace_of(out.value)) && out.datum == NoDatum && out.reference_script == None\n        _ -> False\n      }\n    }),\n    valid_genesis_references(policy, hash, tx),\n  }"
+          ]
+        },
+        {
+          "title": "reject_missing_order_authority",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 939629,
+            "cpu": 408951252
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = and {\n    length_of_bytearray(policy) == 28,\n    lifecycle_manifest_matches(p.manifest, seed, agreement_hash, manifest_hash),\n    owner_accepts_creation(p.manifest.opener, signers),\n    owner_accepts_creation(r.order_authority, signers),\n    owner_accepts_creation(p.root_owner, signers),\n    accepted(p.agreements, signers), accepted(p.needs, signers), accepted(p.orders, signers),\n    r.project_policy == policy, r.agreement_hash == agreement_hash,\n    r.phase == Open, r.version == 1, r.rate_version == 1, r.live_commitments == 0,\n    positive(r.technical_deposit), length_of_bytearray(r.currency) == 3,\n    length_of_bytearray(r.rate_evidence) == 32, length_of_bytearray(r.authority_evidence) == 32, length_of_bytearray(r.rules_evidence) == 32,\n    derive_rate(r.quantum, r.p, r.q) != None,\n    within_window(window, r.project_window), valid_window(r.rate_window), valid_window(r.authority_window), valid_window(r.rules_window),\n    tx.mint == genesis_mint(policy),\n    require_genesis_forward(hash, policy, seed, agreement_hash, manifest_hash, raw, tx),\n    tx.certificates == [], tx.votes == [], tx.proposal_procedures == [],\n    tx.current_treasury_amount == None, tx.treasury_donation == None,\n    list.all(tx.inputs, fn(i) {\n      let out = i.output\n      when out.address.payment_credential is {\n        VerificationKey(key) -> out.address == address.from_verification_key(key) &&\n          owner_accepts_creation(key, signers) && out.value == assets.from_lovelace(assets.lovelace_of(out.value)) &&\n          positive(assets.lovelace_of(out.value)) && out.datum == NoDatum && out.reference_script == None\n        _ -> False\n      }\n    }),\n    valid_genesis_references(policy, hash, tx),\n  }"
+          ]
+        },
+        {
+          "title": "reject_manifest_substitution",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 918059,
+            "cpu": 401028502
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = and {\n    length_of_bytearray(policy) == 28,\n    lifecycle_manifest_matches(p.manifest, seed, agreement_hash, manifest_hash),\n    owner_accepts_creation(p.manifest.opener, signers),\n    owner_accepts_creation(r.order_authority, signers),\n    owner_accepts_creation(p.root_owner, signers),\n    accepted(p.agreements, signers), accepted(p.needs, signers), accepted(p.orders, signers),\n    r.project_policy == policy, r.agreement_hash == agreement_hash,\n    r.phase == Open, r.version == 1, r.rate_version == 1, r.live_commitments == 0,\n    positive(r.technical_deposit), length_of_bytearray(r.currency) == 3,\n    length_of_bytearray(r.rate_evidence) == 32, length_of_bytearray(r.authority_evidence) == 32, length_of_bytearray(r.rules_evidence) == 32,\n    derive_rate(r.quantum, r.p, r.q) != None,\n    within_window(window, r.project_window), valid_window(r.rate_window), valid_window(r.authority_window), valid_window(r.rules_window),\n    tx.mint == genesis_mint(policy),\n    require_genesis_forward(hash, policy, seed, agreement_hash, manifest_hash, raw, tx),\n    tx.certificates == [], tx.votes == [], tx.proposal_procedures == [],\n    tx.current_treasury_amount == None, tx.treasury_donation == None,\n    list.all(tx.inputs, fn(i) {\n      let out = i.output\n      when out.address.payment_credential is {\n        VerificationKey(key) -> out.address == address.from_verification_key(key) &&\n          owner_accepts_creation(key, signers) && out.value == assets.from_lovelace(assets.lovelace_of(out.value)) &&\n          positive(assets.lovelace_of(out.value)) && out.datum == NoDatum && out.reference_script == None\n        _ -> False\n      }\n    }),\n    valid_genesis_references(policy, hash, tx),\n  }"
+          ]
+        },
+        {
+          "title": "reject_wrong_manifest_hash",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 428457,
+            "cpu": 173744418
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = case_wrong_manifest_hash()"
+          ]
+        },
+        {
+          "title": "reject_wrong_policy",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 1022665,
+            "cpu": 431756702
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = and {\n    length_of_bytearray(policy) == 28,\n    lifecycle_manifest_matches(p.manifest, seed, agreement_hash, manifest_hash),\n    owner_accepts_creation(p.manifest.opener, signers),\n    owner_accepts_creation(r.order_authority, signers),\n    owner_accepts_creation(p.root_owner, signers),\n    accepted(p.agreements, signers), accepted(p.needs, signers), accepted(p.orders, signers),\n    r.project_policy == policy, r.agreement_hash == agreement_hash,\n    r.phase == Open, r.version == 1, r.rate_version == 1, r.live_commitments == 0,\n    positive(r.technical_deposit), length_of_bytearray(r.currency) == 3,\n    length_of_bytearray(r.rate_evidence) == 32, length_of_bytearray(r.authority_evidence) == 32, length_of_bytearray(r.rules_evidence) == 32,\n    derive_rate(r.quantum, r.p, r.q) != None,\n    within_window(window, r.project_window), valid_window(r.rate_window), valid_window(r.authority_window), valid_window(r.rules_window),\n    tx.mint == genesis_mint(policy),\n    require_genesis_forward(hash, policy, seed, agreement_hash, manifest_hash, raw, tx),\n    tx.certificates == [], tx.votes == [], tx.proposal_procedures == [],\n    tx.current_treasury_amount == None, tx.treasury_donation == None,\n    list.all(tx.inputs, fn(i) {\n      let out = i.output\n      when out.address.payment_credential is {\n        VerificationKey(key) -> out.address == address.from_verification_key(key) &&\n          owner_accepts_creation(key, signers) && out.value == assets.from_lovelace(assets.lovelace_of(out.value)) &&\n          positive(assets.lovelace_of(out.value)) && out.datum == NoDatum && out.reference_script == None\n        _ -> False\n      }\n    }),\n    valid_genesis_references(policy, hash, tx),\n  }"
+          ]
+        },
+        {
+          "title": "reject_wrong_agreement",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 1023275,
+            "cpu": 433337922
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = and {\n    length_of_bytearray(policy) == 28,\n    lifecycle_manifest_matches(p.manifest, seed, agreement_hash, manifest_hash),\n    owner_accepts_creation(p.manifest.opener, signers),\n    owner_accepts_creation(r.order_authority, signers),\n    owner_accepts_creation(p.root_owner, signers),\n    accepted(p.agreements, signers), accepted(p.needs, signers), accepted(p.orders, signers),\n    r.project_policy == policy, r.agreement_hash == agreement_hash,\n    r.phase == Open, r.version == 1, r.rate_version == 1, r.live_commitments == 0,\n    positive(r.technical_deposit), length_of_bytearray(r.currency) == 3,\n    length_of_bytearray(r.rate_evidence) == 32, length_of_bytearray(r.authority_evidence) == 32, length_of_bytearray(r.rules_evidence) == 32,\n    derive_rate(r.quantum, r.p, r.q) != None,\n    within_window(window, r.project_window), valid_window(r.rate_window), valid_window(r.authority_window), valid_window(r.rules_window),\n    tx.mint == genesis_mint(policy),\n    require_genesis_forward(hash, policy, seed, agreement_hash, manifest_hash, raw, tx),\n    tx.certificates == [], tx.votes == [], tx.proposal_procedures == [],\n    tx.current_treasury_amount == None, tx.treasury_donation == None,\n    list.all(tx.inputs, fn(i) {\n      let out = i.output\n      when out.address.payment_credential is {\n        VerificationKey(key) -> out.address == address.from_verification_key(key) &&\n          owner_accepts_creation(key, signers) && out.value == assets.from_lovelace(assets.lovelace_of(out.value)) &&\n          positive(assets.lovelace_of(out.value)) && out.datum == NoDatum && out.reference_script == None\n        _ -> False\n      }\n    }),\n    valid_genesis_references(policy, hash, tx),\n  }"
+          ]
+        },
+        {
+          "title": "reject_nonzero_counter",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 1024275,
+            "cpu": 437161586
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = and {\n    length_of_bytearray(policy) == 28,\n    lifecycle_manifest_matches(p.manifest, seed, agreement_hash, manifest_hash),\n    owner_accepts_creation(p.manifest.opener, signers),\n    owner_accepts_creation(r.order_authority, signers),\n    owner_accepts_creation(p.root_owner, signers),\n    accepted(p.agreements, signers), accepted(p.needs, signers), accepted(p.orders, signers),\n    r.project_policy == policy, r.agreement_hash == agreement_hash,\n    r.phase == Open, r.version == 1, r.rate_version == 1, r.live_commitments == 0,\n    positive(r.technical_deposit), length_of_bytearray(r.currency) == 3,\n    length_of_bytearray(r.rate_evidence) == 32, length_of_bytearray(r.authority_evidence) == 32, length_of_bytearray(r.rules_evidence) == 32,\n    derive_rate(r.quantum, r.p, r.q) != None,\n    within_window(window, r.project_window), valid_window(r.rate_window), valid_window(r.authority_window), valid_window(r.rules_window),\n    tx.mint == genesis_mint(policy),\n    require_genesis_forward(hash, policy, seed, agreement_hash, manifest_hash, raw, tx),\n    tx.certificates == [], tx.votes == [], tx.proposal_procedures == [],\n    tx.current_treasury_amount == None, tx.treasury_donation == None,\n    list.all(tx.inputs, fn(i) {\n      let out = i.output\n      when out.address.payment_credential is {\n        VerificationKey(key) -> out.address == address.from_verification_key(key) &&\n          owner_accepts_creation(key, signers) && out.value == assets.from_lovelace(assets.lovelace_of(out.value)) &&\n          positive(assets.lovelace_of(out.value)) && out.datum == NoDatum && out.reference_script == None\n        _ -> False\n      }\n    }),\n    valid_genesis_references(policy, hash, tx),\n  }"
+          ]
+        },
+        {
+          "title": "reject_wrong_phase",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 1023119,
+            "cpu": 434156930
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = and {\n    length_of_bytearray(policy) == 28,\n    lifecycle_manifest_matches(p.manifest, seed, agreement_hash, manifest_hash),\n    owner_accepts_creation(p.manifest.opener, signers),\n    owner_accepts_creation(r.order_authority, signers),\n    owner_accepts_creation(p.root_owner, signers),\n    accepted(p.agreements, signers), accepted(p.needs, signers), accepted(p.orders, signers),\n    r.project_policy == policy, r.agreement_hash == agreement_hash,\n    r.phase == Open, r.version == 1, r.rate_version == 1, r.live_commitments == 0,\n    positive(r.technical_deposit), length_of_bytearray(r.currency) == 3,\n    length_of_bytearray(r.rate_evidence) == 32, length_of_bytearray(r.authority_evidence) == 32, length_of_bytearray(r.rules_evidence) == 32,\n    derive_rate(r.quantum, r.p, r.q) != None,\n    within_window(window, r.project_window), valid_window(r.rate_window), valid_window(r.authority_window), valid_window(r.rules_window),\n    tx.mint == genesis_mint(policy),\n    require_genesis_forward(hash, policy, seed, agreement_hash, manifest_hash, raw, tx),\n    tx.certificates == [], tx.votes == [], tx.proposal_procedures == [],\n    tx.current_treasury_amount == None, tx.treasury_donation == None,\n    list.all(tx.inputs, fn(i) {\n      let out = i.output\n      when out.address.payment_credential is {\n        VerificationKey(key) -> out.address == address.from_verification_key(key) &&\n          owner_accepts_creation(key, signers) && out.value == assets.from_lovelace(assets.lovelace_of(out.value)) &&\n          positive(assets.lovelace_of(out.value)) && out.datum == NoDatum && out.reference_script == None\n        _ -> False\n      }\n    }),\n    valid_genesis_references(policy, hash, tx),\n  }"
+          ]
+        },
+        {
+          "title": "reject_wrong_version",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 1023407,
+            "cpu": 434827905
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = and {\n    length_of_bytearray(policy) == 28,\n    lifecycle_manifest_matches(p.manifest, seed, agreement_hash, manifest_hash),\n    owner_accepts_creation(p.manifest.opener, signers),\n    owner_accepts_creation(r.order_authority, signers),\n    owner_accepts_creation(p.root_owner, signers),\n    accepted(p.agreements, signers), accepted(p.needs, signers), accepted(p.orders, signers),\n    r.project_policy == policy, r.agreement_hash == agreement_hash,\n    r.phase == Open, r.version == 1, r.rate_version == 1, r.live_commitments == 0,\n    positive(r.technical_deposit), length_of_bytearray(r.currency) == 3,\n    length_of_bytearray(r.rate_evidence) == 32, length_of_bytearray(r.authority_evidence) == 32, length_of_bytearray(r.rules_evidence) == 32,\n    derive_rate(r.quantum, r.p, r.q) != None,\n    within_window(window, r.project_window), valid_window(r.rate_window), valid_window(r.authority_window), valid_window(r.rules_window),\n    tx.mint == genesis_mint(policy),\n    require_genesis_forward(hash, policy, seed, agreement_hash, manifest_hash, raw, tx),\n    tx.certificates == [], tx.votes == [], tx.proposal_procedures == [],\n    tx.current_treasury_amount == None, tx.treasury_donation == None,\n    list.all(tx.inputs, fn(i) {\n      let out = i.output\n      when out.address.payment_credential is {\n        VerificationKey(key) -> out.address == address.from_verification_key(key) &&\n          owner_accepts_creation(key, signers) && out.value == assets.from_lovelace(assets.lovelace_of(out.value)) &&\n          positive(assets.lovelace_of(out.value)) && out.datum == NoDatum && out.reference_script == None\n        _ -> False\n      }\n    }),\n    valid_genesis_references(policy, hash, tx),\n  }"
+          ]
+        },
+        {
+          "title": "reject_wrong_rate_version",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 1044497,
+            "cpu": 440821953
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = and {\n    length_of_bytearray(policy) == 28,\n    lifecycle_manifest_matches(p.manifest, seed, agreement_hash, manifest_hash),\n    owner_accepts_creation(p.manifest.opener, signers),\n    owner_accepts_creation(r.order_authority, signers),\n    owner_accepts_creation(p.root_owner, signers),\n    accepted(p.agreements, signers), accepted(p.needs, signers), accepted(p.orders, signers),\n    r.project_policy == policy, r.agreement_hash == agreement_hash,\n    r.phase == Open, r.version == 1, r.rate_version == 1, r.live_commitments == 0,\n    positive(r.technical_deposit), length_of_bytearray(r.currency) == 3,\n    length_of_bytearray(r.rate_evidence) == 32, length_of_bytearray(r.authority_evidence) == 32, length_of_bytearray(r.rules_evidence) == 32,\n    derive_rate(r.quantum, r.p, r.q) != None,\n    within_window(window, r.project_window), valid_window(r.rate_window), valid_window(r.authority_window), valid_window(r.rules_window),\n    tx.mint == genesis_mint(policy),\n    require_genesis_forward(hash, policy, seed, agreement_hash, manifest_hash, raw, tx),\n    tx.certificates == [], tx.votes == [], tx.proposal_procedures == [],\n    tx.current_treasury_amount == None, tx.treasury_donation == None,\n    list.all(tx.inputs, fn(i) {\n      let out = i.output\n      when out.address.payment_credential is {\n        VerificationKey(key) -> out.address == address.from_verification_key(key) &&\n          owner_accepts_creation(key, signers) && out.value == assets.from_lovelace(assets.lovelace_of(out.value)) &&\n          positive(assets.lovelace_of(out.value)) && out.datum == NoDatum && out.reference_script == None\n        _ -> False\n      }\n    }),\n    valid_genesis_references(policy, hash, tx),\n  }"
+          ]
+        },
+        {
+          "title": "reject_invalid_rate",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 1088286,
+            "cpu": 459690205
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = and {\n    length_of_bytearray(policy) == 28,\n    lifecycle_manifest_matches(p.manifest, seed, agreement_hash, manifest_hash),\n    owner_accepts_creation(p.manifest.opener, signers),\n    owner_accepts_creation(r.order_authority, signers),\n    owner_accepts_creation(p.root_owner, signers),\n    accepted(p.agreements, signers), accepted(p.needs, signers), accepted(p.orders, signers),\n    r.project_policy == policy, r.agreement_hash == agreement_hash,\n    r.phase == Open, r.version == 1, r.rate_version == 1, r.live_commitments == 0,\n    positive(r.technical_deposit), length_of_bytearray(r.currency) == 3,\n    length_of_bytearray(r.rate_evidence) == 32, length_of_bytearray(r.authority_evidence) == 32, length_of_bytearray(r.rules_evidence) == 32,\n    derive_rate(r.quantum, r.p, r.q) != None,\n    within_window(window, r.project_window), valid_window(r.rate_window), valid_window(r.authority_window), valid_window(r.rules_window),\n    tx.mint == genesis_mint(policy),\n    require_genesis_forward(hash, policy, seed, agreement_hash, manifest_hash, raw, tx),\n    tx.certificates == [], tx.votes == [], tx.proposal_procedures == [],\n    tx.current_treasury_amount == None, tx.treasury_donation == None,\n    list.all(tx.inputs, fn(i) {\n      let out = i.output\n      when out.address.payment_credential is {\n        VerificationKey(key) -> out.address == address.from_verification_key(key) &&\n          owner_accepts_creation(key, signers) && out.value == assets.from_lovelace(assets.lovelace_of(out.value)) &&\n          positive(assets.lovelace_of(out.value)) && out.datum == NoDatum && out.reference_script == None\n        _ -> False\n      }\n    }),\n    valid_genesis_references(policy, hash, tx),\n  }"
+          ]
+        },
+        {
+          "title": "reject_outside_window",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 1130755,
+            "cpu": 473568085
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = and {\n    length_of_bytearray(policy) == 28,\n    lifecycle_manifest_matches(p.manifest, seed, agreement_hash, manifest_hash),\n    owner_accepts_creation(p.manifest.opener, signers),\n    owner_accepts_creation(r.order_authority, signers),\n    owner_accepts_creation(p.root_owner, signers),\n    accepted(p.agreements, signers), accepted(p.needs, signers), accepted(p.orders, signers),\n    r.project_policy == policy, r.agreement_hash == agreement_hash,\n    r.phase == Open, r.version == 1, r.rate_version == 1, r.live_commitments == 0,\n    positive(r.technical_deposit), length_of_bytearray(r.currency) == 3,\n    length_of_bytearray(r.rate_evidence) == 32, length_of_bytearray(r.authority_evidence) == 32, length_of_bytearray(r.rules_evidence) == 32,\n    derive_rate(r.quantum, r.p, r.q) != None,\n    within_window(window, r.project_window), valid_window(r.rate_window), valid_window(r.authority_window), valid_window(r.rules_window),\n    tx.mint == genesis_mint(policy),\n    require_genesis_forward(hash, policy, seed, agreement_hash, manifest_hash, raw, tx),\n    tx.certificates == [], tx.votes == [], tx.proposal_procedures == [],\n    tx.current_treasury_amount == None, tx.treasury_donation == None,\n    list.all(tx.inputs, fn(i) {\n      let out = i.output\n      when out.address.payment_credential is {\n        VerificationKey(key) -> out.address == address.from_verification_key(key) &&\n          owner_accepts_creation(key, signers) && out.value == assets.from_lovelace(assets.lovelace_of(out.value)) &&\n          positive(assets.lovelace_of(out.value)) && out.datum == NoDatum && out.reference_script == None\n        _ -> False\n      }\n    }),\n    valid_genesis_references(policy, hash, tx),\n  }"
+          ]
+        },
+        {
+          "title": "reject_invalid_rate_window",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 1152358,
+            "cpu": 481358898
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = and {\n    length_of_bytearray(policy) == 28,\n    lifecycle_manifest_matches(p.manifest, seed, agreement_hash, manifest_hash),\n    owner_accepts_creation(p.manifest.opener, signers),\n    owner_accepts_creation(r.order_authority, signers),\n    owner_accepts_creation(p.root_owner, signers),\n    accepted(p.agreements, signers), accepted(p.needs, signers), accepted(p.orders, signers),\n    r.project_policy == policy, r.agreement_hash == agreement_hash,\n    r.phase == Open, r.version == 1, r.rate_version == 1, r.live_commitments == 0,\n    positive(r.technical_deposit), length_of_bytearray(r.currency) == 3,\n    length_of_bytearray(r.rate_evidence) == 32, length_of_bytearray(r.authority_evidence) == 32, length_of_bytearray(r.rules_evidence) == 32,\n    derive_rate(r.quantum, r.p, r.q) != None,\n    within_window(window, r.project_window), valid_window(r.rate_window), valid_window(r.authority_window), valid_window(r.rules_window),\n    tx.mint == genesis_mint(policy),\n    require_genesis_forward(hash, policy, seed, agreement_hash, manifest_hash, raw, tx),\n    tx.certificates == [], tx.votes == [], tx.proposal_procedures == [],\n    tx.current_treasury_amount == None, tx.treasury_donation == None,\n    list.all(tx.inputs, fn(i) {\n      let out = i.output\n      when out.address.payment_credential is {\n        VerificationKey(key) -> out.address == address.from_verification_key(key) &&\n          owner_accepts_creation(key, signers) && out.value == assets.from_lovelace(assets.lovelace_of(out.value)) &&\n          positive(assets.lovelace_of(out.value)) && out.datum == NoDatum && out.reference_script == None\n        _ -> False\n      }\n    }),\n    valid_genesis_references(policy, hash, tx),\n  }"
+          ]
+        },
+        {
+          "title": "reject_wrong_mint",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 1278389,
+            "cpu": 523873184
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = and {\n    length_of_bytearray(policy) == 28,\n    lifecycle_manifest_matches(p.manifest, seed, agreement_hash, manifest_hash),\n    owner_accepts_creation(p.manifest.opener, signers),\n    owner_accepts_creation(r.order_authority, signers),\n    owner_accepts_creation(p.root_owner, signers),\n    accepted(p.agreements, signers), accepted(p.needs, signers), accepted(p.orders, signers),\n    r.project_policy == policy, r.agreement_hash == agreement_hash,\n    r.phase == Open, r.version == 1, r.rate_version == 1, r.live_commitments == 0,\n    positive(r.technical_deposit), length_of_bytearray(r.currency) == 3,\n    length_of_bytearray(r.rate_evidence) == 32, length_of_bytearray(r.authority_evidence) == 32, length_of_bytearray(r.rules_evidence) == 32,\n    derive_rate(r.quantum, r.p, r.q) != None,\n    within_window(window, r.project_window), valid_window(r.rate_window), valid_window(r.authority_window), valid_window(r.rules_window),\n    tx.mint == genesis_mint(policy),\n    require_genesis_forward(hash, policy, seed, agreement_hash, manifest_hash, raw, tx),\n    tx.certificates == [], tx.votes == [], tx.proposal_procedures == [],\n    tx.current_treasury_amount == None, tx.treasury_donation == None,\n    list.all(tx.inputs, fn(i) {\n      let out = i.output\n      when out.address.payment_credential is {\n        VerificationKey(key) -> out.address == address.from_verification_key(key) &&\n          owner_accepts_creation(key, signers) && out.value == assets.from_lovelace(assets.lovelace_of(out.value)) &&\n          positive(assets.lovelace_of(out.value)) && out.datum == NoDatum && out.reference_script == None\n        _ -> False\n      }\n    }),\n    valid_genesis_references(policy, hash, tx),\n  }"
+          ]
+        },
+        {
+          "title": "reject_foreign_mint",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 1257797,
+            "cpu": 517543942
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = and {\n    length_of_bytearray(policy) == 28,\n    lifecycle_manifest_matches(p.manifest, seed, agreement_hash, manifest_hash),\n    owner_accepts_creation(p.manifest.opener, signers),\n    owner_accepts_creation(r.order_authority, signers),\n    owner_accepts_creation(p.root_owner, signers),\n    accepted(p.agreements, signers), accepted(p.needs, signers), accepted(p.orders, signers),\n    r.project_policy == policy, r.agreement_hash == agreement_hash,\n    r.phase == Open, r.version == 1, r.rate_version == 1, r.live_commitments == 0,\n    positive(r.technical_deposit), length_of_bytearray(r.currency) == 3,\n    length_of_bytearray(r.rate_evidence) == 32, length_of_bytearray(r.authority_evidence) == 32, length_of_bytearray(r.rules_evidence) == 32,\n    derive_rate(r.quantum, r.p, r.q) != None,\n    within_window(window, r.project_window), valid_window(r.rate_window), valid_window(r.authority_window), valid_window(r.rules_window),\n    tx.mint == genesis_mint(policy),\n    require_genesis_forward(hash, policy, seed, agreement_hash, manifest_hash, raw, tx),\n    tx.certificates == [], tx.votes == [], tx.proposal_procedures == [],\n    tx.current_treasury_amount == None, tx.treasury_donation == None,\n    list.all(tx.inputs, fn(i) {\n      let out = i.output\n      when out.address.payment_credential is {\n        VerificationKey(key) -> out.address == address.from_verification_key(key) &&\n          owner_accepts_creation(key, signers) && out.value == assets.from_lovelace(assets.lovelace_of(out.value)) &&\n          positive(assets.lovelace_of(out.value)) && out.datum == NoDatum && out.reference_script == None\n        _ -> False\n      }\n    }),\n    valid_genesis_references(policy, hash, tx),\n  }"
+          ]
+        },
+        {
+          "title": "reject_missing_output",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 1448497,
+            "cpu": 610506956
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = case_missing_output()"
+          ]
+        },
+        {
+          "title": "reject_extra_output",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 1469691,
+            "cpu": 619557362
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = case_extra_output()"
+          ]
+        },
+        {
+          "title": "reject_redirect_output",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 1663087,
+            "cpu": 699134089
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = case_redirect_output()"
+          ]
+        },
+        {
+          "title": "reject_datum_altered",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 1642599,
+            "cpu": 689065235
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = case_datum_altered()"
+          ]
+        },
+        {
+          "title": "reject_zero_deposit",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 980635,
+            "cpu": 419439391
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = and {\n    length_of_bytearray(policy) == 28,\n    lifecycle_manifest_matches(p.manifest, seed, agreement_hash, manifest_hash),\n    owner_accepts_creation(p.manifest.opener, signers),\n    owner_accepts_creation(r.order_authority, signers),\n    owner_accepts_creation(p.root_owner, signers),\n    accepted(p.agreements, signers), accepted(p.needs, signers), accepted(p.orders, signers),\n    r.project_policy == policy, r.agreement_hash == agreement_hash,\n    r.phase == Open, r.version == 1, r.rate_version == 1, r.live_commitments == 0,\n    positive(r.technical_deposit), length_of_bytearray(r.currency) == 3,\n    length_of_bytearray(r.rate_evidence) == 32, length_of_bytearray(r.authority_evidence) == 32, length_of_bytearray(r.rules_evidence) == 32,\n    derive_rate(r.quantum, r.p, r.q) != None,\n    within_window(window, r.project_window), valid_window(r.rate_window), valid_window(r.authority_window), valid_window(r.rules_window),\n    tx.mint == genesis_mint(policy),\n    require_genesis_forward(hash, policy, seed, agreement_hash, manifest_hash, raw, tx),\n    tx.certificates == [], tx.votes == [], tx.proposal_procedures == [],\n    tx.current_treasury_amount == None, tx.treasury_donation == None,\n    list.all(tx.inputs, fn(i) {\n      let out = i.output\n      when out.address.payment_credential is {\n        VerificationKey(key) -> out.address == address.from_verification_key(key) &&\n          owner_accepts_creation(key, signers) && out.value == assets.from_lovelace(assets.lovelace_of(out.value)) &&\n          positive(assets.lovelace_of(out.value)) && out.datum == NoDatum && out.reference_script == None\n        _ -> False\n      }\n    }),\n    valid_genesis_references(policy, hash, tx),\n  }"
+          ]
+        },
+        {
+          "title": "reject_wrong_redeemer",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 492285,
+            "cpu": 200122061
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = case_wrong_redeemer()"
+          ]
+        },
+        {
+          "title": "reject_extra_reference",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 1449389,
+            "cpu": 611651539
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = and {\n    length_of_bytearray(policy) == 28,\n    lifecycle_manifest_matches(p.manifest, seed, agreement_hash, manifest_hash),\n    owner_accepts_creation(p.manifest.opener, signers),\n    owner_accepts_creation(r.order_authority, signers),\n    owner_accepts_creation(p.root_owner, signers),\n    accepted(p.agreements, signers), accepted(p.needs, signers), accepted(p.orders, signers),\n    r.project_policy == policy, r.agreement_hash == agreement_hash,\n    r.phase == Open, r.version == 1, r.rate_version == 1, r.live_commitments == 0,\n    positive(r.technical_deposit), length_of_bytearray(r.currency) == 3,\n    length_of_bytearray(r.rate_evidence) == 32, length_of_bytearray(r.authority_evidence) == 32, length_of_bytearray(r.rules_evidence) == 32,\n    derive_rate(r.quantum, r.p, r.q) != None,\n    within_window(window, r.project_window), valid_window(r.rate_window), valid_window(r.authority_window), valid_window(r.rules_window),\n    tx.mint == genesis_mint(policy),\n    require_genesis_forward(hash, policy, seed, agreement_hash, manifest_hash, raw, tx),\n    tx.certificates == [], tx.votes == [], tx.proposal_procedures == [],\n    tx.current_treasury_amount == None, tx.treasury_donation == None,\n    list.all(tx.inputs, fn(i) {\n      let out = i.output\n      when out.address.payment_credential is {\n        VerificationKey(key) -> out.address == address.from_verification_key(key) &&\n          owner_accepts_creation(key, signers) && out.value == assets.from_lovelace(assets.lovelace_of(out.value)) &&\n          positive(assets.lovelace_of(out.value)) && out.datum == NoDatum && out.reference_script == None\n        _ -> False\n      }\n    }),\n    valid_genesis_references(policy, hash, tx),\n  }"
+          ]
+        },
+        {
+          "title": "reject_script_seed",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 1323718,
+            "cpu": 564287267
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = and {\n    length_of_bytearray(policy) == 28,\n    lifecycle_manifest_matches(p.manifest, seed, agreement_hash, manifest_hash),\n    owner_accepts_creation(p.manifest.opener, signers),\n    owner_accepts_creation(r.order_authority, signers),\n    owner_accepts_creation(p.root_owner, signers),\n    accepted(p.agreements, signers), accepted(p.needs, signers), accepted(p.orders, signers),\n    r.project_policy == policy, r.agreement_hash == agreement_hash,\n    r.phase == Open, r.version == 1, r.rate_version == 1, r.live_commitments == 0,\n    positive(r.technical_deposit), length_of_bytearray(r.currency) == 3,\n    length_of_bytearray(r.rate_evidence) == 32, length_of_bytearray(r.authority_evidence) == 32, length_of_bytearray(r.rules_evidence) == 32,\n    derive_rate(r.quantum, r.p, r.q) != None,\n    within_window(window, r.project_window), valid_window(r.rate_window), valid_window(r.authority_window), valid_window(r.rules_window),\n    tx.mint == genesis_mint(policy),\n    require_genesis_forward(hash, policy, seed, agreement_hash, manifest_hash, raw, tx),\n    tx.certificates == [], tx.votes == [], tx.proposal_procedures == [],\n    tx.current_treasury_amount == None, tx.treasury_donation == None,\n    list.all(tx.inputs, fn(i) {\n      let out = i.output\n      when out.address.payment_credential is {\n        VerificationKey(key) -> out.address == address.from_verification_key(key) &&\n          owner_accepts_creation(key, signers) && out.value == assets.from_lovelace(assets.lovelace_of(out.value)) &&\n          positive(assets.lovelace_of(out.value)) && out.datum == NoDatum && out.reference_script == None\n        _ -> False\n      }\n    }),\n    valid_genesis_references(policy, hash, tx),\n  }"
+          ]
+        },
+        {
+          "title": "reject_asset_seed",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 1385929,
+            "cpu": 583016581
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = and {\n    length_of_bytearray(policy) == 28,\n    lifecycle_manifest_matches(p.manifest, seed, agreement_hash, manifest_hash),\n    owner_accepts_creation(p.manifest.opener, signers),\n    owner_accepts_creation(r.order_authority, signers),\n    owner_accepts_creation(p.root_owner, signers),\n    accepted(p.agreements, signers), accepted(p.needs, signers), accepted(p.orders, signers),\n    r.project_policy == policy, r.agreement_hash == agreement_hash,\n    r.phase == Open, r.version == 1, r.rate_version == 1, r.live_commitments == 0,\n    positive(r.technical_deposit), length_of_bytearray(r.currency) == 3,\n    length_of_bytearray(r.rate_evidence) == 32, length_of_bytearray(r.authority_evidence) == 32, length_of_bytearray(r.rules_evidence) == 32,\n    derive_rate(r.quantum, r.p, r.q) != None,\n    within_window(window, r.project_window), valid_window(r.rate_window), valid_window(r.authority_window), valid_window(r.rules_window),\n    tx.mint == genesis_mint(policy),\n    require_genesis_forward(hash, policy, seed, agreement_hash, manifest_hash, raw, tx),\n    tx.certificates == [], tx.votes == [], tx.proposal_procedures == [],\n    tx.current_treasury_amount == None, tx.treasury_donation == None,\n    list.all(tx.inputs, fn(i) {\n      let out = i.output\n      when out.address.payment_credential is {\n        VerificationKey(key) -> out.address == address.from_verification_key(key) &&\n          owner_accepts_creation(key, signers) && out.value == assets.from_lovelace(assets.lovelace_of(out.value)) &&\n          positive(assets.lovelace_of(out.value)) && out.datum == NoDatum && out.reference_script == None\n        _ -> False\n      }\n    }),\n    valid_genesis_references(policy, hash, tx),\n  }"
+          ]
+        },
+        {
+          "title": "accept_both_holders",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1857304,
+            "cpu": 801573486
+          }
+        },
+        {
+          "title": "accept_core_holder",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1758648,
+            "cpu": 758581855
+          }
+        },
+        {
+          "title": "accept_specialist_holder",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1762865,
+            "cpu": 761347159
+          }
+        },
+        {
+          "title": "accept_reordered_purposes",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1700419,
+            "cpu": 733858599
+          }
+        },
+        {
+          "title": "accept_legacy_forward_abi",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 5157,
+            "cpu": 3154045
+          }
+        },
+        {
+          "title": "reject_missing_withdrawal",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 471321,
+            "cpu": 193913565
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = run(p,Transaction { ..t, withdrawals: [] })"
+          ]
+        },
+        {
+          "title": "reject_nonzero_withdrawal",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 471321,
+            "cpu": 194377308
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = run(p,Transaction { ..t, withdrawals: [Pair(Script(specialist),1)] })"
+          ]
+        },
+        {
+          "title": "reject_wrong_specialist",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 471321,
+            "cpu": 194377308
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = run(p,Transaction { ..t, withdrawals: [Pair(Script(owner),0)] })"
+          ]
+        },
+        {
+          "title": "reject_extra_withdrawal",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 491705,
+            "cpu": 198482247
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = run(p,Transaction { ..t, withdrawals: [Pair(Script(owner),0),..t.withdrawals] })"
+          ]
+        },
+        {
+          "title": "reject_extra_redeemer",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 492769,
+            "cpu": 201668598
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = run(p,Transaction { ..t, redeemers: [Pair(Mint(owner),raw),..t.redeemers] })"
+          ]
+        },
+        {
+          "title": "reject_duplicate_redeemer",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 513475,
+            "cpu": 206983207
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = run(p,Transaction { ..t, redeemers: list.concat(t.redeemers,t.redeemers) })"
+          ]
+        },
+        {
+          "title": "reject_forward_cross_policy",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 578717,
+            "cpu": 267104656
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = run(p,with_forward(p,f))"
+          ]
+        },
+        {
+          "title": "reject_forward_cross_seed",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 578909,
+            "cpu": 267521261
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = run(p,with_forward(p,f))"
+          ]
+        },
+        {
+          "title": "reject_forward_cross_agreement",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 622962,
+            "cpu": 306942088
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = run(p,with_forward(p,f))"
+          ]
+        },
+        {
+          "title": "reject_forward_cross_manifest",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 514472,
+            "cpu": 224067224
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = run(p,with_forward(p,f))"
+          ]
+        },
+        {
+          "title": "reject_forward_legacy_action",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 514440,
+            "cpu": 223776630
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = run(p,with_forward(p,f))"
+          ]
+        },
+        {
+          "title": "reject_duplicate_holder_script",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 1449862,
+            "cpu": 607610553
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = and {\n    length_of_bytearray(policy) == 28,\n    lifecycle_manifest_matches(p.manifest, seed, agreement_hash, manifest_hash),\n    owner_accepts_creation(p.manifest.opener, signers),\n    owner_accepts_creation(r.order_authority, signers),\n    owner_accepts_creation(p.root_owner, signers),\n    accepted(p.agreements, signers), accepted(p.needs, signers), accepted(p.orders, signers),\n    r.project_policy == policy, r.agreement_hash == agreement_hash,\n    r.phase == Open, r.version == 1, r.rate_version == 1, r.live_commitments == 0,\n    positive(r.technical_deposit), length_of_bytearray(r.currency) == 3,\n    length_of_bytearray(r.rate_evidence) == 32, length_of_bytearray(r.authority_evidence) == 32, length_of_bytearray(r.rules_evidence) == 32,\n    derive_rate(r.quantum, r.p, r.q) != None,\n    within_window(window, r.project_window), valid_window(r.rate_window), valid_window(r.authority_window), valid_window(r.rules_window),\n    tx.mint == genesis_mint(policy),\n    require_genesis_forward(hash, policy, seed, agreement_hash, manifest_hash, raw, tx),\n    tx.certificates == [], tx.votes == [], tx.proposal_procedures == [],\n    tx.current_treasury_amount == None, tx.treasury_donation == None,\n    list.all(tx.inputs, fn(i) {\n      let out = i.output\n      when out.address.payment_credential is {\n        VerificationKey(key) -> out.address == address.from_verification_key(key) &&\n          owner_accepts_creation(key, signers) && out.value == assets.from_lovelace(assets.lovelace_of(out.value)) &&\n          positive(assets.lovelace_of(out.value)) && out.datum == NoDatum && out.reference_script == None\n        _ -> False\n      }\n    }),\n    valid_genesis_references(policy, hash, tx),\n  }"
+          ]
+        },
+        {
+          "title": "reject_duplicate_holder_ref",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 1513541,
+            "cpu": 638217220
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = and {\n    length_of_bytearray(policy) == 28,\n    lifecycle_manifest_matches(p.manifest, seed, agreement_hash, manifest_hash),\n    owner_accepts_creation(p.manifest.opener, signers),\n    owner_accepts_creation(r.order_authority, signers),\n    owner_accepts_creation(p.root_owner, signers),\n    accepted(p.agreements, signers), accepted(p.needs, signers), accepted(p.orders, signers),\n    r.project_policy == policy, r.agreement_hash == agreement_hash,\n    r.phase == Open, r.version == 1, r.rate_version == 1, r.live_commitments == 0,\n    positive(r.technical_deposit), length_of_bytearray(r.currency) == 3,\n    length_of_bytearray(r.rate_evidence) == 32, length_of_bytearray(r.authority_evidence) == 32, length_of_bytearray(r.rules_evidence) == 32,\n    derive_rate(r.quantum, r.p, r.q) != None,\n    within_window(window, r.project_window), valid_window(r.rate_window), valid_window(r.authority_window), valid_window(r.rules_window),\n    tx.mint == genesis_mint(policy),\n    require_genesis_forward(hash, policy, seed, agreement_hash, manifest_hash, raw, tx),\n    tx.certificates == [], tx.votes == [], tx.proposal_procedures == [],\n    tx.current_treasury_amount == None, tx.treasury_donation == None,\n    list.all(tx.inputs, fn(i) {\n      let out = i.output\n      when out.address.payment_credential is {\n        VerificationKey(key) -> out.address == address.from_verification_key(key) &&\n          owner_accepts_creation(key, signers) && out.value == assets.from_lovelace(assets.lovelace_of(out.value)) &&\n          positive(assets.lovelace_of(out.value)) && out.datum == NoDatum && out.reference_script == None\n        _ -> False\n      }\n    }),\n    valid_genesis_references(policy, hash, tx),\n  }"
+          ]
+        },
+        {
+          "title": "reject_holder_consumed",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 1469906,
+            "cpu": 617522163
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = and {\n    length_of_bytearray(policy) == 28,\n    lifecycle_manifest_matches(p.manifest, seed, agreement_hash, manifest_hash),\n    owner_accepts_creation(p.manifest.opener, signers),\n    owner_accepts_creation(r.order_authority, signers),\n    owner_accepts_creation(p.root_owner, signers),\n    accepted(p.agreements, signers), accepted(p.needs, signers), accepted(p.orders, signers),\n    r.project_policy == policy, r.agreement_hash == agreement_hash,\n    r.phase == Open, r.version == 1, r.rate_version == 1, r.live_commitments == 0,\n    positive(r.technical_deposit), length_of_bytearray(r.currency) == 3,\n    length_of_bytearray(r.rate_evidence) == 32, length_of_bytearray(r.authority_evidence) == 32, length_of_bytearray(r.rules_evidence) == 32,\n    derive_rate(r.quantum, r.p, r.q) != None,\n    within_window(window, r.project_window), valid_window(r.rate_window), valid_window(r.authority_window), valid_window(r.rules_window),\n    tx.mint == genesis_mint(policy),\n    require_genesis_forward(hash, policy, seed, agreement_hash, manifest_hash, raw, tx),\n    tx.certificates == [], tx.votes == [], tx.proposal_procedures == [],\n    tx.current_treasury_amount == None, tx.treasury_donation == None,\n    list.all(tx.inputs, fn(i) {\n      let out = i.output\n      when out.address.payment_credential is {\n        VerificationKey(key) -> out.address == address.from_verification_key(key) &&\n          owner_accepts_creation(key, signers) && out.value == assets.from_lovelace(assets.lovelace_of(out.value)) &&\n          positive(assets.lovelace_of(out.value)) && out.datum == NoDatum && out.reference_script == None\n        _ -> False\n      }\n    }),\n    valid_genesis_references(policy, hash, tx),\n  }"
+          ]
+        },
+        {
+          "title": "reject_holder_protected",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 1449383,
+            "cpu": 608589246
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = and {\n    length_of_bytearray(policy) == 28,\n    lifecycle_manifest_matches(p.manifest, seed, agreement_hash, manifest_hash),\n    owner_accepts_creation(p.manifest.opener, signers),\n    owner_accepts_creation(r.order_authority, signers),\n    owner_accepts_creation(p.root_owner, signers),\n    accepted(p.agreements, signers), accepted(p.needs, signers), accepted(p.orders, signers),\n    r.project_policy == policy, r.agreement_hash == agreement_hash,\n    r.phase == Open, r.version == 1, r.rate_version == 1, r.live_commitments == 0,\n    positive(r.technical_deposit), length_of_bytearray(r.currency) == 3,\n    length_of_bytearray(r.rate_evidence) == 32, length_of_bytearray(r.authority_evidence) == 32, length_of_bytearray(r.rules_evidence) == 32,\n    derive_rate(r.quantum, r.p, r.q) != None,\n    within_window(window, r.project_window), valid_window(r.rate_window), valid_window(r.authority_window), valid_window(r.rules_window),\n    tx.mint == genesis_mint(policy),\n    require_genesis_forward(hash, policy, seed, agreement_hash, manifest_hash, raw, tx),\n    tx.certificates == [], tx.votes == [], tx.proposal_procedures == [],\n    tx.current_treasury_amount == None, tx.treasury_donation == None,\n    list.all(tx.inputs, fn(i) {\n      let out = i.output\n      when out.address.payment_credential is {\n        VerificationKey(key) -> out.address == address.from_verification_key(key) &&\n          owner_accepts_creation(key, signers) && out.value == assets.from_lovelace(assets.lovelace_of(out.value)) &&\n          positive(assets.lovelace_of(out.value)) && out.datum == NoDatum && out.reference_script == None\n        _ -> False\n      }\n    }),\n    valid_genesis_references(policy, hash, tx),\n  }"
+          ]
+        },
+        {
+          "title": "reject_specialist_without_mint",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 472432,
+            "cpu": 194895150
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect Some(raw) = pairs.get_first(tx.redeemers, Mint(policy))"
+          ]
+        },
+        {
+          "title": "reject_specialist_wrong_mint_action",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 558189,
+            "cpu": 246583131
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect LifecycleGenesis(p) = action"
+          ]
+        },
+        {
+          "title": "reject_specialist_wrong_forward",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 767044,
+            "cpu": 287342255
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = and {\n    length_of_bytearray(policy) == 28,\n    lifecycle_manifest_matches(p.manifest, seed, agreement_hash, manifest_hash),\n    owner_accepts_creation(p.manifest.opener, signers),\n    owner_accepts_creation(r.order_authority, signers),\n    owner_accepts_creation(p.root_owner, signers),\n    accepted(p.agreements, signers), accepted(p.needs, signers), accepted(p.orders, signers),\n    r.project_policy == policy, r.agreement_hash == agreement_hash,\n    r.phase == Open, r.version == 1, r.rate_version == 1, r.live_commitments == 0,\n    positive(r.technical_deposit), length_of_bytearray(r.currency) == 3,\n    length_of_bytearray(r.rate_evidence) == 32, length_of_bytearray(r.authority_evidence) == 32, length_of_bytearray(r.rules_evidence) == 32,\n    derive_rate(r.quantum, r.p, r.q) != None,\n    within_window(window, r.project_window), valid_window(r.rate_window), valid_window(r.authority_window), valid_window(r.rules_window),\n    tx.mint == genesis_mint(policy),\n    require_genesis_forward(hash, policy, seed, agreement_hash, manifest_hash, raw, tx),\n    tx.certificates == [], tx.votes == [], tx.proposal_procedures == [],\n    tx.current_treasury_amount == None, tx.treasury_donation == None,\n    list.all(tx.inputs, fn(i) {\n      let out = i.output\n      when out.address.payment_credential is {\n        VerificationKey(key) -> out.address == address.from_verification_key(key) &&\n          owner_accepts_creation(key, signers) && out.value == assets.from_lovelace(assets.lovelace_of(out.value)) &&\n          positive(assets.lovelace_of(out.value)) && out.datum == NoDatum && out.reference_script == None\n        _ -> False\n      }\n    }),\n    valid_genesis_references(policy, hash, tx),\n  }"
+          ]
+        },
+        {
+          "title": "reject_specialist_wrong_account",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 1129653,
+            "cpu": 439002444
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = and {\n    length_of_bytearray(policy) == 28,\n    lifecycle_manifest_matches(p.manifest, seed, agreement_hash, manifest_hash),\n    owner_accepts_creation(p.manifest.opener, signers),\n    owner_accepts_creation(r.order_authority, signers),\n    owner_accepts_creation(p.root_owner, signers),\n    accepted(p.agreements, signers), accepted(p.needs, signers), accepted(p.orders, signers),\n    r.project_policy == policy, r.agreement_hash == agreement_hash,\n    r.phase == Open, r.version == 1, r.rate_version == 1, r.live_commitments == 0,\n    positive(r.technical_deposit), length_of_bytearray(r.currency) == 3,\n    length_of_bytearray(r.rate_evidence) == 32, length_of_bytearray(r.authority_evidence) == 32, length_of_bytearray(r.rules_evidence) == 32,\n    derive_rate(r.quantum, r.p, r.q) != None,\n    within_window(window, r.project_window), valid_window(r.rate_window), valid_window(r.authority_window), valid_window(r.rules_window),\n    tx.mint == genesis_mint(policy),\n    require_genesis_forward(hash, policy, seed, agreement_hash, manifest_hash, raw, tx),\n    tx.certificates == [], tx.votes == [], tx.proposal_procedures == [],\n    tx.current_treasury_amount == None, tx.treasury_donation == None,\n    list.all(tx.inputs, fn(i) {\n      let out = i.output\n      when out.address.payment_credential is {\n        VerificationKey(key) -> out.address == address.from_verification_key(key) &&\n          owner_accepts_creation(key, signers) && out.value == assets.from_lovelace(assets.lovelace_of(out.value)) &&\n          positive(assets.lovelace_of(out.value)) && out.datum == NoDatum && out.reference_script == None\n        _ -> False\n      }\n    }),\n    valid_genesis_references(policy, hash, tx),\n  }"
+          ]
+        },
+        {
+          "title": "reject_specialist_self_delegation",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 429933,
+            "cpu": 182840264
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = require_genesis_forward(policy,policy,seed(),agreement_hash,commitment(),raw,tx(p))"
+          ]
+        },
+        {
+          "title": "reject_core_equal_specialists",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 449997,
+            "cpu": 185999442
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = settlement_hash != maintenance_hash && policy_id != settlement_hash && policy_id != maintenance_hash"
+          ]
+        },
+        {
+          "title": "reject_core_equal_policy",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 449999,
+            "cpu": 186151540
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = settlement_hash != maintenance_hash && policy_id != settlement_hash && policy_id != maintenance_hash"
+          ]
+        }
+      ]
+    }
+  ]
+}
+      Summary 57 checks, 0 errors, 0 warnings

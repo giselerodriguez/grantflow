@@ -1,0 +1,189 @@
+{
+  "status": "DELEGATED_GENESIS_FUNCTIONAL_VALIDATED_RAW_SIZE_FEASIBLE",
+  "base_commit": "4c4e914443696921106525cd717e96e16efd7c68",
+  "base_summary_sha256": "1b052836ee9ef9e1b564f3743d1908e3fda9dce784de59480102cfb717547ecb",
+  "previous_candidate_blueprint_sha256": "07abaa367b23e23a1795ace14a80bde6b62078516e3de8b51fec22c33896f225",
+  "candidate_blueprint_sha256": "3b643f36e52c146cafb4244996c506f8eccdd46791daa1e0dadd9a842be14e16",
+  "candidate_core": "53b0469644e7372def31e1e644646a239ecc89668d26f9738916f2aa",
+  "candidate_specialist": "8cd0e0991443dbc3767f07fe6942f43e692afa65438c6a156fdf91a4",
+  "candidate_lifecycle": "2b5fac93c518b021fb2673e8ac9952b968bca729b01a6cdeb2540094",
+  "sources_reviewed": {
+    "spec/experiments/cardano/GF-FIX-005A.md": "bafcfdc09e2593db3bd0d9cc68e7e21bb5d1fc5e3e2d41d2952d43a5949a6a57",
+    "spec/experiments/cardano/GF-FIX-005B1-manifest.json": "6eb1433256dda8f181213240ead22154d5eafc045aa0c13c4f760373a6242c5a",
+    "spec/experiments/cardano/GF-FIX-005B2A-manifest.json": "21ceb45be4caa60d6612230e31d407e9d67efe8d39aa40adaef6bbed8eb22b8f",
+    "spec/experiments/cardano/GF-FIX-005B2A.md": "c80005b6372104b57a170e902f4a0804082a526978178683ab855e1260f4428c",
+    "on-chain/lib/grantflow/dual_lifecycle_identity.ak": "e81e5ffc3f120f524a928c439d0fce78ab765e180fd443b445020ee82996e594",
+    "on-chain/lib/grantflow/dual_lifecycle_genesis.ak": "ca33e37528ba7eb34ec68beed2da493b0d56bebbf7be8216bc06f79ee0ab7dee",
+    "on-chain/lib/grantflow/tests/dual_lifecycle_genesis_test.ak": "d172730916cec34032285da6ac3bc98a07c7816d86d65a08bff9cfb8ed874686",
+    "on-chain/lib/grantflow/dual_maintenance_forward.ak": "c69e97bcb45e0dc94c31d79bd1e2652b94f6048c788aba7aeea4e4153b40680f",
+    "on-chain/lib/grantflow/dual_owned_profile.ak": "f646333017027598813a35ed26162d40e762646a36aaea8b595b7630cbf29e53",
+    "on-chain/lib/grantflow/dual_state_maintenance.ak": "1576e89b111e8de0e9aa421d21f0ab097f40567697f97e6763e3203ee6ca9f40",
+    "on-chain/lib/grantflow/dual_commitment_maintenance.ak": "ccded772111e2cbac39a3fc7c2db7eba1074df71969db70d1600a937a41482d8",
+    "on-chain/validators/project_dual_delegated_probe.ak": "60699d4a645945ab41ba41d9999d7dfba0f00d47b9362a39d9259e3ba63bff49",
+    "on-chain/validators/project_dual_lifecycle_probe.ak": "90803df97d0d49ff1c3099a14f216ccd3c13fd9705b76f28ad98f95d51659b0a",
+    "on-chain/validators/maintenance_dual_probe.ak": "b1da26e1ebc70e49273ba02134521339a6b2559fe92b5c5f0f403165c672685b",
+    "on-chain/validators/settlement_dual_owned_compact_probe.ak": "5cec4064cb050ef2f56a4425ff20640982673444131ca6a7995afe52e91686cf",
+    "on-chain/lib/grantflow/tests/dual_maintenance_forward_test.ak": "38063068960134df407058a91a74b552dc63956445aa981728fec55a31e33f5e",
+    "on-chain/lib/grantflow/tests/dual_delegated_refund_test.ak": "98d1ffca5d53691fc7bad0cde42573af1f0c77ca34e7f6f8bdc16871735bd18a",
+    "off-chain/experiments/dual-lifecycle-genesis-size.mjs": "dc2fc9c4f492faa803605f4dcc4ac0e88b384d59c200204ea4672d7897e50069",
+    "off-chain/coordination/dual-lifecycle-identity.mjs": "c611c4610362b1728c5e10433d4d2b275c93dcd95d1f54e85844f8332731f56b",
+    "off-chain/experiments/lib/modular-profile.mjs": "5b7b9bb0a1d12783616f9c91e524fafbd640fa8b52e509e672e52c15d97af068"
+  },
+  "sources": {
+    "off-chain/experiments/dual-lifecycle-forward-size.mjs": "75616103486696552b6f2fe77bf7f35a1f5936ff96f34b4250c686691b7445a7",
+    "on-chain/lib/grantflow/dual_lifecycle_forward.ak": "53d41f75ebc829d21d49af51c1e1e421c563f4a1601074ecd72c701f6deb7991",
+    "on-chain/validators/maintenance_dual_lifecycle_probe.ak": "6715238a28b1abb14a21a9be346efd2eb3a71ff48b699eec4d7c07f4e57994d6",
+    "on-chain/validators/project_dual_lifecycle_forward_probe.ak": "20283bb9c9c00a03b06742a4cbb2ddd20475182a0e179dc9ea07d6439c71841d",
+    "on-chain/validators/project_dual_lifecycle_forward_test.ak": "2aa44dcb1fe2d4a1d1e9d1e0840d19fafe04864c8863e95bd409cfc12da2a97c",
+    "on-chain/validators/project_dual_lifecycle_maintenance_test.ak": "4b08afaacb995e6052b25629d35857e706071aa814674010bf4f6aa201fa0b34",
+    "on-chain/validators/project_dual_lifecycle_refund_test.ak": "8228403f7e79f96706179dbd5866000f8aa228f6b87b319f97ce3b557d107cb2",
+    "spec/experiments/cardano/GF-FIX-005B2R.md": "c97caa2439ce858c3ca3e439f87eeead83b27e26c01bed86d91a96d3ea8b9f2c",
+    "spec/experiments/cardano/GF-FIX-005B2R-manifest.json": "e9874dfa89970f753389f07fbaffa51efffd9a4ee801eeb1493e5eb088a56791"
+  },
+  "manifest_sha256": "e9874dfa89970f753389f07fbaffa51efffd9a4ee801eeb1493e5eb088a56791",
+  "tests": {
+    "aiken": 68,
+    "passed": 68,
+    "failed": 0,
+    "suites": {
+      "genesis": {
+        "passed": 57,
+        "failed": 0,
+        "module": "project_dual_lifecycle_forward_test"
+      },
+      "maintenance": {
+        "passed": 7,
+        "failed": 0,
+        "module": "project_dual_lifecycle_maintenance_test"
+      },
+      "refund": {
+        "passed": 4,
+        "failed": 0,
+        "module": "project_dual_lifecycle_refund_test"
+      }
+    }
+  },
+  "size": {
+    "blueprint_sha256": "3b643f36e52c146cafb4244996c506f8eccdd46791daa1e0dadd9a842be14e16",
+    "manifest_hash": "d6cb060b67eaebb1b77e3f39571c9e66ffa82b0e263a16a47448edd6531d1a6a",
+    "old_core": {
+      "hash": "44ecc0bcac565ba15411c50f2976b0acd8e24d991d61a63e9d1032d0",
+      "ledger_script_bytes": 14470,
+      "transport_bytes": 14473,
+      "transport_overhead_bytes": 3
+    },
+    "monolithic_core": {
+      "hash": "1a031ccaacb88cba8400fe3dfab0d7b427e704f269915b1fcf0cc798",
+      "ledger_script_bytes": 17394,
+      "transport_bytes": 17397,
+      "transport_overhead_bytes": 3
+    },
+    "old_maintenance": {
+      "hash": "4a0319877be0c6546bac4c9a43227fdabc84ba9abcb2fa46057de380",
+      "ledger_script_bytes": 9038,
+      "transport_bytes": 9041,
+      "transport_overhead_bytes": 3
+    },
+    "scripts": {
+      "core": {
+        "hash": "53b0469644e7372def31e1e644646a239ecc89668d26f9738916f2aa",
+        "ledger_script_bytes": 15107,
+        "transport_bytes": 15110,
+        "transport_overhead_bytes": 3
+      },
+      "settlement": {
+        "hash": "8cd0e0991443dbc3767f07fe6942f43e692afa65438c6a156fdf91a4",
+        "ledger_script_bytes": 15535,
+        "transport_bytes": 15538,
+        "transport_overhead_bytes": 3
+      },
+      "lifecycle": {
+        "hash": "2b5fac93c518b021fb2673e8ac9952b968bca729b01a6cdeb2540094",
+        "ledger_script_bytes": 12826,
+        "transport_bytes": 12829,
+        "transport_overhead_bytes": 3
+      }
+    },
+    "aggregate_ledger_bytes": 43468,
+    "delta_aggregate_vs_c2r": 4425,
+    "genesis_reference_bytes": 27933,
+    "historical_max_tx_size": 16384,
+    "raw_margins": {
+      "core": 1277,
+      "settlement": 849,
+      "lifecycle": 3558
+    },
+    "raw_size_blocked": false,
+    "publication_verified": false,
+    "genesis_transaction_evaluated": false,
+    "regressions_transactional_pending": true,
+    "signed": false,
+    "submitted": false,
+    "ledger_phase1": false,
+    "deployable": false
+  },
+  "size_record_sha256": "446d0018db7bc8219b2089c4e9e82a2b0139f94d6e8a2d4337ad12e5903aa646",
+  "historical_reference_fee_projection": {
+    "independent": {
+      "c2r": 217050,
+      "b2r": 226605,
+      "delta": 9555
+    },
+    "settlement": {
+      "c2r": 463290,
+      "b2r": 474756,
+      "delta": 11466
+    },
+    "delegated_maintenance": {
+      "c2r": 352620,
+      "b2r": 425994,
+      "delta": 73374
+    }
+  },
+  "genesis_reference_fee_projection": 425994,
+  "build_passed": true,
+  "genesis_composition_unit_validated": true,
+  "raw_publication_blocked": false,
+  "publication_verified": false,
+  "registration_verified": false,
+  "genesis_transaction_evaluated": false,
+  "regressions_transactional_pending": true,
+  "authenticated_issuance_complete": false,
+  "terminal_retirement_implemented": false,
+  "physical_architecture_finalized": false,
+  "candidate_promoted": false,
+  "signed": false,
+  "submitted": false,
+  "ledger_phase1": false,
+  "deployable": false,
+  "logs": {
+    "genesis": {
+      "path": "spec/experiments/allocation/runs/GF-FIX-005B2R-genesis-20261213T045257Z.txt",
+      "sha256": "852f3cbc7b4edafa6526510deea7f7d3fceb947f9dabf4c1b0dfe9225b933730",
+      "bytes": 66695,
+      "aiken_modules_sha256": "bf08f92e4ced3d978faa8bcca09bbf4897a708aa5a0974e4e6d37935323900dc"
+    },
+    "maintenance": {
+      "path": "spec/experiments/allocation/runs/GF-FIX-005B2R-maintenance-20261213T045431Z.txt",
+      "sha256": "b75342b1f1a7984309b821681a8f7b2db83ce278a2e7757fe30a90ba262cf43c",
+      "bytes": 2795,
+      "aiken_modules_sha256": "e050f7e7ce3039dd1651a712d6e45784d83a7448d9b54f9a16557d7dca659ee4"
+    },
+    "refund": {
+      "path": "spec/experiments/allocation/runs/GF-FIX-005B2R-refund-20261213T045528Z.txt",
+      "sha256": "631b05e00f31aa26d973de343fc9549d8954ab33870e82209fd4e2b067072f89",
+      "bytes": 2186,
+      "aiken_modules_sha256": "3ad59d0e104b0d5f606eeb8da5d198a6fed552bf3018698db2301c6d50247e96"
+    },
+    "build": {
+      "path": "spec/experiments/allocation/runs/GF-FIX-005B2R-build-20261213T045643Z.txt",
+      "sha256": "48b63e214dc3394cfe7d640c9604d5a56831f823a84dab29e7fba4517bdda711",
+      "bytes": 324
+    },
+    "size": {
+      "path": "spec/experiments/allocation/runs/GF-FIX-005B2R-size-20261213T045802Z.txt",
+      "sha256": "57b922b39ed11db27171224b79c190169d72d410cd3d78a9b7c2f8230994e6a7",
+      "bytes": 1616
+    }
+  }
+}

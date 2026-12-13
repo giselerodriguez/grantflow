@@ -1,0 +1,46 @@
+{
+  "status": "DELEGATED_GENESIS_PROBE_UNCOMPILED",
+  "base_status": "GENESIS_FUNCTIONAL_VALIDATED_RAW_PUBLICATION_BLOCKED",
+  "base_blueprint_sha256": "07abaa367b23e23a1795ace14a80bde6b62078516e3de8b51fec22c33896f225",
+  "sources_reviewed": {
+    "spec/experiments/cardano/GF-FIX-005A.md": "bafcfdc09e2593db3bd0d9cc68e7e21bb5d1fc5e3e2d41d2952d43a5949a6a57",
+    "spec/experiments/cardano/GF-FIX-005B1-manifest.json": "6eb1433256dda8f181213240ead22154d5eafc045aa0c13c4f760373a6242c5a",
+    "spec/experiments/cardano/GF-FIX-005B2A-manifest.json": "21ceb45be4caa60d6612230e31d407e9d67efe8d39aa40adaef6bbed8eb22b8f",
+    "spec/experiments/cardano/GF-FIX-005B2A.md": "c80005b6372104b57a170e902f4a0804082a526978178683ab855e1260f4428c",
+    "on-chain/lib/grantflow/dual_lifecycle_identity.ak": "e81e5ffc3f120f524a928c439d0fce78ab765e180fd443b445020ee82996e594",
+    "on-chain/lib/grantflow/dual_lifecycle_genesis.ak": "ca33e37528ba7eb34ec68beed2da493b0d56bebbf7be8216bc06f79ee0ab7dee",
+    "on-chain/lib/grantflow/tests/dual_lifecycle_genesis_test.ak": "d172730916cec34032285da6ac3bc98a07c7816d86d65a08bff9cfb8ed874686",
+    "on-chain/lib/grantflow/dual_maintenance_forward.ak": "c69e97bcb45e0dc94c31d79bd1e2652b94f6048c788aba7aeea4e4153b40680f",
+    "on-chain/lib/grantflow/dual_owned_profile.ak": "f646333017027598813a35ed26162d40e762646a36aaea8b595b7630cbf29e53",
+    "on-chain/lib/grantflow/dual_state_maintenance.ak": "1576e89b111e8de0e9aa421d21f0ab097f40567697f97e6763e3203ee6ca9f40",
+    "on-chain/lib/grantflow/dual_commitment_maintenance.ak": "ccded772111e2cbac39a3fc7c2db7eba1074df71969db70d1600a937a41482d8",
+    "on-chain/validators/project_dual_delegated_probe.ak": "60699d4a645945ab41ba41d9999d7dfba0f00d47b9362a39d9259e3ba63bff49",
+    "on-chain/validators/project_dual_lifecycle_probe.ak": "90803df97d0d49ff1c3099a14f216ccd3c13fd9705b76f28ad98f95d51659b0a",
+    "on-chain/validators/maintenance_dual_probe.ak": "b1da26e1ebc70e49273ba02134521339a6b2559fe92b5c5f0f403165c672685b",
+    "on-chain/validators/settlement_dual_owned_compact_probe.ak": "5cec4064cb050ef2f56a4425ff20640982673444131ca6a7995afe52e91686cf",
+    "on-chain/lib/grantflow/tests/dual_maintenance_forward_test.ak": "38063068960134df407058a91a74b552dc63956445aa981728fec55a31e33f5e",
+    "on-chain/lib/grantflow/tests/dual_delegated_refund_test.ak": "98d1ffca5d53691fc7bad0cde42573af1f0c77ca34e7f6f8bdc16871735bd18a",
+    "off-chain/experiments/dual-lifecycle-genesis-size.mjs": "dc2fc9c4f492faa803605f4dcc4ac0e88b384d59c200204ea4672d7897e50069",
+    "off-chain/coordination/dual-lifecycle-identity.mjs": "c611c4610362b1728c5e10433d4d2b275c93dcd95d1f54e85844f8332731f56b",
+    "off-chain/experiments/lib/modular-profile.mjs": "5b7b9bb0a1d12783616f9c91e524fafbd640fa8b52e509e672e52c15d97af068"
+  },
+  "new_files": {
+    "off-chain/experiments/dual-lifecycle-forward-size.mjs": "75616103486696552b6f2fe77bf7f35a1f5936ff96f34b4250c686691b7445a7",
+    "on-chain/lib/grantflow/dual_lifecycle_forward.ak": "53d41f75ebc829d21d49af51c1e1e421c563f4a1601074ecd72c701f6deb7991",
+    "on-chain/validators/maintenance_dual_lifecycle_probe.ak": "6715238a28b1abb14a21a9be346efd2eb3a71ff48b699eec4d7c07f4e57994d6",
+    "on-chain/validators/project_dual_lifecycle_forward_probe.ak": "20283bb9c9c00a03b06742a4cbb2ddd20475182a0e179dc9ea07d6439c71841d",
+    "on-chain/validators/project_dual_lifecycle_forward_test.ak": "2aa44dcb1fe2d4a1d1e9d1e0840d19fafe04864c8863e95bd409cfc12da2a97c",
+    "on-chain/validators/project_dual_lifecycle_maintenance_test.ak": "4b08afaacb995e6052b25629d35857e706071aa814674010bf4f6aa201fa0b34",
+    "on-chain/validators/project_dual_lifecycle_refund_test.ak": "8228403f7e79f96706179dbd5866000f8aa228f6b87b319f97ce3b557d107cb2",
+    "spec/experiments/cardano/GF-FIX-005B2R.md": "c97caa2439ce858c3ca3e439f87eeead83b27e26c01bed86d91a96d3ea8b9f2c"
+  },
+  "expected_checks": {
+    "genesis": 57,
+    "maintenance": 7,
+    "refund": 4
+  },
+  "authoring_static_parity": true,
+  "aiken_executed": false,
+  "mesh_executed": false,
+  "deployable": false
+}

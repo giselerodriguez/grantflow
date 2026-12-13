@@ -1,0 +1,105 @@
+    Compiling grantflow/on-chain 0.0.0 (.)
+    Compiling aiken-lang/stdlib v4.0.0 (./build/packages/aiken-lang-stdlib)
+    Compiling input-output-hk/contracts-library-aiken v0.1.0 (./build/packages/input-output-hk-contracts-library-aiken)
+   Collecting all tests scenarios within module(s): *project_dual_lifecycle_maintenance_test*
+      Testing ...
+{
+  "seed": 2452614154,
+  "summary": {
+    "total": 7,
+    "passed": 7,
+    "failed": 0,
+    "kind": {
+      "unit": 7,
+      "property": 0
+    }
+  },
+  "modules": [
+    {
+      "name": "project_dual_lifecycle_maintenance_test",
+      "summary": {
+        "total": 7,
+        "passed": 7,
+        "failed": 0,
+        "kind": {
+          "unit": 7,
+          "property": 0
+        }
+      },
+      "tests": [
+        {
+          "title": "topup_root_only_sponsor",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1139536,
+            "cpu": 461508883
+          }
+        },
+        {
+          "title": "topup_agreement_only_sponsor",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1384605,
+            "cpu": 564280603
+          }
+        },
+        {
+          "title": "topup_need_only_sponsor",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1386028,
+            "cpu": 563977249
+          }
+        },
+        {
+          "title": "topup_sentinel_only_sponsor",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1239565,
+            "cpu": 477659081
+          }
+        },
+        {
+          "title": "topup_receipt_only_sponsor",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1298382,
+            "cpu": 525477229
+          }
+        },
+        {
+          "title": "reject_missing_delegate",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 323828,
+            "cpu": 113427129
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = core(tx(0),act(0))"
+          ]
+        },
+        {
+          "title": "reject_genesis_forward_on_topup",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 388611,
+            "cpu": 143398006
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = core(d,act(0))"
+          ]
+        }
+      ]
+    }
+  ]
+}
+      Summary 7 checks, 0 errors, 0 warnings
