@@ -1,0 +1,126 @@
+    Compiling grantflow/on-chain 0.0.0 (.)
+    Compiling aiken-lang/stdlib v4.0.0 (./build/packages/aiken-lang-stdlib)
+    Compiling input-output-hk/contracts-library-aiken v0.1.0 (./build/packages/input-output-hk-contracts-library-aiken)
+   Collecting all tests scenarios within module(s): *project_dual_opt3_refund_test*
+      Testing ...
+{
+  "seed": 3382054637,
+  "summary": {
+    "total": 8,
+    "passed": 8,
+    "failed": 0,
+    "kind": {
+      "unit": 8,
+      "property": 0
+    }
+  },
+  "modules": [
+    {
+      "name": "project_dual_opt3_refund_test",
+      "summary": {
+        "total": 8,
+        "passed": 8,
+        "failed": 0,
+        "kind": {
+          "unit": 8,
+          "property": 0
+        }
+      },
+      "tests": [
+        {
+          "title": "plain_refund_no_extra_signer",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1480970,
+            "cpu": 594748118
+          }
+        },
+        {
+          "title": "combined_refund_only_sponsor_signs",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1606252,
+            "cpu": 656983766
+          }
+        },
+        {
+          "title": "topup_before_expiry",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1443234,
+            "cpu": 586967268
+          }
+        },
+        {
+          "title": "refund_rejects_cross_delegation",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 877874,
+            "cpu": 344583890
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = and {\n    only == input, tx.redeemers == [Pair(Spend(own_ref), raw_action)],\n    tx.mint == assets.zero, tx.withdrawals == [], tx.certificates == [],\n    tx.votes == [], tx.proposal_procedures == [], tx.current_treasury_amount == None, tx.treasury_donation == None,\n  }"
+          ]
+        },
+        {
+          "title": "reject_refund_foreign_policy_action",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 687404,
+            "cpu": 250007896
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect [Pair(name,quantity)] = dict.to_pairs(assets.tokens(i.output.value,policy))"
+          ]
+        },
+        {
+          "title": "reject_refund_wrong_root_address",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 1217731,
+            "cpu": 482371499
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = and {\n    valid_deposit_owner(root_owner), valid_ref(root_input.output_reference), root_input.output_reference != own_ref,\n    root.project_policy == policy, length_of_bytearray(agreement_hash) == 32, root.agreement_hash == agreement_hash,\n    positive64(root.version), positive64(root.live_commitments), positive64(root.technical_deposit), valid_window(root.project_window),\n    assets.quantity_of(root_input.output.value, policy, project_token_name) == 1,\n    root_input.output == at_custody(custody,owned_root_output(dual_project_output(root), root_owner)),\n    root.phase == Open || root.phase == Closing, ledger_window(tx.validity_range) != None,\n    !refund || root.phase == Closing || ledger_expiry_time_reached(tx.validity_range, before.window),\n  }"
+          ]
+        },
+        {
+          "title": "reject_refund_foreign_protected_output",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 1347656,
+            "cpu": 537566891
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect [successor] = list.filter(tx.outputs, fn(o) { split_protected(policy,custody,o) })"
+          ]
+        },
+        {
+          "title": "reject_refund_before_expiry",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 1304692,
+            "cpu": 516359850
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = and {\n    valid_deposit_owner(root_owner), valid_ref(root_input.output_reference), root_input.output_reference != own_ref,\n    root.project_policy == policy, length_of_bytearray(agreement_hash) == 32, root.agreement_hash == agreement_hash,\n    positive64(root.version), positive64(root.live_commitments), positive64(root.technical_deposit), valid_window(root.project_window),\n    assets.quantity_of(root_input.output.value, policy, project_token_name) == 1,\n    root_input.output == at_custody(custody,owned_root_output(dual_project_output(root), root_owner)),\n    root.phase == Open || root.phase == Closing, ledger_window(tx.validity_range) != None,\n    !refund || root.phase == Closing || ledger_expiry_time_reached(tx.validity_range, before.window),\n  }"
+          ]
+        }
+      ]
+    }
+  ]
+}
+      Summary 8 checks, 0 errors, 0 warnings

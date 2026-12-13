@@ -1,0 +1,223 @@
+    Compiling grantflow/on-chain 0.0.0 (.)
+    Compiling aiken-lang/stdlib v4.0.0 (./build/packages/aiken-lang-stdlib)
+    Compiling input-output-hk/contracts-library-aiken v0.1.0 (./build/packages/input-output-hk-contracts-library-aiken)
+   Collecting all tests scenarios within module(s): *project_dual_opt3_maintenance_test*
+      Testing ...
+{
+  "seed": 1480119788,
+  "summary": {
+    "total": 17,
+    "passed": 17,
+    "failed": 0,
+    "kind": {
+      "unit": 17,
+      "property": 0
+    }
+  },
+  "modules": [
+    {
+      "name": "project_dual_opt3_maintenance_test",
+      "summary": {
+        "total": 17,
+        "passed": 17,
+        "failed": 0,
+        "kind": {
+          "unit": 17,
+          "property": 0
+        }
+      },
+      "tests": [
+        {
+          "title": "topup_root_only_sponsor",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1322889,
+            "cpu": 518289292
+          }
+        },
+        {
+          "title": "topup_agreement_only_sponsor",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1612039,
+            "cpu": 638289498
+          }
+        },
+        {
+          "title": "topup_need_only_sponsor",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1613462,
+            "cpu": 638422608
+          }
+        },
+        {
+          "title": "topup_sentinel_only_sponsor",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1470103,
+            "cpu": 556076126
+          }
+        },
+        {
+          "title": "topup_receipt_only_sponsor",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1528920,
+            "cpu": 602966788
+          }
+        },
+        {
+          "title": "topup_agreement_registry_node",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1512566,
+            "cpu": 595178019
+          }
+        },
+        {
+          "title": "topup_need_registry_node",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1514965,
+            "cpu": 595089110
+          }
+        },
+        {
+          "title": "topup_closed_root",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1501028,
+            "cpu": 579031566
+          }
+        },
+        {
+          "title": "reject_missing_delegate",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 449267,
+            "cpu": 151268079
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = core(tx(0),act(0))"
+          ]
+        },
+        {
+          "title": "reject_genesis_forward_on_topup",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 514115,
+            "cpu": 181905494
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = core(d,act(0))"
+          ]
+        },
+        {
+          "title": "reject_wrong_forward_custody",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 515139,
+            "cpu": 183875582
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = core(delegated(tx(0),SplitMaintenanceForward { ..f,custody:policy() },maintenance,0),act(0))"
+          ]
+        },
+        {
+          "title": "reject_wrong_forward_policy",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 514531,
+            "cpu": 182611581
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = core(delegated(tx(0),SplitMaintenanceForward { ..f,policy:owner },maintenance,0),act(0))"
+          ]
+        },
+        {
+          "title": "reject_wrong_delegate",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 472019,
+            "cpu": 160946932
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = core(delegated(tx(0),forward(),specialist,0),act(0))"
+          ]
+        },
+        {
+          "title": "reject_nonzero_delegate",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 472019,
+            "cpu": 160946932
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = core(delegated(tx(0),forward(),maintenance,1),act(0))"
+          ]
+        },
+        {
+          "title": "reject_registry_owner_change",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 1451020,
+            "cpu": 571163046
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = successor == expected"
+          ]
+        },
+        {
+          "title": "reject_registry_kind_change",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 1451019,
+            "cpu": 570993711
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = successor == expected"
+          ]
+        },
+        {
+          "title": "reject_missing_sponsor",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 1217748,
+            "cpu": 470578724
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = valid_deposit_owner(sponsor) && list.has(tx.extra_signatories, sponsor)"
+          ]
+        }
+      ]
+    }
+  ]
+}
+      Summary 17 checks, 0 errors, 0 warnings
