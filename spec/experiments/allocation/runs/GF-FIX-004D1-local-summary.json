@@ -1,0 +1,551 @@
+{
+  "status": "CANONICAL_MAINTENANCE_CONSTRUCTION_SYNTHETIC_VALIDATED",
+  "base_commit": "2bd921d87b0f45568fd1d6d255c5d03a03e331f3",
+  "historical_blueprint_sha256": "4ff960134803a44b34a06a702aac74cbfd1d561998d4b7f7a2f1b610c9a746bc",
+  "candidate_blueprint_sha256": "4608735fd1c57f3c16a036cc9b4b04d9d9e212a4cb5eb2725837ec12d9af1348",
+  "candidate_core": "44ecc0bcac565ba15411c50f2976b0acd8e24d991d61a63e9d1032d0",
+  "candidate_specialist": "8cd0e0991443dbc3767f07fe6942f43e692afa65438c6a156fdf91a4",
+  "candidate_maintenance": "4a0319877be0c6546bac4c9a43227fdabc84ba9abcb2fa46057de380",
+  "parameters": {
+    "epoch": "331",
+    "max_tx_size": "16384",
+    "min_fee_a": "44",
+    "min_fee_b": "155381",
+    "coins_per_utxo_size": "4310",
+    "key_deposit": "2000000",
+    "max_tx_ex_mem": "17500000",
+    "max_tx_ex_steps": "10000000000",
+    "max_val_size": "5000",
+    "collateral_percent": "150",
+    "max_collateral_inputs": "3",
+    "price_mem": "0.0577",
+    "price_step": "0.0000721",
+    "min_fee_ref_script_cost_per_byte": "15"
+  },
+  "cost_models": {
+    "rest": {
+      "serialization": "node:v8.serialize",
+      "entries": 3,
+      "bytes": 40106,
+      "sha256": "aed82b37620f820255773fda6cc2372a0cfe2509d01e6d917dfcac5abbecb676"
+    },
+    "mesh": {
+      "serialization": "node:v8.serialize",
+      "entries": 3,
+      "bytes": 6021,
+      "sha256": "602823bba18aa2e2a95a5e142e686419196bced16db485cd77b171e89b5d5b43"
+    },
+    "node": "v24.16.0",
+    "v8": "13.6.233.17-node.49"
+  },
+  "tests": {
+    "javascript": 49,
+    "passed": 49,
+    "failed": 0
+  },
+  "maintenance": {
+    "refund": {
+      "measurement": {
+        "scenario": "refund",
+        "profile": "dual-maintenance-intent/v1",
+        "intent_digest": "1c7d4f0dbf9ff6ecf032e91bb1f221e055df12c58c99670271d975b2af000e2d",
+        "unsigned_digest": "50a867f5ed4830f5a1511549c62dc37dcd6fc7d97a538628c265ee3141e090f9",
+        "unsigned_bytes": 904,
+        "fee_lovelace": "493051",
+        "mem": "864223",
+        "steps": "363925126",
+        "tx_hash": "cc83d3c6cf0958dec93b71f20912df1ccb5e09b28d956443cdcd1a6a562493c6",
+        "spend_index": "0",
+        "change_lovelace": "499506949",
+        "reference_script_bytes": "14470",
+        "signed_upper_bytes": "1011",
+        "fee_margin": "31",
+        "principal": "20000000",
+        "deposit_owner": "62626262626262626262626262626262626262626262626262626262",
+        "topup": "0",
+        "payment_supplement": "0",
+        "root_consumed": false,
+        "withdrawals": 0,
+        "parts_equal": true,
+        "body_equal": true,
+        "planning_ms": 15.628330000000005,
+        "build_ms": 716,
+        "final_evaluation_ms": 47,
+        "signed": false,
+        "submitted": false,
+        "ledger_phase1": false,
+        "deployable": false
+      },
+      "independent_minimum_fee": "493020",
+      "historical_body_reproduced": true
+    },
+    "topup": {
+      "measurement": {
+        "scenario": "topup",
+        "profile": "dual-maintenance-intent/v1",
+        "intent_digest": "ca644537c1073894e7e854afc69604f70c44dfdd0205b7aa5bd654fd2ef2c982",
+        "unsigned_digest": "acfee4acae3db07e0a84e6c674da31032c295b24e886d8a8cc2dc6586ffc7f2c",
+        "unsigned_bytes": 789,
+        "fee_lovelace": "487324",
+        "mem": "851951",
+        "steps": "364495605",
+        "tx_hash": "7a99dd7397af83bacd914c841f456d5b1fe75237dc2d8266c9b2ca6f9b74ecbc",
+        "spend_index": "0",
+        "change_lovelace": "497512676",
+        "reference_script_bytes": "14470",
+        "signed_upper_bytes": "896",
+        "fee_margin": "31",
+        "principal": "0",
+        "deposit_owner": "62626262626262626262626262626262626262626262626262626262",
+        "topup": "2000000",
+        "payment_supplement": "0",
+        "root_consumed": false,
+        "withdrawals": 0,
+        "parts_equal": true,
+        "body_equal": true,
+        "planning_ms": 14.673331999999846,
+        "build_ms": 938,
+        "final_evaluation_ms": 99,
+        "signed": false,
+        "submitted": false,
+        "ledger_phase1": false,
+        "deployable": false
+      },
+      "independent_minimum_fee": "487293",
+      "historical_body_reproduced": true
+    },
+    "refund-topup": {
+      "measurement": {
+        "scenario": "refund-topup",
+        "profile": "dual-maintenance-intent/v1",
+        "intent_digest": "7387b0b55cc345195437662bb053ef0562a9f4a4ededa1a88844d8fb1d08ddcf",
+        "unsigned_digest": "2e2ad88f3b90f82c1f0d8031270f55808699b584abc1c05040e47098fef127d0",
+        "unsigned_bytes": 982,
+        "fee_lovelace": "509788",
+        "mem": "1008925",
+        "steps": "432655320",
+        "tx_hash": "6763e4b80dce1ea595169405728b0026845df338480779662d6fcd278f018ae9",
+        "spend_index": "0",
+        "change_lovelace": "497240512",
+        "reference_script_bytes": "14470",
+        "signed_upper_bytes": "1089",
+        "fee_margin": "31",
+        "principal": "500000",
+        "deposit_owner": "62626262626262626262626262626262626262626262626262626262",
+        "topup": "1267060",
+        "payment_supplement": "982640",
+        "root_consumed": false,
+        "withdrawals": 0,
+        "parts_equal": true,
+        "body_equal": true,
+        "planning_ms": 16.29514599999993,
+        "build_ms": 1034,
+        "final_evaluation_ms": 41,
+        "signed": false,
+        "submitted": false,
+        "ledger_phase1": false,
+        "deployable": false
+      },
+      "independent_minimum_fee": "509757",
+      "historical_body_reproduced": true
+    },
+    "root": {
+      "measurement": {
+        "scenario": "root",
+        "profile": "dual-maintenance-intent/v1",
+        "intent_digest": "fbfa203ace99ca76265b3f707dc714710069962361ee4e8185089b61aca72eef",
+        "unsigned_digest": "d385806e7049fc48554d9a352dbc073cc210bc4c828676b576bb91f4df766a0d",
+        "unsigned_bytes": 1013,
+        "fee_lovelace": "631553",
+        "mem": "825803",
+        "steps": "367779730",
+        "tx_hash": "5c4877c9b237c6d35e8c9750eecc8d8998eb64126e72aa2e1e06ab0ef3d00e2b",
+        "spend_index": "0",
+        "change_lovelace": "497368447",
+        "budgets": [
+          {
+            "id": "0:0",
+            "mem": "121095",
+            "steps": "54783558"
+          },
+          {
+            "id": "3:0",
+            "mem": "704708",
+            "steps": "312996172"
+          }
+        ],
+        "reference_script_bytes": "23508",
+        "signed_upper_bytes": "1120",
+        "fee_margin": "106",
+        "principal": "0",
+        "deposit_owner": "61616161616161616161616161616161616161616161616161616161",
+        "topup": "2000000",
+        "payment_supplement": "0",
+        "root_consumed": true,
+        "withdrawals": 1,
+        "parts_equal": true,
+        "body_equal": true,
+        "planning_ms": 13.830584000000272,
+        "build_ms": 926,
+        "final_evaluation_ms": 101,
+        "signed": false,
+        "submitted": false,
+        "ledger_phase1": false,
+        "deployable": false
+      },
+      "independent_minimum_fee": "631447",
+      "historical_body_reproduced": true
+    },
+    "agreement": {
+      "measurement": {
+        "scenario": "agreement",
+        "profile": "dual-maintenance-intent/v1",
+        "intent_digest": "86e918456f81db7d2f0fd85bfa9d128c2a3cf817846ccadc66c038a74c747c04",
+        "unsigned_digest": "860950806693718783801ada07c634a0a771750cf8224b6cd8717bf1a3faf448",
+        "unsigned_bytes": 1013,
+        "fee_lovelace": "643735",
+        "mem": "961728",
+        "steps": "427962770",
+        "tx_hash": "23e9ae1beb92a13781efc1f2f18dcc089c61a4583dfd73906a4d7c19fa9529d8",
+        "spend_index": "0",
+        "change_lovelace": "497356265",
+        "budgets": [
+          {
+            "id": "0:0",
+            "mem": "121095",
+            "steps": "54456210"
+          },
+          {
+            "id": "3:0",
+            "mem": "840633",
+            "steps": "373506560"
+          }
+        ],
+        "reference_script_bytes": "23508",
+        "signed_upper_bytes": "1120",
+        "fee_margin": "106",
+        "principal": "0",
+        "deposit_owner": "63636363636363636363636363636363636363636363636363636363",
+        "topup": "2000000",
+        "payment_supplement": "0",
+        "root_consumed": false,
+        "withdrawals": 1,
+        "parts_equal": true,
+        "body_equal": true,
+        "planning_ms": 32.450288,
+        "build_ms": 822,
+        "final_evaluation_ms": 61,
+        "signed": false,
+        "submitted": false,
+        "ledger_phase1": false,
+        "deployable": false
+      },
+      "independent_minimum_fee": "643629",
+      "historical_body_reproduced": true
+    },
+    "need": {
+      "measurement": {
+        "scenario": "need",
+        "profile": "dual-maintenance-intent/v1",
+        "intent_digest": "5c41a30c2f5afd0373795673974a22c72a9c2c25fbca8aa6020a26770e2d48b4",
+        "unsigned_digest": "cfcb1011a1a7bd6e297d0a9dbc149bb5843a0c0d3b569fc980bd7bf7d262bdef",
+        "unsigned_bytes": 1112,
+        "fee_lovelace": "648680",
+        "mem": "966429",
+        "steps": "432365435",
+        "tx_hash": "b27778773fa271e9a7f59b4580fe976c3a1b8a9f4d5702c3b4566e7863510c37",
+        "spend_index": "0",
+        "change_lovelace": "497351320",
+        "budgets": [
+          {
+            "id": "0:0",
+            "mem": "121095",
+            "steps": "54756279"
+          },
+          {
+            "id": "3:0",
+            "mem": "845334",
+            "steps": "377609156"
+          }
+        ],
+        "reference_script_bytes": "23508",
+        "signed_upper_bytes": "1219",
+        "fee_margin": "106",
+        "principal": "0",
+        "deposit_owner": "64646464646464646464646464646464646464646464646464646464",
+        "topup": "2000000",
+        "payment_supplement": "0",
+        "root_consumed": false,
+        "withdrawals": 1,
+        "parts_equal": true,
+        "body_equal": true,
+        "planning_ms": 26.78641800000014,
+        "build_ms": 700,
+        "final_evaluation_ms": 127,
+        "signed": false,
+        "submitted": false,
+        "ledger_phase1": false,
+        "deployable": false
+      },
+      "independent_minimum_fee": "648574",
+      "historical_body_reproduced": true
+    },
+    "sentinel": {
+      "measurement": {
+        "scenario": "sentinel",
+        "profile": "dual-maintenance-intent/v1",
+        "intent_digest": "3d39a8f3bee3c92a960c6efefcbff4edf3d130bd75c036633415c64ebd7542d0",
+        "unsigned_digest": "8aad5456851173c99dbe60b412c5eaa040536f91e96d80fbb83c27ccdb91084d",
+        "unsigned_bytes": 829,
+        "fee_lovelace": "629711",
+        "mem": "911130",
+        "steps": "386230507",
+        "tx_hash": "4821182da18bcc27ac9d04c205bcd9f4ed0c84190e6b18dc3fcb099e0ee0dcaa",
+        "spend_index": "1",
+        "change_lovelace": "497370289",
+        "budgets": [
+          {
+            "id": "0:1",
+            "mem": "121095",
+            "steps": "51646473"
+          },
+          {
+            "id": "3:0",
+            "mem": "790035",
+            "steps": "334584034"
+          }
+        ],
+        "reference_script_bytes": "23508",
+        "signed_upper_bytes": "936",
+        "fee_margin": "106",
+        "principal": "0",
+        "deposit_owner": "64646464646464646464646464646464646464646464646464646464",
+        "topup": "2000000",
+        "payment_supplement": "0",
+        "root_consumed": false,
+        "withdrawals": 1,
+        "parts_equal": true,
+        "body_equal": true,
+        "planning_ms": 13.063140999999632,
+        "build_ms": 518,
+        "final_evaluation_ms": 29,
+        "signed": false,
+        "submitted": false,
+        "ledger_phase1": false,
+        "deployable": false
+      },
+      "independent_minimum_fee": "629605",
+      "historical_body_reproduced": true
+    },
+    "receipt": {
+      "measurement": {
+        "scenario": "receipt",
+        "profile": "dual-maintenance-intent/v1",
+        "intent_digest": "69ca8f9a342eb45a4fcdc3bd8cff51c97569d80f8a91f7c6561b3031ae4d0c3d",
+        "unsigned_digest": "b6353d98e5c65b10d6ad291099059dab146b7a1c5eb57dee33f93de671ad8080",
+        "unsigned_bytes": 900,
+        "fee_lovelace": "635692",
+        "mem": "933074",
+        "steps": "408291028",
+        "tx_hash": "839857b7b3b1e320106bea568f7258ee744d475e273e903b542d21cb047ffe53",
+        "spend_index": "1",
+        "change_lovelace": "497364308",
+        "budgets": [
+          {
+            "id": "0:1",
+            "mem": "121095",
+            "steps": "52246611"
+          },
+          {
+            "id": "3:0",
+            "mem": "811979",
+            "steps": "356044417"
+          }
+        ],
+        "reference_script_bytes": "23508",
+        "signed_upper_bytes": "1007",
+        "fee_margin": "106",
+        "principal": "0",
+        "deposit_owner": "64646464646464646464646464646464646464646464646464646464",
+        "topup": "2000000",
+        "payment_supplement": "0",
+        "root_consumed": false,
+        "withdrawals": 1,
+        "parts_equal": true,
+        "body_equal": true,
+        "planning_ms": 17.335303000000295,
+        "build_ms": 894,
+        "final_evaluation_ms": 77,
+        "signed": false,
+        "submitted": false,
+        "ledger_phase1": false,
+        "deployable": false
+      },
+      "independent_minimum_fee": "635586",
+      "historical_body_reproduced": true
+    }
+  },
+  "reads": {
+    "refund": {
+      "rest": {
+        "genesis": 1,
+        "epochs": 1
+      },
+      "mesh_chain_calls": 1,
+      "signed": false,
+      "submitted": false,
+      "ledger_phase1": false
+    },
+    "topup": {
+      "rest": {
+        "genesis": 1,
+        "epochs": 1
+      },
+      "mesh_chain_calls": 1,
+      "signed": false,
+      "submitted": false,
+      "ledger_phase1": false
+    },
+    "refund-topup": {
+      "rest": {
+        "genesis": 1,
+        "epochs": 1
+      },
+      "mesh_chain_calls": 1,
+      "signed": false,
+      "submitted": false,
+      "ledger_phase1": false
+    },
+    "root": {
+      "rest": {
+        "genesis": 1,
+        "epochs": 1
+      },
+      "mesh_chain_calls": 1,
+      "signed": false,
+      "submitted": false,
+      "ledger_phase1": false
+    },
+    "agreement": {
+      "rest": {
+        "genesis": 1,
+        "epochs": 1
+      },
+      "mesh_chain_calls": 1,
+      "signed": false,
+      "submitted": false,
+      "ledger_phase1": false
+    },
+    "need": {
+      "rest": {
+        "genesis": 1,
+        "epochs": 1
+      },
+      "mesh_chain_calls": 1,
+      "signed": false,
+      "submitted": false,
+      "ledger_phase1": false
+    },
+    "sentinel": {
+      "rest": {
+        "genesis": 1,
+        "epochs": 1
+      },
+      "mesh_chain_calls": 1,
+      "signed": false,
+      "submitted": false,
+      "ledger_phase1": false
+    },
+    "receipt": {
+      "rest": {
+        "genesis": 1,
+        "epochs": 1
+      },
+      "mesh_chain_calls": 1,
+      "signed": false,
+      "submitted": false,
+      "ledger_phase1": false
+    }
+  },
+  "synthetic_constructions_passed": 8,
+  "historical_bodies_reproduced": 8,
+  "onchain_unchanged": true,
+  "independent_fee_calculation_validated": true,
+  "refund_independent_of_specialists": true,
+  "reference_replacement_synthetic_validated": true,
+  "lifecycle_inventory_prepared": true,
+  "canonical_maintenance_admission_pending": true,
+  "canonical_v2_settlement_pending": true,
+  "trusted_observations_pending": true,
+  "post_signature_audit_pending": true,
+  "authenticated_issuance_pending": true,
+  "terminal_retirement_pending": true,
+  "candidate_promoted": false,
+  "signed": false,
+  "submitted": false,
+  "ledger_phase1": false,
+  "deployable": false,
+  "logs": {
+    "codecs": {
+      "path": "spec/experiments/allocation/runs/GF-FIX-004D1-codecs-20261213T030413Z.txt",
+      "sha256": "2dee5a5b4e424d13df4f1bf26fd8db0f8133a12dca76c37675cf12cb7ef7ead4",
+      "bytes": 2559
+    },
+    "refund": {
+      "path": "spec/experiments/allocation/runs/GF-FIX-004D1-refund-20261213T030433Z.txt",
+      "sha256": "fac2e000c7462344a4582391de9951b08d580c829f5f269689cab4a0daca8e89",
+      "bytes": 2050,
+      "audited_records_sha256": "2a12cc4d814d9c685e5e6d526683ddcc9d29951020a17e192ebfe5ac95a9637a"
+    },
+    "topup": {
+      "path": "spec/experiments/allocation/runs/GF-FIX-004D1-topup-20261213T030440Z.txt",
+      "sha256": "1ddec910b033b158594b75e15abece137e99a365857ed5adaf516b8a65d698e7",
+      "bytes": 2047,
+      "audited_records_sha256": "6ea00511727ec5ab3c40f6f96290a937e779610213fb318e7a9f42c180dc3511"
+    },
+    "refund-topup": {
+      "path": "spec/experiments/allocation/runs/GF-FIX-004D1-refund-topup-20261213T030450Z.txt",
+      "sha256": "0110a9b0fa97bf625e3e2fd29e8095004b8024fd5eaf321cf9a7ae5acc289c83",
+      "bytes": 2066,
+      "audited_records_sha256": "398805b302f1cf7ead392123598400bd5f919bd92f804a1baa87f9e83f9aeefa"
+    },
+    "root": {
+      "path": "spec/experiments/allocation/runs/GF-FIX-004D1-root-20261213T030505Z.txt",
+      "sha256": "a807f26ae41dbc2b75b10bb9c7c7abe4e321b5fbeac5d5ce02ba6b5f62e5cafe",
+      "bytes": 2156,
+      "audited_records_sha256": "eee6ec6180dd609ab2d16015aef77467606ce091e052ed37ec128df2a5aa21a1"
+    },
+    "agreement": {
+      "path": "spec/experiments/allocation/runs/GF-FIX-004D1-agreement-20261213T030514Z.txt",
+      "sha256": "dbb4fa7d627e3efee7200faafcb013d66c98c993e87e0cf24a0537ae38b4c24f",
+      "bytes": 2152,
+      "audited_records_sha256": "da513d039179d92a013eb54bb5d0d7c6677a73fa9ca03784102e9271da26cc83"
+    },
+    "need": {
+      "path": "spec/experiments/allocation/runs/GF-FIX-004D1-need-20261213T030530Z.txt",
+      "sha256": "f002e532f2dd7c572d23867b0869228757c2e3849956dfb4de62b17a36f961a1",
+      "bytes": 2156,
+      "audited_records_sha256": "e5e380d8d0355b9d364fbd1c38b68c86758c350626d81916f6601ebe85017fc4"
+    },
+    "sentinel": {
+      "path": "spec/experiments/allocation/runs/GF-FIX-004D1-sentinel-20261213T030536Z.txt",
+      "sha256": "2da375fecc85531d7570f7e9e4ec6effe1c736ba8d1dcea972ee7a02465211b4",
+      "bytes": 2158,
+      "audited_records_sha256": "019922b3e136933203170823a717c2f25127d24da83719ca634d3130baa5822a"
+    },
+    "receipt": {
+      "path": "spec/experiments/allocation/runs/GF-FIX-004D1-receipt-20261213T030546Z.txt",
+      "sha256": "f487b83afcf1fda1ffc1db7f18c8f6bbfccc517b4fa7fbc76661fa0f3ba90736",
+      "bytes": 2158,
+      "audited_records_sha256": "d58cd0a008926db0a327957c1e46f183cdf1383e13dcf3998d75f2e1a5882c25"
+    }
+  },
+  "sources": {
+    "off-chain/coordination/dual-maintenance-intent.mjs": "2e19d0b22500e722944cf3881f9ee1f4e18327e4731627db46bd60677cb3bef9",
+    "off-chain/coordination/dual-maintenance-transaction.mjs": "707721aa97a1758e72c0767936894f6b10193c6b00b08ac02c7a8daca0e84417",
+    "off-chain/experiments/dual-maintenance-canonical-check.mjs": "82b600b0fbe94216fdb31a084fc6c5178d034b824ab1df73799815116dd33c0b",
+    "off-chain/experiments/tests/dual-maintenance-intent.test.mjs": "8bb485ebee244828f56b12891581ff204e53e008fb5da9456030019543fc48ab",
+    "spec/experiments/cardano/GF-FIX-004D1.md": "47d78718fa5d0108f030ab0b3de2f2e8c922439b9839ad9b3db035d94f1fd1c0",
+    "spec/experiments/cardano/GF-FIX-005-inventory.md": "5e4cd20e69188639c0f4bfc6cd3698d6bd4db24a7ec7f12977bed122b98e1585"
+  }
+}
