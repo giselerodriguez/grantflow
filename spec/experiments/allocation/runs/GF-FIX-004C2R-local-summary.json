@@ -1,0 +1,1806 @@
+{
+  "status": "DELEGATED_MAINTENANCE_SYNTHETIC_VALIDATED",
+  "base_commit": "3b2c39e84fc24f6c4d6b32167d14c4043a3fd056",
+  "historical_blueprint_sha256": "4ff960134803a44b34a06a702aac74cbfd1d561998d4b7f7a2f1b610c9a746bc",
+  "candidate_blueprint_sha256": "4608735fd1c57f3c16a036cc9b4b04d9d9e212a4cb5eb2725837ec12d9af1348",
+  "candidate_core": "44ecc0bcac565ba15411c50f2976b0acd8e24d991d61a63e9d1032d0",
+  "candidate_specialist": "8cd0e0991443dbc3767f07fe6942f43e692afa65438c6a156fdf91a4",
+  "candidate_maintenance": "4a0319877be0c6546bac4c9a43227fdabc84ba9abcb2fa46057de380",
+  "parameters": {
+    "epoch": "331",
+    "max_tx_size": "16384",
+    "min_fee_a": "44",
+    "min_fee_b": "155381",
+    "coins_per_utxo_size": "4310",
+    "key_deposit": "2000000",
+    "max_tx_ex_mem": "17500000",
+    "max_tx_ex_steps": "10000000000",
+    "max_val_size": "5000",
+    "collateral_percent": "150",
+    "max_collateral_inputs": "3",
+    "price_mem": "0.0577",
+    "price_step": "0.0000721",
+    "min_fee_ref_script_cost_per_byte": "15"
+  },
+  "cost_models": {
+    "rest": {
+      "serialization": "node:v8.serialize",
+      "entries": 3,
+      "bytes": 40106,
+      "sha256": "aed82b37620f820255773fda6cc2372a0cfe2509d01e6d917dfcac5abbecb676"
+    },
+    "mesh": {
+      "serialization": "node:v8.serialize",
+      "entries": 3,
+      "bytes": 6021,
+      "sha256": "602823bba18aa2e2a95a5e142e686419196bced16db485cd77b171e89b5d5b43"
+    },
+    "node": "v24.16.0",
+    "v8": "13.6.233.17-node.49"
+  },
+  "tests": {
+    "javascript": 18,
+    "delegation_aiken": 44,
+    "refund_aiken": 33,
+    "passed": 95,
+    "failed": 0
+  },
+  "size": {
+    "blueprint_sha256": "4608735fd1c57f3c16a036cc9b4b04d9d9e212a4cb5eb2725837ec12d9af1348",
+    "historical_core": {
+      "hash": "95cd1d8a51fda8ff6ea360ff335b765be13305fe8318cc77566f899b",
+      "ledger_script_bytes": 9402,
+      "transport_bytes": 9405,
+      "transport_overhead_bytes": 3
+    },
+    "historical_specialist": {
+      "hash": "cca6e33a32e90a0089a33732107453b250088fa88e4f957a9282cd70",
+      "ledger_script_bytes": 15931,
+      "transport_bytes": 15934,
+      "transport_overhead_bytes": 3
+    },
+    "recovery_core": {
+      "hash": "a63670923d149a99e2dea77d8638c33089bc251774c7612f32579f87",
+      "ledger_script_bytes": 12222,
+      "transport_bytes": 12225,
+      "transport_overhead_bytes": 3
+    },
+    "b2_core": {
+      "hash": "79369332faad0d2fbd36c65570fbd12a241349fb5667b1272e49f01e",
+      "ledger_script_bytes": 12713,
+      "transport_bytes": 12716,
+      "transport_overhead_bytes": 3
+    },
+    "b2_specialist": {
+      "hash": "d52e91fde9910a18a34e9b2fb57be84f3b1d55b6e4b2c6c5c4c2d7a1",
+      "ledger_script_bytes": 16182,
+      "transport_bytes": 16185,
+      "transport_overhead_bytes": 3
+    },
+    "b2r_core": {
+      "hash": "2e8b03546a02333414485f54a77c0a06b4457f3364899fe29a71ce15",
+      "ledger_script_bytes": 12713,
+      "transport_bytes": 12716,
+      "transport_overhead_bytes": 3
+    },
+    "b2r_specialist": {
+      "hash": "8cd0e0991443dbc3767f07fe6942f43e692afa65438c6a156fdf91a4",
+      "ledger_script_bytes": 15535,
+      "transport_bytes": 15538,
+      "transport_overhead_bytes": 3
+    },
+    "c1_core": {
+      "hash": "3bf5ec4d2b47d48d1d6da40836e472fff8f56ac303f65304389dd759",
+      "ledger_script_bytes": 13812,
+      "transport_bytes": 13815,
+      "transport_overhead_bytes": 3
+    },
+    "c2_core": {
+      "hash": "92058490ae30c8534b532170ad7ff5908f0c0d7cfd08ef65dfee3be4",
+      "ledger_script_bytes": 16199,
+      "transport_bytes": 16202,
+      "transport_overhead_bytes": 3
+    },
+    "candidate_core": {
+      "hash": "44ecc0bcac565ba15411c50f2976b0acd8e24d991d61a63e9d1032d0",
+      "ledger_script_bytes": 14470,
+      "transport_bytes": 14473,
+      "transport_overhead_bytes": 3
+    },
+    "candidate_specialist": {
+      "hash": "8cd0e0991443dbc3767f07fe6942f43e692afa65438c6a156fdf91a4",
+      "ledger_script_bytes": 15535,
+      "transport_bytes": 15538,
+      "transport_overhead_bytes": 3
+    },
+    "candidate_maintenance": {
+      "hash": "4a0319877be0c6546bac4c9a43227fdabc84ba9abcb2fa46057de380",
+      "ledger_script_bytes": 9038,
+      "transport_bytes": 9041,
+      "transport_overhead_bytes": 3
+    },
+    "maintenance_reference_bytes": 23508,
+    "total_infrastructure_bytes": 39043,
+    "delta_core_bytes": 658,
+    "delta_core_bytes_c2": -1729,
+    "delta_specialist_bytes": 0,
+    "combined_ledger_bytes": 30005,
+    "first_tier_limit": 25600,
+    "first_tier_margin": -4405,
+    "fee_profile_supported": true,
+    "publication_verified": false
+  },
+  "publications": {
+    "core": {
+      "role": "core",
+      "hash": "44ecc0bcac565ba15411c50f2976b0acd8e24d991d61a63e9d1032d0",
+      "ledger_script_bytes": 14470,
+      "transport_bytes": 14473,
+      "transport_overhead_bytes": 3,
+      "unsigned_bytes": 14611,
+      "estimated_signed_upper_bytes": 14737,
+      "margin_bytes": 1647,
+      "fee_lovelace": "802929",
+      "tx_hash": "c7b690d3b08bc667da400599aa230445f132c7ecd76d77854101092db5b7bab3",
+      "deposit_lovelace": "63270800",
+      "change_lovelace": "435926271",
+      "canonical_signed_bytes": "14717",
+      "minimum_fee_vkey_profile": "802929",
+      "signed": false,
+      "submitted": false,
+      "ledger_phase1": false
+    },
+    "specialist": {
+      "role": "specialist",
+      "hash": "8cd0e0991443dbc3767f07fe6942f43e692afa65438c6a156fdf91a4",
+      "ledger_script_bytes": 15535,
+      "transport_bytes": 15538,
+      "transport_overhead_bytes": 3,
+      "unsigned_bytes": 15676,
+      "estimated_signed_upper_bytes": 15802,
+      "margin_bytes": 582,
+      "fee_lovelace": "849789",
+      "tx_hash": "763bae225530a9b0b00a9567894a07b24e146053ef058c1ea2c13633d33a3e71",
+      "deposit_lovelace": "67860950",
+      "change_lovelace": "431289261",
+      "canonical_signed_bytes": "15782",
+      "minimum_fee_vkey_profile": "849789",
+      "signed": false,
+      "submitted": false,
+      "ledger_phase1": false
+    },
+    "maintenance": {
+      "role": "maintenance",
+      "hash": "4a0319877be0c6546bac4c9a43227fdabc84ba9abcb2fa46057de380",
+      "ledger_script_bytes": 9038,
+      "transport_bytes": 9041,
+      "transport_overhead_bytes": 3,
+      "unsigned_bytes": 9179,
+      "estimated_signed_upper_bytes": 9305,
+      "margin_bytes": 7079,
+      "fee_lovelace": "563921",
+      "tx_hash": "ef25da7c416a8e2dfbf8e1f34ecd6f769cb65819d7f9f04f9b641976d0b8219b",
+      "deposit_lovelace": "39858880",
+      "change_lovelace": "459577199",
+      "canonical_signed_bytes": "9285",
+      "minimum_fee_vkey_profile": "563921",
+      "signed": false,
+      "submitted": false,
+      "ledger_phase1": false
+    }
+  },
+  "registrations": {
+    "specialist": {
+      "role": "specialist",
+      "hash": "8cd0e0991443dbc3767f07fe6942f43e692afa65438c6a156fdf91a4",
+      "tx_hash": "c981ba6f72c6bfd167fdf1bc9b5bd076d6b5c479b5a43564aebbfc9999630ddb",
+      "unsigned_bytes": 314,
+      "signed_upper_bytes": "421",
+      "mem": "16613",
+      "steps": "4881499",
+      "reference_script_bytes": "15535",
+      "fee_lovelace": "408272",
+      "fee_breakdown": {
+        "base": "173905",
+        "execution": "1311",
+        "reference": "233025",
+        "total": "408241"
+      },
+      "fee_margin": "31",
+      "reference_deposit": "67860950",
+      "stake_deposit": "2000000",
+      "change_lovelace": "497591728",
+      "script_data_hash": "d45f9dfbce1fd5ccc48c8486661fdb0dba5ad7f97028dcd1f93ea0c5bec30277",
+      "signed": false,
+      "submitted": false,
+      "ledger_phase1": false
+    },
+    "maintenance": {
+      "role": "maintenance",
+      "hash": "4a0319877be0c6546bac4c9a43227fdabc84ba9abcb2fa46057de380",
+      "tx_hash": "dfab5f5ce3de3e0ceb184ba6a18a18772c27b5a57f23adce10cb79700d36080a",
+      "unsigned_bytes": 314,
+      "signed_upper_bytes": "421",
+      "mem": "16813",
+      "steps": "4913499",
+      "reference_script_bytes": "9038",
+      "fee_lovelace": "310831",
+      "fee_breakdown": {
+        "base": "173905",
+        "execution": "1325",
+        "reference": "135570",
+        "total": "310800"
+      },
+      "fee_margin": "31",
+      "reference_deposit": "39858880",
+      "stake_deposit": "2000000",
+      "change_lovelace": "497689169",
+      "script_data_hash": "e5842d669e35e7c1e037baf15a3a3b8f8a57a0eaa7be498fb596abec9190b137",
+      "signed": false,
+      "submitted": false,
+      "ledger_phase1": false
+    }
+  },
+  "publication_core": {
+    "role": "core",
+    "hash": "44ecc0bcac565ba15411c50f2976b0acd8e24d991d61a63e9d1032d0",
+    "ledger_script_bytes": 14470,
+    "transport_bytes": 14473,
+    "transport_overhead_bytes": 3,
+    "unsigned_bytes": 14611,
+    "estimated_signed_upper_bytes": 14737,
+    "margin_bytes": 1647,
+    "fee_lovelace": "802929",
+    "tx_hash": "c7b690d3b08bc667da400599aa230445f132c7ecd76d77854101092db5b7bab3",
+    "deposit_lovelace": "63270800",
+    "change_lovelace": "435926271",
+    "canonical_signed_bytes": "14717",
+    "minimum_fee_vkey_profile": "802929",
+    "signed": false,
+    "submitted": false,
+    "ledger_phase1": false
+  },
+  "publication_specialist": {
+    "role": "specialist",
+    "hash": "8cd0e0991443dbc3767f07fe6942f43e692afa65438c6a156fdf91a4",
+    "ledger_script_bytes": 15535,
+    "transport_bytes": 15538,
+    "transport_overhead_bytes": 3,
+    "unsigned_bytes": 15676,
+    "estimated_signed_upper_bytes": 15802,
+    "margin_bytes": 582,
+    "fee_lovelace": "849789",
+    "tx_hash": "763bae225530a9b0b00a9567894a07b24e146053ef058c1ea2c13633d33a3e71",
+    "deposit_lovelace": "67860950",
+    "change_lovelace": "431289261",
+    "canonical_signed_bytes": "15782",
+    "minimum_fee_vkey_profile": "849789",
+    "signed": false,
+    "submitted": false,
+    "ledger_phase1": false
+  },
+  "publication_maintenance": {
+    "role": "maintenance",
+    "hash": "4a0319877be0c6546bac4c9a43227fdabc84ba9abcb2fa46057de380",
+    "ledger_script_bytes": 9038,
+    "transport_bytes": 9041,
+    "transport_overhead_bytes": 3,
+    "unsigned_bytes": 9179,
+    "estimated_signed_upper_bytes": 9305,
+    "margin_bytes": 7079,
+    "fee_lovelace": "563921",
+    "tx_hash": "ef25da7c416a8e2dfbf8e1f34ecd6f769cb65819d7f9f04f9b641976d0b8219b",
+    "deposit_lovelace": "39858880",
+    "change_lovelace": "459577199",
+    "canonical_signed_bytes": "9285",
+    "minimum_fee_vkey_profile": "563921",
+    "signed": false,
+    "submitted": false,
+    "ledger_phase1": false
+  },
+  "maintenance": {
+    "root": {
+      "scenario": "root",
+      "core": "44ecc0bcac565ba15411c50f2976b0acd8e24d991d61a63e9d1032d0",
+      "unsigned_bytes": 1013,
+      "fee_lovelace": "631553",
+      "mem": "825803",
+      "steps": "367779730",
+      "tx_hash": "5c4877c9b237c6d35e8c9750eecc8d8998eb64126e72aa2e1e06ab0ef3d00e2b",
+      "spend_index": "0",
+      "change_lovelace": "497368447",
+      "budgets": [
+        {
+          "id": "0:0",
+          "mem": "121095",
+          "steps": "54783558"
+        },
+        {
+          "id": "3:0",
+          "mem": "704708",
+          "steps": "312996172"
+        }
+      ],
+      "signed_upper_bytes": "1120",
+      "reference_script_bytes": "23508",
+      "fee_breakdown": {
+        "base": "204661",
+        "execution": "74166",
+        "reference": "352620",
+        "total": "631447"
+      },
+      "fee_margin": "106",
+      "script_data_hash": "67f5813cb1fc697b29c6ae72c7b685dbf97938c002c0893d893e91a59227479c",
+      "principal": "0",
+      "deposit_before": "10000000",
+      "deposit_after": "12000000",
+      "deposit_owner": "61616161616161616161616161616161616161616161616161616161",
+      "sponsor": "33333333333333333333333333333333333333333333333333333333",
+      "topup": "2000000",
+      "payment_supplement": "0",
+      "payment": "0",
+      "build_ms": 659,
+      "final_evaluation_ms": 56,
+      "outputs": [
+        {
+          "coin": "12000000",
+          "minCoin": "2538590",
+          "valueBytes": 47
+        },
+        {
+          "coin": "497368447",
+          "minCoin": "849070",
+          "valueBytes": 5
+        }
+      ],
+      "withdrawals": 1,
+      "mint": 0,
+      "maintenance_hash": "4a0319877be0c6546bac4c9a43227fdabc84ba9abcb2fa46057de380",
+      "delta_fee_c2": "139670",
+      "signed": false,
+      "submitted": false,
+      "ledger_phase1": false
+    },
+    "agreement": {
+      "scenario": "agreement",
+      "core": "44ecc0bcac565ba15411c50f2976b0acd8e24d991d61a63e9d1032d0",
+      "unsigned_bytes": 1013,
+      "fee_lovelace": "643735",
+      "mem": "961728",
+      "steps": "427962770",
+      "tx_hash": "23e9ae1beb92a13781efc1f2f18dcc089c61a4583dfd73906a4d7c19fa9529d8",
+      "spend_index": "0",
+      "change_lovelace": "497356265",
+      "budgets": [
+        {
+          "id": "0:0",
+          "mem": "121095",
+          "steps": "54456210"
+        },
+        {
+          "id": "3:0",
+          "mem": "840633",
+          "steps": "373506560"
+        }
+      ],
+      "signed_upper_bytes": "1120",
+      "reference_script_bytes": "23508",
+      "fee_breakdown": {
+        "base": "204661",
+        "execution": "86348",
+        "reference": "352620",
+        "total": "643629"
+      },
+      "fee_margin": "106",
+      "script_data_hash": "65c2b1afe12bdb673132d9af7ab6f232c8b31e8b09a89cc7367d16f4f4117e6d",
+      "principal": "0",
+      "deposit_before": "10000000",
+      "deposit_after": "12000000",
+      "deposit_owner": "63636363636363636363636363636363636363636363636363636363",
+      "sponsor": "33333333333333333333333333333333333333333333333333333333",
+      "topup": "2000000",
+      "payment_supplement": "0",
+      "payment": "0",
+      "build_ms": 682,
+      "final_evaluation_ms": 57,
+      "outputs": [
+        {
+          "coin": "12000000",
+          "minCoin": "2383430",
+          "valueBytes": 73
+        },
+        {
+          "coin": "497356265",
+          "minCoin": "849070",
+          "valueBytes": 5
+        }
+      ],
+      "withdrawals": 1,
+      "mint": 0,
+      "maintenance_hash": "4a0319877be0c6546bac4c9a43227fdabc84ba9abcb2fa46057de380",
+      "delta_fee_c2": "139554",
+      "signed": false,
+      "submitted": false,
+      "ledger_phase1": false
+    },
+    "need": {
+      "scenario": "need",
+      "core": "44ecc0bcac565ba15411c50f2976b0acd8e24d991d61a63e9d1032d0",
+      "unsigned_bytes": 1112,
+      "fee_lovelace": "648680",
+      "mem": "966429",
+      "steps": "432365435",
+      "tx_hash": "b27778773fa271e9a7f59b4580fe976c3a1b8a9f4d5702c3b4566e7863510c37",
+      "spend_index": "0",
+      "change_lovelace": "497351320",
+      "budgets": [
+        {
+          "id": "0:0",
+          "mem": "121095",
+          "steps": "54756279"
+        },
+        {
+          "id": "3:0",
+          "mem": "845334",
+          "steps": "377609156"
+        }
+      ],
+      "signed_upper_bytes": "1219",
+      "reference_script_bytes": "23508",
+      "fee_breakdown": {
+        "base": "209017",
+        "execution": "86937",
+        "reference": "352620",
+        "total": "648574"
+      },
+      "fee_margin": "106",
+      "script_data_hash": "de47dd7ddc62d7681f9737d5863d0bf0357b7a308bb5d65c8b5aab7f03b9cead",
+      "principal": "0",
+      "deposit_before": "10000000",
+      "deposit_after": "12000000",
+      "deposit_owner": "64646464646464646464646464646464646464646464646464646464",
+      "sponsor": "33333333333333333333333333333333333333333333333333333333",
+      "topup": "2000000",
+      "payment_supplement": "0",
+      "payment": "0",
+      "build_ms": 486,
+      "final_evaluation_ms": 33,
+      "outputs": [
+        {
+          "coin": "12000000",
+          "minCoin": "2810120",
+          "valueBytes": 73
+        },
+        {
+          "coin": "497351320",
+          "minCoin": "849070",
+          "valueBytes": 5
+        }
+      ],
+      "withdrawals": 1,
+      "mint": 0,
+      "maintenance_hash": "4a0319877be0c6546bac4c9a43227fdabc84ba9abcb2fa46057de380",
+      "delta_fee_c2": "139576",
+      "signed": false,
+      "submitted": false,
+      "ledger_phase1": false
+    },
+    "sentinel": {
+      "scenario": "sentinel",
+      "core": "44ecc0bcac565ba15411c50f2976b0acd8e24d991d61a63e9d1032d0",
+      "unsigned_bytes": 829,
+      "fee_lovelace": "629711",
+      "mem": "911130",
+      "steps": "386230507",
+      "tx_hash": "4821182da18bcc27ac9d04c205bcd9f4ed0c84190e6b18dc3fcb099e0ee0dcaa",
+      "spend_index": "1",
+      "change_lovelace": "497370289",
+      "budgets": [
+        {
+          "id": "0:1",
+          "mem": "121095",
+          "steps": "51646473"
+        },
+        {
+          "id": "3:0",
+          "mem": "790035",
+          "steps": "334584034"
+        }
+      ],
+      "signed_upper_bytes": "936",
+      "reference_script_bytes": "23508",
+      "fee_breakdown": {
+        "base": "196565",
+        "execution": "80420",
+        "reference": "352620",
+        "total": "629605"
+      },
+      "fee_margin": "106",
+      "script_data_hash": "1ae71f87322bfaece3b3c529051040deef33b63f8994524a3bf96b6a65dd9f44",
+      "principal": "0",
+      "deposit_before": "10000000",
+      "deposit_after": "12000000",
+      "deposit_owner": "64646464646464646464646464646464646464646464646464646464",
+      "sponsor": "33333333333333333333333333333333333333333333333333333333",
+      "topup": "2000000",
+      "payment_supplement": "0",
+      "payment": "0",
+      "build_ms": 591,
+      "final_evaluation_ms": 39,
+      "outputs": [
+        {
+          "coin": "12000000",
+          "minCoin": "1590390",
+          "valueBytes": 51
+        },
+        {
+          "coin": "497370289",
+          "minCoin": "849070",
+          "valueBytes": 5
+        }
+      ],
+      "withdrawals": 1,
+      "mint": 0,
+      "maintenance_hash": "4a0319877be0c6546bac4c9a43227fdabc84ba9abcb2fa46057de380",
+      "delta_fee_c2": "139268",
+      "signed": false,
+      "submitted": false,
+      "ledger_phase1": false
+    },
+    "receipt": {
+      "scenario": "receipt",
+      "core": "44ecc0bcac565ba15411c50f2976b0acd8e24d991d61a63e9d1032d0",
+      "unsigned_bytes": 900,
+      "fee_lovelace": "635692",
+      "mem": "933074",
+      "steps": "408291028",
+      "tx_hash": "839857b7b3b1e320106bea568f7258ee744d475e273e903b542d21cb047ffe53",
+      "spend_index": "1",
+      "change_lovelace": "497364308",
+      "budgets": [
+        {
+          "id": "0:1",
+          "mem": "121095",
+          "steps": "52246611"
+        },
+        {
+          "id": "3:0",
+          "mem": "811979",
+          "steps": "356044417"
+        }
+      ],
+      "signed_upper_bytes": "1007",
+      "reference_script_bytes": "23508",
+      "fee_breakdown": {
+        "base": "199689",
+        "execution": "83277",
+        "reference": "352620",
+        "total": "635586"
+      },
+      "fee_margin": "106",
+      "script_data_hash": "a323191266366fe4a1395bc93a1325d35b8305de7e63df45650677203615f1de",
+      "principal": "0",
+      "deposit_before": "10000000",
+      "deposit_after": "12000000",
+      "deposit_owner": "64646464646464646464646464646464646464646464646464646464",
+      "sponsor": "33333333333333333333333333333333333333333333333333333333",
+      "topup": "2000000",
+      "payment_supplement": "0",
+      "payment": "0",
+      "build_ms": 452,
+      "final_evaluation_ms": 27,
+      "outputs": [
+        {
+          "coin": "12000000",
+          "minCoin": "1896400",
+          "valueBytes": 73
+        },
+        {
+          "coin": "497364308",
+          "minCoin": "849070",
+          "valueBytes": 5
+        }
+      ],
+      "withdrawals": 1,
+      "mint": 0,
+      "maintenance_hash": "4a0319877be0c6546bac4c9a43227fdabc84ba9abcb2fa46057de380",
+      "delta_fee_c2": "139238",
+      "signed": false,
+      "submitted": false,
+      "ledger_phase1": false
+    },
+    "refund": {
+      "scenario": "refund",
+      "core": "44ecc0bcac565ba15411c50f2976b0acd8e24d991d61a63e9d1032d0",
+      "unsigned_bytes": 904,
+      "fee_lovelace": "493051",
+      "mem": "864223",
+      "steps": "363925126",
+      "tx_hash": "cc83d3c6cf0958dec93b71f20912df1ccb5e09b28d956443cdcd1a6a562493c6",
+      "spend_index": "0",
+      "change_lovelace": "499506949",
+      "signed_upper_bytes": "1011",
+      "reference_script_bytes": "14470",
+      "fee_breakdown": {
+        "base": "199865",
+        "execution": "76105",
+        "reference": "217050",
+        "total": "493020"
+      },
+      "fee_margin": "31",
+      "script_data_hash": "3119aeff4818f2607985556b172b4277e49ed9cbddf2490770be00484be61911",
+      "principal": "20000000",
+      "deposit_before": "10000000",
+      "deposit_after": "10000000",
+      "deposit_owner": "62626262626262626262626262626262626262626262626262626262",
+      "sponsor": null,
+      "topup": "0",
+      "payment_supplement": "0",
+      "payment": "20000000",
+      "build_ms": 581,
+      "final_evaluation_ms": 32,
+      "outputs": [
+        {
+          "coin": "10000000",
+          "minCoin": "2249820",
+          "valueBytes": 73
+        },
+        {
+          "coin": "20000000",
+          "minCoin": "1482640",
+          "valueBytes": 5
+        },
+        {
+          "coin": "499506949",
+          "minCoin": "849070",
+          "valueBytes": 5
+        }
+      ],
+      "withdrawals": 0,
+      "mint": 0,
+      "maintenance_hash": null,
+      "delta_fee_c2": "-23824",
+      "signed": false,
+      "submitted": false,
+      "ledger_phase1": false
+    },
+    "topup": {
+      "scenario": "topup",
+      "core": "44ecc0bcac565ba15411c50f2976b0acd8e24d991d61a63e9d1032d0",
+      "unsigned_bytes": 789,
+      "fee_lovelace": "487324",
+      "mem": "851951",
+      "steps": "364495605",
+      "tx_hash": "7a99dd7397af83bacd914c841f456d5b1fe75237dc2d8266c9b2ca6f9b74ecbc",
+      "spend_index": "0",
+      "change_lovelace": "497512676",
+      "signed_upper_bytes": "896",
+      "reference_script_bytes": "14470",
+      "fee_breakdown": {
+        "base": "194805",
+        "execution": "75438",
+        "reference": "217050",
+        "total": "487293"
+      },
+      "fee_margin": "31",
+      "script_data_hash": "9cea8c936cb0d72fda2616dac99c3f4739547caedf33f656aeb7d07824fc689f",
+      "principal": "0",
+      "deposit_before": "10000000",
+      "deposit_after": "12000000",
+      "deposit_owner": "62626262626262626262626262626262626262626262626262626262",
+      "sponsor": "33333333333333333333333333333333333333333333333333333333",
+      "topup": "2000000",
+      "payment_supplement": "0",
+      "payment": "0",
+      "build_ms": 509,
+      "final_evaluation_ms": 24,
+      "outputs": [
+        {
+          "coin": "32000000",
+          "minCoin": "2249820",
+          "valueBytes": 73
+        },
+        {
+          "coin": "497512676",
+          "minCoin": "849070",
+          "valueBytes": 5
+        }
+      ],
+      "withdrawals": 0,
+      "mint": 0,
+      "maintenance_hash": null,
+      "delta_fee_c2": "-26257",
+      "signed": false,
+      "submitted": false,
+      "ledger_phase1": false
+    },
+    "refund-topup": {
+      "scenario": "refund-topup",
+      "core": "44ecc0bcac565ba15411c50f2976b0acd8e24d991d61a63e9d1032d0",
+      "unsigned_bytes": 982,
+      "fee_lovelace": "509788",
+      "mem": "1008925",
+      "steps": "432655320",
+      "tx_hash": "6763e4b80dce1ea595169405728b0026845df338480779662d6fcd278f018ae9",
+      "spend_index": "0",
+      "change_lovelace": "497240512",
+      "signed_upper_bytes": "1089",
+      "reference_script_bytes": "14470",
+      "fee_breakdown": {
+        "base": "203297",
+        "execution": "89410",
+        "reference": "217050",
+        "total": "509757"
+      },
+      "fee_margin": "31",
+      "script_data_hash": "13ea2ea818c3792899455f50a36a8fbd4c2860bf100db03954dcc1d674bdc4ea",
+      "principal": "500000",
+      "deposit_before": "1000000",
+      "deposit_after": "2267060",
+      "deposit_owner": "62626262626262626262626262626262626262626262626262626262",
+      "sponsor": "33333333333333333333333333333333333333333333333333333333",
+      "topup": "1267060",
+      "payment_supplement": "982640",
+      "payment": "1482640",
+      "build_ms": 583,
+      "final_evaluation_ms": 32,
+      "outputs": [
+        {
+          "coin": "2267060",
+          "minCoin": "2267060",
+          "valueBytes": 73
+        },
+        {
+          "coin": "1482640",
+          "minCoin": "1482640",
+          "valueBytes": 5
+        },
+        {
+          "coin": "497240512",
+          "minCoin": "849070",
+          "valueBytes": 5
+        }
+      ],
+      "withdrawals": 0,
+      "mint": 0,
+      "maintenance_hash": null,
+      "delta_fee_c2": "-26257",
+      "signed": false,
+      "submitted": false,
+      "ledger_phase1": false
+    }
+  },
+  "reference_observations": {
+    "root": {
+      "same_script_replacement": true,
+      "holder_used": {
+        "txHash": "0000000000000000000000000000000000000000000000000000000000000052",
+        "outputIndex": 0
+      },
+      "replacement_used_in_body": false,
+      "root_consumed": true,
+      "real_observation": false
+    },
+    "agreement": {
+      "same_script_replacement": true,
+      "holder_used": {
+        "txHash": "0000000000000000000000000000000000000000000000000000000000000052",
+        "outputIndex": 0
+      },
+      "replacement_used_in_body": false,
+      "root_consumed": false,
+      "real_observation": false
+    },
+    "need": {
+      "same_script_replacement": true,
+      "holder_used": {
+        "txHash": "0000000000000000000000000000000000000000000000000000000000000052",
+        "outputIndex": 0
+      },
+      "replacement_used_in_body": false,
+      "root_consumed": false,
+      "real_observation": false
+    },
+    "sentinel": {
+      "same_script_replacement": true,
+      "holder_used": {
+        "txHash": "0000000000000000000000000000000000000000000000000000000000000052",
+        "outputIndex": 0
+      },
+      "replacement_used_in_body": false,
+      "root_consumed": false,
+      "real_observation": false
+    },
+    "receipt": {
+      "same_script_replacement": true,
+      "holder_used": {
+        "txHash": "000000000000000000000000000000000000000000000000000000000000005c",
+        "outputIndex": 0
+      },
+      "replacement_used_in_body": true,
+      "root_consumed": false,
+      "real_observation": false
+    },
+    "refund": {
+      "same_script_replacement": true,
+      "holder_used": {
+        "txHash": "0000000000000000000000000000000000000000000000000000000000000052",
+        "outputIndex": 0
+      },
+      "replacement_used_in_body": false,
+      "root_consumed": false,
+      "real_observation": false
+    },
+    "topup": {
+      "same_script_replacement": true,
+      "holder_used": {
+        "txHash": "0000000000000000000000000000000000000000000000000000000000000052",
+        "outputIndex": 0
+      },
+      "replacement_used_in_body": false,
+      "root_consumed": false,
+      "real_observation": false
+    },
+    "refund-topup": {
+      "same_script_replacement": true,
+      "holder_used": {
+        "txHash": "0000000000000000000000000000000000000000000000000000000000000052",
+        "outputIndex": 0
+      },
+      "replacement_used_in_body": false,
+      "root_consumed": false,
+      "real_observation": false
+    }
+  },
+  "scenarios": {
+    "distributed-6": {
+      "measurement": {
+        "scenario": "distributed-6",
+        "core": "44ecc0bcac565ba15411c50f2976b0acd8e24d991d61a63e9d1032d0",
+        "specialist": "8cd0e0991443dbc3767f07fe6942f43e692afa65438c6a156fdf91a4",
+        "unsigned_bytes": 12063,
+        "estimated_signed_bytes": 12519,
+        "fee_lovelace": "2678695",
+        "mem": "17068245",
+        "steps": "7360354128",
+        "tx_hash": "2148bcb1fe10597eb3bfd0716f1461dc16f37b9cd8bd91309bbedfb586260a01",
+        "budgets": [
+          {
+            "id": "0:0",
+            "mem": "235002",
+            "steps": "114002558"
+          },
+          {
+            "id": "0:2",
+            "mem": "1198641",
+            "steps": "419440288"
+          },
+          {
+            "id": "0:3",
+            "mem": "247584",
+            "steps": "128589623"
+          },
+          {
+            "id": "0:4",
+            "mem": "251778",
+            "steps": "127832504"
+          },
+          {
+            "id": "0:5",
+            "mem": "255972",
+            "steps": "130457981"
+          },
+          {
+            "id": "0:6",
+            "mem": "260166",
+            "steps": "133083458"
+          },
+          {
+            "id": "0:7",
+            "mem": "264360",
+            "steps": "135708935"
+          },
+          {
+            "id": "0:8",
+            "mem": "268554",
+            "steps": "138334412"
+          },
+          {
+            "id": "0:9",
+            "mem": "272748",
+            "steps": "140959889"
+          },
+          {
+            "id": "1:0",
+            "mem": "3442275",
+            "steps": "1527759791"
+          },
+          {
+            "id": "3:0",
+            "mem": "10371165",
+            "steps": "4364184689"
+          }
+        ],
+        "build_ms": 4785,
+        "final_evaluation_ms": 323,
+        "script_data_hash": "e88d81d4983846ad7e709ac81de3bdc514cff842dd28c177040394eeb50dc306",
+        "delta_mem": "370522",
+        "delta_steps": "118168107",
+        "delta_fee": "137336",
+        "delta_mem_c2": "-25680",
+        "delta_fee_c2": "-32889",
+        "delta_mem_c1": "64864",
+        "delta_steps_c1": "19538233",
+        "delta_fee_c1": "16996",
+        "delta_mem_b2r": "70364",
+        "delta_steps_b2r": "20418233",
+        "delta_fee_b2r": "37158",
+        "delta_mem_b2": "-148632",
+        "delta_steps_b2": "-63447887",
+        "delta_fee_b2": "6830",
+        "margin_mem": "431755",
+        "principal": "60000000",
+        "recognized": "420000000",
+        "technical_owners": 8,
+        "fee_profile_supported": true,
+        "fee_margin_lovelace": "136",
+        "signed": false,
+        "submitted": false,
+        "ledger_phase1": false
+      },
+      "budget": {
+        "unsigned_bytes": 12063,
+        "estimated_signed_bytes": 12519,
+        "fee_lovelace": "2678695",
+        "mem": "17068245",
+        "steps": "7360354128",
+        "tx_hash": "2148bcb1fe10597eb3bfd0716f1461dc16f37b9cd8bd91309bbedfb586260a01",
+        "budgets": [
+          {
+            "id": "0:0",
+            "mem": "235002",
+            "steps": "114002558"
+          },
+          {
+            "id": "0:2",
+            "mem": "1198641",
+            "steps": "419440288"
+          },
+          {
+            "id": "0:3",
+            "mem": "247584",
+            "steps": "128589623"
+          },
+          {
+            "id": "0:4",
+            "mem": "251778",
+            "steps": "127832504"
+          },
+          {
+            "id": "0:5",
+            "mem": "255972",
+            "steps": "130457981"
+          },
+          {
+            "id": "0:6",
+            "mem": "260166",
+            "steps": "133083458"
+          },
+          {
+            "id": "0:7",
+            "mem": "264360",
+            "steps": "135708935"
+          },
+          {
+            "id": "0:8",
+            "mem": "268554",
+            "steps": "138334412"
+          },
+          {
+            "id": "0:9",
+            "mem": "272748",
+            "steps": "140959889"
+          },
+          {
+            "id": "1:0",
+            "mem": "3442275",
+            "steps": "1527759791"
+          },
+          {
+            "id": "3:0",
+            "mem": "10371165",
+            "steps": "4364184689"
+          }
+        ]
+      },
+      "fee_breakdown": {
+        "reference_script_bytes": 30005,
+        "signed_upper_bytes": "12372",
+        "base": "699749",
+        "execution": "1515520",
+        "reference": "463290",
+        "total": "2678559",
+        "actual_fee": "2678695",
+        "margin": "136",
+        "protocol_major": 11
+      }
+    },
+    "full-4": {
+      "measurement": {
+        "scenario": "full-4",
+        "core": "44ecc0bcac565ba15411c50f2976b0acd8e24d991d61a63e9d1032d0",
+        "specialist": "8cd0e0991443dbc3767f07fe6942f43e692afa65438c6a156fdf91a4",
+        "unsigned_bytes": 9950,
+        "estimated_signed_bytes": 10736,
+        "fee_lovelace": "2417527",
+        "mem": "14756935",
+        "steps": "6692321770",
+        "tx_hash": "4513da193438b3f99513b2beb0304c21bb4f5a229d3f58add753fb27e796d7df",
+        "budgets": [
+          {
+            "id": "0:0",
+            "mem": "244154",
+            "steps": "119561791"
+          },
+          {
+            "id": "0:2",
+            "mem": "964619",
+            "steps": "343745583"
+          },
+          {
+            "id": "0:3",
+            "mem": "256736",
+            "steps": "129265915"
+          },
+          {
+            "id": "0:4",
+            "mem": "260930",
+            "steps": "131891392"
+          },
+          {
+            "id": "0:5",
+            "mem": "265124",
+            "steps": "134516869"
+          },
+          {
+            "id": "0:6",
+            "mem": "269318",
+            "steps": "138342622"
+          },
+          {
+            "id": "0:7",
+            "mem": "273512",
+            "steps": "140968099"
+          },
+          {
+            "id": "0:8",
+            "mem": "277706",
+            "steps": "143593576"
+          },
+          {
+            "id": "0:9",
+            "mem": "281900",
+            "steps": "146219053"
+          },
+          {
+            "id": "0:10",
+            "mem": "286094",
+            "steps": "149144599"
+          },
+          {
+            "id": "1:0",
+            "mem": "3381888",
+            "steps": "1513760042"
+          },
+          {
+            "id": "3:0",
+            "mem": "7994954",
+            "steps": "3601312229"
+          }
+        ],
+        "build_ms": 4605,
+        "final_evaluation_ms": 203,
+        "script_data_hash": "300c4ed770ebc4d1a12240cb1f957ee53b9e862aabe45c192d65a7e898d4720b",
+        "delta_mem": "353276",
+        "delta_steps": "73864102",
+        "delta_fee": "135963",
+        "delta_mem_c2": "-28548",
+        "delta_fee_c2": "-33087",
+        "delta_mem_c1": "72090",
+        "delta_steps_c1": "21724730",
+        "delta_fee_c1": "17570",
+        "delta_mem_b2r": "78190",
+        "delta_steps_b2r": "22700730",
+        "delta_fee_b2r": "37774",
+        "delta_mem_b2": "-220362",
+        "delta_steps_b2": "-130212549",
+        "delta_fee_b2": "-2123",
+        "margin_mem": "2743065",
+        "principal": "40000000",
+        "recognized": "280000000",
+        "technical_owners": 9,
+        "fee_profile_supported": true,
+        "fee_margin_lovelace": "136",
+        "signed": false,
+        "submitted": false,
+        "ledger_phase1": false
+      },
+      "budget": {
+        "unsigned_bytes": 9950,
+        "estimated_signed_bytes": 10736,
+        "fee_lovelace": "2417527",
+        "mem": "14756935",
+        "steps": "6692321770",
+        "tx_hash": "4513da193438b3f99513b2beb0304c21bb4f5a229d3f58add753fb27e796d7df",
+        "budgets": [
+          {
+            "id": "0:0",
+            "mem": "244154",
+            "steps": "119561791"
+          },
+          {
+            "id": "0:2",
+            "mem": "964619",
+            "steps": "343745583"
+          },
+          {
+            "id": "0:3",
+            "mem": "256736",
+            "steps": "129265915"
+          },
+          {
+            "id": "0:4",
+            "mem": "260930",
+            "steps": "131891392"
+          },
+          {
+            "id": "0:5",
+            "mem": "265124",
+            "steps": "134516869"
+          },
+          {
+            "id": "0:6",
+            "mem": "269318",
+            "steps": "138342622"
+          },
+          {
+            "id": "0:7",
+            "mem": "273512",
+            "steps": "140968099"
+          },
+          {
+            "id": "0:8",
+            "mem": "277706",
+            "steps": "143593576"
+          },
+          {
+            "id": "0:9",
+            "mem": "281900",
+            "steps": "146219053"
+          },
+          {
+            "id": "0:10",
+            "mem": "286094",
+            "steps": "149144599"
+          },
+          {
+            "id": "1:0",
+            "mem": "3381888",
+            "steps": "1513760042"
+          },
+          {
+            "id": "3:0",
+            "mem": "7994954",
+            "steps": "3601312229"
+          }
+        ]
+      },
+      "fee_breakdown": {
+        "reference_script_bytes": 30005,
+        "signed_upper_bytes": "10562",
+        "base": "620109",
+        "execution": "1333992",
+        "reference": "463290",
+        "total": "2417391",
+        "actual_fee": "2417527",
+        "margin": "136",
+        "protocol_major": 11
+      }
+    },
+    "recipients-5": {
+      "measurement": {
+        "scenario": "recipients-5",
+        "core": "44ecc0bcac565ba15411c50f2976b0acd8e24d991d61a63e9d1032d0",
+        "specialist": "8cd0e0991443dbc3767f07fe6942f43e692afa65438c6a156fdf91a4",
+        "unsigned_bytes": 11326,
+        "estimated_signed_bytes": 11782,
+        "fee_lovelace": "2524595",
+        "mem": "15720914",
+        "steps": "6751046569",
+        "tx_hash": "8bb52adf6a824f0ead1a29043a5990819f6fda0339fa8850974bfe1593b27095",
+        "budgets": [
+          {
+            "id": "0:0",
+            "mem": "225850",
+            "steps": "108443325"
+          },
+          {
+            "id": "0:2",
+            "mem": "1072445",
+            "steps": "376745736"
+          },
+          {
+            "id": "0:3",
+            "mem": "238432",
+            "steps": "122293857"
+          },
+          {
+            "id": "0:4",
+            "mem": "242626",
+            "steps": "122273271"
+          },
+          {
+            "id": "0:5",
+            "mem": "246820",
+            "steps": "124898748"
+          },
+          {
+            "id": "0:6",
+            "mem": "251014",
+            "steps": "127524225"
+          },
+          {
+            "id": "0:7",
+            "mem": "255208",
+            "steps": "130149702"
+          },
+          {
+            "id": "0:8",
+            "mem": "259402",
+            "steps": "132775179"
+          },
+          {
+            "id": "1:0",
+            "mem": "3878269",
+            "steps": "1753657739"
+          },
+          {
+            "id": "3:0",
+            "mem": "9050848",
+            "steps": "3752284787"
+          }
+        ],
+        "build_ms": 4224,
+        "final_evaluation_ms": 537,
+        "script_data_hash": "88e48ebc97f9229636831c62e6ac7b6c8c76a5bb7b77b46c481fa22c036a9767",
+        "delta_mem": "337004",
+        "delta_steps": "104261738",
+        "delta_fee": "131584",
+        "delta_mem_c2": "-22812",
+        "delta_fee_c2": "-32691",
+        "delta_mem_c1": "57638",
+        "delta_steps_c1": "17351736",
+        "delta_fee_c1": "16421",
+        "delta_mem_b2r": "62538",
+        "delta_steps_b2r": "18135736",
+        "delta_fee_b2r": "36542",
+        "delta_mem_b2": "-136290",
+        "delta_steps_b2": "-58923271",
+        "delta_fee_b2": "7868",
+        "margin_mem": "1779086",
+        "principal": "50000000",
+        "recognized": "350000000",
+        "technical_owners": 7,
+        "fee_profile_supported": true,
+        "fee_margin_lovelace": "136",
+        "signed": false,
+        "submitted": false,
+        "ledger_phase1": false
+      },
+      "budget": {
+        "unsigned_bytes": 11326,
+        "estimated_signed_bytes": 11782,
+        "fee_lovelace": "2524595",
+        "mem": "15720914",
+        "steps": "6751046569",
+        "tx_hash": "8bb52adf6a824f0ead1a29043a5990819f6fda0339fa8850974bfe1593b27095",
+        "budgets": [
+          {
+            "id": "0:0",
+            "mem": "225850",
+            "steps": "108443325"
+          },
+          {
+            "id": "0:2",
+            "mem": "1072445",
+            "steps": "376745736"
+          },
+          {
+            "id": "0:3",
+            "mem": "238432",
+            "steps": "122293857"
+          },
+          {
+            "id": "0:4",
+            "mem": "242626",
+            "steps": "122273271"
+          },
+          {
+            "id": "0:5",
+            "mem": "246820",
+            "steps": "124898748"
+          },
+          {
+            "id": "0:6",
+            "mem": "251014",
+            "steps": "127524225"
+          },
+          {
+            "id": "0:7",
+            "mem": "255208",
+            "steps": "130149702"
+          },
+          {
+            "id": "0:8",
+            "mem": "259402",
+            "steps": "132775179"
+          },
+          {
+            "id": "1:0",
+            "mem": "3878269",
+            "steps": "1753657739"
+          },
+          {
+            "id": "3:0",
+            "mem": "9050848",
+            "steps": "3752284787"
+          }
+        ]
+      },
+      "fee_breakdown": {
+        "reference_script_bytes": 30005,
+        "signed_upper_bytes": "11635",
+        "base": "667321",
+        "execution": "1393848",
+        "reference": "463290",
+        "total": "2524459",
+        "actual_fee": "2524595",
+        "margin": "136",
+        "protocol_major": 11
+      }
+    }
+  },
+  "infrastructure_cost": {
+    "reference_capital": "170990630",
+    "stake_capital": "4000000",
+    "total_capital": "174990630",
+    "publication_fees": "2216639",
+    "registration_fees": "719103",
+    "total_setup_fees": "2935742",
+    "c1_capital": "130295770",
+    "delta_capital_vs_c1": "44694860",
+    "delta_publication_fees_vs_c1": "592873",
+    "operations": {
+      "root": {
+        "fee": "631553",
+        "saving_vs_c1": null,
+        "saving_vs_unpublishable_c2": "-139670",
+        "capital_equivalent_operations_vs_c1": null,
+        "capital_equivalent_operations_vs_unpublishable_c2": null
+      },
+      "agreement": {
+        "fee": "643735",
+        "saving_vs_c1": null,
+        "saving_vs_unpublishable_c2": "-139554",
+        "capital_equivalent_operations_vs_c1": null,
+        "capital_equivalent_operations_vs_unpublishable_c2": null
+      },
+      "need": {
+        "fee": "648680",
+        "saving_vs_c1": null,
+        "saving_vs_unpublishable_c2": "-139576",
+        "capital_equivalent_operations_vs_c1": null,
+        "capital_equivalent_operations_vs_unpublishable_c2": null
+      },
+      "sentinel": {
+        "fee": "629711",
+        "saving_vs_c1": null,
+        "saving_vs_unpublishable_c2": "-139268",
+        "capital_equivalent_operations_vs_c1": null,
+        "capital_equivalent_operations_vs_unpublishable_c2": null
+      },
+      "receipt": {
+        "fee": "635692",
+        "saving_vs_c1": null,
+        "saving_vs_unpublishable_c2": "-139238",
+        "capital_equivalent_operations_vs_c1": null,
+        "capital_equivalent_operations_vs_unpublishable_c2": null
+      },
+      "refund": {
+        "fee": "493051",
+        "saving_vs_c1": "-10516",
+        "saving_vs_unpublishable_c2": "23824",
+        "capital_equivalent_operations_vs_c1": null,
+        "capital_equivalent_operations_vs_unpublishable_c2": "1445"
+      },
+      "topup": {
+        "fee": "487324",
+        "saving_vs_c1": "-10700",
+        "saving_vs_unpublishable_c2": "26257",
+        "capital_equivalent_operations_vs_c1": null,
+        "capital_equivalent_operations_vs_unpublishable_c2": "1311"
+      },
+      "refund-topup": {
+        "fee": "509788",
+        "saving_vs_c1": "-10843",
+        "saving_vs_unpublishable_c2": "26257",
+        "capital_equivalent_operations_vs_c1": null,
+        "capital_equivalent_operations_vs_unpublishable_c2": "1311"
+      },
+      "distributed-6": {
+        "fee": "2678695",
+        "saving_vs_c1": "-16996",
+        "saving_vs_unpublishable_c2": "32889",
+        "capital_equivalent_operations_vs_c1": null,
+        "capital_equivalent_operations_vs_unpublishable_c2": "1047"
+      },
+      "full-4": {
+        "fee": "2417527",
+        "saving_vs_c1": "-17570",
+        "saving_vs_unpublishable_c2": "33087",
+        "capital_equivalent_operations_vs_c1": null,
+        "capital_equivalent_operations_vs_unpublishable_c2": "1040"
+      },
+      "recipients-5": {
+        "fee": "2524595",
+        "saving_vs_c1": "-16421",
+        "saving_vs_unpublishable_c2": "32691",
+        "capital_equivalent_operations_vs_c1": null,
+        "capital_equivalent_operations_vs_unpublishable_c2": "1053"
+      }
+    },
+    "hypothetical_c2_capital": "140583740",
+    "delta_capital_vs_hypothetical_c2": "34406890",
+    "comparison_c2_counterfactual": true,
+    "capital_is_not_fee": true,
+    "stake_refund_not_guaranteed": true
+  },
+  "reads": {
+    "size": {
+      "rest": {},
+      "mesh_chain_calls": 0,
+      "signed": false,
+      "submitted": false,
+      "ledger_phase1": false
+    },
+    "publication-core": {
+      "rest": {
+        "genesis": 1,
+        "epochs": 1
+      },
+      "mesh_chain_calls": 1,
+      "signed": false,
+      "submitted": false,
+      "ledger_phase1": false
+    },
+    "publication-maintenance": {
+      "rest": {
+        "genesis": 1,
+        "epochs": 1
+      },
+      "mesh_chain_calls": 1,
+      "signed": false,
+      "submitted": false,
+      "ledger_phase1": false
+    },
+    "publication-specialist": {
+      "rest": {
+        "genesis": 1,
+        "epochs": 1
+      },
+      "mesh_chain_calls": 1,
+      "signed": false,
+      "submitted": false,
+      "ledger_phase1": false
+    },
+    "registration-maintenance": {
+      "rest": {
+        "genesis": 1,
+        "epochs": 1
+      },
+      "mesh_chain_calls": 1,
+      "signed": false,
+      "submitted": false,
+      "ledger_phase1": false
+    },
+    "registration-specialist": {
+      "rest": {
+        "genesis": 1,
+        "epochs": 1
+      },
+      "mesh_chain_calls": 1,
+      "signed": false,
+      "submitted": false,
+      "ledger_phase1": false
+    },
+    "root": {
+      "rest": {
+        "genesis": 1,
+        "epochs": 1
+      },
+      "mesh_chain_calls": 1,
+      "signed": false,
+      "submitted": false,
+      "ledger_phase1": false
+    },
+    "agreement": {
+      "rest": {
+        "genesis": 1,
+        "epochs": 1
+      },
+      "mesh_chain_calls": 1,
+      "signed": false,
+      "submitted": false,
+      "ledger_phase1": false
+    },
+    "need": {
+      "rest": {
+        "genesis": 1,
+        "epochs": 1
+      },
+      "mesh_chain_calls": 1,
+      "signed": false,
+      "submitted": false,
+      "ledger_phase1": false
+    },
+    "sentinel": {
+      "rest": {
+        "genesis": 1,
+        "epochs": 1
+      },
+      "mesh_chain_calls": 1,
+      "signed": false,
+      "submitted": false,
+      "ledger_phase1": false
+    },
+    "receipt": {
+      "rest": {
+        "genesis": 1,
+        "epochs": 1
+      },
+      "mesh_chain_calls": 1,
+      "signed": false,
+      "submitted": false,
+      "ledger_phase1": false
+    },
+    "refund": {
+      "rest": {
+        "genesis": 1,
+        "epochs": 1
+      },
+      "mesh_chain_calls": 1,
+      "signed": false,
+      "submitted": false,
+      "ledger_phase1": false
+    },
+    "topup": {
+      "rest": {
+        "genesis": 1,
+        "epochs": 1
+      },
+      "mesh_chain_calls": 1,
+      "signed": false,
+      "submitted": false,
+      "ledger_phase1": false
+    },
+    "refund-topup": {
+      "rest": {
+        "genesis": 1,
+        "epochs": 1
+      },
+      "mesh_chain_calls": 1,
+      "signed": false,
+      "submitted": false,
+      "ledger_phase1": false
+    },
+    "distributed-6": {
+      "rest": {
+        "genesis": 1,
+        "epochs": 1
+      },
+      "mesh_chain_calls": 1,
+      "signed": false,
+      "submitted": false,
+      "ledger_phase1": false
+    },
+    "full-4": {
+      "rest": {
+        "genesis": 1,
+        "epochs": 1
+      },
+      "mesh_chain_calls": 1,
+      "signed": false,
+      "submitted": false,
+      "ledger_phase1": false
+    },
+    "recipients-5": {
+      "rest": {
+        "genesis": 1,
+        "epochs": 1
+      },
+      "mesh_chain_calls": 1,
+      "signed": false,
+      "submitted": false,
+      "ledger_phase1": false
+    }
+  },
+  "publication_blocker": false,
+  "synthetic_publication_blocker_resolved": true,
+  "synthetic_publications_passed": 3,
+  "synthetic_registrations_passed": 2,
+  "synthetic_maintenance_passed": 8,
+  "synthetic_settlements_passed": 3,
+  "refund_independent_of_specialists": true,
+  "reference_replacement_synthetic_validated": true,
+  "selected_for_next_increment": true,
+  "authenticated_issuance_pending": true,
+  "initial_topup_consent_pending": true,
+  "terminal_retirement_pending": true,
+  "registration_lifecycle_pending": true,
+  "real_registration_pending": true,
+  "real_reference_availability_pending": true,
+  "product_sp_integration_pending": true,
+  "post_signature_audit_pending": true,
+  "root_contention_evaluation_pending": true,
+  "saturation_frontiers_revalidated": false,
+  "candidate_promoted": false,
+  "signed": false,
+  "submitted": false,
+  "ledger_phase1": false,
+  "deployable": false,
+  "logs": {
+    "codecs": {
+      "path": "spec/experiments/allocation/runs/GF-FIX-004C2R-codecs-20261213T023331Z.txt",
+      "sha256": "311096785b63ba09cc116706db1848c9a41b4fdd2c1c49456c3ac1c8b195db65",
+      "bytes": 910
+    },
+    "functional": {
+      "path": "spec/experiments/allocation/runs/GF-FIX-004C2R-functional-20261213T023339Z.txt",
+      "sha256": "15b9c5043114e0b265a67b19fec3629012caac1c1915c3bb11e55e6877e361f4",
+      "bytes": 19847
+    },
+    "refund-functional": {
+      "path": "spec/experiments/allocation/runs/GF-FIX-004C2R-refund-functional-20261213T023513Z.txt",
+      "sha256": "f30e5f730909a306c66b73cee2f30cf254fa55183c2b971024c3fb765e71a785",
+      "bytes": 14652
+    },
+    "build": {
+      "path": "spec/experiments/allocation/runs/GF-FIX-004C2R-build-20261213T023632Z.txt",
+      "sha256": "48b63e214dc3394cfe7d640c9604d5a56831f823a84dab29e7fba4517bdda711",
+      "bytes": 324
+    },
+    "size": {
+      "path": "spec/experiments/allocation/runs/GF-FIX-004C2R-size-20261213T023808Z.txt",
+      "sha256": "87f0b84cdc438b5b51d66a35ba51a75e7d9b8f652122c56df820ac02ebeea9a5",
+      "bytes": 2537,
+      "audited_records_sha256": "52e17ed7bac10a96aca830f16612eed11f9ed02a62ee3c7686d38ab58aa5dc54"
+    },
+    "publication-core": {
+      "path": "spec/experiments/allocation/runs/GF-FIX-004C2R-publication-core-20261213T023819Z.txt",
+      "sha256": "5253cafdba028444a6352cd40d9cabe103cdd589007b2a374846f670dfe755d0",
+      "bytes": 3838,
+      "audited_records_sha256": "832d575c36de57ddf47bd47165c9e61f253c5a30b6dc7e08d550fce5fdb99b56"
+    },
+    "publication-maintenance": {
+      "path": "spec/experiments/allocation/runs/GF-FIX-004C2R-publication-maintenance-20261213T023825Z.txt",
+      "sha256": "4492aca58ae2d860c12f8fbdb35828c5993ce2423d54bbce483732f24e6b2942",
+      "bytes": 3840,
+      "audited_records_sha256": "d52555b794c096f624f8989c38e52a22699ddd62e95d58d6aa2d2f8c593ea4b2"
+    },
+    "publication-specialist": {
+      "path": "spec/experiments/allocation/runs/GF-FIX-004C2R-publication-specialist-20261213T023833Z.txt",
+      "sha256": "47ca54ed8abbad747c17d6979c1b1c2595ca6580c2cc072bc195694b4c6f79f1",
+      "bytes": 3843,
+      "audited_records_sha256": "3dd37da3754c015b2bfaeb917693636d517180e32002101398a20db63599f2fa"
+    },
+    "registration-maintenance": {
+      "path": "spec/experiments/allocation/runs/GF-FIX-004C2R-registration-maintenance-20261213T023840Z.txt",
+      "sha256": "e51a6d6774635a0d290205087f86450082e2bfe1f56be121561db75972b33689",
+      "bytes": 3951,
+      "audited_records_sha256": "356e08631aab449d0880f34496e551a6809219c49f1952562887aae437375c75"
+    },
+    "registration-specialist": {
+      "path": "spec/experiments/allocation/runs/GF-FIX-004C2R-registration-specialist-20261213T023847Z.txt",
+      "sha256": "198abc9f2007d782844dcd906279b804a82e84691ddea3bcd9cade6872608f79",
+      "bytes": 3951,
+      "audited_records_sha256": "9fa9a7fb2da098138584ba4ba6ea003dd2ae19a8e6d475d111be946795807bf4"
+    },
+    "root": {
+      "path": "spec/experiments/allocation/runs/GF-FIX-004C2R-root-20261213T023856Z.txt",
+      "sha256": "f2e3c4b957a3c0c6b3b181b228b60dc13f70e6bafbeb788b1dc5a9e462e567c7",
+      "bytes": 4817,
+      "audited_records_sha256": "21ae1dc526c4a92f61a965c09cb9334672a49e034cce92a64b7c22a8529359aa"
+    },
+    "agreement": {
+      "path": "spec/experiments/allocation/runs/GF-FIX-004C2R-agreement-20261213T023902Z.txt",
+      "sha256": "c9c584b3b053493ba8d5a6ca8f7f5d49eccf9a41d42b7ebbb51d2165bd62c568",
+      "bytes": 4823,
+      "audited_records_sha256": "2c5ef8c8e4ee4d1cc7433a8781463a0f76416b1ab633ea06e371b5b1c2b27d8e"
+    },
+    "need": {
+      "path": "spec/experiments/allocation/runs/GF-FIX-004C2R-need-20261213T023910Z.txt",
+      "sha256": "aeb76637d5ad1f9a53d04854ce674ac588e9a41d29f1d9ea46b8e08b003a5ab3",
+      "bytes": 4818,
+      "audited_records_sha256": "cd6676b0f550f0f3cdfa443d5159b9c80862552cae02dba9e76408aa5756c991"
+    },
+    "sentinel": {
+      "path": "spec/experiments/allocation/runs/GF-FIX-004C2R-sentinel-20261213T023932Z.txt",
+      "sha256": "6db647279563f5de95de9f0dc3cc97dafa11ea1c3971fa929cfc7f0b55aceec5",
+      "bytes": 4820,
+      "audited_records_sha256": "98606d7a154badd051173ee8e2eb7f180b2262ddd9b3e34b3cf32d717f1902b7"
+    },
+    "receipt": {
+      "path": "spec/experiments/allocation/runs/GF-FIX-004C2R-receipt-20261213T023939Z.txt",
+      "sha256": "1038d94d8dae81af02be0f926644614aea9e8cb329a8c7de7a1d38985f6bdc8d",
+      "bytes": 4819,
+      "audited_records_sha256": "bb27a6c5994a0ae32a5776337b8709bf3e7ae7170f5250e7d9501babcad229a2"
+    },
+    "refund": {
+      "path": "spec/experiments/allocation/runs/GF-FIX-004C2R-refund-20261213T023949Z.txt",
+      "sha256": "d6862b7c5ec6e3703063ee097c4601baf20b0aa97c8be39cb69a11057e613ef0",
+      "bytes": 4666,
+      "audited_records_sha256": "7e29e3721acc9bcc586370b246cd52c571a430edf3bd5e6c6d0f5b1380689884"
+    },
+    "topup": {
+      "path": "spec/experiments/allocation/runs/GF-FIX-004C2R-topup-20261213T023958Z.txt",
+      "sha256": "8967a465776d6b5574fc14bd0d00b57deecb1e253767e123a5b90c2fb0fcdebe",
+      "bytes": 4655,
+      "audited_records_sha256": "b6b7f3062b3cd95a212e3f51d723a3998e484c55046a303e63768ef940a993d9"
+    },
+    "refund-topup": {
+      "path": "spec/experiments/allocation/runs/GF-FIX-004C2R-refund-topup-20261213T024004Z.txt",
+      "sha256": "ebf9cc92d4a05bd0849fc279b4400623e44e95afdd4ef4aa369e67fd4927f5ee",
+      "bytes": 4731,
+      "audited_records_sha256": "40e302dc9708c9be80ed6c288ff2bc10e7cd2bd8548680f674c6ac12c269dfb6"
+    },
+    "distributed-6": {
+      "path": "spec/experiments/allocation/runs/GF-FIX-004C2R-distributed-6-20261213T024014Z.txt",
+      "sha256": "b7c4f17f197e7ad29173543d96d40d9744ade5c0aaf3c6420abab4c2bdb33eb6",
+      "bytes": 5860,
+      "audited_records_sha256": "caf76756666c7929e1bd427f051fd81f62f705d5fd171ac895eb83a532dbe7c3"
+    },
+    "full-4": {
+      "path": "spec/experiments/allocation/runs/GF-FIX-004C2R-full-4-20261213T024024Z.txt",
+      "sha256": "2efb94f57bdf416000c9d0269928832e8a052828a5b3e5595ae7f662b64bdee4",
+      "bytes": 5947,
+      "audited_records_sha256": "e9ab16e7005725f5730478fd233e3ace0ca9ef9ac3ee71d8f85e2ff5a9e464bc"
+    },
+    "recipients-5": {
+      "path": "spec/experiments/allocation/runs/GF-FIX-004C2R-recipients-5-20261213T024034Z.txt",
+      "sha256": "a7cf81cf35b09aef44fe4063102e64a80a73904b2eb9f99ad4b2b87ebceb32e2",
+      "bytes": 5762,
+      "audited_records_sha256": "373369bc6bdaf19943467f9b545ec90c654b5fb13df06652c497af201e96fd09"
+    },
+    "infrastructure-cost": {
+      "path": "spec/experiments/allocation/runs/GF-FIX-004C2R-infrastructure-cost-20261213T024043Z.txt",
+      "sha256": "131fea14dc91eb0cbaf44efc2616a4bd2ba0a3e8a834c7a18dd8d54df9d514d1",
+      "bytes": 2579,
+      "audited_records_sha256": "12a3374396a676871c18a8ac80c083eb1edaad0e0117c22182d31bbcb31353c5"
+    }
+  },
+  "sources": {
+    "off-chain/experiments/dual-delegated-check.mjs": "d698f4dafc834b86110a09e9bbed816046adeb60bd8d3490753d0a72b58472c2",
+    "off-chain/experiments/dual-infrastructure-cost-check.mjs": "d6e6d093b154bcf71cfad8c1c6f7ab637de3041aabe31ee1e877679de8a3c2d7",
+    "off-chain/experiments/lib/dual-delegated-maintenance-audit.mjs": "326dd1b325e95f591f64a6e2e47ff315f4972021d23db6d1102a750eb6cea3dd",
+    "off-chain/experiments/lib/dual-delegated-maintenance-fixture.mjs": "5c61784d214de6153431020900208826f051949296b90969177b535e9197a7cc",
+    "off-chain/experiments/lib/dual-delegated-registration.mjs": "12714df305bf606c6011695014aba90e417ef447ae9ffab8b2c47a0c843029ea",
+    "off-chain/experiments/lib/dual-infrastructure-cost.mjs": "d61e74108a3baeab66cfd749ed3e6ff29c379f070d57f464c54c72e2e632cb52",
+    "off-chain/experiments/tests/dual-delegated-maintenance.test.mjs": "d22a747a67a1067c06e9cdc1573ae799303b7e183704316b0533d9e2184336ab",
+    "on-chain/lib/grantflow/dual_maintenance_forward.ak": "c69e97bcb45e0dc94c31d79bd1e2652b94f6048c788aba7aeea4e4153b40680f",
+    "on-chain/lib/grantflow/tests/dual_delegated_refund_test.ak": "98d1ffca5d53691fc7bad0cde42573af1f0c77ca34e7f6f8bdc16871735bd18a",
+    "on-chain/lib/grantflow/tests/dual_maintenance_forward_test.ak": "38063068960134df407058a91a74b552dc63956445aa981728fec55a31e33f5e",
+    "on-chain/validators/maintenance_dual_probe.ak": "b1da26e1ebc70e49273ba02134521339a6b2559fe92b5c5f0f403165c672685b",
+    "on-chain/validators/project_dual_delegated_probe.ak": "60699d4a645945ab41ba41d9999d7dfba0f00d47b9362a39d9259e3ba63bff49",
+    "spec/experiments/cardano/GF-FIX-004C2R.md": "214c3091498cb88bebac3b9b3599e71023984d12baa509a4945337371a2f031e"
+  }
+}

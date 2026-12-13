@@ -1,0 +1,407 @@
+    Compiling grantflow/on-chain 0.0.0 (.)
+    Compiling aiken-lang/stdlib v4.0.0 (./build/packages/aiken-lang-stdlib)
+    Compiling input-output-hk/contracts-library-aiken v0.1.0 (./build/packages/input-output-hk-contracts-library-aiken)
+   Collecting all tests scenarios within module(s): *grantflow/tests/dual_delegated_refund_test*
+      Testing ...
+{
+  "seed": 3924140256,
+  "summary": {
+    "total": 33,
+    "passed": 33,
+    "failed": 0,
+    "kind": {
+      "unit": 33,
+      "property": 0
+    }
+  },
+  "modules": [
+    {
+      "name": "grantflow/tests/dual_delegated_refund_test",
+      "summary": {
+        "total": 33,
+        "passed": 33,
+        "failed": 0,
+        "kind": {
+          "unit": 33,
+          "property": 0
+        }
+      },
+      "tests": [
+        {
+          "title": "plain_refund_no_extra_signer",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1315575,
+            "cpu": 525347845
+          }
+        },
+        {
+          "title": "combined_refund_only_sponsor_signs",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1450313,
+            "cpu": 590814255
+          }
+        },
+        {
+          "title": "topup_before_expiry",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1283399,
+            "cpu": 519321258
+          }
+        },
+        {
+          "title": "topup_zero_residual",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1274821,
+            "cpu": 517055163
+          }
+        },
+        {
+          "title": "topup_after_project_expiry",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1283399,
+            "cpu": 519321258
+          }
+        },
+        {
+          "title": "combined_closing_before_expiry",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1416304,
+            "cpu": 578205505
+          }
+        },
+        {
+          "title": "combined_supplement_only",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1449714,
+            "cpu": 590763545
+          }
+        },
+        {
+          "title": "combined_topup_only",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1449513,
+            "cpu": 590686255
+          }
+        },
+        {
+          "title": "combined_permuted_outputs",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1464205,
+            "cpu": 595411703
+          }
+        },
+        {
+          "title": "combined_exact_funding_no_change",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1440389,
+            "cpu": 580243085
+          }
+        },
+        {
+          "title": "combined_requires_sponsor_signature",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 1328470,
+            "cpu": 532139535
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = valid_deposit_owner(sponsor) && list.has(tx.extra_signatories, sponsor)"
+          ]
+        },
+        {
+          "title": "owner_signature_cannot_replace_sponsor",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 1348600,
+            "cpu": 535762588
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = valid_deposit_owner(sponsor) && list.has(tx.extra_signatories, sponsor)"
+          ]
+        },
+        {
+          "title": "other_funding_rejected",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 1391124,
+            "cpu": 555066429
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = funding != [] && list.all(funding, fn(i) {\n    let coin = assets.lovelace_of(i.output.value)\n    positive64(coin) && i.output == ordinary(sponsor, coin)\n  })"
+          ]
+        },
+        {
+          "title": "insufficient_funding_rejected",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 1452920,
+            "cpu": 589772767
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = run(Transaction { ..tx, inputs: [i, Input { ..f, output: ordinary(operator,3000000) }] }, combined())"
+          ]
+        },
+        {
+          "title": "wrong_change_rejected",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 1474016,
+            "cpu": 597979442
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = run(Transaction { ..tx, outputs: [a,b,ordinary(owner,6000000)] }, combined())"
+          ]
+        },
+        {
+          "title": "change_amount_rejected",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 1474016,
+            "cpu": 597979442
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = run(Transaction { ..tx, outputs: [a,b,ordinary(operator,6000001)] }, combined())"
+          ]
+        },
+        {
+          "title": "extra_output_rejected",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 1494960,
+            "cpu": 611334302
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = run(Transaction { ..tx, outputs: [ordinary(operator,1), ..tx.outputs] }, combined())"
+          ]
+        },
+        {
+          "title": "owner_change_rejected",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 1395244,
+            "cpu": 568365341
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = successor == owned_financial_output(dual_financial_output(policy, DualCommitmentDatum { seed, commitment: after }), deposit_owner)"
+          ]
+        },
+        {
+          "title": "deposit_decrease_rejected",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 1416172,
+            "cpu": 573805497
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = successor == owned_financial_output(dual_financial_output(policy, DualCommitmentDatum { seed, commitment: after }), deposit_owner)"
+          ]
+        },
+        {
+          "title": "principal_history_rejected",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 1416592,
+            "cpu": 574838589
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = successor == owned_financial_output(dual_financial_output(policy, DualCommitmentDatum { seed, commitment: after }), deposit_owner)"
+          ]
+        },
+        {
+          "title": "payment_diverted_rejected",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 1328199,
+            "cpu": 531100412
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = out == refund_payment(policy, own_ref, before, supplement)"
+          ]
+        },
+        {
+          "title": "payment_short_rejected",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 1328361,
+            "cpu": 531524188
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = out == refund_payment(policy, own_ref, before, supplement)"
+          ]
+        },
+        {
+          "title": "early_refund_rejected",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 1157233,
+            "cpu": 452130398
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = and {\n    valid_deposit_owner(root_owner), valid_ref(root_input.output_reference), root_input.output_reference != own_ref,\n    root.project_policy == policy, length_of_bytearray(agreement_hash) == 32, root.agreement_hash == agreement_hash,\n    positive64(root.version), positive64(root.live_commitments), positive64(root.technical_deposit), valid_window(root.project_window),\n    assets.quantity_of(root_input.output.value, policy, project_token_name) == 1,\n    root_input.output == owned_root_output(dual_project_output(root), root_owner),\n    root.phase == Open || root.phase == Closing, ledger_window(tx.validity_range) != None,\n    !refund || root.phase == Closing || ledger_expiry_time_reached(tx.validity_range, before.window),\n  }"
+          ]
+        },
+        {
+          "title": "closed_root_rejected",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 1113768,
+            "cpu": 432402653
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = and {\n    valid_deposit_owner(root_owner), valid_ref(root_input.output_reference), root_input.output_reference != own_ref,\n    root.project_policy == policy, length_of_bytearray(agreement_hash) == 32, root.agreement_hash == agreement_hash,\n    positive64(root.version), positive64(root.live_commitments), positive64(root.technical_deposit), valid_window(root.project_window),\n    assets.quantity_of(root_input.output.value, policy, project_token_name) == 1,\n    root_input.output == owned_root_output(dual_project_output(root), root_owner),\n    root.phase == Open || root.phase == Closing, ledger_window(tx.validity_range) != None,\n    !refund || root.phase == Closing || ledger_expiry_time_reached(tx.validity_range, before.window),\n  }"
+          ]
+        },
+        {
+          "title": "absent_root_rejected",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 794614,
+            "cpu": 322132760
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect [root_input] = list.filter(tx.reference_inputs, fn(i) { protected(policy, i.output) })"
+          ]
+        },
+        {
+          "title": "extra_mint_rejected",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 772525,
+            "cpu": 306339303
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = and {\n    only == input, tx.redeemers == [Pair(Spend(own_ref), raw_action)],\n    tx.mint == assets.zero, tx.withdrawals == [], tx.certificates == [],\n    tx.votes == [], tx.proposal_procedures == [], tx.current_treasury_amount == None, tx.treasury_donation == None,\n  }"
+          ]
+        },
+        {
+          "title": "action_mismatch_rejected",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 750718,
+            "cpu": 297901054
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = and {\n    only == input, tx.redeemers == [Pair(Spend(own_ref), raw_action)],\n    tx.mint == assets.zero, tx.withdrawals == [], tx.certificates == [],\n    tx.votes == [], tx.proposal_procedures == [], tx.current_treasury_amount == None, tx.treasury_donation == None,\n  }"
+          ]
+        },
+        {
+          "title": "legacy_supplement_rejected",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 388537,
+            "cpu": 147744834
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = s == 0"
+          ]
+        },
+        {
+          "title": "negative_increase_rejected",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 84841,
+            "cpu": 37637949
+          }
+        },
+        {
+          "title": "zero_topup_rejected",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 92434,
+            "cpu": 40252095
+          }
+        },
+        {
+          "title": "overflow_rejected",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 91032,
+            "cpu": 39875997
+          }
+        },
+        {
+          "title": "pure_conservation",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 168073,
+            "cpu": 75186717
+          }
+        },
+        {
+          "title": "refund_rejects_cross_delegation",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 752155,
+            "cpu": 300753917
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = and {\n    only == input, tx.redeemers == [Pair(Spend(own_ref), raw_action)],\n    tx.mint == assets.zero, tx.withdrawals == [], tx.certificates == [],\n    tx.votes == [], tx.proposal_procedures == [], tx.current_treasury_amount == None, tx.treasury_donation == None,\n  }"
+          ]
+        }
+      ]
+    }
+  ]
+}
+      Summary 33 checks, 0 errors, 0 warnings

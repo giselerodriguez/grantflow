@@ -1,0 +1,26 @@
+✔ composición root (14.740095ms)
+✔ composición agreement (4.230471ms)
+✔ composición need (4.243665ms)
+✔ composición sentinel (2.636965ms)
+✔ composición receipt (2.437282ms)
+✔ rechaza retiro ausente (3.015265ms)
+✔ rechaza credencial cruzada (2.765731ms)
+✔ rechaza retiro no cero (3.33123ms)
+✔ rechaza referencia ausente (2.560293ms)
+✔ rechaza referencia obsoleta (2.614447ms)
+✔ rechaza redeemer ausente (5.953765ms)
+✔ rechaza redeemer adicional (2.11148ms)
+✔ rechaza redeemer cruzado (3.349198ms)
+✔ rechaza índice cruzado (1.699052ms)
+✔ rechaza presupuesto cero (7.276895ms)
+✔ capital y comisiones iniciales separados (0.521644ms)
+✔ C2 no publicable y operaciones sin contrafactual C1 (0.180372ms)
+✔ sin ahorro no se inventa amortización (0.152504ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 150.645867
