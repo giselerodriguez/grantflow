@@ -82,3 +82,6 @@
 
 # Evidencia original FIX-005A.
 /allocation/runs/GF-FIX-005A-*.txt -text !eol
+
+# Evidencia original FIX-005B1.
+/allocation/runs/GF-FIX-005B1-*.txt -text !eol

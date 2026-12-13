@@ -1,0 +1,40 @@
+{
+  "profile": "dual-lifecycle-identity/v1",
+  "status": "IDENTITY_AUTHORITY_CANDIDATE",
+  "base_status": "LIFECYCLE_DESIGN_ABSTRACT_MODEL_VALIDATED",
+  "expected_candidate_blueprint_sha256": "4608735fd1c57f3c16a036cc9b4b04d9d9e212a4cb5eb2725837ec12d9af1348",
+  "sources_reviewed": {
+    "spec/experiments/cardano/GF-FIX-005A.md": "bafcfdc09e2593db3bd0d9cc68e7e21bb5d1fc5e3e2d41d2952d43a5949a6a57",
+    "spec/experiments/cardano/GF-FIX-005A-design-manifest.json": "9907d088c4e5d9b6cd04149822ce1d39c951f0df61963618cf567250236041b1",
+    "spec/need-identity.md": "c633fc26c91ecb7d166d4b6f7dc34fad1e6bcfca1723a30ffdb14f2219035ec6",
+    "on-chain/lib/grantflow/identity.ak": "f26f5c01d128cd293a310493845cd7c76d3e2fa6628182ee3dcbdc5407b6cc69",
+    "on-chain/lib/grantflow/agreement.ak": "ae52d156110bb726d0d91104fe4e3d3d6dc176133575609a69859a8dcaa4d52c",
+    "on-chain/lib/grantflow/need.ak": "7b1cc503645cd02a26e5f3e82037edd32b34bf651cfc4c396403fb122b7cc57c",
+    "on-chain/lib/grantflow/dual_custody.ak": "9b771a51cce0d120c3bc4210d3e724a76afcf3968a5cb11306dcdeb01c5058d1",
+    "on-chain/lib/grantflow/dual_receipt.ak": "f3c0aeaab26376f1ad33a900136bfdeb9ec37ade7f7b0229add33c92e2510270",
+    "on-chain/lib/grantflow/dual_order_io.ak": "6ba53dfa8e913c56b1d926de9eedd6c064e040b6bbe356cacb0f7bd7c3b43de6",
+    "off-chain/coordination/linked-settlement-builder.mjs": "ab23d8a6ce46a8b5d0da0ad7160f81c7d585ff26ad7ff97213c3c9d082c4026b",
+    "off-chain/coordination/dual-ledger-transaction.mjs": "b849be78eb9a7a3deee232150b1b7b2355569df5697f9d85e4ae44bea5d25d08",
+    "on-chain/validators/project_dual_delegated_probe.ak": "60699d4a645945ab41ba41d9999d7dfba0f00d47b9362a39d9259e3ba63bff49"
+  },
+  "new_files": {
+    "on-chain/lib/grantflow/dual_lifecycle_identity.ak": "e81e5ffc3f120f524a928c439d0fce78ab765e180fd443b445020ee82996e594",
+    "on-chain/lib/grantflow/tests/dual_lifecycle_identity_test.ak": "717283b9c757366672551310c2bcabd9d2cad7cea608a280cbc456b487d9ce2f",
+    "off-chain/coordination/dual-lifecycle-identity.mjs": "c611c4610362b1728c5e10433d4d2b275c93dcd95d1f54e85844f8332731f56b",
+    "off-chain/experiments/fixtures/dual-lifecycle-identity-vectors.json": "61c9a0c1bded366674e5fb1adee259cebb61f2ba60a17a2f0c5ff1459d0a2218",
+    "off-chain/experiments/lib/lifecycle-identity-vectors.py": "ee42224bed1c50cf88247c94ed0a0f3d91a85b22129f4afb8616f6eba3920e7c",
+    "off-chain/experiments/tests/dual-lifecycle-identity.test.mjs": "a135514bb29393502ef49e14256b101f402a0baee9c885b249c9f7d8f578f1b8",
+    "spec/experiments/cardano/GF-FIX-005B1.md": "1a81c7a47a22aa4ae5c080bded9897319d8bd8a444122f68f3315e992f4130a8"
+  },
+  "authoring": {
+    "javascript_passed": 58,
+    "javascript_failed": 0,
+    "vectors": 18,
+    "preimages": 38,
+    "aiken_expected": 28,
+    "aiken_executed": false,
+    "validators_modified": false,
+    "issuance_enabled": false,
+    "deployable": false
+  }
+}

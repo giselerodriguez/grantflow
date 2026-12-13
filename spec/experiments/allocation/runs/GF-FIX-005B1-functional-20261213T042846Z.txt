@@ -1,0 +1,286 @@
+    Compiling grantflow/on-chain 0.0.0 (.)
+    Compiling aiken-lang/stdlib v4.0.0 (./build/packages/aiken-lang-stdlib)
+    Compiling input-output-hk/contracts-library-aiken v0.1.0 (./build/packages/input-output-hk-contracts-library-aiken)
+   Collecting all tests scenarios within module(s): *grantflow/tests/dual_lifecycle_identity_test*
+      Testing ...
+{
+  "seed": 1364577048,
+  "summary": {
+    "total": 28,
+    "passed": 28,
+    "failed": 0,
+    "kind": {
+      "unit": 28,
+      "property": 0
+    }
+  },
+  "modules": [
+    {
+      "name": "grantflow/tests/dual_lifecycle_identity_test",
+      "summary": {
+        "total": 28,
+        "passed": 28,
+        "failed": 0,
+        "kind": {
+          "unit": 28,
+          "property": 0
+        }
+      },
+      "tests": [
+        {
+          "title": "vector_agreement_1",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 25523,
+            "cpu": 25877438
+          }
+        },
+        {
+          "title": "vector_agreement_64",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 25537,
+            "cpu": 27437470
+          }
+        },
+        {
+          "title": "vector_agreement_65",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 25539,
+            "cpu": 27659138
+          }
+        },
+        {
+          "title": "vector_agreement_128",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 25553,
+            "cpu": 29219170
+          }
+        },
+        {
+          "title": "vector_boundary_ab_c",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 26212,
+            "cpu": 24735479
+          }
+        },
+        {
+          "title": "vector_boundary_a_bc",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 26212,
+            "cpu": 24735479
+          }
+        },
+        {
+          "title": "vector_need_1",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 26226,
+            "cpu": 26287155
+          }
+        },
+        {
+          "title": "vector_need_64",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 26240,
+            "cpu": 27847187
+          }
+        },
+        {
+          "title": "vector_need_65",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 26242,
+            "cpu": 28068855
+          }
+        },
+        {
+          "title": "vector_need_128",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 26256,
+            "cpu": 29628887
+          }
+        },
+        {
+          "title": "vector_commitment_0",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 12919,
+            "cpu": 12224986
+          }
+        },
+        {
+          "title": "vector_commitment_23",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 12919,
+            "cpu": 12224986
+          }
+        },
+        {
+          "title": "vector_commitment_24",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 12919,
+            "cpu": 12224986
+          }
+        },
+        {
+          "title": "vector_commitment_255",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 12919,
+            "cpu": 12224986
+          }
+        },
+        {
+          "title": "vector_commitment_256",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 12919,
+            "cpu": 12224986
+          }
+        },
+        {
+          "title": "vector_commitment_65535",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 12919,
+            "cpu": 12224986
+          }
+        },
+        {
+          "title": "vector_manifest_none",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 45468,
+            "cpu": 40013337
+          }
+        },
+        {
+          "title": "vector_manifest_some",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 46823,
+            "cpu": 42289562
+          }
+        },
+        {
+          "title": "rejects_invalid_agreement",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 21527,
+            "cpu": 8580120
+          }
+        },
+        {
+          "title": "rejects_invalid_obligation",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 24310,
+            "cpu": 9725828
+          }
+        },
+        {
+          "title": "rejects_invalid_seed",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 26982,
+            "cpu": 8536786
+          }
+        },
+        {
+          "title": "rejects_invalid_registry_key",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 15317,
+            "cpu": 6041213
+          }
+        },
+        {
+          "title": "distinct_sentinels",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 18967,
+            "cpu": 7361269
+          }
+        },
+        {
+          "title": "registry_domains_distinct",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 55756,
+            "cpu": 66840835
+          }
+        },
+        {
+          "title": "manifest_scope",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 181936,
+            "cpu": 141868165
+          }
+        },
+        {
+          "title": "manifest_rejects_invalid_version_and_key",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 105559,
+            "cpu": 39686439
+          }
+        },
+        {
+          "title": "manifest_binds_all_roles",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 417023,
+            "cpu": 342646650
+          }
+        },
+        {
+          "title": "manifest_allows_explicit_same_roles",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 58887,
+            "cpu": 21474105
+          }
+        }
+      ]
+    }
+  ]
+}
+      Summary 28 checks, 0 errors, 0 warnings
