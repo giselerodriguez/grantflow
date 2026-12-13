@@ -9,6 +9,8 @@ import {authorizationResidual,composeAuthorizedSettlement} from './dual-authoriz
 import {projectDual} from './dual-projection.mjs';
 import {decodeDualProject,decodeDualFinancialDatum,decodeDualOrderNode,encodeDualProject,encodeDualFinancialDatum,encodeDualOrderNode,encodeDualCommitment,encodeDualAgreementPosition,encodeDualNeed,encodeDualAuthorizedNeed,encodeDualLine} from './dual-ledger-data.mjs';
 
+import {decodeOwnedRoot,decodeOwnedFinancial,encodeOwnedFinancial,encodeOwnedOrder} from './dual-owned-data.mjs';
+
 const con=(alternative,fields=[])=>({alternative,fields});
 const rec=(...fields)=>con(0,fields);
 const hex=s=>Buffer.from(s,'utf8').toString('hex');
@@ -47,15 +49,15 @@ function exactValue(o,c,token,coin,tokens){
   check(positive(coin)&&o.value.get('lovelace')===coin&&o.value.get(c.policy+token)===1n,'valor o NFT incompatible');
   check(!tokens.has(token),'identidad NFT repetida');tokens.add(token);
 }
-function readSnapshot(observed,config,hashData){
+function readSnapshot(observed,config,hashData,owned=false){
   shape(observed,['root','financial','txWindow','selectedFull'],'observación inválida');
   const c=context(config,hashData),seen=new Set(),tokens=new Set();
-  const ro=readOutput(observed.root,c,seen),root=decodeDualProject(ro.data);
+  const ro=readOutput(observed.root,c,seen),wrappedRoot=owned?decodeOwnedRoot(ro.data):null,root=owned?wrappedRoot.root:decodeDualProject(ro.data);
   check(root.projectPolicy===c.policy&&root.agreementHash===c.agreementHash,'raíz ajena al proyecto configurado');
   exactValue(ro,c,hex('PROJECT'),root.technicalDeposit,tokens);
   const commitments=[],agreements=[],needs=[],authorizations=[],byRef=new Map();
   for(const u of dense(observed.financial,2*L.sources+L.demands,'cantidad de estados financieros')){
-    const o=readOutput(u,c,seen),d=decodeDualFinancialDatum(o.data);let token,coin;
+    const o=readOutput(u,c,seen),wrapped=owned?decodeOwnedFinancial(o.data):null,d=owned?wrapped.financial:decodeDualFinancialDatum(o.data);let token,coin;
     if(d.kind==='commitment'){
       const v=d.commitment;token=c.named('COMMITMENT',dataRef(d.seed));coin=v.balance+v.technicalDeposit;
       check(v.projectPolicy===c.policy&&v.id===token,'compromiso o semilla incompatible');
@@ -70,7 +72,7 @@ function readSnapshot(observed,config,hashData){
       requireBudget(needs.length<L.demands,'necesidades');
       needs.push({ref:o.key,state:v.state,technicalDeposit:v.technicalDeposit,authorizedResidual:authorizationResidual(v.state,v.authorization)});authorizations.push(v.authorization);
     }
-    exactValue(o,c,token,coin,tokens);byRef.set(o.key,{...o,datum:d,token,coin});
+    exactValue(o,c,token,coin,tokens);byRef.set(o.key,{...o,datum:d,token,coin,...(owned?{depositOwner:wrapped.depositOwner}:{})});
   }
   // El contexto común procede de los datums de necesidad, NO de la raíz.
   // F1/F2A exigen una versión, evidencia y ventana comunes. No se inventan.
@@ -79,18 +81,27 @@ function readSnapshot(observed,config,hashData){
   check(authorizations.every(x=>x.version===a.version&&x.evidenceHash===a.evidenceHash&&sameWindow(x.window,a.window)),'autorizaciones de contextos distintos');
   let authRef=needs[0].ref;for(const n of needs)if(n.ref<authRef)authRef=n.ref;
   const snapshot={profile:'dual-snapshot/root-bound-v2',project:{policy:c.policy,ref:ro.key,phase:root.phase,currency:Buffer.from(root.currency,'hex').toString('ascii'),Q:root.Q,window:root.projectWindow},rate:{ref:ro.key,version:root.rateVersion,p:root.p,q:root.q,evidenceHash:root.rateEvidence,window:root.rateWindow},authorization:{ref:authRef,version:a.version,evidenceHash:a.evidenceHash,window:a.window,authorityWindow:root.authorityWindow,rulesWindow:root.rulesWindow},txWindow:observed.txWindow,commitments,agreements,needs,selectedFull:[...dense(observed.selectedFull,L.demands,'selección íntegra')].sort(cmp)};
-  return {c,ro,root,snapshot,authorizations,byRef,seen,tokens};
+  return {c,ro,root,snapshot,authorizations,byRef,seen,tokens,rootOwner:wrappedRoot?.depositOwner};
 }
 // No devuelve un handle de confianza mutable. El constructor vuelve a derivar
 // el snapshot desde la misma observación y contrasta el contextHash de AE.
 export function projectObservedDual(observed,config,hashData){
   const {snapshot}=readSnapshot(observed,config,hashData);return {snapshot,projection:projectDual(snapshot)};
 }
+export function projectObservedOwnedDual(observed,config,hashData){
+  const {snapshot}=readSnapshot(observed,config,hashData,true);return {snapshot,projection:projectDual(snapshot)};
+}
 const out=(address,coin,token,policy,data)=>({address,amount:[{unit:'lovelace',quantity:coin},...(token===null?[]:[{unit:policy+token,quantity:1n}])],datum:{type:'inline',data},referenceScript:null});
 // predecessor se observa por separado: el registro no cambia capacidades AE.
 // Su actualización no permite alterar silenciosamente la identidad de orden.
 export function prepareObservedDualOrder(observed,config,hashData,proposal,receipt){
-  const {c,ro,root,snapshot,authorizations,byRef,seen,tokens}=readSnapshot(observed,config,hashData);
+  return prepareOrder(observed,config,hashData,proposal,receipt,false);
+}
+export function prepareObservedOwnedDualOrder(observed,config,hashData,proposal,receipt){
+  return prepareOrder(observed,config,hashData,proposal,receipt,true);
+}
+function prepareOrder(observed,config,hashData,proposal,receipt,owned){
+  const {c,ro,root,snapshot,authorizations,byRef,seen,tokens,rootOwner}=readSnapshot(observed,config,hashData,owned);
   shape(receipt,['predecessor','orderId','technicalDeposit','depositOwner'],'petición de recibo inválida');
   const {orderId,technicalDeposit,depositOwner}=receipt;
   check(bytes(orderId,32)&&bytes(depositOwner,28)&&positive(technicalDeposit),'petición de recibo inválida');
@@ -111,14 +122,16 @@ export function prepareObservedDualOrder(observed,config,hashData,proposal,recei
   const selected=snapshot.selectedFull;
   const batch=rec(ctx,cs.map(x=>encodeDualCommitment(x.datum.commitment)),as.map(x=>encodeDualAgreementPosition(x.datum.agreement)),ns.map(x=>{const n=needBefore.get(x.key);return rec(encodeDualNeed(n.state),n.technicalDeposit,n.authorizedResidual);}),selected,lineData,nominalTotal,recognizedTotal);
   const content=c.h(rec(hex('GRANTFLOW/DUAL/RECEIPTED-ORDER/V1'),orderId,c.h(rec(hex('GRANTFLOW/DUAL/ORDER/V1'),c.policy,dataRef(ro.ref),physical.map(dataRef),ctx,common,selected,lineData))));
-  const order=rec(encodeDualProject(root),batch,common,ns.map(x=>encodeDualAuthorizedNeed(x.datum.need)),cs.map(x=>dataRef(x.datum.seed)),rec(dataRef(pred.ref),orderId,technicalDeposit,depositOwner));
+  const baseOrder=rec(encodeDualProject(root),batch,common,ns.map(x=>encodeDualAuthorizedNeed(x.datum.need)),cs.map(x=>dataRef(x.datum.seed)),rec(dataRef(pred.ref),orderId,technicalDeposit,depositOwner));
+  const order=owned?encodeOwnedOrder(baseOrder,rootOwner,[...cs,...as,...ns].map(x=>x.depositOwner)):baseOrder;
+  const financialData=(b,d)=>owned?encodeOwnedFinancial(d,b.depositOwner):encodeDualFinancialDatum(d);
   const anchor=cs[0].ref; // plan canónico por ID; primera línea ordenada por compromiso.
   const outputs=[];
-  for(const x of plan.commitments){const b=byRef.get(x.inputRef);outputs.push(out(c.address,x.state.balance+x.state.technicalDeposit,b.token,c.policy,encodeDualFinancialDatum({kind:'commitment',seed:b.datum.seed,commitment:x.state})));}
-  for(const x of plan.agreements){const b=byRef.get(x.inputRef);outputs.push(out(c.address,x.technicalDeposit,b.token,c.policy,encodeDualFinancialDatum({kind:'agreement',agreement:x})));}
-  for(const x of authorizedNeeds){const b=byRef.get(x.inputRef);outputs.push(out(c.address,x.technicalDeposit,b.token,c.policy,encodeDualFinancialDatum({kind:'need',need:x})));}
+  for(const x of plan.commitments){const b=byRef.get(x.inputRef);outputs.push(out(c.address,x.state.balance+x.state.technicalDeposit,b.token,c.policy,financialData(b,{kind:'commitment',seed:b.datum.seed,commitment:x.state})));}
+  for(const x of plan.agreements){const b=byRef.get(x.inputRef);outputs.push(out(c.address,x.technicalDeposit,b.token,c.policy,financialData(b,{kind:'agreement',agreement:x})));}
+  for(const x of authorizedNeeds){const b=byRef.get(x.inputRef);outputs.push(out(c.address,x.technicalDeposit,b.token,c.policy,financialData(b,{kind:'need',need:x})));}
   outputs.push(out(c.address,node.technicalDeposit,predToken,c.policy,encodeDualOrderNode({...node,nextKey:orderId})),out(c.address,technicalDeposit,receiptToken,c.policy,encodeDualOrderNode({projectPolicy:c.policy,key:orderId,nextKey:node.nextKey,receipt:{contentHash:content,nominalTotal,recognizedTotal},technicalDeposit,depositOwner})));
   for(const p of plan.payments){check(positive(p.lovelace),'pago agregado fuera de uint64');outputs.push(out(`6${c.networkId}${p.recipient}`,p.lovelace,null,c.policy,rec(hex('GRANTFLOW/DUAL/PAYMENT/V1'),c.policy,content,p.recipient)));}
   const spends=[...physical,pred.ref].sort(compareRef).map(r=>({ref:r,data:key(r)===key(anchor)?con(0,[order]):con(1,[dataRef(anchor)])}));
-  return {profile:'dual-ledger-order/v1',contextHash:proposal.contextHash,policy:c.policy,rootRef:ro.ref,financialRefs:physical,predecessorRef:pred.ref,anchor,order,spends,outputs,contentHash:content,orderId,receiptToken,receiptDeposit:technicalDeposit,nominalTotal,recognizedTotal,requiredSigners:[...new Set([root.orderAuthority,depositOwner,...plan.requiredFunderSigners])].sort(cmp),mint:{assets:{[receiptToken]:1n},data:rec(dataRef(anchor))},withdraw:{amount:0n,data:rec(c.policy,dataRef(anchor),dataRef(c.seed),c.agreementHash)},txWindow:{...snapshot.txWindow}};
+  return {profile:owned?'dual-ledger-order/v2':'dual-ledger-order/v1',contextHash:proposal.contextHash,policy:c.policy,rootRef:ro.ref,financialRefs:physical,predecessorRef:pred.ref,anchor,order,spends,outputs,contentHash:content,orderId,receiptToken,receiptDeposit:technicalDeposit,nominalTotal,recognizedTotal,requiredSigners:[...new Set([root.orderAuthority,depositOwner,...plan.requiredFunderSigners])].sort(cmp),mint:{assets:{[receiptToken]:1n},data:rec(dataRef(anchor))},withdraw:{amount:0n,data:rec(c.policy,dataRef(anchor),dataRef(c.seed),c.agreementHash)},txWindow:{...snapshot.txWindow}};
 }

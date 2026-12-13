@@ -1,0 +1,39 @@
+✔ vista V3 codifica enteros negativos y array definido (2.380152ms)
+✔ CBOR final: métricas de todas las salidas, cambio, retorno y hash (3.862644ms)
+✔ referencias: payload, no envoltorio (1.36933ms)
+✔ comisión histórica distributed-6, sólo cálculo (0.334078ms)
+✔ comisión histórica full-4, sólo cálculo (0.089546ms)
+✔ comisión histórica recipients-5, sólo cálculo (0.120649ms)
+✔ segundo escalón y rechazo fuera del perfil de referencias (0.575232ms)
+✔ integración sintética CBOR + auditor semántico + gate, sin mutación (4.655385ms)
+✔ rechaza cost model cambiado (5.638324ms)
+✔ rechaza script data hash adulterado (2.038868ms)
+✔ rechaza fee cambia sin conservación (2.502703ms)
+✔ rechaza firma inesperada (0.849277ms)
+✔ rechaza datums witness inesperados (1.188986ms)
+✔ rechaza evaluación incompleta (0.977198ms)
+✔ rechaza evaluación duplicada (1.339447ms)
+✔ rechaza presupuesto insuficiente (1.133968ms)
+✔ rechaza propósito inesperado (1.206579ms)
+✔ rechaza índice inesperado (0.865702ms)
+✔ rechaza cost model no entero (0.55351ms)
+✔ rechaza CBOR sobrante (0.775539ms)
+✔ parser acota profundidad (0.17664ms)
+✔ parser rechaza truncamiento (0.109736ms)
+✔ parser conserva redeemer indefinido sin reserializar (0.123648ms)
+✔ gate informa rechazo de comisión sin reparar transacción (1.655584ms)
+✔ evaluación final acepta presupuesto superior al consumo, no menor (1.196649ms)
+✔ entorno canónico exige versión protocolaria explícita (2.356263ms)
+✔ integración de evidencia con dos scripts en segundo escalón (1.615631ms)
+✔ gate canónico rechaza mínimo declarado como si referencias fueran de primer escalón (1.496103ms)
+✔ comisión histórica B2 distributed-6, sólo cálculo (0.162728ms)
+✔ comisión histórica B2 full-4, sólo cálculo (0.05306ms)
+✔ comisión histórica B2 recipients-5, sólo cálculo (0.114052ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 112.391597

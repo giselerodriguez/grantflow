@@ -58,14 +58,21 @@ function metricOutput(o,label){shape(o,['coin','minCoin','valueBytes'],label);ch
 // La política debe ser explícita; reserva absoluta en cada dimensión, cero
 // sólo si el caller lo decide. No convierte fronteras de fixtures en límites.
 export function admitDualSettlement(intent,cborHex,evidence,environment,policy){
-  check(plain(intent)&&intent.profile==='dual-ledger-order/v1','intención incompatible');
+  return admitSettlement(intent,cborHex,evidence,environment,policy,false);
+}
+export function admitOwnedDualSettlement(intent,cborHex,evidence,environment,policy){
+  return admitSettlement(intent,cborHex,evidence,environment,policy,true);
+}
+function admitSettlement(intent,cborHex,evidence,environment,policy,owned){
+  check(plain(intent)&&intent.profile===(owned?'dual-ledger-order/v2':'dual-ledger-order/v1'),'intención incompatible');
+  if(owned)check(positive(intent.maxFee)&&evidence.witnessMode==='VKEY_ONLY_CANONICAL','perfil V2 o máximo fee incompatible');
   const p=environmentLimits(environment);shape(policy,['reserveBytes','reserveMem','reserveSteps'],'política explícita requerida');
   const dimensions=[['reserveBytes','max_tx_size'],['reserveMem','max_tx_ex_mem'],['reserveSteps','max_tx_ex_steps']];
   for(const [r,m] of dimensions)check(natural(policy[r])&&policy[r]<p[m],`reserva inválida: ${r}`);
   shape(evidence,['intentDigest','unsignedDigest','environmentDigest','bodyHash','evaluation','semanticAudit','witnessMode','witnessKeyHashes','fundingRefs','referenceRefs','budgets','outputs','fee','minimumFee','referenceScriptBytes','collateral'],'evidencia incompleta');
   const intentDigest=orderIntentDigest(intent),unsignedDigest=unsignedTransactionDigest(cborHex),environmentDigest=admissionEnvironmentDigest(environment);
   check(evidence.intentDigest===intentDigest&&evidence.unsignedDigest===unsignedDigest&&evidence.environmentDigest===environmentDigest,'evidencia no vinculada');
-  check(hex(evidence.bodyHash,32)&&evidence.evaluation==='LOCAL_SUCCESS'&&evidence.semanticAudit===true&&['VKEY_ONLY','VKEY_ONLY_CANONICAL'].includes(evidence.witnessMode),'evaluación/auditoría/testigos no acreditados');
+  check(hex(evidence.bodyHash,32)&&(evidence.evaluation==='LOCAL_SUCCESS'||(owned&&evidence.evaluation==='NOT_RUN'))&&evidence.semanticAudit===true&&['VKEY_ONLY','VKEY_ONLY_CANONICAL'].includes(evidence.witnessMode),'evaluación/auditoría/testigos no acreditados');
   if(evidence.witnessMode==='VKEY_ONLY_CANONICAL')check(Object.hasOwn(environment,'protocolMajor'),'falta versión protocolaria canónica');
   const used=new Set(),spends=new Set();
   function add(r){const k=refKey(r);check(!used.has(k),'referencias duplicadas o solapadas');used.add(k);return k;}
@@ -75,9 +82,11 @@ export function admitDualSettlement(intent,cborHex,evidence,environment,policy){
   check(array(evidence.fundingRefs,1,'funding inválido').length===1,'funding ausente');for(const r of evidence.fundingRefs)add(r);
   check(array(evidence.referenceRefs,3,'referencias inválidas').length===3,'referencias incompletas');
   const refs=new Set(evidence.referenceRefs.map(add));check(refs.has(refKey(intent.rootRef)),'falta raíz de lectura');
+  if(owned){check(refKey(evidence.fundingRefs[0])===refKey(intent.funding.ref),'fondeo V2 distinto');check(intent.references.length===2&&intent.references.every(r=>refs.has(refKey(r.ref))),'holders V2 distintos');}
   const signers=new Set();for(const k of array(evidence.witnessKeyHashes,64,'testigos inválidos')){check(hex(k,28)&&!signers.has(k),'testigo inválido o repetido');signers.add(k);}
   for(const k of array(intent.requiredSigners,64,'firmantes inválidos'))check(signers.has(k),'falta firmante requerido');
   check(signers.size>0,'testigos vacíos');
+  if(owned){const wanted=new Set([...intent.requiredSigners,intent.payer]);check(wanted.size===signers.size&&[...wanted].every(k=>signers.has(k)),'testigos V2 distintos');}
   // Cota conservadora del laboratorio, sólo para vkeys sin scripts inline,
   // bootstraps, datums adicionales ni cambios de cuerpo durante la firma.
   const unsignedBytes=BigInt(cborHex.length/2);
@@ -115,11 +124,11 @@ export function admitDualSettlement(intent,cborHex,evidence,environment,policy){
   check(evidence.referenceScriptBytes<=(canonicalFee?MAX_REFERENCE_BYTES:REFERENCE_STRIDE),'referencias fuera del perfil de tarifa');
   const referenceFee=canonicalFee?tieredReferenceFee(evidence.referenceScriptBytes,rn,rd):ceil(evidence.referenceScriptBytes*rn,rd);
   const feeFloor=p.min_fee_b+p.min_fee_a*signedUpperBytes+executionFee+referenceFee;
-  check(evidence.minimumFee>=feeFloor,'mínimo integral declarado inferior a cota independiente');floor('FEE',evidence.fee,evidence.minimumFee);
+  check(evidence.minimumFee>=feeFloor,'mínimo integral declarado inferior a cota independiente');floor('FEE',evidence.fee,evidence.minimumFee);if(owned)limit('FEE_CAP',evidence.fee,intent.maxFee);
   const c=evidence.collateral;shape(c,['inputs','total','return'],'colateral inválido');check(positive(c.total),'total de colateral inválido');
   let available=0n;for(const i of array(c.inputs,64,'inputs de colateral inválidos')){shape(i,['ref','coin'],'input de colateral inválido');add(i.ref);check(positive(i.coin),'moneda de colateral inválida');available+=i.coin;}
-  check(c.inputs.length>0&&c.total<=available,'colateral sin respaldo');limit('COLLATERAL_INPUTS',BigInt(c.inputs.length),p.max_collateral_inputs);
+  check(c.inputs.length>0&&c.total<=available,'colateral sin respaldo');if(owned)check(c.inputs.length===1&&refKey(c.inputs[0].ref)===refKey(intent.collateral.ref)&&c.inputs[0].coin===intent.collateral.coin,'colateral V2 distinto');limit('COLLATERAL_INPUTS',BigInt(c.inputs.length),p.max_collateral_inputs);
   floor('COLLATERAL',c.total,ceil(evidence.fee*p.collateral_percent,100n));
   if(c.return===null)check(c.total===available,'retorno de colateral ausente');else{metricOutput(c.return,'retorno de colateral inválido');check(c.return.coin+c.total===available,'conservación de colateral');floor('COLLATERAL_RETURN_MIN_ADA',c.return.coin,c.return.minCoin);limit('COLLATERAL_RETURN_VALUE_SIZE',BigInt(c.return.valueBytes),p.max_val_size);}
-  return {status:issues.length?'TECHNICAL_REJECTED':'TECHNICAL_PRE_ADMITTED',issues,intentDigest,unsignedDigest,environmentDigest,policyDigest:digest('GRANTFLOW/SP/POLICY/V1',policy),evidenceDigest:digest('GRANTFLOW/SP/EVIDENCE/V1',evidence),bodyHash:evidence.bodyHash,unsignedBytes,signedUpperBytes,mem,steps,fee:evidence.fee,minimumFee:evidence.minimumFee,feeFloor,collateral:c.total,marginBytes:p.max_tx_size-signedUpperBytes,marginMem:p.max_tx_ex_mem-mem,marginSteps:p.max_tx_ex_steps-steps,signed:false,submitted:false,ledgerPhase1:false,deployable:false};
+  return {status:issues.length?'TECHNICAL_REJECTED':evidence.evaluation==='NOT_RUN'?'TECHNICAL_READY_FOR_EVALUATION':'TECHNICAL_PRE_ADMITTED',issues,intentDigest,unsignedDigest,environmentDigest,policyDigest:digest('GRANTFLOW/SP/POLICY/V1',policy),evidenceDigest:digest('GRANTFLOW/SP/EVIDENCE/V1',evidence),bodyHash:evidence.bodyHash,unsignedBytes,signedUpperBytes,mem,steps,fee:evidence.fee,minimumFee:evidence.minimumFee,feeFloor,collateral:c.total,marginBytes:p.max_tx_size-signedUpperBytes,marginMem:p.max_tx_ex_mem-mem,marginSteps:p.max_tx_ex_steps-steps,signed:false,submitted:false,ledgerPhase1:false,deployable:false};
 }

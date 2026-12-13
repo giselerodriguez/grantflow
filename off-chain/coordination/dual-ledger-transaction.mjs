@@ -3,7 +3,7 @@
 // de confianza. La correspondencia local no demuestra inclusión ni disponibilidad.
 import assert from 'node:assert/strict';
 import {hashPreimage} from './linked-settlement-builder.mjs';
-import {projectObservedDual,prepareObservedDualOrder} from './dual-ledger-order.mjs';
+import {projectObservedDual,prepareObservedDualOrder,projectObservedOwnedDual,prepareObservedOwnedDualOrder} from './dual-ledger-order.mjs';
 
 // Perfil restringido de preimágenes de identidad Aiken, no codec CBOR general.
 export function dualIdentityPreimage(d){
@@ -13,11 +13,16 @@ export function dualIdentityPreimage(d){
 }
 export function dualIdentityHash(blake){return d=>{const h=blake(Buffer.from(dualIdentityPreimage(d),'hex'));assert.match(h,/^[0-9a-f]{64}$/);return h;};}
 export function projectDualLedger(observed,config,blake){return projectObservedDual(observed,config,dualIdentityHash(blake));}
+export function projectOwnedDualLedger(observed,config,blake){return projectObservedOwnedDual(observed,config,dualIdentityHash(blake));}
 const key=r=>{assert.match(r.txHash,/^[0-9a-f]{64}$/);assert.ok(Number.isInteger(r.outputIndex)&&r.outputIndex>=0&&r.outputIndex<=65535);return `${r.txHash}#${r.outputIndex}`;};
 const ada=u=>{assert.ok(Array.isArray(u.output.amount)&&u.output.amount.length===1&&u.output.amount[0].unit==='lovelace');const q=u.output.amount[0].quantity;assert.match(q,/^[1-9][0-9]*$/);assert.ok(BigInt(q)<=2n**64n-1n);return BigInt(q);};
-export function prepareDualLedgerTransaction({observed,config,proposal,receipt,scripts,funding,collateral,coreReference,specialistReference,slots},mesh,blake,timeAt){
+export function prepareDualLedgerTransaction(args,mesh,blake,timeAt){return prepare(args,mesh,blake,timeAt,false);}
+export function prepareOwnedDualLedgerTransaction(args,mesh,blake,timeAt){return prepare(args,mesh,blake,timeAt,true);}
+function prepare({observed,config,proposal,receipt,scripts,funding,collateral,coreReference,specialistReference,slots,maxFee},mesh,blake,timeAt,owned){
  assert.equal(config.networkId,0,'F4D1 sólo Preprod/testnet');
- const intent=prepareObservedDualOrder(observed,config,dualIdentityHash(blake),proposal,receipt);
+ const order=(owned?prepareObservedOwnedDualOrder:prepareObservedDualOrder)(observed,config,dualIdentityHash(blake),proposal,receipt);
+ if(owned){assert.ok(typeof maxFee==='bigint'&&maxFee>0n&&maxFee<=2n**64n-1n,'FEE_CAP inválido');assert.deepEqual(Object.keys(scripts).sort(),['core','specialist'],'Sólo Core y Settlement');}
+ const intent=order;
  assert.equal(scripts.core.hash,config.policy);assert.notEqual(scripts.core.hash,scripts.specialist.hash);
  for(const [s,u] of [[scripts.core,coreReference],[scripts.specialist,specialistReference]]){
   assert.match(s.hash,/^[0-9a-f]{56}$/);assert.equal(s.script.version,'V3');assert.equal(mesh.resolveScriptHash(s.script.code,'V3'),s.hash);
@@ -40,6 +45,7 @@ export function prepareDualLedgerTransaction({observed,config,proposal,receipt,s
  const observedRefs=[observed.root,...observed.financial,receipt.predecessor].map(u=>key(u.ref));
  const allRefs=[...observedRefs,...[funding,collateral,coreReference,specialistReference].map(u=>key(u.input))];
  assert.equal(new Set(allRefs).size,allRefs.length,'Referencias solapadas');
+ if(owned)Object.assign(intent,{maxFee,slots:{...slots},funding:{ref:{...funding.input},coin:ada(funding)},collateral:{ref:{...collateral.input},coin:ada(collateral)},payer:payerHash,references:[{role:'core',hash:scripts.core.hash,ref:{...coreReference.input}},{role:'specialist',hash:scripts.specialist.hash,ref:{...specialistReference.input}}]});
  const source={reference:coreReference.input};
  const parts=[mesh.spend.pubKey({utxo:funding}),mesh.collateral({utxo:collateral}),mesh.referenceInput({utxo:root}),mesh.validity(slots)];
  for(const [i,s] of intent.spends.entries())parts.push(mesh.spend.plutus({utxo:states[i],script:source,redeemer:{data:s.data}}));
