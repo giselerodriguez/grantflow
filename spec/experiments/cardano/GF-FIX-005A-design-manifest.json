@@ -1,0 +1,68 @@
+{
+  "profile": "GF-FIX-005A-design-candidate",
+  "snapshot_base": "2bd921d87b0f45568fd1d6d255c5d03a03e331f3",
+  "overlays": [
+    "GF-FIX-004D1",
+    "GF-FIX-004D2",
+    "GF-FIX-004D3",
+    "GF-FIX-004D4"
+  ],
+  "sources_reviewed": {
+    "spec/GF-ECON-001.md": "b56c860e2c4f0aeec0fd4e5738233e9a785f601875610fe6cfcbb9293ac89c23",
+    "spec/need-identity.md": "c633fc26c91ecb7d166d4b6f7dc34fad1e6bcfca1723a30ffdb14f2219035ec6",
+    "spec/settlement-protocol.md": "df3652e0db31922dffd68a6a6f4b18522ce878583a7f9cff52f1876c64dfa9f9",
+    "spec/governance-model.md": "7524d3e117c0c5d5351337c578260bde1f1a1cf464aaa91e1280c38872ff5d1c",
+    "spec/experiments/cardano/GF-FIX-005-inventory.md": "5e4cd20e69188639c0f4bfc6cd3698d6bd4db24a7ec7f12977bed122b98e1585",
+    "spec/experiments/cardano/GF-FIX-004A.md": "ca8fc7d8ec03d5b0cec07446b61b3258d52fad1358b2307902dba54e3a43a945",
+    "spec/experiments/cardano/GF-FIX-004A-adenda-01.md": "96bca1d435e96ca2d278c05466915e80c34112420d0f6c6ee2e1c249d2c9087b",
+    "on-chain/validators/project_dual_delegated_probe.ak": "60699d4a645945ab41ba41d9999d7dfba0f00d47b9362a39d9259e3ba63bff49",
+    "on-chain/lib/grantflow/identity.ak": "f26f5c01d128cd293a310493845cd7c76d3e2fa6628182ee3dcbdc5407b6cc69",
+    "on-chain/lib/grantflow/dual_order_io.ak": "6ba53dfa8e913c56b1d926de9eedd6c064e040b6bbe356cacb0f7bd7c3b43de6",
+    "on-chain/lib/grantflow/dual_custody.ak": "9b771a51cce0d120c3bc4210d3e724a76afcf3968a5cb11306dcdeb01c5058d1",
+    "on-chain/lib/grantflow/dual_ownership.ak": "22c15f9c6aab4e2030a1c81869a5e9eab47fadad2eb64ba6e3c3a4db6302936e",
+    "on-chain/lib/grantflow/dual_receipt.ak": "f3c0aeaab26376f1ad33a900136bfdeb9ec37ade7f7b0229add33c92e2510270",
+    "on-chain/lib/grantflow/obligation_registry.ak": "9e04a3e4d088c03c63ef5085349e7ec585952b92457ee35160ce016bd9de1ec0",
+    "on-chain/lib/grantflow/dual_agreement.ak": "684df7ab200ab107d8c1af66ae25af9c4d37f5fa14f4c2a15047165fa0ed2f30",
+    "on-chain/lib/grantflow/agreement_budget.ak": "7f3170cf897aa74e85fa14f36060c3030c18c8b06a0c5e24326e685dfcd669f0",
+    "on-chain/lib/grantflow/dual_valuation.ak": "9d90c28974c6ba3dfd60e43df6b9f5ed8cd6f0123829052ce2bb6c247d0c8092",
+    "on-chain/lib/grantflow/dual_authorization.ak": "a5b7e9806d05b6721d62a3fb0453807c14cc55cd9b947f36f5a62a211e9f887d",
+    "on-chain/lib/grantflow/dual_commitment_maintenance.ak": "ccded772111e2cbac39a3fc7c2db7eba1074df71969db70d1600a937a41482d8",
+    "on-chain/lib/grantflow/dual_maintenance_forward.ak": "c69e97bcb45e0dc94c31d79bd1e2652b94f6048c788aba7aeea4e4153b40680f",
+    "on-chain/lib/grantflow/dual_arithmetic.ak": "27f99d4071a7a037c4cee6f40148f3b01a04714edebf5f18fa8c892e145a5153",
+    "on-chain/lib/grantflow/dual_time.ak": "0c137c54deb22b3b93cf01acef0977d9a72bb68021224b5854167120c8d2a8da",
+    "on-chain/lib/grantflow/linked_lifecycle.ak": "174061f5953156f107fc3dfcadbe1ba5305d9c7896325a3016977ac7d1de0291",
+    "off-chain/coordination/dual-signed-audit.mjs": "0a6cf984365bfcc7f5fc4aa7b43b402c397377b3ba082cbdc7a1ece074740799"
+  },
+  "new_files": {
+    "off-chain/experiments/lib/dual-lifecycle-model.mjs": "fec8f3dc0f602a9ed531024f7cefaadac9bd4ca373d93eee139706d955114768",
+    "off-chain/experiments/tests/dual-lifecycle-model.test.mjs": "87ae6bccf87bc78768db33e46194c89c2078b13712e474921a7793fe1c53163a",
+    "spec/experiments/cardano/GF-FIX-005A.md": "bafcfdc09e2593db3bd0d9cc68e7e21bb5d1fc5e3e2d41d2952d43a5949a6a57"
+  },
+  "model_authoring": {
+    "node": "v22.16.0",
+    "tests": 38,
+    "passed": 38,
+    "failed": 0,
+    "exploration": {
+      "maxDepth": 14,
+      "alphabet": 22,
+      "states": 721,
+      "expanded": 699,
+      "accepted": 2040,
+      "rejected": 13338,
+      "deepest": 14,
+      "phases": {
+        "Unopened": 3,
+        "Open": 236,
+        "Closing": 200,
+        "Closed": 232,
+        "Retired": 50
+      }
+    }
+  },
+  "onchain_changed": false,
+  "architecture_selected_for_measurement_only": true,
+  "signed": false,
+  "submitted": false,
+  "deployable": false
+}

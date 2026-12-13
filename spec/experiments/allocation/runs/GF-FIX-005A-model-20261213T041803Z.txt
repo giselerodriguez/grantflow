@@ -1,0 +1,47 @@
+MODELO CICLO DE VIDA {"maxDepth":14,"alphabet":22,"states":721,"expanded":699,"accepted":2040,"rejected":13338,"deepest":14,"phases":{"Unopened":3,"Open":236,"Closing":200,"Closed":232,"Retired":50}}
+✔ genesis exacto y tres registros vacíos (2.628404ms)
+✔ genesis sin autoridad (0.363655ms)
+✔ genesis sin aceptación técnica (0.124295ms)
+✔ genesis después de horizonte rechazado (0.247772ms)
+✔ segunda apertura (0.190108ms)
+✔ inserción ordenada independiente (0.544514ms)
+✔ acuerdo duplicado (0.986334ms)
+✔ necesidad duplicada (0.190546ms)
+✔ predecessor inexistente (0.307191ms)
+✔ intervalo incorrecto (0.300632ms)
+✔ alta sin consentimiento (0.227782ms)
+✔ alta compromiso exacta (0.305338ms)
+✔ acuerdo faltante (0.115003ms)
+✔ vencimiento fuera de horizonte (0.162538ms)
+✔ seed ya gastado incluso después de retiro (0.331717ms)
+✔ ampliación conserva histórico y ventana (0.31009ms)
+✔ revisión de acuerdo no borra gasto (0.275102ms)
+✔ valoración por debajo de P no borra P (0.315369ms)
+✔ autorización independiente de valoración (0.298195ms)
+✔ replay de orden (0.213732ms)
+✔ no reinicio de límite por compromiso nuevo (0.399312ms)
+✔ cierre anticipado no delegado (0.108476ms)
+✔ cierre anticipado explícito (0.090976ms)
+✔ cierre vencido sin permiso (0.147467ms)
+✔ refund no permitido antes de vencimiento (0.283515ms)
+✔ refund conserva estado vivo e histórico (0.258371ms)
+✔ retiro combinado sin permiso (0.242016ms)
+✔ retiro vacío anticipado necesita consentimiento funder (0.392801ms)
+✔ finish no confunde saldo cero con ausencia de compromiso (0.338575ms)
+✔ retiro durante Closing sin permiso (0.308166ms)
+✔ alta fuera de fase (0.232582ms)
+✔ cleanup no permitido en Open (0.154742ms)
+✔ cleanup exige cabeza real (0.384571ms)
+✔ raíz no se destruye con registros pendientes (0.61367ms)
+✔ ciclo completo con recibo y extinción irreversible (0.446444ms)
+✔ contador manipulado detectado por oráculo (0.811424ms)
+✔ nodo huérfano detectado (0.616558ms)
+✔ exploración finita alcanza estado terminal sin violaciones (362.75032ms)
+ℹ tests 38
+ℹ suites 0
+ℹ pass 38
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 453.782135
