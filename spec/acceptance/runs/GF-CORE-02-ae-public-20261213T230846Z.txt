@@ -1,0 +1,95 @@
+TAP version 13
+# Subtest: API pública versionada sin solucionador ilimitado
+ok 1 - API pública versionada sin solucionador ilimitado
+  ---
+  duration_ms: 1.64163
+  type: 'test'
+  ...
+# Subtest: v1: óptimo y diagnóstico exacto
+ok 2 - v1: óptimo y diagnóstico exacto
+  ---
+  duration_ms: 1.39445
+  type: 'test'
+  ...
+# Subtest: v2: límite compartido y diagnóstico de capital no asignable
+ok 3 - v2: límite compartido y diagnóstico de capital no asignable
+  ---
+  duration_ms: 1.270435
+  type: 'test'
+  ...
+# Subtest: la factibilidad no implica optimalidad
+ok 4 - la factibilidad no implica optimalidad
+  ---
+  duration_ms: 0.299334
+  type: 'test'
+  ...
+# Subtest: rechaza corte falsificado sin emitir diagnóstico
+ok 5 - rechaza corte falsificado sin emitir diagnóstico
+  ---
+  duration_ms: 0.878099
+  type: 'test'
+  ...
+# Subtest: perfil desconocido y cantidad inválida no se degradan
+ok 6 - perfil desconocido y cantidad inválida no se degradan
+  ---
+  duration_ms: 0.330054
+  type: 'test'
+  ...
+# Subtest: cota de fuentes antes de resolver o verificar
+ok 7 - cota de fuentes antes de resolver o verificar
+  ---
+  duration_ms: 0.305712
+  type: 'test'
+  ...
+# Subtest: cotas de solución y certificado antes de iterar
+ok 8 - cotas de solución y certificado antes de iterar
+  ---
+  duration_ms: 0.996966
+  type: 'test'
+  ...
+# Subtest: cantidades exactas de 256 bits y totales mayores
+ok 9 - cantidades exactas de 256 bits y totales mayores
+  ---
+  duration_ms: 0.561845
+  type: 'test'
+  ...
+# Subtest: intercambio v1 y v2 conserva huellas canónicas y no mezcla perfiles
+ok 10 - intercambio v1 y v2 conserva huellas canónicas y no mezcla perfiles
+  ---
+  duration_ms: 4.874422
+  type: 'test'
+  ...
+# Subtest: resolver, verificar y diagnosticar no modifican datos planos
+ok 11 - resolver, verificar y diagnosticar no modifican datos planos
+  ---
+  duration_ms: 0.453874
+  type: 'test'
+  ...
+# Subtest: AE funciona aislado con sólo sus módulos y Node
+ok 12 - AE funciona aislado con sólo sus módulos y Node
+  ---
+  duration_ms: 39.438926
+  type: 'test'
+  ...
+# Subtest: agotamiento de trabajo no entrega flujo parcial
+ok 13 - agotamiento de trabajo no entrega flujo parcial
+  ---
+  duration_ms: 37.706994
+  type: 'test'
+  ...
+# Subtest: vectores de intercambio normativos conservan sus huellas
+ok 14 - vectores de intercambio normativos conservan sus huellas
+  ---
+  duration_ms: 0.832629
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 176.788124
+EXIT_CODE=0
