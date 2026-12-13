@@ -1,0 +1,82 @@
+// ARCH: reproducir B3; comparar A parcial y huellas aisladas, no B implementada.
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import * as mesh from '@meshsdk/core';
+import {blake2b} from '@noble/hashes/blake2b';
+import {decode} from './lib/preprod-cofunding-audit.mjs';
+import {scriptByteMetrics} from './lib/modular-profile.mjs';
+import {con} from '../coordination/linked-settlement-builder.mjs';
+import {lifecycleManifestHash} from '../coordination/dual-lifecycle-identity.mjs';
+const [path,sha,...extra]=process.argv.slice(2);
+assert.ok(path&&sha&&extra.length===0);
+const raw=readFileSync(path);
+assert.equal(createHash('sha256').update(raw).digest('hex'),sha);
+const bp=JSON.parse(raw);
+const blake=b=>Buffer.from(blake2b(b,{dkLen:32})).toString('hex');
+const hashScript=b=>Buffer.from(blake2b(Buffer.concat([Buffer.from([3]),b]),{dkLen:28})).toString('hex');
+function get(name,purpose){const found=bp.validators.filter(v=>v.title===`${name}.${name}.${purpose}`);assert.equal(found.length,1);const v=found[0];assert.equal(hashScript(Buffer.from(v.compiledCode,'hex')),v.hash);return v;}
+function paired(name,a,b){const x=get(name,a),y=get(name,b);assert.equal(x.compiledCode,y.compiledCode);assert.equal(x.hash,y.hash);return x;}
+function applied(v,params){const code=mesh.applyParamsToScript(v.compiledCode,params);const hash=mesh.resolveScriptHash(code,'V3');assert.equal(hash,hashScript(decode(code,true)));return {hash,...scriptByteMetrics(code,decode)};}
+const seed={txHash:'64'.padStart(64,'0'),outputIndex:0};
+const agreementHash='55'.repeat(32);
+const m={version:1n,seed,agreementHash,opener:'bb'.repeat(28),agreementIssuer:'ee'.repeat(28),needIssuer:'ee'.repeat(28),agreementReviser:'ee'.repeat(28),authorizationAuthority:'ee'.repeat(28),rateAuthority:'ee'.repeat(28),earlyCloser:null};
+const manifestHash=lifecycleManifestHash(m,blake);
+const settlement=applied(paired('settlement_dual_owned_compact_probe','withdraw','publish'),[]);
+const maintenance=applied(paired('maintenance_dual_probe','withdraw','publish'),[]);
+assert.equal(settlement.hash,'8cd0e0991443dbc3767f07fe6942f43e692afa65438c6a156fdf91a4');
+assert.equal(maintenance.hash,'4a0319877be0c6546bac4c9a43227fdabc84ba9abcb2fa46057de380');
+const params=[con(0,[seed.txHash,0n]),agreementHash,settlement.hash,maintenance.hash];
+const oldV=paired('project_dual_delegated_probe','mint','spend');
+const nextV=paired('project_dual_lifecycle_probe','mint','spend');
+assert.deepEqual(nextV.parameters.map(p=>p.title),['seed','agreement_hash','settlement_hash','maintenance_hash','manifest_hash']);
+const old=applied(oldV,params),candidate=applied(nextV,[...params,manifestHash]);
+assert.equal(old.hash,'44ecc0bcac565ba15411c50f2976b0acd8e24d991d61a63e9d1032d0');assert.equal(old.ledger_script_bytes,14470);
+assert.notEqual(candidate.hash,old.hash);
+assert.equal(candidate.hash,'1a031ccaacb88cba8400fe3dfab0d7b427e704f269915b1fcf0cc798');
+assert.equal(candidate.ledger_script_bytes,17394);
+const lifecycle=applied(paired('maintenance_dual_lifecycle_probe','withdraw','publish'),[]);
+const next=paired('project_dual_lifecycle_forward_probe','mint','spend');
+assert.deepEqual(next.parameters.map(p=>p.title),['seed','agreement_hash','settlement_hash','maintenance_hash','manifest_hash']);
+const core=applied(next,[...params.slice(0,3),lifecycle.hash,manifestHash]);
+assert.equal(new Set([core.hash,lifecycle.hash,settlement.hash]).size,3);
+assert.notEqual(lifecycle.hash,maintenance.hash);assert.notEqual(core.hash,candidate.hash);
+assert.equal(core.hash,'53b0469644e7372def31e1e644646a239ecc89668d26f9738916f2aa');
+assert.equal(core.ledger_script_bytes,15107);
+assert.equal(lifecycle.hash,'2b5fac93c518b021fb2673e8ac9952b968bca729b01a6cdeb2540094');
+assert.equal(lifecycle.ledger_script_bytes,12826);
+const nextLifecycle=applied(paired('maintenance_dual_issue_probe','withdraw','publish'),[]);
+const nextCoreV=paired('project_dual_issue_probe','mint','spend');
+assert.deepEqual(nextCoreV.parameters.map(p=>p.title),['seed','agreement_hash','settlement_hash','maintenance_hash','manifest_hash']);
+const nextCore=applied(nextCoreV,[...params.slice(0,3),nextLifecycle.hash,manifestHash]);
+assert.equal(new Set([nextCore.hash,nextLifecycle.hash,settlement.hash]).size,3);
+assert.notEqual(nextCore.hash,core.hash);assert.notEqual(nextLifecycle.hash,lifecycle.hash);
+const scripts={core:nextCore,settlement,lifecycle:nextLifecycle};
+const max=16384;
+const raw_margins=Object.fromEntries(Object.entries(scripts).map(([k,v])=>[k,max-v.ledger_script_bytes]));
+const aggregate=Object.values(scripts).reduce((n,v)=>n+v.ledger_script_bytes,0);
+const blocked=Object.values(raw_margins).some(n=>n<=0);
+const result={blueprint_sha256:sha,manifest_hash:manifestHash,baseline:{core,settlement,lifecycle},scripts,raw_margins,aggregate_ledger_bytes:aggregate,delta_aggregate_vs_b2r:aggregate-43468,issue_reference_bytes:nextCore.ledger_script_bytes+nextLifecycle.ledger_script_bytes,historical_max_tx_size:max,raw_size_blocked:blocked,publication_verified:false,issue_transaction_evaluated:false,regressions_transactional_pending:true,signed:false,submitted:false,ledger_phase1:false,deployable:false};
+assert.equal(nextCore.hash,'f3383247ba7c7aaf6b5e0a3da17f5b1caeadb1703181b4f766eb40d7');
+assert.equal(nextCore.ledger_script_bytes,16254);
+assert.equal(nextLifecycle.hash,'f69329ff730b948eb8c570e2c78ad6d4d627d73be8a5920835222879');
+assert.equal(nextLifecycle.ledger_script_bytes,20462);
+const issuance=applied(paired('issuance_dual_arch_probe','withdraw','publish'),[]);
+const aV=paired('project_dual_arch_a_probe','mint','spend');
+const aNames=['seed','agreement_hash','settlement_hash','maintenance_hash','issuance_hash','manifest_hash'];
+const aParams=[...params,issuance.hash,manifestHash];
+assert.deepEqual(aV.parameters.map(p=>p.title),aNames);
+const aCore=applied(aV,aParams);
+const a={core:aCore,settlement,maintenance,issuance};
+assert.equal(new Set(Object.values(a).map(s=>s.hash)).size,4);
+function slice(name,purpose){const v=get(name,purpose);assert.deepEqual(v.parameters.map(p=>p.title),aNames);return applied(v,aParams);}
+const diagnostics={mint:slice('project_dual_arch_mint_slice','mint'),spend:slice('project_dual_arch_spend_slice','spend')};
+const aMargins=Object.fromEntries(Object.entries(a).map(([k,v])=>[k,max-v.ledger_script_bytes]));
+const sum=(xs)=>xs.reduce((n,s)=>n+s.ledger_script_bytes,0);
+// Tarifa histórica por referencias: escalones racionales, redondeo final hacia abajo.
+function referenceFee(n){assert.ok(Number.isSafeInteger(n)&&n>=0);let left=BigInt(n),num=15n,den=1n,totalNum=0n,totalDen=1n;while(left>0n){const chunk=left>25600n?25600n:left;totalNum=totalNum*den+chunk*num*totalDen;totalDen*=den;num*=6n;den*=5n;left-=chunk;}return Number(totalNum/totalDen);}
+const routes={genesis:[aCore,issuance],issue:[aCore,issuance],settlement:[aCore,settlement],maintenance:[aCore,maintenance],refund:[aCore]};
+const references=Object.fromEntries(Object.entries(routes).map(([k,v])=>[k,{ledger_bytes:sum(v),historical_reference_fee_lovelace:referenceFee(sum(v))}]));
+const aBlocked=Object.values(aMargins).some(n=>n<=0);
+console.log('ARQUITECTURA FISICA '+JSON.stringify({blueprint_sha256:sha,manifest_hash:manifestHash,baseline_b3:result,alternative_a:{scripts:a,raw_margins:aMargins,aggregate_ledger_bytes:sum(Object.values(a)),raw_size_blocked:aBlocked,reference_projections:references,scope:'existing_routes_only',functional_validated:false,publication_verified:false},purpose_slices:{...diagnostics,assumption:'policy_equals_custody_legacy',alternative_b_implemented:false,valid_deployment:false},future_routes_implemented:false,architecture_selected:false,signed:false,submitted:false,ledger_phase1:false,deployable:false}));
+console.log(aBlocked?'ARCH A BLOQUEO BRUTO MEDIDO':'ARCH A REQUIERE MEDIR PUBLICACION Y FUNCIONALIDAD');
