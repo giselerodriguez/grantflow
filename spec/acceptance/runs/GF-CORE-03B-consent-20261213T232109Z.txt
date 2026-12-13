@@ -1,0 +1,119 @@
+TAP version 13
+# Subtest: consentimiento hipotético completo y API versionada
+ok 1 - consentimiento hipotético completo y API versionada
+  ---
+  duration_ms: 4.0759
+  type: 'test'
+  ...
+# Subtest: sin consentimiento de todas las partes no se admite revisión
+ok 2 - sin consentimiento de todas las partes no se admite revisión
+  ---
+  duration_ms: 0.878741
+  type: 'test'
+  ...
+# Subtest: el financiador no puede omitirse de la política previa
+ok 3 - el financiador no puede omitirse de la política previa
+  ---
+  duration_ms: 0.290783
+  type: 'test'
+  ...
+# Subtest: una facultad de otro actor o parte no satisface consentimiento
+ok 4 - una facultad de otro actor o parte no satisface consentimiento
+  ---
+  duration_ms: 1.045484
+  type: 'test'
+  ...
+# Subtest: un mismo actor puede representar dos partes con facultades explícitas
+ok 5 - un mismo actor puede representar dos partes con facultades explícitas
+  ---
+  duration_ms: 0.474548
+  type: 'test'
+  ...
+# Subtest: reutilización de evidencias o doble conteo de una parte
+ok 6 - reutilización de evidencias o doble conteo de una parte
+  ---
+  duration_ms: 0.536608
+  type: 'test'
+  ...
+# Subtest: cambiar máximos o ámbitos invalida el consentimiento anterior
+ok 7 - cambiar máximos o ámbitos invalida el consentimiento anterior
+  ---
+  duration_ms: 1.20172
+  type: 'test'
+  ...
+# Subtest: vinculación exacta al estado anterior y snapshot
+ok 8 - vinculación exacta al estado anterior y snapshot
+  ---
+  duration_ms: 0.984952
+  type: 'test'
+  ...
+# Subtest: no se traslada consentimiento entre escenarios proyectos unidades o acuerdos
+ok 9 - no se traslada consentimiento entre escenarios proyectos unidades o acuerdos
+  ---
+  duration_ms: 1.291437
+  type: 'test'
+  ...
+# Subtest: política y facultades versionadas quedan vinculadas al contenido
+ok 10 - política y facultades versionadas quedan vinculadas al contenido
+  ---
+  duration_ms: 0.991276
+  type: 'test'
+  ...
+# Subtest: intervalos semiabiertos de acuerdo política facultad y evidencia
+ok 11 - intervalos semiabiertos de acuerdo política facultad y evidencia
+  ---
+  duration_ms: 1.074074
+  type: 'test'
+  ...
+# Subtest: no admite prórrogas ni cambios de vigencia en este corte
+ok 12 - no admite prórrogas ni cambios de vigencia en este corte
+  ---
+  duration_ms: 0.256316
+  type: 'test'
+  ...
+# Subtest: no permite reiniciar históricos ni saltar versión con consentimiento
+ok 13 - no permite reiniciar históricos ni saltar versión con consentimiento
+  ---
+  duration_ms: 0.25954
+  type: 'test'
+  ...
+# Subtest: rechaza modo efectivo y evidencia de otra operación
+ok 14 - rechaza modo efectivo y evidencia de otra operación
+  ---
+  duration_ms: 0.488158
+  type: 'test'
+  ...
+# Subtest: rechaza facultades incompletas duplicadas o fuera de ventana
+ok 15 - rechaza facultades incompletas duplicadas o fuera de ventana
+  ---
+  duration_ms: 0.685827
+  type: 'test'
+  ...
+# Subtest: entradas inmutables y rechazo de getters arrays dispersos y exceso de cardinalidad
+ok 16 - entradas inmutables y rechazo de getters arrays dispersos y exceso de cardinalidad
+  ---
+  duration_ms: 1.219414
+  type: 'test'
+  ...
+# Subtest: vertical: sólo la revisión consentida habilita hipótesis de flujo 2
+ok 17 - vertical: sólo la revisión consentida habilita hipótesis de flujo 2
+  ---
+  duration_ms: 2.560031
+  type: 'test'
+  ...
+# Subtest: huella canónica de intención coincide con vector independiente
+ok 18 - huella canónica de intención coincide con vector independiente
+  ---
+  duration_ms: 0.277469
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 98.305462
+EXIT_CODE=0
