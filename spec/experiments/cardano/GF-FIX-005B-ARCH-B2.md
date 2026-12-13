@@ -1,0 +1,18 @@
+# GF-FIX-005B-ARCH-B2 — Portado financiero P/C
+
+Sonda aditiva, no promovida. Mantiene B1 y toda evidencia histórica. No modifica AE, GM ni la matemática de liquidación. El nuevo ABI no es compatible con las transacciones C2R: Mint 0–2 y Spend 0–3 preservan únicamente los constructores de B1. Mint 3 registra recibo; Spend 4 recuperación/mantenimiento de compromiso, 5 top-up de estado, 6 ancla y 7 seguidor. El delegado de emisión B1 conserva su identidad.
+
+## Obligaciones
+
+- Policy parametrizada por C, I, S, M, seed, acuerdo y manifest; Custody por I, S, M, seed, acuerdo y manifest. No hay registro mutable ni ciclo de hashes.
+- Todos los estados: dirección enterprise C y exactamente un NFT P más ADA. La selección de protegidos usa OR (dirección C o activo P). `actual_policy` no prueba por sí sola la procedencia: ésta depende inductivamente de la emisión auténtica de P y de las transiciones. Off-chain debe derivar P/C del blueprint y los parámetros autorizados.
+- Recuperación ordinaria: Custody verifica input, raíz, sucesor, ventana, principal íntegro y depósito; se reutilizan `maintenance_successor`, `refund_payment` y `sponsor_funding`. No Mint ni Withdraw. En patrocinio, incremento y suplemento explícitos; cambio exacto.
+- Mantenimiento técnico: Custody fija el delegado M, liga P real y referencia; M valida la transacción efectiva, sin eliminar campos ni sustituir direcciones reales. Tipos 0–4 históricos y 5/6 nodos de acuerdos/necesidades. Admite Closed sólo para incremento de depósito, sin cambiar derechos. No es ruta de retiro.
+- Liquidación: Custody liga Spend a Mint P y Withdraw S; Policy verifica raíz, ancla, seguidores, mint exacto global, autoridad, financiadores, registro y pagos; S compone `compose_authorized_states_resolved` y compara íntegramente inputs/sucesores y propietarios, excluyendo sólo predecesor/sucesor/recibo autenticados por Policy. Sólo se relocalizan outputs esperados construidos localmente. No se proyecta el Transaction recibido. Se exige un único proyecto y un único retiro cero. Los holders permitidos son sólo los scripts ejecutados, sin duplicados ni solapamiento con inputs. No se repite composición económica por seguidor.
+- Extinción vacía y fases conservan la ruta B1 (no especialistas registrados). La emisión y retiro de compromisos y el desmontaje no vacío no se implementan en esta sonda. No se afirma que los fixtures financieros desciendan de un genesis legítimo: aún falta B4.
+
+## Medición y aceptación
+
+Cuatro módulos independientes: ciclo B1 con los nuevos handlers, refund, top-ups, settlement. Los resultados unitarios no son ledger phase 1 ni transacciones finales; no se suman como presupuestos transaccionales. El runner mide los cinco scripts aplicados y reproduce B1; las tarifas son proyecciones de referencia con la tabla histórica. El margen de publicación estimado resta 267 B; no sustituye una publicación construida. Distributed-6 es crítico: 412260 unidades de margen en B2B, la composición nueva podría consumirlo; medir bajo los cinco hashes antes de selección. Los nuevos nodos técnicos pueden requerir top-up, pero el retiro futuro no debe depender de M. No se modifica el flujo histórico de construcción off-chain en este incremento; el nuevo ABI requiere codecs, holders, registro y auditoría canónica propios/adaptados en la siguiente campaña. No ejecutar en red ni firmar.
+
+Fan-out: hasta 1 raíz + 3 holders para liquidación/alta, hasta 1 raíz + 2 holders para top-up, raíz + C en refund. No nuevas consultas SQL. Complejidad de validación depende del lote acotado, no del historial; contención previa por UTxO. Latencia y p95/p99 pendientes. Capital inmovilizado y comisiones de infraestructura pendientes.
