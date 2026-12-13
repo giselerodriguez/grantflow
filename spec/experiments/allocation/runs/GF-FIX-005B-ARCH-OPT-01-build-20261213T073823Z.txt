@@ -1,0 +1,17 @@
+    Compiling grantflow/on-chain 0.0.0 (.)
+    Compiling aiken-lang/stdlib v4.0.0 (./build/packages/aiken-lang-stdlib)
+    Compiling input-output-hk/contracts-library-aiken v0.1.0 (./build/packages/input-output-hk-contracts-library-aiken)
+   Generating project's blueprint (./plutus.json)
+
+  ⚠ I discovered an unused imported value: PolicyId
+   ╭─[./lib/grantflow/dual_split_opt_record.ak:6:21]
+ 5 │ use aiken/crypto.{ScriptHash}
+ 6 │ use cardano/assets.{PolicyId}
+   ·                     ────┬───
+   ·                         ╰── unused import
+ 7 │ use cardano/transaction.{OutputReference, Spend, Transaction}
+   ╰────
+  help: No big deal, but you might want to remove it to get rid of that
+        warning.
+
+      Summary 0 errors, 1 warning
