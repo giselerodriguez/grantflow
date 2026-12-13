@@ -1,0 +1,932 @@
+    Compiling grantflow/on-chain 0.0.0 (.)
+    Compiling aiken-lang/stdlib v4.0.0 (./build/packages/aiken-lang-stdlib)
+    Compiling input-output-hk/contracts-library-aiken v0.1.0 (./build/packages/input-output-hk-contracts-library-aiken)
+   Collecting all tests scenarios within module(s): *project_dual_split_test*
+      Testing ...
+{
+  "seed": 882546598,
+  "summary": {
+    "total": 74,
+    "passed": 74,
+    "failed": 0,
+    "kind": {
+      "unit": 74,
+      "property": 0
+    }
+  },
+  "modules": [
+    {
+      "name": "project_dual_split_test",
+      "summary": {
+        "total": 74,
+        "passed": 74,
+        "failed": 0,
+        "kind": {
+          "unit": 74,
+          "property": 0
+        }
+      },
+      "tests": [
+        {
+          "title": "accept_agreement",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 2838851,
+            "cpu": 1243059553
+          }
+        },
+        {
+          "title": "accept_need",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 2923182,
+            "cpu": 1281275823
+          }
+        },
+        {
+          "title": "accept_reordered",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 2974926,
+            "cpu": 1302818570
+          }
+        },
+        {
+          "title": "accept_sponsored_predecessor",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 2845427,
+            "cpu": 1245384858
+          }
+        },
+        {
+          "title": "accept_middle",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 2966927,
+            "cpu": 1325024942
+          }
+        },
+        {
+          "title": "reject_missing_issuer",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 2514275,
+            "cpu": 1082014103
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = and {\n        s.identity.project_policy == policy, s.identity.agreement_id == key,\n        initial_dual_agreement(s.identity, s.terms, s.budget) == Some(s),\n        within_window(window, TimeWindow { valid_from: s.terms.valid_from, valid_until: s.terms.valid_until }),\n        positive(agreement.technical_deposit), owner_accepts_creation(s.identity.funder, signers), owner_accepts_creation(p.manifest.agreement_issuer, signers),\n      }"
+          ]
+        },
+        {
+          "title": "reject_missing_funder",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 2493423,
+            "cpu": 1076206818
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = and {\n        s.identity.project_policy == policy, s.identity.agreement_id == key,\n        initial_dual_agreement(s.identity, s.terms, s.budget) == Some(s),\n        within_window(window, TimeWindow { valid_from: s.terms.valid_from, valid_until: s.terms.valid_until }),\n        positive(agreement.technical_deposit), owner_accepts_creation(s.identity.funder, signers), owner_accepts_creation(p.manifest.agreement_issuer, signers),\n      }"
+          ]
+        },
+        {
+          "title": "reject_missing_valuer",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 2558461,
+            "cpu": 1107459493
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = and {\n        s.identity.project_policy == policy, s.identity.obligation_key == key,\n        initial_dual_need(s.identity, s.valuation) == Some(s),\n        need.authorization.version == 1, authorization_residual(s, need.authorization) != None,\n        within_window(window, TimeWindow { valid_from: s.valuation.valid_from, valid_until: s.valuation.valid_until }), within_window(window, need.authorization.window),\n        positive(need.technical_deposit), owner_accepts_creation(s.identity.valuation_authority, signers), owner_accepts_creation(p.manifest.need_issuer, signers), owner_accepts_creation(p.manifest.authorization_authority, signers),\n      }"
+          ]
+        },
+        {
+          "title": "reject_missing_new_owner",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 2089667,
+            "cpu": 907691238
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = and {\n    issue_link(policy, custody, hash, seed, agreement_hash, manifest_hash, p, tx),\n    lifecycle_manifest_matches(p.manifest, seed, agreement_hash, manifest_hash),\n    length_of_bytearray(policy) == 28,\n    previous.output_reference == p.predecessor, valid_lifecycle_seed(p.predecessor),\n    before.project_policy == policy, positive(before.technical_deposit), valid_deposit_owner(before.deposit_owner),\n    previous.output == split_node_output(custody, before),\n    root.project_policy == policy, root.agreement_hash == agreement_hash, root.phase == Open,\n    positive(root.version), positive(root.technical_deposit), valid_deposit_owner(deposit_owner),\n    root_input.output == at_custody(custody, owned_root_output(dual_project_output(root), deposit_owner)),\n    valid_lifecycle_seed(root_input.output_reference), within_window(window, root.project_window),\n    p.predecessor_increase >= 0, positive(before.technical_deposit + p.predecessor_increase),\n    positive(p.node_deposit.coin), owner_accepts_creation(p.node_deposit.owner, signers), owner_accepts_creation(p.financial_owner, signers),\n    tx.certificates == [], tx.votes == [], tx.proposal_procedures == [], tx.current_treasury_amount == None, tx.treasury_donation == None,\n    list.all(tx.inputs, fn(i) {\n      if i.output_reference == p.predecessor { True } else {\n        let o = i.output\n        when o.address.payment_credential is {\n          VerificationKey(k) -> o.address == address.from_verification_key(k) && owner_accepts_creation(k, signers) && positive(assets.lovelace_of(o.value)) && o.value == assets.from_lovelace(assets.lovelace_of(o.value)) && o.datum == NoDatum && o.reference_script == None\n          _ -> False\n        }\n      }\n    }),\n    list.length(tx.inputs) >= 2,\n    !list.any(tx.inputs,fn(i) { i.output_reference == root_input.output_reference }),\n    list.length(list.filter(tx.reference_inputs,fn(i) { i.output_reference == root_input.output_reference })) == 1,\n    holders(policy,custody,[policy,custody,hash],list.filter(tx.reference_inputs,fn(i) { i != root_input }),tx),\n  }"
+          ]
+        },
+        {
+          "title": "reject_missing_financial_owner",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 2132752,
+            "cpu": 933966406
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = and {\n    issue_link(policy, custody, hash, seed, agreement_hash, manifest_hash, p, tx),\n    lifecycle_manifest_matches(p.manifest, seed, agreement_hash, manifest_hash),\n    length_of_bytearray(policy) == 28,\n    previous.output_reference == p.predecessor, valid_lifecycle_seed(p.predecessor),\n    before.project_policy == policy, positive(before.technical_deposit), valid_deposit_owner(before.deposit_owner),\n    previous.output == split_node_output(custody, before),\n    root.project_policy == policy, root.agreement_hash == agreement_hash, root.phase == Open,\n    positive(root.version), positive(root.technical_deposit), valid_deposit_owner(deposit_owner),\n    root_input.output == at_custody(custody, owned_root_output(dual_project_output(root), deposit_owner)),\n    valid_lifecycle_seed(root_input.output_reference), within_window(window, root.project_window),\n    p.predecessor_increase >= 0, positive(before.technical_deposit + p.predecessor_increase),\n    positive(p.node_deposit.coin), owner_accepts_creation(p.node_deposit.owner, signers), owner_accepts_creation(p.financial_owner, signers),\n    tx.certificates == [], tx.votes == [], tx.proposal_procedures == [], tx.current_treasury_amount == None, tx.treasury_donation == None,\n    list.all(tx.inputs, fn(i) {\n      if i.output_reference == p.predecessor { True } else {\n        let o = i.output\n        when o.address.payment_credential is {\n          VerificationKey(k) -> o.address == address.from_verification_key(k) && owner_accepts_creation(k, signers) && positive(assets.lovelace_of(o.value)) && o.value == assets.from_lovelace(assets.lovelace_of(o.value)) && o.datum == NoDatum && o.reference_script == None\n          _ -> False\n        }\n      }\n    }),\n    list.length(tx.inputs) >= 2,\n    !list.any(tx.inputs,fn(i) { i.output_reference == root_input.output_reference }),\n    list.length(list.filter(tx.reference_inputs,fn(i) { i.output_reference == root_input.output_reference })) == 1,\n    holders(policy,custody,[policy,custody,hash],list.filter(tx.reference_inputs,fn(i) { i != root_input }),tx),\n  }"
+          ]
+        },
+        {
+          "title": "reject_missing_payer",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 2196788,
+            "cpu": 964111214
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = and {\n    issue_link(policy, custody, hash, seed, agreement_hash, manifest_hash, p, tx),\n    lifecycle_manifest_matches(p.manifest, seed, agreement_hash, manifest_hash),\n    length_of_bytearray(policy) == 28,\n    previous.output_reference == p.predecessor, valid_lifecycle_seed(p.predecessor),\n    before.project_policy == policy, positive(before.technical_deposit), valid_deposit_owner(before.deposit_owner),\n    previous.output == split_node_output(custody, before),\n    root.project_policy == policy, root.agreement_hash == agreement_hash, root.phase == Open,\n    positive(root.version), positive(root.technical_deposit), valid_deposit_owner(deposit_owner),\n    root_input.output == at_custody(custody, owned_root_output(dual_project_output(root), deposit_owner)),\n    valid_lifecycle_seed(root_input.output_reference), within_window(window, root.project_window),\n    p.predecessor_increase >= 0, positive(before.technical_deposit + p.predecessor_increase),\n    positive(p.node_deposit.coin), owner_accepts_creation(p.node_deposit.owner, signers), owner_accepts_creation(p.financial_owner, signers),\n    tx.certificates == [], tx.votes == [], tx.proposal_procedures == [], tx.current_treasury_amount == None, tx.treasury_donation == None,\n    list.all(tx.inputs, fn(i) {\n      if i.output_reference == p.predecessor { True } else {\n        let o = i.output\n        when o.address.payment_credential is {\n          VerificationKey(k) -> o.address == address.from_verification_key(k) && owner_accepts_creation(k, signers) && positive(assets.lovelace_of(o.value)) && o.value == assets.from_lovelace(assets.lovelace_of(o.value)) && o.datum == NoDatum && o.reference_script == None\n          _ -> False\n        }\n      }\n    }),\n    list.length(tx.inputs) >= 2,\n    !list.any(tx.inputs,fn(i) { i.output_reference == root_input.output_reference }),\n    list.length(list.filter(tx.reference_inputs,fn(i) { i.output_reference == root_input.output_reference })) == 1,\n    holders(policy,custody,[policy,custody,hash],list.filter(tx.reference_inputs,fn(i) { i != root_input }),tx),\n  }"
+          ]
+        },
+        {
+          "title": "reject_missing_root",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 1598872,
+            "cpu": 688260172
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect [root_input] = list.filter(tx.reference_inputs, fn(i) { split_protected(policy, custody, i.output) })"
+          ]
+        },
+        {
+          "title": "reject_missing_withdraw",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 686352,
+            "cpu": 305354766
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = run(p,Transaction { ..t, withdrawals: [] })"
+          ]
+        },
+        {
+          "title": "reject_nonzero_withdraw",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 643968,
+            "cpu": 283480031
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = run(p,Transaction { ..t, withdrawals: [Pair(Script(specialist),1)] })"
+          ]
+        },
+        {
+          "title": "reject_missing_spend",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 752043,
+            "cpu": 352588183
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = run(p,Transaction { ..t, redeemers: [Pair(Mint(policy),raw),Pair(Withdraw(Script(specialist)),f)] })"
+          ]
+        },
+        {
+          "title": "reject_extra_mint",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 2662420,
+            "cpu": 1148968085
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = run(p,Transaction { ..t, mint: assets.add(t.mint,payer,\"X\",1) })"
+          ]
+        },
+        {
+          "title": "reject_outside_project",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 2090396,
+            "cpu": 919558803
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = and {\n    issue_link(policy, custody, hash, seed, agreement_hash, manifest_hash, p, tx),\n    lifecycle_manifest_matches(p.manifest, seed, agreement_hash, manifest_hash),\n    length_of_bytearray(policy) == 28,\n    previous.output_reference == p.predecessor, valid_lifecycle_seed(p.predecessor),\n    before.project_policy == policy, positive(before.technical_deposit), valid_deposit_owner(before.deposit_owner),\n    previous.output == split_node_output(custody, before),\n    root.project_policy == policy, root.agreement_hash == agreement_hash, root.phase == Open,\n    positive(root.version), positive(root.technical_deposit), valid_deposit_owner(deposit_owner),\n    root_input.output == at_custody(custody, owned_root_output(dual_project_output(root), deposit_owner)),\n    valid_lifecycle_seed(root_input.output_reference), within_window(window, root.project_window),\n    p.predecessor_increase >= 0, positive(before.technical_deposit + p.predecessor_increase),\n    positive(p.node_deposit.coin), owner_accepts_creation(p.node_deposit.owner, signers), owner_accepts_creation(p.financial_owner, signers),\n    tx.certificates == [], tx.votes == [], tx.proposal_procedures == [], tx.current_treasury_amount == None, tx.treasury_donation == None,\n    list.all(tx.inputs, fn(i) {\n      if i.output_reference == p.predecessor { True } else {\n        let o = i.output\n        when o.address.payment_credential is {\n          VerificationKey(k) -> o.address == address.from_verification_key(k) && owner_accepts_creation(k, signers) && positive(assets.lovelace_of(o.value)) && o.value == assets.from_lovelace(assets.lovelace_of(o.value)) && o.datum == NoDatum && o.reference_script == None\n          _ -> False\n        }\n      }\n    }),\n    list.length(tx.inputs) >= 2,\n    !list.any(tx.inputs,fn(i) { i.output_reference == root_input.output_reference }),\n    list.length(list.filter(tx.reference_inputs,fn(i) { i.output_reference == root_input.output_reference })) == 1,\n    holders(policy,custody,[policy,custody,hash],list.filter(tx.reference_inputs,fn(i) { i != root_input }),tx),\n  }"
+          ]
+        },
+        {
+          "title": "reject_missing_output",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 2641491,
+            "cpu": 1142679516
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = run(p,Transaction { ..t, outputs: rest })"
+          ]
+        },
+        {
+          "title": "reject_duplicate_output",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 2791413,
+            "cpu": 1207990283
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = run(p,Transaction { ..t, outputs: list.concat(t.outputs,t.outputs) })"
+          ]
+        },
+        {
+          "title": "reject_duplicate_key",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 2620854,
+            "cpu": 1139969670
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = run(p,tx_with(p,LifecycleNode { ..n, node: RegistryNode { key: None, next_key: Some(agreement_key()) } }))"
+          ]
+        },
+        {
+          "title": "reject_wrong_registry",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 2664776,
+            "cpu": 1158081367
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = run(p,tx_with(p,LifecycleNode { ..n, kind: AgreementRegistry }))"
+          ]
+        },
+        {
+          "title": "reject_reference_substitution",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 2301409,
+            "cpu": 1016779768
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = and {\n        s.identity.project_policy == policy, s.identity.agreement_id == key,\n        initial_dual_agreement(s.identity, s.terms, s.budget) == Some(s),\n        within_window(window, TimeWindow { valid_from: s.terms.valid_from, valid_until: s.terms.valid_until }),\n        positive(agreement.technical_deposit), owner_accepts_creation(s.identity.funder, signers), owner_accepts_creation(p.manifest.agreement_issuer, signers),\n      }"
+          ]
+        },
+        {
+          "title": "reject_manifest_substitution",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 1875068,
+            "cpu": 823641311
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = and {\n    issue_link(policy, custody, hash, seed, agreement_hash, manifest_hash, p, tx),\n    lifecycle_manifest_matches(p.manifest, seed, agreement_hash, manifest_hash),\n    length_of_bytearray(policy) == 28,\n    previous.output_reference == p.predecessor, valid_lifecycle_seed(p.predecessor),\n    before.project_policy == policy, positive(before.technical_deposit), valid_deposit_owner(before.deposit_owner),\n    previous.output == split_node_output(custody, before),\n    root.project_policy == policy, root.agreement_hash == agreement_hash, root.phase == Open,\n    positive(root.version), positive(root.technical_deposit), valid_deposit_owner(deposit_owner),\n    root_input.output == at_custody(custody, owned_root_output(dual_project_output(root), deposit_owner)),\n    valid_lifecycle_seed(root_input.output_reference), within_window(window, root.project_window),\n    p.predecessor_increase >= 0, positive(before.technical_deposit + p.predecessor_increase),\n    positive(p.node_deposit.coin), owner_accepts_creation(p.node_deposit.owner, signers), owner_accepts_creation(p.financial_owner, signers),\n    tx.certificates == [], tx.votes == [], tx.proposal_procedures == [], tx.current_treasury_amount == None, tx.treasury_donation == None,\n    list.all(tx.inputs, fn(i) {\n      if i.output_reference == p.predecessor { True } else {\n        let o = i.output\n        when o.address.payment_credential is {\n          VerificationKey(k) -> o.address == address.from_verification_key(k) && owner_accepts_creation(k, signers) && positive(assets.lovelace_of(o.value)) && o.value == assets.from_lovelace(assets.lovelace_of(o.value)) && o.datum == NoDatum && o.reference_script == None\n          _ -> False\n        }\n      }\n    }),\n    list.length(tx.inputs) >= 2,\n    !list.any(tx.inputs,fn(i) { i.output_reference == root_input.output_reference }),\n    list.length(list.filter(tx.reference_inputs,fn(i) { i.output_reference == root_input.output_reference })) == 1,\n    holders(policy,custody,[policy,custody,hash],list.filter(tx.reference_inputs,fn(i) { i != root_input }),tx),\n  }"
+          ]
+        },
+        {
+          "title": "reject_negative_increase",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 2047296,
+            "cpu": 894129187
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = and {\n    issue_link(policy, custody, hash, seed, agreement_hash, manifest_hash, p, tx),\n    lifecycle_manifest_matches(p.manifest, seed, agreement_hash, manifest_hash),\n    length_of_bytearray(policy) == 28,\n    previous.output_reference == p.predecessor, valid_lifecycle_seed(p.predecessor),\n    before.project_policy == policy, positive(before.technical_deposit), valid_deposit_owner(before.deposit_owner),\n    previous.output == split_node_output(custody, before),\n    root.project_policy == policy, root.agreement_hash == agreement_hash, root.phase == Open,\n    positive(root.version), positive(root.technical_deposit), valid_deposit_owner(deposit_owner),\n    root_input.output == at_custody(custody, owned_root_output(dual_project_output(root), deposit_owner)),\n    valid_lifecycle_seed(root_input.output_reference), within_window(window, root.project_window),\n    p.predecessor_increase >= 0, positive(before.technical_deposit + p.predecessor_increase),\n    positive(p.node_deposit.coin), owner_accepts_creation(p.node_deposit.owner, signers), owner_accepts_creation(p.financial_owner, signers),\n    tx.certificates == [], tx.votes == [], tx.proposal_procedures == [], tx.current_treasury_amount == None, tx.treasury_donation == None,\n    list.all(tx.inputs, fn(i) {\n      if i.output_reference == p.predecessor { True } else {\n        let o = i.output\n        when o.address.payment_credential is {\n          VerificationKey(k) -> o.address == address.from_verification_key(k) && owner_accepts_creation(k, signers) && positive(assets.lovelace_of(o.value)) && o.value == assets.from_lovelace(assets.lovelace_of(o.value)) && o.datum == NoDatum && o.reference_script == None\n          _ -> False\n        }\n      }\n    }),\n    list.length(tx.inputs) >= 2,\n    !list.any(tx.inputs,fn(i) { i.output_reference == root_input.output_reference }),\n    list.length(list.filter(tx.reference_inputs,fn(i) { i.output_reference == root_input.output_reference })) == 1,\n    holders(policy,custody,[policy,custody,hash],list.filter(tx.reference_inputs,fn(i) { i != root_input }),tx),\n  }"
+          ]
+        },
+        {
+          "title": "reject_nonzero_paid",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 2387441,
+            "cpu": 1059530579
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = and {\n        s.identity.project_policy == policy, s.identity.obligation_key == key,\n        initial_dual_need(s.identity, s.valuation) == Some(s),\n        need.authorization.version == 1, authorization_residual(s, need.authorization) != None,\n        within_window(window, TimeWindow { valid_from: s.valuation.valid_from, valid_until: s.valuation.valid_until }), within_window(window, need.authorization.window),\n        positive(need.technical_deposit), owner_accepts_creation(s.identity.valuation_authority, signers), owner_accepts_creation(p.manifest.need_issuer, signers), owner_accepts_creation(p.manifest.authorization_authority, signers),\n      }"
+          ]
+        },
+        {
+          "title": "reject_auth_version",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 2388051,
+            "cpu": 1061143493
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = and {\n        s.identity.project_policy == policy, s.identity.obligation_key == key,\n        initial_dual_need(s.identity, s.valuation) == Some(s),\n        need.authorization.version == 1, authorization_residual(s, need.authorization) != None,\n        within_window(window, TimeWindow { valid_from: s.valuation.valid_from, valid_until: s.valuation.valid_until }), within_window(window, need.authorization.window),\n        positive(need.technical_deposit), owner_accepts_creation(s.identity.valuation_authority, signers), owner_accepts_creation(p.manifest.need_issuer, signers), owner_accepts_creation(p.manifest.authorization_authority, signers),\n      }"
+          ]
+        },
+        {
+          "title": "reject_agreement_version",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 2471807,
+            "cpu": 1075718908
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = and {\n        s.identity.project_policy == policy, s.identity.agreement_id == key,\n        initial_dual_agreement(s.identity, s.terms, s.budget) == Some(s),\n        within_window(window, TimeWindow { valid_from: s.terms.valid_from, valid_until: s.terms.valid_until }),\n        positive(agreement.technical_deposit), owner_accepts_creation(s.identity.funder, signers), owner_accepts_creation(p.manifest.agreement_issuer, signers),\n      }"
+          ]
+        },
+        {
+          "title": "reject_closing_root",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 2004970,
+            "cpu": 872530387
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = and {\n    issue_link(policy, custody, hash, seed, agreement_hash, manifest_hash, p, tx),\n    lifecycle_manifest_matches(p.manifest, seed, agreement_hash, manifest_hash),\n    length_of_bytearray(policy) == 28,\n    previous.output_reference == p.predecessor, valid_lifecycle_seed(p.predecessor),\n    before.project_policy == policy, positive(before.technical_deposit), valid_deposit_owner(before.deposit_owner),\n    previous.output == split_node_output(custody, before),\n    root.project_policy == policy, root.agreement_hash == agreement_hash, root.phase == Open,\n    positive(root.version), positive(root.technical_deposit), valid_deposit_owner(deposit_owner),\n    root_input.output == at_custody(custody, owned_root_output(dual_project_output(root), deposit_owner)),\n    valid_lifecycle_seed(root_input.output_reference), within_window(window, root.project_window),\n    p.predecessor_increase >= 0, positive(before.technical_deposit + p.predecessor_increase),\n    positive(p.node_deposit.coin), owner_accepts_creation(p.node_deposit.owner, signers), owner_accepts_creation(p.financial_owner, signers),\n    tx.certificates == [], tx.votes == [], tx.proposal_procedures == [], tx.current_treasury_amount == None, tx.treasury_donation == None,\n    list.all(tx.inputs, fn(i) {\n      if i.output_reference == p.predecessor { True } else {\n        let o = i.output\n        when o.address.payment_credential is {\n          VerificationKey(k) -> o.address == address.from_verification_key(k) && owner_accepts_creation(k, signers) && positive(assets.lovelace_of(o.value)) && o.value == assets.from_lovelace(assets.lovelace_of(o.value)) && o.datum == NoDatum && o.reference_script == None\n          _ -> False\n        }\n      }\n    }),\n    list.length(tx.inputs) >= 2,\n    !list.any(tx.inputs,fn(i) { i.output_reference == root_input.output_reference }),\n    list.length(list.filter(tx.reference_inputs,fn(i) { i.output_reference == root_input.output_reference })) == 1,\n    holders(policy,custody,[policy,custody,hash],list.filter(tx.reference_inputs,fn(i) { i != root_input }),tx),\n  }"
+          ]
+        },
+        {
+          "title": "reject_redirect",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 2834968,
+            "cpu": 1229715220
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = run(p,Transaction { ..t, outputs: [Output { ..first, address: address.from_verification_key(owner) },..rest] })"
+          ]
+        },
+        {
+          "title": "reject_predecessor_owner_change",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 2898736,
+            "cpu": 1252947700
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = run(p,Transaction { ..t, outputs: [split_node_output(custody,wrong),..rest] })"
+          ]
+        },
+        {
+          "title": "reject_missing_authorizer",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 2600554,
+            "cpu": 1120322870
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = and {\n        s.identity.project_policy == policy, s.identity.obligation_key == key,\n        initial_dual_need(s.identity, s.valuation) == Some(s),\n        need.authorization.version == 1, authorization_residual(s, need.authorization) != None,\n        within_window(window, TimeWindow { valid_from: s.valuation.valid_from, valid_until: s.valuation.valid_until }), within_window(window, need.authorization.window),\n        positive(need.technical_deposit), owner_accepts_creation(s.identity.valuation_authority, signers), owner_accepts_creation(p.manifest.need_issuer, signers), owner_accepts_creation(p.manifest.authorization_authority, signers),\n      }"
+          ]
+        },
+        {
+          "title": "reject_nonzero_spent",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 2492588,
+            "cpu": 1086350772
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = and {\n        s.identity.project_policy == policy, s.identity.agreement_id == key,\n        initial_dual_agreement(s.identity, s.terms, s.budget) == Some(s),\n        within_window(window, TimeWindow { valid_from: s.terms.valid_from, valid_until: s.terms.valid_until }),\n        positive(agreement.technical_deposit), owner_accepts_creation(s.identity.funder, signers), owner_accepts_creation(p.manifest.agreement_issuer, signers),\n      }"
+          ]
+        },
+        {
+          "title": "reject_wrong_auth_key",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 2494654,
+            "cpu": 1103465624
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = and {\n        s.identity.project_policy == policy, s.identity.obligation_key == key,\n        initial_dual_need(s.identity, s.valuation) == Some(s),\n        need.authorization.version == 1, authorization_residual(s, need.authorization) != None,\n        within_window(window, TimeWindow { valid_from: s.valuation.valid_from, valid_until: s.valuation.valid_until }), within_window(window, need.authorization.window),\n        positive(need.technical_deposit), owner_accepts_creation(s.identity.valuation_authority, signers), owner_accepts_creation(p.manifest.need_issuer, signers), owner_accepts_creation(p.manifest.authorization_authority, signers),\n      }"
+          ]
+        },
+        {
+          "title": "reject_foreign_root",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 2004516,
+            "cpu": 870130159
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = and {\n    issue_link(policy, custody, hash, seed, agreement_hash, manifest_hash, p, tx),\n    lifecycle_manifest_matches(p.manifest, seed, agreement_hash, manifest_hash),\n    length_of_bytearray(policy) == 28,\n    previous.output_reference == p.predecessor, valid_lifecycle_seed(p.predecessor),\n    before.project_policy == policy, positive(before.technical_deposit), valid_deposit_owner(before.deposit_owner),\n    previous.output == split_node_output(custody, before),\n    root.project_policy == policy, root.agreement_hash == agreement_hash, root.phase == Open,\n    positive(root.version), positive(root.technical_deposit), valid_deposit_owner(deposit_owner),\n    root_input.output == at_custody(custody, owned_root_output(dual_project_output(root), deposit_owner)),\n    valid_lifecycle_seed(root_input.output_reference), within_window(window, root.project_window),\n    p.predecessor_increase >= 0, positive(before.technical_deposit + p.predecessor_increase),\n    positive(p.node_deposit.coin), owner_accepts_creation(p.node_deposit.owner, signers), owner_accepts_creation(p.financial_owner, signers),\n    tx.certificates == [], tx.votes == [], tx.proposal_procedures == [], tx.current_treasury_amount == None, tx.treasury_donation == None,\n    list.all(tx.inputs, fn(i) {\n      if i.output_reference == p.predecessor { True } else {\n        let o = i.output\n        when o.address.payment_credential is {\n          VerificationKey(k) -> o.address == address.from_verification_key(k) && owner_accepts_creation(k, signers) && positive(assets.lovelace_of(o.value)) && o.value == assets.from_lovelace(assets.lovelace_of(o.value)) && o.datum == NoDatum && o.reference_script == None\n          _ -> False\n        }\n      }\n    }),\n    list.length(tx.inputs) >= 2,\n    !list.any(tx.inputs,fn(i) { i.output_reference == root_input.output_reference }),\n    list.length(list.filter(tx.reference_inputs,fn(i) { i.output_reference == root_input.output_reference })) == 1,\n    holders(policy,custody,[policy,custody,hash],list.filter(tx.reference_inputs,fn(i) { i != root_input }),tx),\n  }"
+          ]
+        },
+        {
+          "title": "accept_genesis_outputs_as_issue_prestate",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 5982460,
+            "cpu": 2598011307
+          }
+        },
+        {
+          "title": "reject_replay_against_successor",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 3095601,
+            "cpu": 1329655514
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = run(p,tx_with(p,n))"
+          ]
+        },
+        {
+          "title": "accept_split_genesis",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1755658,
+            "cpu": 747002984
+          }
+        },
+        {
+          "title": "accept_genesis_holders",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1962710,
+            "cpu": 833532998
+          }
+        },
+        {
+          "title": "accept_issue_three_holders",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 3321574,
+            "cpu": 1465345357
+          }
+        },
+        {
+          "title": "reject_duplicate_holder",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 2386560,
+            "cpu": 1044772758
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = and {\n    issue_link(policy, custody, hash, seed, agreement_hash, manifest_hash, p, tx),\n    lifecycle_manifest_matches(p.manifest, seed, agreement_hash, manifest_hash),\n    length_of_bytearray(policy) == 28,\n    previous.output_reference == p.predecessor, valid_lifecycle_seed(p.predecessor),\n    before.project_policy == policy, positive(before.technical_deposit), valid_deposit_owner(before.deposit_owner),\n    previous.output == split_node_output(custody, before),\n    root.project_policy == policy, root.agreement_hash == agreement_hash, root.phase == Open,\n    positive(root.version), positive(root.technical_deposit), valid_deposit_owner(deposit_owner),\n    root_input.output == at_custody(custody, owned_root_output(dual_project_output(root), deposit_owner)),\n    valid_lifecycle_seed(root_input.output_reference), within_window(window, root.project_window),\n    p.predecessor_increase >= 0, positive(before.technical_deposit + p.predecessor_increase),\n    positive(p.node_deposit.coin), owner_accepts_creation(p.node_deposit.owner, signers), owner_accepts_creation(p.financial_owner, signers),\n    tx.certificates == [], tx.votes == [], tx.proposal_procedures == [], tx.current_treasury_amount == None, tx.treasury_donation == None,\n    list.all(tx.inputs, fn(i) {\n      if i.output_reference == p.predecessor { True } else {\n        let o = i.output\n        when o.address.payment_credential is {\n          VerificationKey(k) -> o.address == address.from_verification_key(k) && owner_accepts_creation(k, signers) && positive(assets.lovelace_of(o.value)) && o.value == assets.from_lovelace(assets.lovelace_of(o.value)) && o.datum == NoDatum && o.reference_script == None\n          _ -> False\n        }\n      }\n    }),\n    list.length(tx.inputs) >= 2,\n    !list.any(tx.inputs,fn(i) { i.output_reference == root_input.output_reference }),\n    list.length(list.filter(tx.reference_inputs,fn(i) { i.output_reference == root_input.output_reference })) == 1,\n    holders(policy,custody,[policy,custody,hash],list.filter(tx.reference_inputs,fn(i) { i != root_input }),tx),\n  }"
+          ]
+        },
+        {
+          "title": "reject_genesis_seed_absent",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 916682,
+            "cpu": 370971844
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect [_] = list.filter(tx.inputs, fn(i) { i.output_reference == seed })"
+          ]
+        },
+        {
+          "title": "reject_genesis_wrong_custody",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 1832422,
+            "cpu": 757801346
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = genesis_run(g,Transaction { ..t,outputs:list.map(t.outputs,fn(o) { if o.address == address.from_script(custody) { at_custody(policy,o) } else { o } }) })"
+          ]
+        },
+        {
+          "title": "reject_genesis_wrong_forward_custody",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 601005,
+            "cpu": 276458145
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = identity_dual_split_probe.identity_dual_split_probe.mint(custody,specialist,seed(),agreement_hash,commitment(),SplitGenesis(g),policy,Transaction { ..t,redeemers:[Pair(Mint(policy),raw),Pair(Withdraw(Script(specialist)),f)] })"
+          ]
+        },
+        {
+          "title": "reject_genesis_without_issuance",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 533610,
+            "cpu": 209330366
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = genesis_run(g,Transaction { ..t,withdrawals:[] })"
+          ]
+        },
+        {
+          "title": "reject_equal_policy_custody",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 472166,
+            "cpu": 193755352
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = distinct_triple(policy,custody,issuance_hash)"
+          ]
+        },
+        {
+          "title": "reject_cross_policy_input",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 1621789,
+            "cpu": 700294939
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect [previous] = list.filter(tx.inputs, fn(i) { split_protected(policy, custody, i.output) })"
+          ]
+        },
+        {
+          "title": "reject_cross_policy_output",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 2813170,
+            "cpu": 1209273285
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = run(p,Transaction { ..t,outputs:list.concat(t.outputs,[split_node_output(custody,LifecycleNode { ..n,project_policy:funder })]) })"
+          ]
+        },
+        {
+          "title": "reject_foreign_mint_on_real_input",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 775986,
+            "cpu": 363420634
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect Some(mint) = pairs.get_first(tx.redeemers,Mint(policy))"
+          ]
+        },
+        {
+          "title": "reject_datum_policy_not_asset",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 753667,
+            "cpu": 326774895
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = i.output == split_node_output(custody,n)"
+          ]
+        },
+        {
+          "title": "accept_objective_begin_closing",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 881422,
+            "cpu": 370438377
+          }
+        },
+        {
+          "title": "reject_premature_begin_closing",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 580445,
+            "cpu": 225441028
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = root.phase == Open && ledger_expiry_time_reached(tx.validity_range,root.project_window)"
+          ]
+        },
+        {
+          "title": "accept_financial_close",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 836359,
+            "cpu": 353089373
+          }
+        },
+        {
+          "title": "reject_live_commitment_close",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 579628,
+            "cpu": 221379324
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = root.phase == Closing && root.live_commitments == 0"
+          ]
+        },
+        {
+          "title": "accept_empty_terminal_without_registered_specialist",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 4218801,
+            "cpu": 1759836788
+          }
+        },
+        {
+          "title": "accept_terminal_holders_only_policy_custody",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 4463173,
+            "cpu": 1869848458
+          }
+        },
+        {
+          "title": "accept_complete_empty_lifecycle",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 7424659,
+            "cpu": 3153336181
+          }
+        },
+        {
+          "title": "reject_terminal_missing_payment",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 1091853,
+            "cpu": 394377327
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect [o] = list.filter(outputs,fn(o) { o.datum == wanted.datum })"
+          ]
+        },
+        {
+          "title": "reject_terminal_short_payment",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 1133568,
+            "cpu": 408305204
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = pairs.get_first(tx.redeemers,Spend(i.output_reference)) == Some(raw) && exact_right(policy,custody,i,owner,deposit,tx.outputs)"
+          ]
+        },
+        {
+          "title": "reject_terminal_redirect_payment",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 1134465,
+            "cpu": 413530803
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = pairs.get_first(tx.redeemers,Spend(i.output_reference)) == Some(raw) && exact_right(policy,custody,i,owner,deposit,tx.outputs)"
+          ]
+        },
+        {
+          "title": "reject_terminal_duplicate_tag",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 1113073,
+            "cpu": 405838734
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect [o] = list.filter(outputs,fn(o) { o.datum == wanted.datum })"
+          ]
+        },
+        {
+          "title": "reject_terminal_nonempty_registry",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 1367821,
+            "cpu": 506011536
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = and {\n      n.project_policy == policy, positive(n.technical_deposit), valid_deposit_owner(n.deposit_owner),\n      n == initial_lifecycle_node(policy,n.kind,GenesisDeposit { coin: n.technical_deposit, owner: n.deposit_owner }),\n      i.output == split_node_output(custody,n),\n    }"
+          ]
+        },
+        {
+          "title": "reject_terminal_open_root",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 1071488,
+            "cpu": 375932332
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = r.project_policy == policy && r.phase == Closed && r.live_commitments == 0"
+          ]
+        },
+        {
+          "title": "reject_terminal_wrong_policy",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 749659,
+            "cpu": 266797768
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect n: LifecycleNode = raw"
+          ]
+        },
+        {
+          "title": "reject_terminal_partial_burn",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 2128329,
+            "cpu": 805356326
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = burn(Transaction { ..t,mint:assets.add(t.mint,policy,\"PROJECT\",1) })"
+          ]
+        },
+        {
+          "title": "reject_terminal_missing_spend",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 772527,
+            "cpu": 271565975
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = list.length(states) == 4 && list.length(tx.redeemers) == 5"
+          ]
+        },
+        {
+          "title": "reject_terminal_specialist_dependency",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 2087189,
+            "cpu": 795492506
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = burn(Transaction { ..t,withdrawals:[Pair(Script(specialist),0)] })"
+          ]
+        },
+        {
+          "title": "reject_terminal_recreation",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 2465716,
+            "cpu": 1018708564
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = burn(Transaction { ..t,outputs:[i.output,..t.outputs] })"
+          ]
+        },
+        {
+          "title": "reject_phase_foreign_output",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 966783,
+            "cpu": 412835082
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = spend(i,a,Transaction { ..t,outputs:[split_node_output(custody,LifecycleNode { ..n,project_policy:funder }),..t.outputs] })"
+          ]
+        },
+        {
+          "title": "reject_phase_extra_mint",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 666362,
+            "cpu": 256410156
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = spend(i,a,Transaction { ..t,mint:assets.from_asset(funder,\"FAKE\",1) })"
+          ]
+        },
+        {
+          "title": "reject_terminal_mixed_policy",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 1324890,
+            "cpu": 483491945
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = and {\n      n.project_policy == policy, positive(n.technical_deposit), valid_deposit_owner(n.deposit_owner),\n      n == initial_lifecycle_node(policy,n.kind,GenesisDeposit { coin: n.technical_deposit, owner: n.deposit_owner }),\n      i.output == split_node_output(custody,n),\n    }"
+          ]
+        },
+        {
+          "title": "accept_terminal_sponsored_payment",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 4253341,
+            "cpu": 1770363146
+          }
+        },
+        {
+          "title": "reject_genesis_mixed_policy_output",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 1618428,
+            "cpu": 674577221
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = genesis_run(g,Transaction { ..t,outputs:[split_node_output(custody,LifecycleNode { ..n,project_policy:funder }),..t.outputs] })"
+          ]
+        },
+        {
+          "title": "reject_phase_version_change",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 879455,
+            "cpu": 370253924
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = spend(i,a,phase_tx(i,a,root_for(g,Closing,2,0)))"
+          ]
+        },
+        {
+          "title": "accept_closing_at_maximum_context_version",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 872514,
+            "cpu": 367697606
+          }
+        }
+      ]
+    }
+  ]
+}
+      Summary 74 checks, 0 errors, 0 warnings
