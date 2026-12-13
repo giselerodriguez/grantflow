@@ -1,0 +1,131 @@
+TAP version 13
+# Subtest: apertura hipotética nominal sin capital ni consumos
+ok 1 - apertura hipotética nominal sin capital ni consumos
+  ---
+  duration_ms: 7.002227
+  type: 'test'
+  ...
+# Subtest: ingreso hipotético positivo crea C igual a S y D R cero
+ok 2 - ingreso hipotético positivo crea C igual a S y D R cero
+  ---
+  duration_ms: 0.9921
+  type: 'test'
+  ...
+# Subtest: dos compromisos de un acuerdo no consumen ni duplican máximos
+ok 3 - dos compromisos de un acuerdo no consumen ni duplican máximos
+  ---
+  duration_ms: 1.998385
+  type: 'test'
+  ...
+# Subtest: titular de devolución explícito no se confunde con financiador
+ok 4 - titular de devolución explícito no se confunde con financiador
+  ---
+  duration_ms: 0.71482
+  type: 'test'
+  ...
+# Subtest: rechaza importes cero negativos float y mayores a 256 bits
+ok 5 - rechaza importes cero negativos float y mayores a 256 bits
+  ---
+  duration_ms: 0.717611
+  type: 'test'
+  ...
+# Subtest: no admite promesas ni modalidad efectiva ni banderas de autorización
+ok 6 - no admite promesas ni modalidad efectiva ni banderas de autorización
+  ---
+  duration_ms: 1.372616
+  type: 'test'
+  ...
+# Subtest: rechaza denominación no nominal y ámbitos cruzados
+ok 7 - rechaza denominación no nominal y ámbitos cruzados
+  ---
+  duration_ms: 0.841141
+  type: 'test'
+  ...
+# Subtest: rechaza históricos inyectados y versiones iniciales alteradas
+ok 8 - rechaza históricos inyectados y versiones iniciales alteradas
+  ---
+  duration_ms: 0.670671
+  type: 'test'
+  ...
+# Subtest: rechaza necesidades no aprobadas y autorización inicial incompatible
+ok 9 - rechaza necesidades no aprobadas y autorización inicial incompatible
+  ---
+  duration_ms: 0.509701
+  type: 'test'
+  ...
+# Subtest: rechaza duplicados y relaciones huérfanas en apertura
+ok 10 - rechaza duplicados y relaciones huérfanas en apertura
+  ---
+  duration_ms: 0.700266
+  type: 'test'
+  ...
+# Subtest: vencimientos semiabiertos independientes en apertura
+ok 11 - vencimientos semiabiertos independientes en apertura
+  ---
+  duration_ms: 1.808213
+  type: 'test'
+  ...
+# Subtest: vencimientos de proyecto acuerdo compromiso y tiempo no retrocede
+ok 12 - vencimientos de proyecto acuerdo compromiso y tiempo no retrocede
+  ---
+  duration_ms: 1.185256
+  type: 'test'
+  ...
+# Subtest: acuerdo vigente y actor hipotético vinculados al ingreso
+ok 13 - acuerdo vigente y actor hipotético vinculados al ingreso
+  ---
+  duration_ms: 0.517567
+  type: 'test'
+  ...
+# Subtest: replay y snapshot obsoleto rechazados en una misma rama
+ok 14 - replay y snapshot obsoleto rechazados en una misma rama
+  ---
+  duration_ms: 0.439534
+  type: 'test'
+  ...
+# Subtest: ramas aisladas y huellas deterministas vinculadas a contenido
+ok 15 - ramas aisladas y huellas deterministas vinculadas a contenido
+  ---
+  duration_ms: 1.508645
+  type: 'test'
+  ...
+# Subtest: lecturas y comandos no permiten alterar estado ni fabricar handle
+ok 16 - lecturas y comandos no permiten alterar estado ni fabricar handle
+  ---
+  duration_ms: 1.346756
+  type: 'test'
+  ...
+# Subtest: rechaza getters arrays dispersos y cardinalidades excesivas
+ok 17 - rechaza getters arrays dispersos y cardinalidades excesivas
+  ---
+  duration_ms: 0.295058
+  type: 'test'
+  ...
+# Subtest: cota de compromisos y totales exactos superiores a 256 bits
+ok 18 - cota de compromisos y totales exactos superiores a 256 bits
+  ---
+  duration_ms: 335.975788
+  type: 'test'
+  ...
+# Subtest: vertical: capital constituido 12 M y máximo AE 8 M sin desembolsos
+ok 19 - vertical: capital constituido 12 M y máximo AE 8 M sin desembolsos
+  ---
+  duration_ms: 2.338847
+  type: 'test'
+  ...
+# Subtest: SP ejecuta apertura aislado sin módulos de otros núcleos
+ok 20 - SP ejecuta apertura aislado sin módulos de otros núcleos
+  ---
+  duration_ms: 32.586065
+  type: 'test'
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 20
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 478.722319
+EXIT_CODE=0
