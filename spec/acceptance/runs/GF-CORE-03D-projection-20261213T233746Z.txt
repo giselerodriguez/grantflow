@@ -1,0 +1,113 @@
+TAP version 13
+# Subtest: API y vector inicial: 8 M de 10 M
+ok 1 - API y vector inicial: 8 M de 10 M
+  ---
+  duration_ms: 5.755563
+  type: 'test'
+  ...
+# Subtest: ampliación hipotética previa: 10 M de 10 M
+ok 2 - ampliación hipotética previa: 10 M de 10 M
+  ---
+  duration_ms: 1.239027
+  type: 'test'
+  ...
+# Subtest: posterior a O1 y revisión: 0 M de 3 M
+ok 3 - posterior a O1 y revisión: 0 M de 3 M
+  ---
+  duration_ms: 1.15997
+  type: 'test'
+  ...
+# Subtest: rama con revisión de A: 2 M de 3 M
+ok 4 - rama con revisión de A: 2 M de 3 M
+  ---
+  duration_ms: 1.03773
+  type: 'test'
+  ...
+# Subtest: autorización común global no se duplica entre acuerdos
+ok 5 - autorización común global no se duplica entre acuerdos
+  ---
+  duration_ms: 2.177787
+  type: 'test'
+  ...
+# Subtest: autorización obsoleta conserva demanda económica
+ok 6 - autorización obsoleta conserva demanda económica
+  ---
+  duration_ms: 0.619274
+  type: 'test'
+  ...
+# Subtest: vencimientos de proyecto acuerdo compromiso valoración autorización son independientes
+ok 7 - vencimientos de proyecto acuerdo compromiso valoración autorización son independientes
+  ---
+  duration_ms: 4.931496
+  type: 'test'
+  ...
+# Subtest: fase Closing conserva saldos y demanda pero no propone gasto
+ok 8 - fase Closing conserva saldos y demanda pero no propone gasto
+  ---
+  duration_ms: 0.598947
+  type: 'test'
+  ...
+# Subtest: promesas y modalidad efectiva no entran a la proyección
+ok 9 - promesas y modalidad efectiva no entran a la proyección
+  ---
+  duration_ms: 0.426714
+  type: 'test'
+  ...
+# Subtest: reconciliación de capital consumos de acuerdo y pagos de necesidades
+ok 10 - reconciliación de capital consumos de acuerdo y pagos de necesidades
+  ---
+  duration_ms: 0.610108
+  type: 'test'
+  ...
+# Subtest: rechaza identidades duplicadas ámbitos cruzados y enlaces huérfanos
+ok 11 - rechaza identidades duplicadas ámbitos cruzados y enlaces huérfanos
+  ---
+  duration_ms: 1.046715
+  type: 'test'
+  ...
+# Subtest: compromiso retirado conserva históricos y no recupera capacidad
+ok 12 - compromiso retirado conserva históricos y no recupera capacidad
+  ---
+  duration_ms: 0.614523
+  type: 'test'
+  ...
+# Subtest: selección FULL_REQUIRED explícita y cobertura íntegra
+ok 13 - selección FULL_REQUIRED explícita y cobertura íntegra
+  ---
+  duration_ms: 0.973708
+  type: 'test'
+  ...
+# Subtest: selección íntegra inviable no devuelve líneas parciales
+ok 14 - selección íntegra inviable no devuelve líneas parciales
+  ---
+  duration_ms: 0.4173
+  type: 'test'
+  ...
+# Subtest: limita cardinalidad antes de resolver y rechaza getters
+ok 15 - limita cardinalidad antes de resolver y rechaza getters
+  ---
+  duration_ms: 0.154661
+  type: 'test'
+  ...
+# Subtest: máximo de red coincide con enumeración independiente de dos financiadores
+ok 16 - máximo de red coincide con enumeración independiente de dos financiadores
+  ---
+  duration_ms: 20.874661
+  type: 'test'
+  ...
+# Subtest: límite de categoría compartido entre dos necesidades y dos compromisos
+ok 17 - límite de categoría compartido entre dos necesidades y dos compromisos
+  ---
+  duration_ms: 0.78533
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 131.773567
+EXIT_CODE=0
