@@ -1,0 +1,33 @@
+{
+  "increment": "GF-AUTH-TX",
+  "scope": "applied_unsigned_serialized_isolation",
+  "base_commit": null,
+  "base_commit_parent": "94f25f22678b34653ce73bf21010a3782ec013cc",
+  "auth_manifest_sha256": "adda2b6091b99bea40c47944e2f810115204b5cbd08404c29f8668cdb597996a",
+  "auth_revision_sha256": "28baee4a56cfba8ab430cf370322b1e76abc2251b66079667376079fbc19e178",
+  "base_files_sha256": {
+    "AGENTS.md": "db9d2c5168b2dbfe26b42933f667ea9fcf1ba34704719650dbc48031e873560d",
+    "off-chain/package.json": "6ad2a770fa65c7e2ba8375054aba6211455633d180c472d1e3745c4ace314abf",
+    "off-chain/package-lock.json": "0fdbf53687f22cf4b5772cd37c51fa2d323aa133f98bd1b60f3e8750fab41727",
+    "off-chain/coordination/dual-cbor-metrics.mjs": "8fc007d891f3d77e5285bfed0e2a5ae6606d27b70d82d2bc1eebccf916ad3d7e",
+    "off-chain/coordination/dual-cbor-semantics.mjs": "a4dcaa91f8cbab2575298d55a59f666f31489ecb45902088900836c0b7bc46cd",
+    "off-chain/coordination/dual-ledger-admission.mjs": "d7a0fc74accc7ae27353ae8eb08c168b9d98dc9b4b17d12b56d203bb343c0579",
+    "off-chain/coordination/linked-settlement-builder.mjs": "ab23d8a6ce46a8b5d0da0ad7160f81c7d585ff26ad7ff97213c3c9d082c4026b",
+    "off-chain/experiments/lib/preprod-cofunding-audit.mjs": "06cfdf7822dc4d00f845cae3dc991c13b09699b06a6d72b3d0333f553337de51",
+    "off-chain/experiments/lib/modular-profile.mjs": "5b7b9bb0a1d12783616f9c91e524fafbd640fa8b52e509e672e52c15d97af068",
+    "off-chain/experiments/lib/preprod-reader.mjs": "a40b610feb78499fd479fe25bf84558b4ae6b427b12fa2b5d58fa26944882889",
+    "off-chain/experiments/lib/preprod-context.mjs": "e9e67e11e5478c21068da3cd17388acd5e036e283850349f631fafdef734f678",
+    "spec/experiments/allocation/runs/GF-FIX-005B-ARCH-B3B3-local-summary.json": "7e5b26d0df4602c28d8853a25d046bd0aa2085ee5e79022104fd7d0935d52459"
+  },
+  "new_files": {
+    "off-chain/experiments/auth-applied-check.mjs": "7995e3267d825c1112a2cb543a0b97849d12a81c1566fc143ef1ecff48335054",
+    "off-chain/experiments/auth-applied-fixture.mjs": "be009cc348ac2587b104bdf1ecb1535534449fe215f4c077a040f5e7a8a8bef4",
+    "spec/experiments/cardano/GF-AUTH-TX.md": "209f2b85492493bf2efd18988bde24f0474d1451dadf866de4f5aa68db950699"
+  },
+  "cases_prepared": 23,
+  "positive_legitimate": 12,
+  "positive_foreign": 2,
+  "adversarial": 9,
+  "architecture_selected": false,
+  "deployable": false
+}

@@ -124,3 +124,6 @@
 
 # Evidencia original y R1 GF-AUTH.
 /allocation/runs/GF-AUTH-*.txt -text !eol
+
+# Evidencia original GF-AUTH-TX.
+/allocation/runs/GF-AUTH-TX-*.txt -text !eol
