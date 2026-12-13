@@ -1,0 +1,17 @@
+# GF-FIX-005B4B4B — Sonda acumulativa L15/L16
+
+Estado experimental, no desplegable. Control B4B4A R1, commit 322997f2ac90d457a15015bbde60c6b76afbb22c; resumen 4c08f14481631ef312b6af65b71f1aa9e2981544323bad99ee8b5b871673bef8. Contratos: GF-FIX-005A §§3–7, FIX-005B-ARCH e inventario FIX-005; GF-ECON-001. No se cambia el contrato financiero ni se promueve un blueprint.
+
+L15 consume centinela G/H, cabeza y estado A/N correspondiente; L16 consume centinela O y cabeza de recibo. R Closed con contador cero se referencia, no se consume. Se autentican NFT, tipo, política, dirección, datum inline, dueño y depósito exactos. Se conserva todo el centinela excepto next_key y aumento técnico explícito. La eliminación invierte la inserción local (valid_insertion), exige que la cabeza sea la indicada, y conserva el sucesor ordenado. No se admite borrar nodo intermedio, recrear estado, quemar centinela o saltar siguiente. No se consulta historial ni se reevalúan vigencias, autorizaciones, presupuestos o valuaciones expiradas; se presupone procedencia inductiva del estado auténtico, pendiente de acreditar en una secuencia real. Los recibos emplean valid_node histórico. No se exige firma del titular de los estados retirados ni credencial especializada. El patrocinador independiente aporta ADA puro y firma; paga fee, aumento técnico y suplementos explícitos; cambio exacto. Se usa terminal_payment por fuente (etiqueta P/C/ref/titular), incluso con dueño coincidente. No se confunden pagos ni se disminuyen depósitos. El mínimo ADA y admisión ledger quedan pendientes.
+
+| Invariante | Verificador |
+|---|---|
+| Familia fija, raíz auténtica Closed/n=0, referencias y composición | P |
+| Autenticidad local de cada input y vínculo al Mint negativo de P | C |
+| Cabeza, tipo, clave y correspondencia nodo/estado | P |
+| Burn exacto y centinela sucesor | P |
+| Pago por fuente, suplementos, fee, cambio y ausencia de efectos extra | P |
+
+L15 ejecuta tres Spend y un Mint; L16 dos Spend y un Mint. Sólo P/C, sin Withdraw. C no autoriza autónomamente: P ejecuta validate_cleanup por burn efectivo. El perfil de sponsor único y pago separado por fuente es deliberadamente representativo, no implementación final de todas las formas de financiación. Contención en el centinela de cada registro y la cabeza (más A/N en L15); referencia a R, no lock global. Trabajo constante respecto de longitud del registro; unique_refs y filtrados de salidas son cuadráticos en el tamaño acotado de la tx, no en el historial. Sin SQL; p95/p99, reintentos y ExUnits de transacciones completas pendientes.
+
+ABI: se agregan FinanceCleanup(CleanupPlan) índice Mint 6 y FinanceCleanupInput(PolicyId) índice Spend 10, sin alterar índices/payloads anteriores. Se reutilizan validate_retirement y retirement_gate originales para L13. Las cuatro identidades de especialistas deben ser idénticas. Regresión de las rutas previas, procedencia inductiva, construcción CBOR, fase 1 y publicación pendientes. Los 45 casos definidos (11 positivos, 34 adversariales) son sintéticos y no se ejecutaron durante autoría. No se vuelven a ejecutar los tests acreditados de B4B4A para la sonda marginal. Runner compara contra B4B4A y mide crecimiento acumulado de L15/L16 en P/C; no atribuye incremento individual a cada transición. EXIT 2 es un bloqueo experimental, EXIT 0 sólo ausencia de bloqueo estimado, EXIT 1 error. No se reducen garantías para caber. Sin firma, envío ni selección de arquitectura. Commits locales únicamente.
