@@ -1,0 +1,27 @@
+    Compiling grantflow/on-chain 0.0.0 (.)
+    Compiling aiken-lang/stdlib v4.0.0 (./build/packages/aiken-lang-stdlib)
+    Compiling input-output-hk/contracts-library-aiken v0.1.0 (./build/packages/input-output-hk-contracts-library-aiken)
+   Generating project's blueprint (./plutus.json)
+
+  ⚠ I came across an unused variable: f
+     ╭─[./validators/project_dual_retirement_test.ak:105:78]
+ 104 │ test reject_wrong_payment_amount() fail { let p=rp() let t=tx(p) expect [r,ch,f,d]=t.outputs expect True=run(p,Transaction { ..t,outputs:[r,ch,Output { ..f,value:assets.from_lovelace(1) },d] }) }
+ 105 │ test reject_wrong_payment_label() fail { let p=rp() let t=tx(p) expect [r,ch,f,d]=t.outputs let c=capital(10000000) let wrong=retirement_payment(policy,ref(7),c.commitment_id,funder,c.balance,0,p.principal_supplement) expect True=run(p,Transaction { ..t,outputs:[r,ch,wrong,d] }) }
+     ·                                                                              ┬
+     ·                                                                              ╰── unused identifier
+ 106 │ test reject_root_counter_unchanged() fail { let p=rp() let t=tx(p) let r=root() expect [_,ch,f,d]=t.outputs let wrong=at_custody(custody,owned_root_output(dual_project_output(DualProjectContext { ..r,technical_deposit:r.technical_deposit+p.root_increase }),owner)) expect True=run(p,Transaction { ..t,outputs:[wrong,ch,f,d] }) }
+     ╰────
+  help: No big deal, but you might want to remove it or use a discard _f to
+        get rid of that warning.
+        
+        You should also know that, unlike in typical imperative languages,
+        unused let-bindings are fully_ignored in Aiken.
+        They will not produce any side-effect (such as error calls).
+        Programs with or without unused variables are semantically
+        equivalent.
+        
+        If you do want to enforce some side-effects, use expect with a
+        discard _f instead of let.
+        
+
+      Summary 0 errors, 1 warning
