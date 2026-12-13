@@ -1,0 +1,33 @@
+{
+  "status": "GENESIS_PROBE_UNCOMPILED",
+  "base_status": "LIFECYCLE_IDENTITY_CROSS_LANGUAGE_VALIDATED",
+  "sources_reviewed": {
+    "spec/experiments/cardano/GF-FIX-005A.md": "bafcfdc09e2593db3bd0d9cc68e7e21bb5d1fc5e3e2d41d2952d43a5949a6a57",
+    "spec/experiments/cardano/GF-FIX-005B1-manifest.json": "6eb1433256dda8f181213240ead22154d5eafc045aa0c13c4f760373a6242c5a",
+    "on-chain/lib/grantflow/dual_lifecycle_identity.ak": "e81e5ffc3f120f524a928c439d0fce78ab765e180fd443b445020ee82996e594",
+    "on-chain/lib/grantflow/dual_order_io.ak": "6ba53dfa8e913c56b1d926de9eedd6c064e040b6bbe356cacb0f7bd7c3b43de6",
+    "on-chain/lib/grantflow/dual_receipt.ak": "f3c0aeaab26376f1ad33a900136bfdeb9ec37ade7f7b0229add33c92e2510270",
+    "on-chain/lib/grantflow/dual_ownership.ak": "22c15f9c6aab4e2030a1c81869a5e9eab47fadad2eb64ba6e3c3a4db6302936e",
+    "on-chain/lib/grantflow/dual_custody.ak": "9b771a51cce0d120c3bc4210d3e724a76afcf3968a5cb11306dcdeb01c5058d1",
+    "on-chain/lib/grantflow/dual_maintenance_forward.ak": "c69e97bcb45e0dc94c31d79bd1e2652b94f6048c788aba7aeea4e4153b40680f",
+    "on-chain/lib/grantflow/dual_owned_profile.ak": "f646333017027598813a35ed26162d40e762646a36aaea8b595b7630cbf29e53",
+    "on-chain/validators/project_dual_delegated_probe.ak": "60699d4a645945ab41ba41d9999d7dfba0f00d47b9362a39d9259e3ba63bff49",
+    "off-chain/coordination/dual-lifecycle-identity.mjs": "c611c4610362b1728c5e10433d4d2b275c93dcd95d1f54e85844f8332731f56b"
+  },
+  "new_files": {
+    "on-chain/lib/grantflow/dual_lifecycle_genesis.ak": "ca33e37528ba7eb34ec68beed2da493b0d56bebbf7be8216bc06f79ee0ab7dee",
+    "on-chain/validators/project_dual_lifecycle_probe.ak": "90803df97d0d49ff1c3099a14f216ccd3c13fd9705b76f28ad98f95d51659b0a",
+    "on-chain/lib/grantflow/tests/dual_lifecycle_genesis_test.ak": "d172730916cec34032285da6ac3bc98a07c7816d86d65a08bff9cfb8ed874686",
+    "off-chain/experiments/dual-lifecycle-genesis-size.mjs": "dc2fc9c4f492faa803605f4dcc4ac0e88b384d59c200204ea4672d7897e50069",
+    "spec/experiments/cardano/GF-FIX-005B2A.md": "c80005b6372104b57a170e902f4a0804082a526978178683ab855e1260f4428c"
+  },
+  "expected_aiken_checks": 30,
+  "deployable": false,
+  "authoring_corrections": [
+    {
+      "file": "on-chain/lib/grantflow/dual_lifecycle_genesis.ak",
+      "reason": "Aiken stdlib v4: inferir el tipo de retorno de genesis_mint; assets.Value no exportado.",
+      "previous_sha256": "9a7d461b8a89c3c239f9ce6f2bcc71315712bf61b263a42bd4c21b5a94d4cf73"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+    Compiling grantflow/on-chain 0.0.0 (.)
+    Compiling aiken-lang/stdlib v4.0.0 (./build/packages/aiken-lang-stdlib)
+    Compiling input-output-hk/contracts-library-aiken v0.1.0 (./build/packages/input-output-hk-contracts-library-aiken)
+        Error aiken::check::unknown::module_type
+
+  × While trying to make sense of your code...
+  ╰─▶ I looked for 'Value' in module 'cardano/assets' but couldn't find it.
+      
+    ╭─[./lib/grantflow/dual_lifecycle_genesis.ak:49:42]
+ 47 │   Output { address: address.from_script(n.project_policy), value: assets.from_lovelace(n.technical_deposit) |> assets.add(n.project_policy, token, 1), datum: InlineDatum(raw), reference_script: None }
+ 48 │ }
+ 49 │ pub fn genesis_mint(policy: PolicyId) -> assets.Value {
+    ·                                          ──────┬─────
+    ·                                                ╰── not exported?
+ 50 │   assets.from_asset(policy, project_token_name, 1)
+ 51 │     |> assets.add(policy, dual_agreements_token, 1)
+    ╰────
+  help: Did you forget to make this value public?
+        
+        Values from module must be exported using the keyword 'pub' in
+        order to be available from other modules.
+        For example:
+        
+          ┍━ aiken/foo.ak ━━━━━━━━
+          │ fn foo() { "foo" }
+          │
+          │ pub type Bar {
+          │   Bar
+          │ }
+        
+        The function 'foo' is private and can't be accessed from outside of
+        the 'aiken/foo' module. But the data-type 'Bar' is public and
+        available.
+        
+
+      Summary 1 error, 0 warnings

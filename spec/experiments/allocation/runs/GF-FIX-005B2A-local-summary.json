@@ -1,0 +1,127 @@
+{
+  "status": "GENESIS_FUNCTIONAL_VALIDATED_RAW_PUBLICATION_BLOCKED",
+  "base_commit": "a2bc6cee25a2e07cc4a5c95206f96b0c83756bad",
+  "previous_candidate_blueprint_sha256": "4608735fd1c57f3c16a036cc9b4b04d9d9e212a4cb5eb2725837ec12d9af1348",
+  "candidate_blueprint_sha256": "07abaa367b23e23a1795ace14a80bde6b62078516e3de8b51fec22c33896f225",
+  "sources_reviewed": {
+    "spec/experiments/cardano/GF-FIX-005A.md": "bafcfdc09e2593db3bd0d9cc68e7e21bb5d1fc5e3e2d41d2952d43a5949a6a57",
+    "spec/experiments/cardano/GF-FIX-005B1-manifest.json": "6eb1433256dda8f181213240ead22154d5eafc045aa0c13c4f760373a6242c5a",
+    "on-chain/lib/grantflow/dual_lifecycle_identity.ak": "e81e5ffc3f120f524a928c439d0fce78ab765e180fd443b445020ee82996e594",
+    "on-chain/lib/grantflow/dual_order_io.ak": "6ba53dfa8e913c56b1d926de9eedd6c064e040b6bbe356cacb0f7bd7c3b43de6",
+    "on-chain/lib/grantflow/dual_receipt.ak": "f3c0aeaab26376f1ad33a900136bfdeb9ec37ade7f7b0229add33c92e2510270",
+    "on-chain/lib/grantflow/dual_ownership.ak": "22c15f9c6aab4e2030a1c81869a5e9eab47fadad2eb64ba6e3c3a4db6302936e",
+    "on-chain/lib/grantflow/dual_custody.ak": "9b771a51cce0d120c3bc4210d3e724a76afcf3968a5cb11306dcdeb01c5058d1",
+    "on-chain/lib/grantflow/dual_maintenance_forward.ak": "c69e97bcb45e0dc94c31d79bd1e2652b94f6048c788aba7aeea4e4153b40680f",
+    "on-chain/lib/grantflow/dual_owned_profile.ak": "f646333017027598813a35ed26162d40e762646a36aaea8b595b7630cbf29e53",
+    "on-chain/validators/project_dual_delegated_probe.ak": "60699d4a645945ab41ba41d9999d7dfba0f00d47b9362a39d9259e3ba63bff49",
+    "off-chain/coordination/dual-lifecycle-identity.mjs": "c611c4610362b1728c5e10433d4d2b275c93dcd95d1f54e85844f8332731f56b"
+  },
+  "sources": {
+    "on-chain/lib/grantflow/dual_lifecycle_genesis.ak": "ca33e37528ba7eb34ec68beed2da493b0d56bebbf7be8216bc06f79ee0ab7dee",
+    "on-chain/validators/project_dual_lifecycle_probe.ak": "90803df97d0d49ff1c3099a14f216ccd3c13fd9705b76f28ad98f95d51659b0a",
+    "on-chain/lib/grantflow/tests/dual_lifecycle_genesis_test.ak": "d172730916cec34032285da6ac3bc98a07c7816d86d65a08bff9cfb8ed874686",
+    "off-chain/experiments/dual-lifecycle-genesis-size.mjs": "dc2fc9c4f492faa803605f4dcc4ac0e88b384d59c200204ea4672d7897e50069",
+    "spec/experiments/cardano/GF-FIX-005B2A.md": "c80005b6372104b57a170e902f4a0804082a526978178683ab855e1260f4428c",
+    "spec/experiments/cardano/GF-FIX-005B2A-manifest.json": "21ceb45be4caa60d6612230e31d407e9d67efe8d39aa40adaef6bbed8eb22b8f"
+  },
+  "manifest_sha256": "21ceb45be4caa60d6612230e31d407e9d67efe8d39aa40adaef6bbed8eb22b8f",
+  "tests": {
+    "aiken": 30,
+    "passed": 30,
+    "failed": 0,
+    "positive": 2,
+    "adversarial": 28
+  },
+  "positive_execution_units": {
+    "accept_genesis": {
+      "mem": 1203170,
+      "cpu": 510807176
+    },
+    "accept_reordered_outputs": {
+      "mem": 1223118,
+      "cpu": 517072962
+    }
+  },
+  "aiken_modules_sha256": "02ab752584eb64336e525ddcd244bba85155010d24eea29f1ff3567292efdb20",
+  "size": {
+    "blueprint_sha256": "07abaa367b23e23a1795ace14a80bde6b62078516e3de8b51fec22c33896f225",
+    "manifest_hash": "d6cb060b67eaebb1b77e3f39571c9e66ffa82b0e263a16a47448edd6531d1a6a",
+    "old_core": {
+      "hash": "44ecc0bcac565ba15411c50f2976b0acd8e24d991d61a63e9d1032d0",
+      "ledger_script_bytes": 14470,
+      "transport_bytes": 14473,
+      "transport_overhead_bytes": 3
+    },
+    "candidate_core": {
+      "hash": "1a031ccaacb88cba8400fe3dfab0d7b427e704f269915b1fcf0cc798",
+      "ledger_script_bytes": 17394,
+      "transport_bytes": 17397,
+      "transport_overhead_bytes": 3
+    },
+    "settlement": {
+      "hash": "8cd0e0991443dbc3767f07fe6942f43e692afa65438c6a156fdf91a4",
+      "ledger_script_bytes": 15535,
+      "transport_bytes": 15538,
+      "transport_overhead_bytes": 3
+    },
+    "maintenance": {
+      "hash": "4a0319877be0c6546bac4c9a43227fdabc84ba9abcb2fa46057de380",
+      "ledger_script_bytes": 9038,
+      "transport_bytes": 9041,
+      "transport_overhead_bytes": 3
+    },
+    "delta_core_bytes": 2924,
+    "historical_max_tx_size": 16384,
+    "raw_margin_bytes": -1010,
+    "raw_size_blocked": true,
+    "publication_verified": false,
+    "genesis_transaction_evaluated": false,
+    "signed": false,
+    "submitted": false,
+    "ledger_phase1": false,
+    "deployable": false
+  },
+  "size_record_sha256": "8b7cfbab468aa6dc9b6ef7fa69763f871c15ed1320e0474cdf7b8850bd69d3b2",
+  "compiler_correction": "R1",
+  "original_compilation_failure_preserved": true,
+  "build_passed": true,
+  "genesis_predicate_unit_validated": true,
+  "raw_publication_blocked": true,
+  "physical_redistribution_required": true,
+  "publication_verified": false,
+  "genesis_transaction_evaluated": false,
+  "authenticated_issuance_complete": false,
+  "terminal_retirement_implemented": false,
+  "candidate_promoted": false,
+  "signed": false,
+  "submitted": false,
+  "ledger_phase1": false,
+  "deployable": false,
+  "logs": {
+    "functional": {
+      "path": "spec/experiments/allocation/runs/GF-FIX-005B2A-R1-functional-20261213T044028Z.txt",
+      "sha256": "d2a13187d90d7124e5272fc2415a9eba9b6c03353fc53cb6d0f62ab4423037b4",
+      "bytes": 55199
+    },
+    "build": {
+      "path": "spec/experiments/allocation/runs/GF-FIX-005B2A-R1-build-20261213T044143Z.txt",
+      "sha256": "48b63e214dc3394cfe7d640c9604d5a56831f823a84dab29e7fba4517bdda711",
+      "bytes": 324
+    },
+    "size": {
+      "path": "spec/experiments/allocation/runs/GF-FIX-005B2A-R1-size-20261213T044303Z.txt",
+      "sha256": "d000a219ef9132eedec768d0e855b619afaeb34dfdba5e0e6ef3b33a07f11b7b",
+      "bytes": 1110
+    },
+    "original-GF-FIX-005B2A-build-20261213T043745Z": {
+      "path": "spec/experiments/allocation/runs/GF-FIX-005B2A-build-20261213T043745Z.txt",
+      "sha256": "3132417003522086f334d78a4d1eb8c7499e17ed62a652c4820339340d5d3969",
+      "bytes": 1666
+    },
+    "original-GF-FIX-005B2A-functional-20261213T043657Z": {
+      "path": "spec/experiments/allocation/runs/GF-FIX-005B2A-functional-20261213T043657Z.txt",
+      "sha256": "3132417003522086f334d78a4d1eb8c7499e17ed62a652c4820339340d5d3969",
+      "bytes": 1666
+    }
+  }
+}
