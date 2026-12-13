@@ -45,7 +45,7 @@ pub fn dual_project_output(r: DualProjectContext) -> Output {
     datum: InlineDatum(raw), reference_script: None }
 }
 fn positive64(n: Int) -> Bool { n > 0 && n <= max_u64 }
-fn valid_context(policy: PolicyId, r: DualProjectContext, c: DualContext) -> Bool {
+pub fn valid_context(policy: PolicyId, r: DualProjectContext, c: DualContext) -> Bool {
   and {
     length_of_bytearray(policy) == 28, r.project_policy == policy, c.project_policy == policy,
     r.phase == Open, positive64(r.version), positive64(r.rate_version), positive64(r.technical_deposit),
@@ -102,7 +102,7 @@ pub fn dual_payment_output(policy: PolicyId, hash: ByteArray, p: NominalPayment)
   Output { address: address.from_verification_key(p.recipient), value: assets.from_lovelace(p.lovelace),
     datum: InlineDatum(raw), reference_script: None }
 }
-fn exact_payment(policy: PolicyId, hash: ByteArray, p: NominalPayment, outputs: List<Output>) -> Bool {
+pub fn exact_payment(policy: PolicyId, hash: ByteArray, p: NominalPayment, outputs: List<Output>) -> Bool {
   let wanted = dual_payment_output(policy, hash, p)
   when list.filter(outputs, fn(o) { o.datum == wanted.datum }) is {
     [out] -> out == wanted

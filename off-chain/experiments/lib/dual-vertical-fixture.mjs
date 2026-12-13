@@ -72,9 +72,9 @@ export function dualFixture(policy,scenario,txWindow,blake){
  const payments=plan.payments.map(p=>({...p,data:record(hex('GRANTFLOW/DUAL/PAYMENT/V1'),policy,content,p.recipient)}));
  return {scenario,root:st(ref(1),deposit,hex('PROJECT'),root),before,after,payments,anchor,order,follow,receiptToken,receiptDeposit:deposit,content,orderId,total,recognized:total*k,signers:[...new Set([payer,authority,...plan.requiredFunderSigners])].sort(),payer,forward:record(policy,dataRef(anchor),dataRef(ref(100)),'55'.repeat(32)),mintRedeemer:record(dataRef(anchor)),financialRefs};
 }
-export function prepareDualVertical(f,mesh,scripts,encodeData,slots){
+export function prepareDualVertical(f,mesh,scripts,encodeData,slots,rootPolicyOf=d=>d.fields[0]){
  const p=scripts.core.hash,raw=mesh.serializePlutusScript(scripts.core.script,0),address=typeof raw==='string'?raw:raw.address;
- assert.equal(f.root.data.fields[0],p,'Fixture de otra política');assert.notEqual(p,scripts.specialist.hash);
+ assert.equal(rootPolicyOf(f.root.data),p,'Fixture de otra política');assert.notEqual(p,scripts.specialist.hash);
  const wallet=k=>mesh.serializeAddressObj(mesh.pubKeyAddress(k),0),changeAddress=wallet(f.payer);
  const utxo=(r,a,coin,token,d)=>({input:r,output:{address:a,amount:[{unit:'lovelace',quantity:String(coin)},...(token?[{unit:p+token,quantity:'1'}]:[])],...(d?{plutusData:encodeData(d)}:{})}});
  const state=s=>utxo(s.ref,address,s.coin,s.token,s.data);

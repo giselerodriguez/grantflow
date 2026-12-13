@@ -32,7 +32,7 @@ pub type DualFinancialDatum {
   DualAgreementDatum { agreement: AgreementPosition }
   DualNeedDatum { need: AuthorizedNeed }
 }
-type ExpectedOutput {
+pub type ExpectedOutput {
   token: ByteArray,
   output: Output,
 }
@@ -79,7 +79,7 @@ fn commitment_outputs(policy: PolicyId, cs: List<DualCommitment>, seeds: List<Ou
     _ -> None
   }
 }
-fn expected_outputs(policy: PolicyId, cs: List<DualCommitment>, seeds: List<OutputReference>, agreements: List<AgreementPosition>, needs: List<AuthorizedNeed>) -> Option<List<ExpectedOutput>> {
+pub fn expected_outputs(policy: PolicyId, cs: List<DualCommitment>, seeds: List<OutputReference>, agreements: List<AgreementPosition>, needs: List<AuthorizedNeed>) -> Option<List<ExpectedOutput>> {
   when commitment_outputs(policy, cs, seeds) is {
     None -> None
     Some(co) -> Some(list.concat(co, list.concat(
@@ -97,7 +97,7 @@ fn unique_tokens(xs: List<ExpectedOutput>) -> Bool {
     [x, ..rest] -> !list.any(rest, fn(y) { y.token == x.token }) && unique_tokens(rest)
   }
 }
-fn unique_refs(xs: List<Input>) -> Bool {
+pub fn unique_refs(xs: List<Input>) -> Bool {
   when xs is {
     [] -> True
     [x, ..rest] -> !list.any(rest, fn(y) { y.output_reference == x.output_reference }) && unique_refs(rest)

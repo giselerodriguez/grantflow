@@ -52,3 +52,6 @@
 
 # Evidencia original FIX-004B1.
 /allocation/runs/GF-FIX-004B1-*.txt -text !eol
+
+# Evidencia original FIX-004B2.
+/allocation/runs/GF-FIX-004B2-*.txt -text !eol
