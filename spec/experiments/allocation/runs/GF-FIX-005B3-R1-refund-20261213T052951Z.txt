@@ -1,0 +1,74 @@
+    Compiling grantflow/on-chain 0.0.0 (.)
+    Compiling aiken-lang/stdlib v4.0.0 (./build/packages/aiken-lang-stdlib)
+    Compiling input-output-hk/contracts-library-aiken v0.1.0 (./build/packages/input-output-hk-contracts-library-aiken)
+   Collecting all tests scenarios within module(s): *project_dual_issue_refund_test*
+      Testing ...
+{
+  "seed": 3076286125,
+  "summary": {
+    "total": 4,
+    "passed": 4,
+    "failed": 0,
+    "kind": {
+      "unit": 4,
+      "property": 0
+    }
+  },
+  "modules": [
+    {
+      "name": "project_dual_issue_refund_test",
+      "summary": {
+        "total": 4,
+        "passed": 4,
+        "failed": 0,
+        "kind": {
+          "unit": 4,
+          "property": 0
+        }
+      },
+      "tests": [
+        {
+          "title": "plain_refund_no_extra_signer",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1327599,
+            "cpu": 528857214
+          }
+        },
+        {
+          "title": "combined_refund_only_sponsor_signs",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1470861,
+            "cpu": 596717638
+          }
+        },
+        {
+          "title": "topup_before_expiry",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1299685,
+            "cpu": 524027333
+          }
+        },
+        {
+          "title": "refund_rejects_cross_delegation",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 772579,
+            "cpu": 305607286
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = and {\n    only == input, tx.redeemers == [Pair(Spend(own_ref), raw_action)],\n    tx.mint == assets.zero, tx.withdrawals == [], tx.certificates == [],\n    tx.votes == [], tx.proposal_procedures == [], tx.current_treasury_amount == None, tx.treasury_donation == None,\n  }"
+          ]
+        }
+      ]
+    }
+  ]
+}
+      Summary 4 checks, 0 errors, 0 warnings

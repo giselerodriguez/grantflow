@@ -1,0 +1,266 @@
+{
+  "status": "ECONOMIC_ISSUANCE_FUNCTIONAL_VALIDATED_RAW_PUBLICATION_BLOCKED",
+  "base_commit": "94089fe3c241856676119f4fd755b7b7e2ebf4d1",
+  "base_summary_sha256": "7d049cc8074e9e6258a6671f331d45d8ebaa86740148aa4fd73543cf411dfba3",
+  "previous_candidate_blueprint_sha256": "3b643f36e52c146cafb4244996c506f8eccdd46791daa1e0dadd9a842be14e16",
+  "candidate_blueprint_sha256": "e38a96dde13890ad286e7f8c1deb17ec17585892500c55e0844615903abb1ad6",
+  "manifest_sha256": "c8eb97a9a62dc667329e1f723c178a59ae719a93c69c70b8958e23865a6cc962",
+  "sources_reviewed": {
+    "spec/experiments/cardano/GF-FIX-005A.md": "bafcfdc09e2593db3bd0d9cc68e7e21bb5d1fc5e3e2d41d2952d43a5949a6a57",
+    "spec/experiments/cardano/GF-FIX-005B2B-manifest.json": "c0ee489a75668e0f0d92535462cd8720049c181fb6faebc1b38d6ac7b5e3af5a",
+    "spec/experiments/cardano/GF-FIX-005B2B.md": "17597c9fafc744b96961e73420decb85598864bf182411fe47b8ae3e4f4923c2",
+    "spec/experiments/cardano/GF-FIX-005B2R.md": "c97caa2439ce858c3ca3e439f87eeead83b27e26c01bed86d91a96d3ea8b9f2c",
+    "on-chain/lib/grantflow/dual_lifecycle_identity.ak": "e81e5ffc3f120f524a928c439d0fce78ab765e180fd443b445020ee82996e594",
+    "on-chain/lib/grantflow/dual_lifecycle_genesis.ak": "ca33e37528ba7eb34ec68beed2da493b0d56bebbf7be8216bc06f79ee0ab7dee",
+    "on-chain/lib/grantflow/dual_lifecycle_forward.ak": "53d41f75ebc829d21d49af51c1e1e421c563f4a1601074ecd72c701f6deb7991",
+    "on-chain/lib/grantflow/dual_maintenance_forward.ak": "c69e97bcb45e0dc94c31d79bd1e2652b94f6048c788aba7aeea4e4153b40680f",
+    "on-chain/lib/grantflow/dual_order_io.ak": "6ba53dfa8e913c56b1d926de9eedd6c064e040b6bbe356cacb0f7bd7c3b43de6",
+    "on-chain/lib/grantflow/dual_ownership.ak": "22c15f9c6aab4e2030a1c81869a5e9eab47fadad2eb64ba6e3c3a4db6302936e",
+    "on-chain/lib/grantflow/dual_custody.ak": "9b771a51cce0d120c3bc4210d3e724a76afcf3968a5cb11306dcdeb01c5058d1",
+    "on-chain/lib/grantflow/dual_agreement.ak": "684df7ab200ab107d8c1af66ae25af9c4d37f5fa14f4c2a15047165fa0ed2f30",
+    "on-chain/lib/grantflow/dual_valuation.ak": "9d90c28974c6ba3dfd60e43df6b9f5ed8cd6f0123829052ce2bb6c247d0c8092",
+    "on-chain/lib/grantflow/dual_authorization.ak": "a5b7e9806d05b6721d62a3fb0453807c14cc55cd9b947f36f5a62a211e9f887d",
+    "on-chain/lib/grantflow/dual_settlement.ak": "a1f9baf1773229d6e58272678388168e5fc24ea342be593c778e689662528f6d",
+    "on-chain/lib/grantflow/dual_arithmetic.ak": "27f99d4071a7a037c4cee6f40148f3b01a04714edebf5f18fa8c892e145a5153",
+    "on-chain/lib/grantflow/dual_time.ak": "0c137c54deb22b3b93cf01acef0977d9a72bb68021224b5854167120c8d2a8da",
+    "on-chain/lib/grantflow/dual_state_maintenance.ak": "1576e89b111e8de0e9aa421d21f0ab097f40567697f97e6763e3203ee6ca9f40",
+    "on-chain/lib/grantflow/dual_owned_profile.ak": "f646333017027598813a35ed26162d40e762646a36aaea8b595b7630cbf29e53",
+    "on-chain/lib/grantflow/obligation_registry.ak": "9e04a3e4d088c03c63ef5085349e7ec585952b92457ee35160ce016bd9de1ec0",
+    "on-chain/lib/grantflow/agreement_budget.ak": "7f3170cf897aa74e85fa14f36060c3030c18c8b06a0c5e24326e685dfcd669f0",
+    "on-chain/lib/grantflow/types.ak": "8a13ffb1f84553002ed2049be83e10171d0e00970258e194e32aaba1582c0bc2",
+    "on-chain/validators/project_dual_lifecycle_forward_probe.ak": "20283bb9c9c00a03b06742a4cbb2ddd20475182a0e179dc9ea07d6439c71841d",
+    "on-chain/validators/maintenance_dual_lifecycle_probe.ak": "6715238a28b1abb14a21a9be346efd2eb3a71ff48b699eec4d7c07f4e57994d6",
+    "on-chain/validators/project_dual_lifecycle_forward_test.ak": "2aa44dcb1fe2d4a1d1e9d1e0840d19fafe04864c8863e95bd409cfc12da2a97c",
+    "on-chain/validators/project_dual_lifecycle_maintenance_test.ak": "4b08afaacb995e6052b25629d35857e706071aa814674010bf4f6aa201fa0b34",
+    "on-chain/validators/project_dual_lifecycle_refund_test.ak": "8228403f7e79f96706179dbd5866000f8aa228f6b87b319f97ce3b557d107cb2",
+    "on-chain/validators/settlement_dual_owned_compact_probe.ak": "5cec4064cb050ef2f56a4425ff20640982673444131ca6a7995afe52e91686cf",
+    "off-chain/experiments/dual-lifecycle-forward-size.mjs": "75616103486696552b6f2fe77bf7f35a1f5936ff96f34b4250c686691b7445a7",
+    "off-chain/coordination/dual-lifecycle-identity.mjs": "c611c4610362b1728c5e10433d4d2b275c93dcd95d1f54e85844f8332731f56b",
+    "off-chain/coordination/linked-settlement-builder.mjs": "ab23d8a6ce46a8b5d0da0ad7160f81c7d585ff26ad7ff97213c3c9d082c4026b",
+    "off-chain/experiments/lib/modular-profile.mjs": "5b7b9bb0a1d12783616f9c91e524fafbd640fa8b52e509e672e52c15d97af068",
+    "off-chain/experiments/lib/preprod-cofunding-audit.mjs": "06cfdf7822dc4d00f845cae3dc991c13b09699b06a6d72b3d0333f553337de51"
+  },
+  "sources": {
+    "off-chain/experiments/dual-lifecycle-issue-size.mjs": "34ab08d36dd599702ba1e27abf37ee9fb91519d3f5d4ab7c65b912b377a04c34",
+    "on-chain/lib/grantflow/dual_lifecycle_issue.ak": "93fe48bd5edb8d9debaf0bfbc0a277474ad8eba05ea27440b3cb39da46cd5f47",
+    "on-chain/validators/maintenance_dual_issue_probe.ak": "9a297247fbf57466535e877d29961714418f46f55ab2d386b767825f67f20e8a",
+    "on-chain/validators/project_dual_issue_maintenance_test.ak": "0f7e44128465083160cdf983d2dd27f5d7872a6b788b85c0e38a031d0a4e2ce2",
+    "on-chain/validators/project_dual_issue_probe.ak": "054136861cf85054cf55a025096a37db1e706042dcead7e4f3a788ef56a43e49",
+    "on-chain/validators/project_dual_issue_refund_test.ak": "94298689f8261c42028dd26198699dd65a838dc91ed1c8f923a2e4aaaf7ab788",
+    "on-chain/validators/project_dual_issue_test.ak": "cf553f124adf83bcb107c1b0aa301529590c28c060de987691b7845c6b2a2048",
+    "spec/experiments/cardano/GF-FIX-005B3.md": "93f46bc498112c382fa020bd70e9ba7d6055179998a4272df6b1383f3c62f3cc",
+    "spec/experiments/cardano/GF-FIX-005B3-manifest.json": "c8eb97a9a62dc667329e1f723c178a59ae719a93c69c70b8958e23865a6cc962"
+  },
+  "tests": {
+    "aiken": 49,
+    "passed": 49,
+    "failed": 0,
+    "positive": 16,
+    "adversarial": 33,
+    "suites": {
+      "issuance": {
+        "passed": 38,
+        "failed": 0,
+        "positive": 8,
+        "adversarial": 30,
+        "tests_sha256": "92ec7af5ad96a1effaa3a2b0e57c9c556c33d2036d8ffcc60856d63588e66c96",
+        "positive_execution_units": {
+          "accept_agreement": {
+            "mem": 2696596,
+            "cpu": 1198326711
+          },
+          "accept_need": {
+            "mem": 2781625,
+            "cpu": 1236526599
+          },
+          "accept_reordered": {
+            "mem": 2836769,
+            "cpu": 1258613346
+          },
+          "accept_sponsored_predecessor": {
+            "mem": 2703172,
+            "cpu": 1200652016
+          },
+          "accept_middle": {
+            "mem": 2815609,
+            "cpu": 1271576913
+          },
+          "accept_legacy_abi": {
+            "mem": 42221,
+            "cpu": 24365779
+          },
+          "accept_legacy_genesis": {
+            "mem": 1706565,
+            "cpu": 733639949
+          },
+          "accept_genesis_outputs_as_issue_prestate": {
+            "mem": 5662268,
+            "cpu": 2498898895
+          }
+        }
+      },
+      "maintenance": {
+        "passed": 7,
+        "failed": 0,
+        "positive": 5,
+        "adversarial": 2,
+        "tests_sha256": "7fa1c4421133a4f4af5265b7e7650b092a2e7e2326180b12e356f41dd5d32db9",
+        "positive_execution_units": {
+          "topup_root_only_sponsor": {
+            "mem": 1216160,
+            "cpu": 482401746
+          },
+          "topup_agreement_only_sponsor": {
+            "mem": 1464285,
+            "cpu": 585746766
+          },
+          "topup_need_only_sponsor": {
+            "mem": 1465708,
+            "cpu": 585443412
+          },
+          "topup_sentinel_only_sponsor": {
+            "mem": 1316989,
+            "cpu": 498679944
+          },
+          "topup_receipt_only_sponsor": {
+            "mem": 1375806,
+            "cpu": 546498092
+          }
+        }
+      },
+      "refund": {
+        "passed": 4,
+        "failed": 0,
+        "positive": 3,
+        "adversarial": 1,
+        "tests_sha256": "0610dec3e8e92eb6061f4305c1af99406e43465887485e9c19592c8417f6875e",
+        "positive_execution_units": {
+          "plain_refund_no_extra_signer": {
+            "mem": 1327599,
+            "cpu": 528857214
+          },
+          "combined_refund_only_sponsor_signs": {
+            "mem": 1470861,
+            "cpu": 596717638
+          },
+          "topup_before_expiry": {
+            "mem": 1299685,
+            "cpu": 524027333
+          }
+        }
+      }
+    }
+  },
+  "size": {
+    "blueprint_sha256": "e38a96dde13890ad286e7f8c1deb17ec17585892500c55e0844615903abb1ad6",
+    "manifest_hash": "d6cb060b67eaebb1b77e3f39571c9e66ffa82b0e263a16a47448edd6531d1a6a",
+    "baseline": {
+      "core": {
+        "hash": "53b0469644e7372def31e1e644646a239ecc89668d26f9738916f2aa",
+        "ledger_script_bytes": 15107,
+        "transport_bytes": 15110,
+        "transport_overhead_bytes": 3
+      },
+      "settlement": {
+        "hash": "8cd0e0991443dbc3767f07fe6942f43e692afa65438c6a156fdf91a4",
+        "ledger_script_bytes": 15535,
+        "transport_bytes": 15538,
+        "transport_overhead_bytes": 3
+      },
+      "lifecycle": {
+        "hash": "2b5fac93c518b021fb2673e8ac9952b968bca729b01a6cdeb2540094",
+        "ledger_script_bytes": 12826,
+        "transport_bytes": 12829,
+        "transport_overhead_bytes": 3
+      }
+    },
+    "scripts": {
+      "core": {
+        "hash": "f3383247ba7c7aaf6b5e0a3da17f5b1caeadb1703181b4f766eb40d7",
+        "ledger_script_bytes": 16254,
+        "transport_bytes": 16257,
+        "transport_overhead_bytes": 3
+      },
+      "settlement": {
+        "hash": "8cd0e0991443dbc3767f07fe6942f43e692afa65438c6a156fdf91a4",
+        "ledger_script_bytes": 15535,
+        "transport_bytes": 15538,
+        "transport_overhead_bytes": 3
+      },
+      "lifecycle": {
+        "hash": "f69329ff730b948eb8c570e2c78ad6d4d627d73be8a5920835222879",
+        "ledger_script_bytes": 20462,
+        "transport_bytes": 20465,
+        "transport_overhead_bytes": 3
+      }
+    },
+    "raw_margins": {
+      "core": 130,
+      "settlement": 849,
+      "lifecycle": -4078
+    },
+    "aggregate_ledger_bytes": 52251,
+    "delta_aggregate_vs_b2r": 8783,
+    "issue_reference_bytes": 36716,
+    "historical_max_tx_size": 16384,
+    "raw_size_blocked": true,
+    "publication_verified": false,
+    "issue_transaction_evaluated": false,
+    "regressions_transactional_pending": true,
+    "signed": false,
+    "submitted": false,
+    "ledger_phase1": false,
+    "deployable": false
+  },
+  "size_record_sha256": "6c29225d5e15db679f094d28b581bdef620853d5c08ebeeb27fd9928c521ce66",
+  "compiler_correction": "R1",
+  "original_compilation_failure_preserved": true,
+  "build_passed": true,
+  "agreement_issuance_unit_validated": true,
+  "need_issuance_unit_validated": true,
+  "raw_publication_blocked": true,
+  "physical_redistribution_required": true,
+  "publication_verified": false,
+  "issue_transaction_evaluated": false,
+  "regressions_transactional_pending": true,
+  "authenticated_issuance_complete": false,
+  "terminal_retirement_implemented": false,
+  "physical_architecture_finalized": false,
+  "candidate_promoted": false,
+  "signed": false,
+  "submitted": false,
+  "ledger_phase1": false,
+  "deployable": false,
+  "logs": {
+    "issuance": {
+      "path": "spec/experiments/allocation/runs/GF-FIX-005B3-R1-issuance-20261213T052712Z.txt",
+      "sha256": "5fdd8bd0e53263658b142358a4a4247292a738af752bd795ff2a9f2ac65e705a",
+      "bytes": 36960
+    },
+    "maintenance": {
+      "path": "spec/experiments/allocation/runs/GF-FIX-005B3-R1-maintenance-20261213T052843Z.txt",
+      "sha256": "a571f5e08594fa8779fbbcfb4409edb11ba16001640402438ff035227483493c",
+      "bytes": 2787
+    },
+    "refund": {
+      "path": "spec/experiments/allocation/runs/GF-FIX-005B3-R1-refund-20261213T052951Z.txt",
+      "sha256": "799479adc46f7bb0d9a37b8b2a125f7251fe70e0c505b3e1c6b74204bd50f771",
+      "bytes": 2178
+    },
+    "build": {
+      "path": "spec/experiments/allocation/runs/GF-FIX-005B3-R1-build-20261213T053104Z.txt",
+      "sha256": "48b63e214dc3394cfe7d640c9604d5a56831f823a84dab29e7fba4517bdda711",
+      "bytes": 324
+    },
+    "size": {
+      "path": "spec/experiments/allocation/runs/GF-FIX-005B3-R1-size-20261213T053213Z.txt",
+      "sha256": "bec979cb736596d9d80c5ce5d531575a1582a537ddf2c312ecca34f3d28a52ed",
+      "bytes": 1581
+    },
+    "original-issuance": {
+      "path": "spec/experiments/allocation/runs/GF-FIX-005B3-issuance-20261213T052502Z.txt",
+      "sha256": "4af86be6472d799a63d2fbe03c302ffde147a4ae6aa34fe9075dda0a84ced709",
+      "bytes": 1397
+    }
+  }
+}
