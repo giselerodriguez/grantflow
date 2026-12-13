@@ -1,0 +1,23 @@
+{
+  "increment": "GF-FIX-005B4B4C",
+  "base_commit": "4d5b9dff56f1639097716ca82f7b4f963d1aee8e",
+  "base_files_sha256": {
+    "spec/experiments/allocation/runs/GF-FIX-005B4B3-local-summary.json": "4155b25963ebd65fe7ee8f1d636d9b191c8cd5c812a7855b8e142625adaceb01",
+    "spec/experiments/allocation/runs/GF-FIX-005B4B4A-local-summary.json": "4c08f14481631ef312b6af65b71f1aa9e2981544323bad99ee8b5b871673bef8",
+    "spec/experiments/allocation/runs/GF-FIX-005B4B4B-local-summary.json": "c6c28fb78f16a4b8f705f21b90db49d0dd37be14331192e0163dd6d94cb2cf46",
+    "spec/experiments/allocation/runs/GF-FIX-005B-ARCH-B3B3-local-summary.json": "7e5b26d0df4602c28d8853a25d046bd0aa2085ee5e79022104fd7d0935d52459",
+    "spec/experiments/allocation/runs/GF-FIX-004C2R-local-summary.json": "6072b8a0fc4a93c803961c23d24b160ea27ec82439ec558f6d3eaffb6f700014",
+    "spec/experiments/cardano/GF-FIX-005A.md": "bafcfdc09e2593db3bd0d9cc68e7e21bb5d1fc5e3e2d41d2952d43a5949a6a57",
+    "spec/experiments/cardano/GF-FIX-005B-ARCH.md": "9be8df03b4865cf2353d31bd6ddb7b4cd07d46e59ad59b41d5cb5b0e9e761464",
+    "off-chain/coordination/reference-script-fee.mjs": "ce8fddd37c747de4c8069068caca449602375e288c172f1a23d28a4c9a5b6f91"
+  },
+  "new_files": {
+    "off-chain/experiments/dual-terminal-control-audit.mjs": "30812a517078eed7c3bc0b9786043dbb6a6ee73c57c7ba8e8d95be0811203bb9",
+    "spec/experiments/cardano/GF-FIX-005B4B4C.md": "897cf01ef5e4691755c036655417fca755bf42d92033dc6e2c3abb918081533a"
+  },
+  "scope": "offline_historical_control_and_counterfactual_reference_fee",
+  "historical_summary_hashes_verified_locally": false,
+  "transactions_evaluated": 0,
+  "architecture_selected": false,
+  "deployable": false
+}

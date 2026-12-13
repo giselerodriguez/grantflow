@@ -1,0 +1,367 @@
+{
+  "increment": "GF-FIX-005B4B4C",
+  "status": "TERMINAL_CONTROL_REJECTED_ECONOMIC_CHARACTERIZATION_COMPLETE",
+  "base_commit": "4d5b9dff56f1639097716ca82f7b4f963d1aee8e",
+  "base_summary_sha256": "c6c28fb78f16a4b8f705f21b90db49d0dd37be14331192e0163dd6d94cb2cf46",
+  "manifest_sha256": "ce138a095e5dc648fe013399e588658f51c530434f726387627793c3f2e79f14",
+  "candidate_blueprint_sha256": "9df846351e1eee3dc6eadd160ba09549fc013505811b8820f02ef330f114530a",
+  "base_files_sha256": {
+    "spec/experiments/allocation/runs/GF-FIX-005B4B3-local-summary.json": "4155b25963ebd65fe7ee8f1d636d9b191c8cd5c812a7855b8e142625adaceb01",
+    "spec/experiments/allocation/runs/GF-FIX-005B4B4A-local-summary.json": "4c08f14481631ef312b6af65b71f1aa9e2981544323bad99ee8b5b871673bef8",
+    "spec/experiments/allocation/runs/GF-FIX-005B4B4B-local-summary.json": "c6c28fb78f16a4b8f705f21b90db49d0dd37be14331192e0163dd6d94cb2cf46",
+    "spec/experiments/allocation/runs/GF-FIX-005B-ARCH-B3B3-local-summary.json": "7e5b26d0df4602c28d8853a25d046bd0aa2085ee5e79022104fd7d0935d52459",
+    "spec/experiments/allocation/runs/GF-FIX-004C2R-local-summary.json": "6072b8a0fc4a93c803961c23d24b160ea27ec82439ec558f6d3eaffb6f700014",
+    "spec/experiments/cardano/GF-FIX-005A.md": "bafcfdc09e2593db3bd0d9cc68e7e21bb5d1fc5e3e2d41d2952d43a5949a6a57",
+    "spec/experiments/cardano/GF-FIX-005B-ARCH.md": "9be8df03b4865cf2353d31bd6ddb7b4cd07d46e59ad59b41d5cb5b0e9e761464",
+    "off-chain/coordination/reference-script-fee.mjs": "ce8fddd37c747de4c8069068caca449602375e288c172f1a23d28a4c9a5b6f91"
+  },
+  "sources": {
+    "off-chain/experiments/dual-terminal-control-audit.mjs": "30812a517078eed7c3bc0b9786043dbb6a6ee73c57c7ba8e8d95be0811203bb9",
+    "spec/experiments/cardano/GF-FIX-005B4B4C.md": "897cf01ef5e4691755c036655417fca755bf42d92033dc6e2c3abb918081533a"
+  },
+  "identity": {
+    "commit": "4d5b9dff56f1639097716ca82f7b4f963d1aee8e",
+    "summary_sha256": "c6c28fb78f16a4b8f705f21b90db49d0dd37be14331192e0163dd6d94cb2cf46",
+    "blueprint_sha256": "9df846351e1eee3dc6eadd160ba09549fc013505811b8820f02ef330f114530a",
+    "parameter_source": "GF-FIX-005B-ARCH-B3B3",
+    "parameters": {
+      "epoch": "331",
+      "max_tx_size": "16384",
+      "min_fee_a": "44",
+      "min_fee_b": "155381",
+      "coins_per_utxo_size": "4310",
+      "key_deposit": "2000000",
+      "max_tx_ex_mem": "17500000",
+      "max_tx_ex_steps": "10000000000",
+      "max_val_size": "5000",
+      "collateral_percent": "150",
+      "max_collateral_inputs": "3",
+      "price_mem": "0.0577",
+      "price_step": "0.0000721",
+      "min_fee_ref_script_cost_per_byte": "15"
+    }
+  },
+  "costs": {
+    "sizes": {
+      "B4B3": {
+        "policy": 14918,
+        "custody": 15421,
+        "issuance": 14184,
+        "capital": 9748,
+        "settlement": 16023,
+        "maintenance": 10554
+      },
+      "B4B4A": {
+        "policy": 18713,
+        "custody": 15885,
+        "issuance": 14184,
+        "capital": 9748,
+        "settlement": 16023,
+        "maintenance": 10554
+      },
+      "B4B4B": {
+        "policy": 23032,
+        "custody": 16661,
+        "issuance": 14184,
+        "capital": 9748,
+        "settlement": 16023,
+        "maintenance": 10554
+      }
+    },
+    "growth_L13": {
+      "policy": 3795,
+      "custody": 464,
+      "issuance": 0,
+      "capital": 0,
+      "settlement": 0,
+      "maintenance": 0
+    },
+    "growth_L15_L16": {
+      "policy": 4319,
+      "custody": 776,
+      "issuance": 0,
+      "capital": 0,
+      "settlement": 0,
+      "maintenance": 0
+    },
+    "cumulative_growth": {
+      "policy": 8114,
+      "custody": 1240,
+      "issuance": 0,
+      "capital": 0,
+      "settlement": 0,
+      "maintenance": 0
+    },
+    "aggregate_growth": 9354,
+    "limits": {
+      "raw": 16384,
+      "projected": 16117,
+      "reserve_target": 14505
+    },
+    "margins": {
+      "policy": {
+        "raw": -6648,
+        "projected": -6915,
+        "reserve_target": -8527
+      },
+      "custody": {
+        "raw": -277,
+        "projected": -544,
+        "reserve_target": -2156
+      },
+      "issuance": {
+        "raw": 2200,
+        "projected": 1933,
+        "reserve_target": 321
+      },
+      "capital": {
+        "raw": 6636,
+        "projected": 6369,
+        "reserve_target": 4757
+      },
+      "settlement": {
+        "raw": 361,
+        "projected": 94,
+        "reserve_target": -1518
+      },
+      "maintenance": {
+        "raw": 5830,
+        "projected": 5563,
+        "reserve_target": 3951
+      }
+    },
+    "required_core_reduction": {
+      "projected": 7459,
+      "reserve_target": 10683
+    },
+    "required_family_reduction": {
+      "projected": 7459,
+      "reserve_target": 12201
+    },
+    "l04": {
+      "B4B3": {
+        "reference_script_bytes": 40087,
+        "reference_fee_only_lovelace": "644766"
+      },
+      "B4B4A": {
+        "reference_script_bytes": 44346,
+        "reference_fee_only_lovelace": "721428"
+      },
+      "B4B4B": {
+        "reference_script_bytes": 49441,
+        "reference_fee_only_lovelace": "813138"
+      }
+    },
+    "l13": {
+      "B4B4A": {
+        "reference_script_bytes": 34598,
+        "reference_fee_only_lovelace": "545964"
+      },
+      "B4B4B": {
+        "reference_script_bytes": 39693,
+        "reference_fee_only_lovelace": "637674"
+      }
+    },
+    "l15_l16": {
+      "B4B4B": {
+        "reference_script_bytes": 39693,
+        "reference_fee_only_lovelace": "637674"
+      }
+    },
+    "l04_fee_growth_lovelace": "168372",
+    "l13_fee_growth_lovelace": "91710",
+    "script_byte_component_growth_lovelace": "40315740",
+    "counterfactual": true,
+    "full_fee_measured": false,
+    "minimum_ada_measured": false,
+    "transactions_constructed": 0,
+    "transactions_evaluated": 0
+  },
+  "historical_test_profiles": {
+    "L13": {
+      "source": "B4B4A R1",
+      "regression_on_B4B4B": false,
+      "profiles": [
+        {
+          "test": "accept_closing_without_rights_holders_signatures",
+          "mem": 2247759,
+          "cpu": 985677905
+        },
+        {
+          "test": "accept_expired_open",
+          "mem": 2326396,
+          "cpu": 1014663781
+        },
+        {
+          "test": "accept_zero_closing",
+          "mem": 2176998,
+          "cpu": 948899189
+        },
+        {
+          "test": "accept_zero_open_with_funder",
+          "mem": 2264575,
+          "cpu": 981710063
+        },
+        {
+          "test": "accept_same_owner_grouped",
+          "mem": 2211943,
+          "cpu": 960786081
+        },
+        {
+          "test": "accept_same_owner_separate",
+          "mem": 2247759,
+          "cpu": 985677905
+        },
+        {
+          "test": "accept_zero_same_owner",
+          "mem": 2176998,
+          "cpu": 948899189
+        },
+        {
+          "test": "accept_no_supplements",
+          "mem": 2254035,
+          "cpu": 987952236
+        },
+        {
+          "test": "accept_reordered",
+          "mem": 2316047,
+          "cpu": 1011250518
+        },
+        {
+          "test": "accept_zero_expired_open_no_funder",
+          "mem": 2255635,
+          "cpu": 977885065
+        },
+        {
+          "test": "accept_expired_economic_windows",
+          "mem": 2268387,
+          "cpu": 992910336
+        },
+        {
+          "test": "accept_exact_funding_no_change",
+          "mem": 2231860,
+          "cpu": 972714171
+        }
+      ]
+    },
+    "L15_L16": {
+      "source": "B4B4B",
+      "profiles": [
+        {
+          "test": "accept_agreement_head_with_tail",
+          "mem": 3266880,
+          "cpu": 1460252415
+        },
+        {
+          "test": "accept_need_head_with_tail",
+          "mem": 3267557,
+          "cpu": 1457456108
+        },
+        {
+          "test": "accept_receipt_head_with_tail",
+          "mem": 2359302,
+          "cpu": 1007814312
+        },
+        {
+          "test": "accept_agreement_last_head",
+          "mem": 3261454,
+          "cpu": 1457215609
+        },
+        {
+          "test": "accept_need_last_head",
+          "mem": 3262131,
+          "cpu": 1454419302
+        },
+        {
+          "test": "accept_receipt_last_head",
+          "mem": 2346617,
+          "cpu": 1002328229
+        },
+        {
+          "test": "accept_same_owner_separate_labels",
+          "mem": 3266880,
+          "cpu": 1460252415
+        },
+        {
+          "test": "accept_reordered",
+          "mem": 3357874,
+          "cpu": 1498759601
+        },
+        {
+          "test": "accept_no_supplements",
+          "mem": 3274320,
+          "cpu": 1462850444
+        },
+        {
+          "test": "accept_exact_funding",
+          "mem": 3210246,
+          "cpu": 1428669182
+        },
+        {
+          "test": "accept_receipt_no_supplements",
+          "mem": 2367306,
+          "cpu": 1010664968
+        }
+      ]
+    },
+    "representative": {
+      "L13": {
+        "test": "accept_closing_without_rights_holders_signatures",
+        "mem": 2247759,
+        "cpu": 985677905
+      },
+      "L15_agreement": {
+        "test": "accept_agreement_head_with_tail",
+        "mem": 3266880,
+        "cpu": 1460252415
+      },
+      "L15_need": {
+        "test": "accept_need_head_with_tail",
+        "mem": 3267557,
+        "cpu": 1457456108
+      },
+      "L16": {
+        "test": "accept_receipt_head_with_tail",
+        "mem": 2359302,
+        "cpu": 1007814312
+      }
+    },
+    "unit_test_costs_only": true
+  },
+  "verdict": {
+    "physical_control_rejected": true,
+    "reason": "RAW_SIZE_EXCESS_POLICY_AND_CUSTODY",
+    "publication_attempted": false,
+    "terminal_transactionally_validated": false,
+    "architecture_selected": false,
+    "deployable": false,
+    "next": "REDISTRIBUTION_WITHOUT_NEW_RETIREMENT_CREDENTIAL"
+  },
+  "runner_exit_code": 0,
+  "physical_control_rejected": true,
+  "economic_characterization_complete": true,
+  "new_aiken_tests_executed": 0,
+  "historical_tests_reexecuted": false,
+  "terminal_growth_probes_validated": true,
+  "terminal_transactionally_validated": false,
+  "aggregate_execution_units_validated": false,
+  "publication_verified": false,
+  "full_fee_measured": false,
+  "minimum_ada_measured": false,
+  "architecture_selected": false,
+  "candidate_promoted": false,
+  "deployable": false,
+  "reads": {
+    "rest": {},
+    "mesh_chain_calls": 0,
+    "signed": false,
+    "submitted": false,
+    "ledger_phase1": false
+  },
+  "logs": {
+    "control": {
+      "path": "spec/experiments/allocation/runs/GF-FIX-005B4B4C-control-20261213T195816Z.txt",
+      "sha256": "3f012eb57b5d9f77a924d040cfd42132b06a2b8248f6e706cbb19b9c124653a5"
+    }
+  }
+}
