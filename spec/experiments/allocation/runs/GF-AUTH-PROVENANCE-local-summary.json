@@ -1,0 +1,337 @@
+{
+  "increment": "GF-AUTH-PROVENANCE",
+  "status": "AUTH_NO_DESCRIPTOR_CONDITIONAL_PROVENANCE_VALIDATED",
+  "base_commit": "9cf6f77aaddfa31382924424fd2ade179e4fbf23",
+  "base_summary_sha256": "b570dbc680801eddc3798a8336ad4d402ed8a1b08b102ec2847620b0287862a6",
+  "manifest_sha256": "26dae4e2f1d88840372a8e862a6f427c9684d7a94703551dff06ed4b8ee623c3",
+  "candidate_blueprint_sha256": "0fa5f9796ad8613d51ab2d7de637e0b54b8e03329ce88fda6696af99397d8f35",
+  "base_files_sha256": {
+    "AGENTS.md": "db9d2c5168b2dbfe26b42933f667ea9fcf1ba34704719650dbc48031e873560d",
+    "off-chain/experiments/auth-applied-check.mjs": "7995e3267d825c1112a2cb543a0b97849d12a81c1566fc143ef1ecff48335054",
+    "off-chain/experiments/auth-applied-fixture.mjs": "be009cc348ac2587b104bdf1ecb1535534449fe215f4c077a040f5e7a8a8bef4",
+    "off-chain/experiments/auth-probe-identities.mjs": "a4cb73a33a793c983d4e9c46dd7328c3f8745ead4b6ba079afea4f6bbccbb74b",
+    "on-chain/aiken.lock": "fa3f46ca6ea34786463bfb894bcd8a655741b01db84448f7c8f9be0d5c0d2f0e",
+    "on-chain/aiken.toml": "ef529ae0b5b1bc6060c2d39ec787719b527d9f5b0a88df766a63fb565a3b5281",
+    "on-chain/lib/grantflow/auth_probe.ak": "7843268c5e01400dda5606f5f3fbb7430fbb65026ef6ce96180454849ff951b9",
+    "on-chain/lib/grantflow/dual_arithmetic.ak": "27f99d4071a7a037c4cee6f40148f3b01a04714edebf5f18fa8c892e145a5153",
+    "on-chain/lib/grantflow/dual_ownership.ak": "22c15f9c6aab4e2030a1c81869a5e9eab47fadad2eb64ba6e3c3a4db6302936e",
+    "on-chain/lib/grantflow/dual_split_identity.ak": "a522dc4fe05e89e67efeac9d830eaf1c20b4bcb278a25515ec026e705443a41f",
+    "on-chain/validators/capital_auth_probe.ak": "55e1718f7fffb1ed3b20debda90c140c13420fabe4d4574445c46a42abec507c",
+    "on-chain/validators/foreign_auth_probe.ak": "36b0ca904eea481579895d3ad290293e5626f23fa0abdf283929f41182644499",
+    "on-chain/validators/identity_auth_probe.ak": "097aac695ff6ebe554c0d47acadc3b4fb23b25515e1a0e3123a158229514ce93",
+    "on-chain/validators/project_auth_probe_test.ak": "b30d93fcf21eaf75df44e3e4ad2b7a8cb9150da1e7f437df29a187fa7f7cbac9",
+    "on-chain/validators/root_auth_probe.ak": "99f40fbd98be2010694724316df8b38ae9d86436fa7814901bd2d211dbe136c1",
+    "spec/experiments/cardano/GF-AUTH-TX.md": "209f2b85492493bf2efd18988bde24f0474d1451dadf866de4f5aa68db950699",
+    "spec/experiments/cardano/GF-AUTH-manifest-r1.json": "28baee4a56cfba8ab430cf370322b1e76abc2251b66079667376079fbc19e178",
+    "spec/experiments/cardano/GF-AUTH-manifest.json": "adda2b6091b99bea40c47944e2f810115204b5cbd08404c29f8668cdb597996a",
+    "spec/experiments/cardano/GF-AUTH.md": "8e2d4e54b64fbb4095eee79ebc9edc70eec2c2afc0080b5e61719fcbda1effcc",
+    "spec/experiments/cardano/GF-FIX-005A.md": "bafcfdc09e2593db3bd0d9cc68e7e21bb5d1fc5e3e2d41d2952d43a5949a6a57",
+    "spec/experiments/cardano/GF-FIX-005B-ARCH.md": "9be8df03b4865cf2353d31bd6ddb7b4cd07d46e59ad59b41d5cb5b0e9e761464"
+  },
+  "sources": {
+    "off-chain/experiments/auth-provenance-audit.py": "c458ff7b8537dd81badde95066d41351cfb11b630b3a5bf515a6e09ddd17f142",
+    "spec/experiments/cardano/GF-AUTH-PROVENANCE.md": "5fb21478c8747f938a6adb5c787a44b0a58bdcc0955c061426b5449df39924d3"
+  },
+  "identity": {
+    "commit": "9cf6f77aaddfa31382924424fd2ade179e4fbf23",
+    "historical_evaluations_reexecuted": 0,
+    "manifest_sha256": "26dae4e2f1d88840372a8e862a6f427c9684d7a94703551dff06ed4b8ee623c3",
+    "new_files": 2,
+    "source_pins": 21,
+    "summary_sha256": "b570dbc680801eddc3798a8336ad4d402ed8a1b08b102ec2847620b0287862a6"
+  },
+  "model": {
+    "accepted_edges": 144,
+    "actions_per_state": 37,
+    "rejected_edges": 1188,
+    "states": 36,
+    "violation": null
+  },
+  "model_canonical_sha256": "ea29acdec39c707a6c842d2cf6aa88b0029484626c5028e58835f72df6644768",
+  "mutations": {
+    "close-address": {
+      "trace": [
+        [
+          "genesis",
+          "p1",
+          "p1"
+        ],
+        [
+          "close",
+          "p1",
+          "p1"
+        ]
+      ],
+      "violation": "root provenance"
+    },
+    "cross-observe": {
+      "trace": [
+        [
+          "genesis",
+          "p1",
+          "p1"
+        ],
+        [
+          "genesis",
+          "p2",
+          "p2"
+        ],
+        [
+          "issue",
+          "p1",
+          "p1"
+        ],
+        [
+          "issue",
+          "p2",
+          "p2"
+        ],
+        [
+          "observe",
+          "p1",
+          "p2"
+        ]
+      ],
+      "violation": "cross-instance accepted"
+    },
+    "cross-retire": {
+      "trace": [
+        [
+          "genesis",
+          "p1",
+          "p1"
+        ],
+        [
+          "genesis",
+          "p2",
+          "p2"
+        ],
+        [
+          "issue",
+          "p1",
+          "p1"
+        ],
+        [
+          "issue",
+          "p2",
+          "p2"
+        ],
+        [
+          "close",
+          "p1",
+          "p1"
+        ],
+        [
+          "retire",
+          "p1",
+          "p2"
+        ]
+      ],
+      "violation": "cross-instance accepted"
+    },
+    "foreign-observe": {
+      "trace": [
+        [
+          "genesis",
+          "p1",
+          "p1"
+        ],
+        [
+          "issue",
+          "p1",
+          "p1"
+        ],
+        [
+          "observe",
+          "p1",
+          "foreign"
+        ]
+      ],
+      "violation": "cross-instance accepted"
+    },
+    "genesis-address": {
+      "trace": [
+        [
+          "genesis",
+          "p1",
+          "p1"
+        ]
+      ],
+      "violation": "root provenance"
+    },
+    "issue-address": {
+      "trace": [
+        [
+          "genesis",
+          "p1",
+          "p1"
+        ],
+        [
+          "issue",
+          "p1",
+          "p1"
+        ]
+      ],
+      "violation": "capital provenance"
+    },
+    "keep-address": {
+      "trace": [
+        [
+          "genesis",
+          "p1",
+          "p1"
+        ],
+        [
+          "issue",
+          "p1",
+          "p1"
+        ],
+        [
+          "keep",
+          "p1",
+          "p1"
+        ]
+      ],
+      "violation": "capital provenance"
+    },
+    "reissue": {
+      "trace": [
+        [
+          "genesis",
+          "p1",
+          "p1"
+        ],
+        [
+          "issue",
+          "p1",
+          "p1"
+        ],
+        [
+          "close",
+          "p1",
+          "p1"
+        ],
+        [
+          "retire",
+          "p1",
+          "p1"
+        ],
+        [
+          "issue",
+          "p1",
+          "p1"
+        ]
+      ],
+      "violation": "single lifetime issuance"
+    },
+    "reopen": {
+      "trace": [
+        [
+          "genesis",
+          "p1",
+          "p1"
+        ],
+        [
+          "issue",
+          "p1",
+          "p1"
+        ],
+        [
+          "close",
+          "p1",
+          "p1"
+        ],
+        [
+          "retire",
+          "p1",
+          "p1"
+        ]
+      ],
+      "violation": "monotonic history"
+    },
+    "retire-retains-capital": {
+      "trace": [
+        [
+          "genesis",
+          "p1",
+          "p1"
+        ],
+        [
+          "issue",
+          "p1",
+          "p1"
+        ],
+        [
+          "close",
+          "p1",
+          "p1"
+        ],
+        [
+          "retire",
+          "p1",
+          "p1"
+        ]
+      ],
+      "violation": "capital provenance"
+    },
+    "seed-replay": {
+      "trace": [
+        [
+          "genesis",
+          "p1",
+          "p1"
+        ],
+        [
+          "genesis",
+          "p1",
+          "p1"
+        ]
+      ],
+      "violation": "seed replay"
+    }
+  },
+  "mutations_canonical_sha256": "2648a84f2571bf9b116bb4a72ff560722c1065ae7393cb4b9a5c4fe25b98cd1c",
+  "mutations_detected": 11,
+  "model_transitions_examined": 1332,
+  "scope": {
+    "abstract_model_invariant_verified": true,
+    "architecture_selected": false,
+    "deployable": false,
+    "descriptor_replicated": false,
+    "full_product_equivalence": false,
+    "inductive_provenance_proven": false,
+    "ledger_phase1": false,
+    "model_only": false,
+    "source_argument_conditional": true
+  },
+  "runner_exit_code": 0,
+  "historical_aiken_tests": 65,
+  "historical_transaction_cases": 23,
+  "historical_evaluations_reexecuted": 0,
+  "abstract_model_invariant_verified": true,
+  "source_argument_conditional": true,
+  "model_source_formal_equivalence_proven": false,
+  "inductive_provenance_proven": false,
+  "representative_transactional_isolation_validated": true,
+  "descriptor_replicated": false,
+  "alternative_a_continuation_supported": true,
+  "offchain_project_admission_validated": false,
+  "l13_full_contract_validated": false,
+  "l17_full_contract_validated": false,
+  "distributed6_validated": false,
+  "full_product_equivalence": false,
+  "ledger_phase1": false,
+  "publication_verified": false,
+  "architecture_selected": false,
+  "candidate_promoted": false,
+  "deployable": false,
+  "signed": false,
+  "submitted": false,
+  "logs": {
+    "audit": {
+      "path": "spec/experiments/allocation/runs/GF-AUTH-PROVENANCE-audit-20261213T213142Z.txt",
+      "sha256": "4cca4d7b6e3343027b443bb18bcf60575ba6452c91b058f786545870294a1219",
+      "exit_code": 0
+    }
+  }
+}

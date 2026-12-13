@@ -1,0 +1,48 @@
+{
+  "increment": "GF-AUTH-PROVENANCE",
+  "scope": "conditional_source_argument_and_finite_abstraction",
+  "base_commit": null,
+  "base_parent": "4e5d4c516f30da9c62ce985c5d3b6622cbd38b7b",
+  "base_message": "exp(architecture): acreditar ejecucion aplicada y aislamiento GF-AUTH-TX",
+  "base_tx_manifest_sha256": "4d95c53ac75148e74614b8f2b28136ad5f3d5085c71bf6d296e382709c521f16",
+  "auth_summary_sha256": "7846a0418955bb4345cd9ffb0ce2491f89799dac8c8ed224cf760fccbf186cb3",
+  "parameters_sha256": "53f487780b3f8bd71555666f05a6879a791de3bc711e8c20c99696e407b64764",
+  "blueprint_sha256": "0fa5f9796ad8613d51ab2d7de637e0b54b8e03329ce88fda6696af99397d8f35",
+  "base_files_sha256": {
+    "AGENTS.md": "db9d2c5168b2dbfe26b42933f667ea9fcf1ba34704719650dbc48031e873560d",
+    "off-chain/experiments/auth-applied-check.mjs": "7995e3267d825c1112a2cb543a0b97849d12a81c1566fc143ef1ecff48335054",
+    "off-chain/experiments/auth-applied-fixture.mjs": "be009cc348ac2587b104bdf1ecb1535534449fe215f4c077a040f5e7a8a8bef4",
+    "off-chain/experiments/auth-probe-identities.mjs": "a4cb73a33a793c983d4e9c46dd7328c3f8745ead4b6ba079afea4f6bbccbb74b",
+    "on-chain/aiken.lock": "fa3f46ca6ea34786463bfb894bcd8a655741b01db84448f7c8f9be0d5c0d2f0e",
+    "on-chain/aiken.toml": "ef529ae0b5b1bc6060c2d39ec787719b527d9f5b0a88df766a63fb565a3b5281",
+    "on-chain/lib/grantflow/auth_probe.ak": "7843268c5e01400dda5606f5f3fbb7430fbb65026ef6ce96180454849ff951b9",
+    "on-chain/lib/grantflow/dual_arithmetic.ak": "27f99d4071a7a037c4cee6f40148f3b01a04714edebf5f18fa8c892e145a5153",
+    "on-chain/lib/grantflow/dual_ownership.ak": "22c15f9c6aab4e2030a1c81869a5e9eab47fadad2eb64ba6e3c3a4db6302936e",
+    "on-chain/lib/grantflow/dual_split_identity.ak": "a522dc4fe05e89e67efeac9d830eaf1c20b4bcb278a25515ec026e705443a41f",
+    "on-chain/validators/capital_auth_probe.ak": "55e1718f7fffb1ed3b20debda90c140c13420fabe4d4574445c46a42abec507c",
+    "on-chain/validators/foreign_auth_probe.ak": "36b0ca904eea481579895d3ad290293e5626f23fa0abdf283929f41182644499",
+    "on-chain/validators/identity_auth_probe.ak": "097aac695ff6ebe554c0d47acadc3b4fb23b25515e1a0e3123a158229514ce93",
+    "on-chain/validators/project_auth_probe_test.ak": "b30d93fcf21eaf75df44e3e4ad2b7a8cb9150da1e7f437df29a187fa7f7cbac9",
+    "on-chain/validators/root_auth_probe.ak": "99f40fbd98be2010694724316df8b38ae9d86436fa7814901bd2d211dbe136c1",
+    "spec/experiments/cardano/GF-AUTH-TX.md": "209f2b85492493bf2efd18988bde24f0474d1451dadf866de4f5aa68db950699",
+    "spec/experiments/cardano/GF-AUTH-manifest-r1.json": "28baee4a56cfba8ab430cf370322b1e76abc2251b66079667376079fbc19e178",
+    "spec/experiments/cardano/GF-AUTH-manifest.json": "adda2b6091b99bea40c47944e2f810115204b5cbd08404c29f8668cdb597996a",
+    "spec/experiments/cardano/GF-AUTH.md": "8e2d4e54b64fbb4095eee79ebc9edc70eec2c2afc0080b5e61719fcbda1effcc",
+    "spec/experiments/cardano/GF-FIX-005A.md": "bafcfdc09e2593db3bd0d9cc68e7e21bb5d1fc5e3e2d41d2952d43a5949a6a57",
+    "spec/experiments/cardano/GF-FIX-005B-ARCH.md": "9be8df03b4865cf2353d31bd6ddb7b4cd07d46e59ad59b41d5cb5b0e9e761464"
+  },
+  "new_files": {
+    "off-chain/experiments/auth-provenance-audit.py": "c458ff7b8537dd81badde95066d41351cfb11b630b3a5bf515a6e09ddd17f142",
+    "spec/experiments/cardano/GF-AUTH-PROVENANCE.md": "5fb21478c8747f938a6adb5c787a44b0a58bdcc0955c061426b5449df39924d3"
+  },
+  "model_expected": {
+    "states": 36,
+    "actions_per_state": 37,
+    "accepted_edges": 144,
+    "rejected_edges": 1188,
+    "mutations_detected": 11
+  },
+  "inductive_provenance_proven": false,
+  "architecture_selected": false,
+  "deployable": false
+}
