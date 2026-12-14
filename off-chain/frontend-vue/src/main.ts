@@ -3,6 +3,9 @@ import { createRouter, createWebHashHistory } from 'vue-router';
 import App from './App.vue';
 import ProjectsView from './views/ProjectsView.vue';
 import OverviewView from './views/OverviewView.vue';
+import NeedsView from './views/NeedsView.vue';
+import AgreementsView from './views/AgreementsView.vue';
+import CommitmentsView from './views/CommitmentsView.vue';
 import ParticipantsView from './views/ParticipantsView.vue';
 import { createLab, labKey } from './composables/lab.ts';
 import './style.css';
@@ -12,6 +15,9 @@ const router = createRouter({ history: createWebHashHistory(), routes: [
   { path: '/', name: 'projects', component: ProjectsView },
   { path: '/resumen', name: 'overview', component: OverviewView },
   { path: '/participantes', name: 'participants', component: ParticipantsView },
+  { path: '/necesidades', component: NeedsView },
+  { path: '/acuerdos', component: AgreementsView },
+  { path: '/compromisos', component: CommitmentsView },
   { path: '/:pathMatch(.*)*', redirect: '/' },
 ] });
 createApp(App).provide(labKey, createLab()).use(router).mount('#app');

@@ -7,13 +7,24 @@ export type ScenarioInfo = {
 };
 export type ParticipantRole = 'Financiador' | 'Beneficiario' | 'Destinatario' | 'Autoridad de valoración' | 'Autoridad de autorización' | 'Titular de devolución';
 export type Participant = { id: string; roles: { role: ParticipantRole; scopes: string[] }[] };
-export type NeedSummary = { id: string; valuation: WireAmount; paid: WireAmount };
+export type Scope = { scenarioId: string; projectId: string; unitId: string };
+export type Window = { validFrom: WireAmount; validUntil: WireAmount };
+export type Version = Window & { version: WireAmount; evidenceId: string };
+export type Valuation = Version & { amount: WireAmount };
+export type Authorization = Scope & Version & { needId: string; valuationVersion: WireAmount; valuationEvidenceId: string; limit: WireAmount };
+export type CategoryLimit = { categoryId: string; limit: WireAmount; spent: WireAmount };
+export type NeedLimit = CategoryLimit & { needId: string };
+export type Agreement = Scope & Version & { agreementId: string; funderId: string; totalLimit: WireAmount; spent: WireAmount; categories: CategoryLimit[]; needs: NeedLimit[] };
+export type Commitment = Window & { commitmentId: string; agreementId: string; funderId: string; refundOwnerId: string; status: 'Live' | 'Retired'; capital: WireAmount; disbursed: WireAmount; returned: WireAmount; remaining: WireAmount };
+export type NeedSummary = { id: string; valuation: WireAmount; paid: WireAmount; categoryId: string; beneficiaryId: string; recipientId: string; coverage: 'PARTIAL_ALLOWED' | 'FULL_REQUIRED'; valuationRecord: Valuation; authorization: Authorization; valuationAuthorityId: string; authorizationAuthorityId: string };
+export type FinancialContext = Scope & { at: WireAmount };
 export type ScenarioView = {
   info: ScenarioInfo; profile: 'nominal-absolute/v1'; projectId: string;
   unitId: string; phase: 'Open' | 'Closing' | 'Closed'; snapshotId: string;
   totals: { capital: WireAmount; disbursed: WireAmount; returned: WireAmount; remaining: WireAmount };
   economicDemand: WireAmount; historicalExcess: WireAmount;
   budget: WireAmount; needs: NeedSummary[]; participants: Participant[];
+  context: FinancialContext; projectWindow: Window; agreements: Agreement[]; commitments: Commitment[];
   counts: { needs: number; agreements: number; commitments: number };
 };
 export const isId = (v: unknown): v is string => typeof v === 'string' && /^[A-Za-z0-9._:-]{1,128}$/.test(v);
@@ -70,12 +81,30 @@ export function info(v: unknown): ScenarioInfo {
   }
   return { id: o.id, label: string(o.label), head: o.head, root: o.root, operationCount, parent };
 }
+function scopeOf(o: Obj): Scope { return {scenarioId: identifier(o.scenarioId), projectId: identifier(o.projectId), unitId: identifier(o.unitId)}; }
+function windowOf(o: Obj): Window { return {validFrom: amount(o.validFrom), validUntil: amount(o.validUntil)}; }
+function versionOf(o: Obj): Version { return {...windowOf(o), version: amount(o.version), evidenceId: identifier(o.evidenceId)}; }
+function categoryOf(o: Obj): CategoryLimit { return {categoryId: identifier(o.categoryId), limit: amount(o.limit), spent: amount(o.spent)}; }
 export function view(v: unknown, expectedId: string): ScenarioView {
   const o = object(v), i = info(o.info), p = object(o.project), s = object(p.snapshot), c = object(s.context), project = object(s.project), t = object(p.totals);
   const phase = project.phase;
   if (i.id !== expectedId || o.effectiveAuthorization !== false || p.mode !== 'Hypothetical' || p.effectiveAuthorization !== false || p.profile !== 'nominal-absolute/v1' || (phase !== 'Open' && phase !== 'Closing' && phase !== 'Closed')) throw Error('Vista fuera del perfil hipotético');
   const agreements = rows(s.agreements, 512), needs = rows(s.needs, 512), commitments = rows(s.commitments, 512);
   unique(agreements, 'agreementId'); unique(needs, 'needId'); unique(commitments, 'commitmentId');
+  const scope = scopeOf(c), context = {...scope, at: amount(c.at)};
+  function checkedScope(o: Obj): Scope {
+    const actual = scopeOf(o);
+    if (actual.scenarioId !== scope.scenarioId || actual.projectId !== scope.projectId || actual.unitId !== scope.unitId) throw Error('Ámbito incompatible');
+    return actual;
+  }
+  checkedScope(project);
+  const agreementRows: Agreement[] = agreements.map(a => ({...checkedScope(a), ...versionOf(a), agreementId: identifier(a.agreementId), funderId: identifier(a.funderId), totalLimit: amount(a.totalLimit), spent: amount(a.spent), categories: rows(a.categories,8192).map(categoryOf), needs: rows(a.needs,8192).map(n=>({...categoryOf(n),needId:identifier(n.needId)}))}));
+  const commitmentRows: Commitment[] = commitments.map(c => {
+    checkedScope(c);
+    const status = c.status;
+    if (status !== 'Live' && status !== 'Retired') throw Error('Estado de compromiso inválido');
+    return {...windowOf(c), commitmentId:identifier(c.commitmentId), agreementId:identifier(c.agreementId), funderId:identifier(c.funderId), refundOwnerId:identifier(c.refundOwnerId), status, capital:amount(c.capital), disbursed:amount(c.disbursed), returned:amount(c.returned), remaining:amount(c.remaining)};
+  });
   const participants = new Map<string, Map<ParticipantRole, Set<string>>>();
   function add(id: unknown, role: ParticipantRole, scope: string) {
     const key = identifier(id);
@@ -91,7 +120,7 @@ export function view(v: unknown, expectedId: string): ScenarioView {
     add(c.funderId, 'Financiador', scope); add(c.refundOwnerId, 'Titular de devolución', scope);
   }
   let budget = 0n, paid = 0n, pending = 0n, excess = 0n;
-  const needRows = needs.map(n => {
+  const needRows: NeedSummary[] = needs.map(n => {
     const id = identifier(n.needId), scope = `Necesidad ${id}`;
     add(n.beneficiaryId, 'Beneficiario', scope); add(n.recipientId, 'Destinatario', scope);
     add(n.valuationAuthorityId, 'Autoridad de valoración', scope); add(n.authorizationAuthorityId, 'Autoridad de autorización', scope);
@@ -99,13 +128,18 @@ export function view(v: unknown, expectedId: string): ScenarioView {
     const v = integer(valuation), p = integer(payment);
     budget += v; paid += p;
     if (v >= p) pending += v - p; else excess += p - v;
-    return { id, valuation, paid: payment };
+    checkedScope(n);
+    const a = object(n.authorization), vr = object(n.valuation), coverage = n.coverage;
+    if (coverage !== 'PARTIAL_ALLOWED' && coverage !== 'FULL_REQUIRED') throw Error('Cobertura inválida');
+    const authorization: Authorization = {...checkedScope(a), ...versionOf(a), needId:identifier(a.needId), valuationVersion:amount(a.valuationVersion), valuationEvidenceId:identifier(a.valuationEvidenceId), limit:amount(a.limit)};
+    if (authorization.needId !== id) throw Error('Autorización incompatible');
+    return { id, valuation, paid: payment, categoryId:identifier(n.categoryId), beneficiaryId:identifier(n.beneficiaryId), recipientId:identifier(n.recipientId), coverage, valuationRecord:{...versionOf(vr), amount:valuation}, authorization, valuationAuthorityId:identifier(n.valuationAuthorityId), authorizationAuthorityId:identifier(n.authorizationAuthorityId) };
   });
   const totals = { capital: amount(t.capital), disbursed: amount(t.disbursed), returned: amount(t.returned), remaining: amount(t.remaining) };
   const economicDemand = amount(p.economicDemand), historicalExcess = amount(p.historicalExcess);
   if (integer(totals.capital) !== integer(totals.disbursed) + integer(totals.returned) + integer(totals.remaining) || paid !== integer(totals.disbursed) || pending !== integer(economicDemand) || excess !== integer(historicalExcess)) throw Error('Totales de lectura inconsistentes');
   return { info: i, profile: p.profile, projectId: string(c.projectId), unitId: string(c.unitId), phase, snapshotId: string(s.snapshotId), totals,
-    economicDemand, historicalExcess, budget: wire(budget), needs: needRows,
+    economicDemand, historicalExcess, budget: wire(budget), needs: needRows, context, projectWindow:windowOf(project), agreements:agreementRows, commitments:commitmentRows,
     participants: [...participants].map(([id, roles]) => ({ id, roles: [...roles].map(([role, scopes]) => ({role, scopes: [...scopes]})) })),
     counts: { needs: needs.length, agreements: agreements.length, commitments: commitments.length } };
 }

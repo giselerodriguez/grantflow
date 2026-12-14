@@ -1,0 +1,77 @@
+TAP version 13
+# Subtest: pesos a centavos exactos y límites de entrada sin coma flotante
+ok 1 - pesos a centavos exactos y límites de entrada sin coma flotante
+  ---
+  duration_ms: 3.175066
+  type: 'test'
+  ...
+# Subtest: vista agrupada conserva versiones ámbitos titulares y vigencias
+ok 2 - vista agrupada conserva versiones ámbitos titulares y vigencias
+  ---
+  duration_ms: 44.488375
+  type: 'test'
+  ...
+# Subtest: constituye tres millones desde formulario y refresca sin recalcular AE
+ok 3 - constituye tres millones desde formulario y refresca sin recalcular AE
+  ---
+  duration_ms: 22.594063
+  type: 'test'
+  ...
+# Subtest: aporte requiere hipótesis y unidad soportada; SP rechaza aporte cero
+ok 4 - aporte requiere hipótesis y unidad soportada; SP rechaza aporte cero
+  ---
+  duration_ms: 13.405067
+  type: 'test'
+  ...
+# Subtest: revaloración y autorización son dos transiciones con consentimiento explícito
+ok 5 - revaloración y autorización son dos transiciones con consentimiento explícito
+  ---
+  duration_ms: 38.103139
+  type: 'test'
+  ...
+# Subtest: revisión de acuerdo amplía ámbitos sin borrar consumos ni duplicar capital
+ok 6 - revisión de acuerdo amplía ámbitos sin borrar consumos ni duplicar capital
+  ---
+  duration_ms: 25.175976
+  type: 'test'
+  ...
+# Subtest: facultades incorrectas y acuerdo sin política son rechazados por servidor
+ok 7 - facultades incorrectas y acuerdo sin política son rechazados por servidor
+  ---
+  duration_ms: 13.512764
+  type: 'test'
+  ...
+# Subtest: cabeza obsoleta no reintenta ni actualiza automáticamente consentimiento
+ok 8 - cabeza obsoleta no reintenta ni actualiza automáticamente consentimiento
+  ---
+  duration_ms: 14.275477
+  type: 'test'
+  ...
+# Subtest: preparación rechaza modalidad efectiva huella ajena y partes duplicadas
+ok 9 - preparación rechaza modalidad efectiva huella ajena y partes duplicadas
+  ---
+  duration_ms: 9.402222
+  type: 'test'
+  ...
+# Subtest: vista rechaza ámbito ajeno y autorización de otra necesidad
+ok 10 - vista rechaza ámbito ajeno y autorización de otra necesidad
+  ---
+  duration_ms: 6.347136
+  type: 'test'
+  ...
+# Subtest: respuesta de escritura incompatible no se presenta como operación aplicada
+ok 11 - respuesta de escritura incompatible no se presenta como operación aplicada
+  ---
+  duration_ms: 7.324599
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 374.886512
+EXIT_CODE=0

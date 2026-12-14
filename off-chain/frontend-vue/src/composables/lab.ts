@@ -1,7 +1,9 @@
 import { inject, ref, shallowRef } from 'vue';
 import type { InjectionKey } from 'vue';
 import { createClient } from '../api/client.ts';
-import type { ScenarioInfo, ScenarioView } from '../api/contracts.ts';
+import type { Obj, ScenarioInfo, ScenarioView } from '../api/contracts.ts';
+
+import type { PreparedRevision, RevisionCommand } from '../api/financial.ts';
 
 export function createLab() {
   const client = createClient();
@@ -30,7 +32,22 @@ export function createLab() {
     const id = catalog.value.some(i => i.id === prior) ? prior : catalog.value[0]?.id;
     await selectInternal(id ?? '');
   }
+  function requireActive(source: ScenarioInfo) {
+    if (active.value?.info.id!==source.id || active.value.info.head!==source.head) throw Error('El escenario cambió. Prepará nuevamente la operación.');
+  }
   return { catalog, active, busy, error, notice,
+    async prepareRevision(source: ScenarioInfo, command: RevisionCommand): Promise<PreparedRevision|null> {
+      let result: PreparedRevision|null = null;
+      await run(async()=>{requireActive(source); result=await client.prepareRevision(source,command); notice.value='Revisión preparada. Todavía no aplicada.';});
+      return result;
+    },
+    applyOperation: (source: ScenarioInfo, operation: Obj) => run(async()=>{
+      requireActive(source);
+      active.value=null; // nunca mantener una cabeza posiblemente obsoleta tras un intento de escritura
+      await client.applyOperation(source,operation);
+      await selectInternal(source.id);
+      notice.value='Operación hipotética aplicada. Estado y registro actualizados.';
+    }),
     refresh: () => run(() => refreshInternal()),
     select: (id: string) => run(() => selectInternal(id)),
     createExample: (id: string, label: string) => run(async () => {

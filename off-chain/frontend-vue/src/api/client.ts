@@ -1,3 +1,5 @@
+import { readPrepared } from './financial.ts';
+import type { PreparedRevision, RevisionCommand } from './financial.ts';
 import { info, isDigest, isId, object, view } from './contracts.ts';
 import type { Obj, ScenarioInfo, ScenarioView } from './contracts.ts';
 
@@ -56,6 +58,17 @@ export function createClient(transport: typeof fetch = fetch) {
     async remove(source: ScenarioInfo): Promise<void> {
       if (!isId(source.id) || !isDigest(source.head)) throw Error('Origen inválido');
       await call('remove', { id: source.id, head: source.head }, 'Removed');
+    },
+    async prepareRevision(source: ScenarioInfo, command: RevisionCommand): Promise<PreparedRevision> {
+      if (!isId(source.id) || !isDigest(source.head)) throw Error('Origen inválido');
+      return readPrepared(await call('revision', {id:source.id, command}, 'Prepared'), command);
+    },
+    async applyOperation(source: ScenarioInfo, operation: Obj): Promise<ScenarioInfo> {
+      if (!isId(source.id) || !isDigest(source.head)) throw Error('Origen inválido');
+      const result = await call('apply', {id:source.id, head:source.head, operation}, 'Applied');
+      const next = info(result.info);
+      if (result.effectiveAuthorization!==false || next.id!==source.id || next.root!==source.root || next.head===source.head || next.operationCount!==source.operationCount+1) throw Error('Respuesta de operación incompatible. Actualizá el catálogo antes de continuar.');
+      return next;
     },
     async importArchive(archive: string, expectedDigest: string | null): Promise<ScenarioInfo> {
       if (new TextEncoder().encode(archive).byteLength > 16 * 1024 * 1024) throw Error('Archivo superior a 16 MiB');

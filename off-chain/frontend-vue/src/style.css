@@ -212,3 +212,9 @@
   .participant-table th { font-size: .8rem; color: var(--gf-on-surface-variant); }
   .participant-table td { overflow-wrap: anywhere; }
 }
+
+@layer components {
+  .financial-table td { font-variant-numeric: tabular-nums; }
+  .financial-table td:not(:last-child) { min-width: 7rem; }
+  .technical-json { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 24rem; overflow: auto; font-size: .75rem; }
+}
