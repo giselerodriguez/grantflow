@@ -1,0 +1,13 @@
+✔ composable prepara sin mutacion y confirma con una unica actualizacion del catalogo (45.805524ms)
+✔ confirmacion pendiente bloquea doble envio y otras escrituras mediante compuerta global (20.050107ms)
+✔ acuse perdido conserva identidad esperada y exige reconciliacion sin reenvio (25.025893ms)
+✔ acuse confirmado y refresco fallido se distinguen del rechazo explicito (10.233661ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 305.958069
+EXIT_CODE=0

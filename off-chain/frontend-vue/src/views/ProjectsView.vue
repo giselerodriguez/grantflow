@@ -14,7 +14,7 @@ function restore() { if (file.value) void importFile(file.value, digest.value); 
 <template>
   <div class="page-head">
     <div><p class="eyebrow">Laboratorio / Proyectos</p><h1>Escenarios presupuestarios</h1><p class="muted mt-2">Cooperar no significa renunciar a la autonomía.</p></div>
-    <button class="button-secondary" :disabled="busy" @click="refresh()">Actualizar catálogo</button>
+    <div class="flex flex-wrap gap-2"><RouterLink class="button-primary" to="/nuevo-proyecto">Crear proyecto propio</RouterLink><button class="button-secondary" :disabled="busy" @click="refresh()">Actualizar catálogo</button></div>
   </div>
   <section class="panel p-5 mb-5">
     <div class="section-head"><div><h2>Catálogo de escenarios</h2><p class="muted text-sm mt-1">{{ catalog.length }} de 16 espacios temporales</p></div><button class="button-secondary" :disabled="busy || !active" @click="exportActive()">Exportar activo</button></div>
@@ -24,7 +24,7 @@ function restore() { if (file.value) void importFile(file.value, digest.value); 
         <div class="flex items-center gap-2"><span v-if="active?.info.id === item.id" class="pill">Activo</span><button v-else class="button-secondary" :disabled="busy" @click="select(item.id)">Seleccionar</button><RouterLink v-if="active?.info.id === item.id" class="button-primary" to="/resumen">Ver resumen</RouterLink></div>
       </div>
     </div>
-    <p v-else class="empty mt-4">Todavía no hay escenarios en este proceso. Creá un ejemplo o reconstruí un archivo existente.</p>
+    <p v-else class="empty mt-4">Todavía no hay escenarios en este proceso. Creá un proyecto propio, un ejemplo o reconstruí un archivo existente.</p>
   </section>
   <section v-if="active" class="panel p-5 mb-5">
     <div class="section-head"><div><h2>Administrar escenario activo</h2><p class="muted text-sm mt-1 break-anywhere">{{ active.info.label }} · {{ active.info.id }}</p></div></div>

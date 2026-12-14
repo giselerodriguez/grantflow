@@ -1,0 +1,20 @@
+(node:4785) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ formulario inicial cerrado no crea autoridades ni cantidades por defecto (2.442189ms)
+✔ cada fila editable tiene exactamente la forma del constructor incluido el contrato de politicas (6.101343ms)
+✔ validacion local conserva cantidades de 256 bits y rutas de campos anidados (0.501413ms)
+✔ validacion local exige cobertura y autoridades explicitas y distingue genesis vacia (0.267316ms)
+✔ edicion durante preparacion invalida respuesta tardia aun si se deshace el cambio (3.587978ms)
+✔ respuestas fuera de orden no sustituyen la revision mas reciente (3.901103ms)
+✔ confirmacion consume una copia exacta de la revision y rechaza cambios sin notificacion (5.961096ms)
+✔ rechazo de preparacion no habilita confirmacion ni conserva huella previa (1.988057ms)
+✔ formulario completo prepara y confirma con HTTP real sin capital implicito (67.15683ms)
+✔ ruta y formulario usan componentes locales y no exponen escritura durable ni HTML arbitrario (1.596877ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 365.721073

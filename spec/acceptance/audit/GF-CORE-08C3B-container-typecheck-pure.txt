@@ -1,0 +1,1 @@
+PASS tsc modulo puro y dependencias de tipos

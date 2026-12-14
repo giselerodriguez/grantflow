@@ -1,0 +1,18 @@
+✔ creación aplicada con acuse perdido no se reintenta (36.043822ms)
+✔ bifurcación aplicada con acuse perdido conserva el origen (16.911659ms)
+✔ retiro aplicado con acuse perdido no implica recuperación ni reintento (10.692669ms)
+✔ importación aplicada con acuse perdido conserva el archivo original (19.716921ms)
+✔ lectura previa fallida y rechazo explícito no se confunden con escritura indeterminada (10.739832ms)
+✔ acuses de catálogo inconsistentes se clasifican como indeterminados (35.533819ms)
+✔ rechazo contradictorio o respuesta de operación con procedencia alterada no confirma escritura (17.867784ms)
+✔ entradas hostiles no alteran catálogo ni contaminan prototipos (24.856956ms)
+✔ contraste de pares declarados y regiones desplazables accesibles por teclado (1.747049ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 302.776669
+EXIT_CODE=0

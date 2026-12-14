@@ -1,0 +1,14 @@
+✔ doble envío durante escritura pendiente se excluye antes de otra solicitud (47.753958ms)
+✔ acuse financiero perdido bloquea escrituras incluso tras navegar hasta reconciliar explícitamente (34.418315ms)
+✔ escritura confirmada con inspección fallida no se presenta como rechazada (13.984199ms)
+✔ catálogo con acuse perdido no permite otra mutación y se reconcilia sin reenvío (18.683741ms)
+✔ lectura tardía y selección simultánea no mezclan instantáneas ni conceden acuse falso (11.820307ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 284.560694
+EXIT_CODE=0

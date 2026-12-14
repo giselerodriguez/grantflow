@@ -3,6 +3,7 @@ import type { PlanRequest, SimulationResult } from '../api/simulation.ts';
 import { inject, ref, shallowRef } from 'vue';
 import type { InjectionKey } from 'vue';
 import { createClient, UnconfirmedWrite } from '../api/client.ts';
+import type { DraftPreview } from '../api/client.ts';
 import type { Obj, ScenarioInfo, ScenarioView } from '../api/contracts.ts';
 
 import type { PreparedRevision, RevisionCommand } from '../api/financial.ts';
@@ -19,10 +20,10 @@ export function createLab(client = createClient()) {
     active.value = null; catalog.value = [];
     reconciliation.value = message; refreshedAfterWrite.value = false;
   }
-  async function afterWrite(refresh: () => Promise<void>) {
+  async function afterWrite(refresh: () => Promise<void>, context = '') {
     try { await refresh(); }
     catch {
-      const message = 'Operación confirmada, pero no se pudo actualizar la vista. Actualizá el catálogo; no repitas la operación.';
+      const message = 'Operación confirmada, pero no se pudo actualizar la vista. Actualizá el catálogo; no repitas la operación.' + (context ? ` ${context}` : '');
       invalidate(message); throw Error(message);
     }
   }
@@ -100,6 +101,27 @@ export function createLab(client = createClient()) {
     }),
     refresh: () => run(async () => { refreshedAfterWrite.value = false; await refreshInternal(); if (reconciliation.value) refreshedAfterWrite.value = true; }),
     select: (id: string) => run(async () => { await selectInternal(id); }),
+    async prepareDraft(draft: Obj): Promise<DraftPreview|null> {
+      let result: DraftPreview|null = null;
+      await run(async()=>{result=await client.prepareDraft(draft);});
+      return result;
+    },
+    async confirmDraft(draft:Obj, prepared:DraftPreview):Promise<boolean> {
+      let confirmed=false;
+      await run(async()=>{
+        requireReconciled();
+        const context=`ID esperado: ${prepared.info.id}. Raíz: ${prepared.info.root}. Cabeza inicial: ${prepared.info.head}.`;
+        let created:ScenarioInfo;
+        try { created=await client.confirmDraft(draft,prepared); }
+        catch(e){ if(e instanceof UnconfirmedWrite)throw new UnconfirmedWrite(e,context);throw e; }
+        await afterWrite(async()=>{
+          await refreshCreated(created);
+          if(active.value?.info.root!==created.root||active.value.info.label!==created.label)throw Error('Identidad posterior distinta del acuse');
+        },context);
+        confirmed=true;notice.value='Proyecto hipotético creado. Exportalo para conservarlo al apagar el servidor.';
+      });
+      return confirmed;
+    },
     createExample: (id: string, label: string) => run(async () => {
       requireReconciled();
       const created = await client.createExample(id, label);

@@ -6,6 +6,7 @@ import { createRouter, createWebHashHistory } from 'vue-router';
 import App from './App.vue';
 import SimulationView from './views/SimulationView.vue';
 import ProjectsView from './views/ProjectsView.vue';
+import ProjectDraftView from './views/ProjectDraftView.vue';
 import OverviewView from './views/OverviewView.vue';
 import NeedsView from './views/NeedsView.vue';
 import AgreementsView from './views/AgreementsView.vue';
@@ -17,6 +18,7 @@ import './style.css';
 // Hash routing: no requiere ampliar las rutas HTTP del servidor.
 const router = createRouter({ history: createWebHashHistory(), routes: [
   { path: '/', name: 'projects', component: ProjectsView },
+  { path: '/nuevo-proyecto', name: 'project-draft', component: ProjectDraftView },
   { path: '/resumen', name: 'overview', component: OverviewView },
   { path: '/participantes', name: 'participants', component: ParticipantsView },
   { path: '/necesidades', component: NeedsView },
