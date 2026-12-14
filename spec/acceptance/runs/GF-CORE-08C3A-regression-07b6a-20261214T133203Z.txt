@@ -1,0 +1,17 @@
+✔ rechaza saldo individual incoherente aunque los totales globales cierren (53.191123ms)
+✔ rechaza compromisos huérfanos y titular de financiación incoherente (21.477961ms)
+✔ rechaza suma de compromisos distinta de los totales registrados (14.54584ms)
+✔ rechaza consumo de acuerdo o ámbito alterado y huellas inválidas (9.592451ms)
+✔ respuesta perdida tras escritura real informa resultado indeterminado sin reintentar (12.041399ms)
+✔ respuesta de escritura ilegible o incompatible exige reconciliación (8.537623ms)
+✔ dos escrituras simultáneas con misma cabeza solo aplican una (13.924498ms)
+✔ lectura posterior a escritura conserva una sola consulta y no hace reintentos (10.288022ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 276.712989
+EXIT_CODE=0

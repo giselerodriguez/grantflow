@@ -1,0 +1,18 @@
+(node:4163) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ HTTP prepara borrador determinista sin constituir escenario ni entregar genesis (53.592969ms)
+✔ HTTP confirma solo borrador revisado y vuelve a derivar genesis exacta (34.265155ms)
+✔ HTTP rechaza cambios economicos y de presentacion con huella anterior (37.920323ms)
+✔ HTTP rechaza campos inyectados ambito arbitrario y origen no local (18.992172ms)
+✔ HTTP confirmaciones simultaneas reservan una sola identidad temporal (12.388032ms)
+✔ cliente rechaza previsualizacion incompatible y acuse alterado sin repetir escritura (12.135018ms)
+✔ cliente distingue rechazo explicito y respuesta perdida de confirmacion (12.696179ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 423.239772
+EXIT_CODE=0

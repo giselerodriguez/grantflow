@@ -4,8 +4,8 @@ import { readSimulation } from './simulation.ts';
 import type { PlanRequest, SimulationResult } from './simulation.ts';
 import { readPrepared } from './financial.ts';
 import type { PreparedRevision, RevisionCommand } from './financial.ts';
-import { info, isDigest, isId, object, view } from './contracts.ts';
-import type { Obj, ScenarioInfo, ScenarioView } from './contracts.ts';
+import { amount, info, isDigest, isId, object, view } from './contracts.ts';
+import type { Obj, ScenarioInfo, ScenarioView, WireAmount } from './contracts.ts';
 
 const messages: Record<string, string> = {
   scenario_id: 'El identificador no es válido o ya está en uso.',
@@ -13,6 +13,9 @@ const messages: Record<string, string> = {
   catalog_limit: 'El catálogo temporal alcanzó su límite.',
   stale_head: 'El escenario cambió. Actualizá su estado.',
   invalid_json: 'El documento no contiene JSON válido.',
+  draft_changed: 'El borrador cambió. Prepará y revisá nuevamente el proyecto.',
+  draft_invalid: 'El borrador ya no es válido. Preparalo nuevamente.',
+  draft_digest: 'La huella del borrador no es válida.',
 };
 class ExplicitRejection extends Error {}
 export class UnconfirmedWrite extends Error {
@@ -20,6 +23,10 @@ export class UnconfirmedWrite extends Error {
     super(`${context ? context + '. ' : ''}Resultado indeterminado: respuesta ausente o incompatible; no se confirmó la escritura. Actualizá el catálogo y comprobá el historial antes de volver a intentar.`, {cause});
   }
 }
+export type DraftPreview = {
+  draftDigest: string; info: ScenarioInfo; scope: 'LocalTemporary';
+  preview: { totals: ScenarioView['totals']; economicDemand: WireAmount; needs: number; agreements: number; archiveBytes: number };
+};
 export function createClient(transport: typeof fetch = fetch) {
   async function call(action: string, fields: Obj, expected: string | string[]): Promise<Obj> {
     const response = await transport('/api', {
@@ -54,6 +61,29 @@ export function createClient(transport: typeof fetch = fetch) {
     async inspect(id: string): Promise<ScenarioView> {
       if (!isId(id)) throw Error('Identificador inválido');
       return view(await call('inspect', { id }, 'Inspected'), id);
+    },
+    async prepareDraft(draft: Obj): Promise<DraftPreview> {
+      const r = await call('prepareDraft', {draft}, ['PreparedGenesis','Rejected']);
+      if (r.status === 'Rejected') {
+        if (r.effectiveAuthorization !== false || typeof r.path !== 'string' || typeof r.reason !== 'string') throw Error('Rechazo de borrador incompatible');
+        throw Error(`${r.path}: ${r.reason}`);
+      }
+      const i = info(r.info), meta = object(draft.metadata), p = object(r.preview), totals = object(p.totals);
+      if (r.scope !== 'LocalTemporary' || r.effectiveAuthorization !== false || !isDigest(r.draftDigest) || i.id !== meta.id || i.label !== meta.label || i.operationCount !== 0 || i.parent !== null) throw Error('Preparación de borrador incompatible');
+      if (!Array.isArray(draft.needs) || !Array.isArray(draft.agreements) || p.needs !== draft.needs.length || p.agreements !== draft.agreements.length || typeof p.archiveBytes !== 'number' || !Number.isSafeInteger(p.archiveBytes) || p.archiveBytes <= 0 || p.archiveBytes > 16*1024*1024) throw Error('Resumen de borrador incompatible');
+      const values = {capital:amount(totals.capital),disbursed:amount(totals.disbursed),returned:amount(totals.returned),remaining:amount(totals.remaining)};
+      if (Object.values(values).some(v=>v.$bigint!=='0')) throw Error('Génesis con capital implícito');
+      return {scope:'LocalTemporary',draftDigest:r.draftDigest,info:i,preview:{totals:values,economicDemand:amount(p.economicDemand),needs:draft.needs.length,agreements:draft.agreements.length,archiveBytes:p.archiveBytes}};
+    },
+    async confirmDraft(draft: Obj, prepared: DraftPreview): Promise<ScenarioInfo> {
+      const meta = object(draft.metadata);
+      if (prepared.scope!=='LocalTemporary' || !isDigest(prepared.draftDigest) || prepared.info.id!==meta.id || prepared.info.label!==meta.label || prepared.info.operationCount!==0 || prepared.info.parent!==null) throw Error('Revisá nuevamente el borrador');
+      return write(async()=>{
+        const r=await call('confirmDraft',{draft,expectedDigest:prepared.draftDigest},'Created');
+        const i=info(r.info);
+        if (r.scope!=='LocalTemporary'||r.effectiveAuthorization!==false||r.draftDigest!==prepared.draftDigest||i.id!==prepared.info.id||i.label!==prepared.info.label||i.root!==prepared.info.root||i.head!==prepared.info.head||i.operationCount!==0||i.parent!==null) throw Error('Confirmación de borrador incompatible');
+        return i;
+      },`Creación de ${prepared.info.id}`);
     },
     async createExample(id: string, label: string): Promise<ScenarioInfo> {
       const meta = metadata(id, label);

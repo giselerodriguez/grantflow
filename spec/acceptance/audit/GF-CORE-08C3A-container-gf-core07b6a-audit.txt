@@ -1,0 +1,19 @@
+(node:4243) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ rechaza saldo individual incoherente aunque los totales globales cierren (65.141876ms)
+✔ rechaza compromisos huérfanos y titular de financiación incoherente (36.529586ms)
+✔ rechaza suma de compromisos distinta de los totales registrados (20.668395ms)
+✔ rechaza consumo de acuerdo o ámbito alterado y huellas inválidas (13.847625ms)
+✔ respuesta perdida tras escritura real informa resultado indeterminado sin reintentar (15.255163ms)
+✔ respuesta de escritura ilegible o incompatible exige reconciliación (10.797604ms)
+✔ dos escrituras simultáneas con misma cabeza solo aplican una (10.01843ms)
+✔ lectura posterior a escritura conserva una sola consulta y no hace reintentos (11.311576ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 354.899396
+EXIT_CODE=0

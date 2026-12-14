@@ -1,0 +1,20 @@
+(node:4225) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ creación aplicada con acuse perdido no se reintenta (38.932207ms)
+✔ bifurcación aplicada con acuse perdido conserva el origen (21.075991ms)
+✔ retiro aplicado con acuse perdido no implica recuperación ni reintento (12.426158ms)
+✔ importación aplicada con acuse perdido conserva el archivo original (19.851264ms)
+✔ lectura previa fallida y rechazo explícito no se confunden con escritura indeterminada (14.728732ms)
+✔ acuses de catálogo inconsistentes se clasifican como indeterminados (20.015479ms)
+✔ rechazo contradictorio o respuesta de operación con procedencia alterada no confirma escritura (12.176848ms)
+✔ entradas hostiles no alteran catálogo ni contaminan prototipos (14.597617ms)
+✔ contraste de pares declarados y regiones desplazables accesibles por teclado (1.522808ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 335.232975
+EXIT_CODE=0

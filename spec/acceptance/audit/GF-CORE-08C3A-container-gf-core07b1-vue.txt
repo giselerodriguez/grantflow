@@ -1,0 +1,22 @@
+(node:4207) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ importes exactos sin Number y formato argentino (19.304373ms)
+✔ activos de build locales y mapa cerrado (4.403237ms)
+✔ rechaza activos externos, inline y enlaces inexistentes (4.068851ms)
+✔ rechaza symlinks, mapas fuente y archivos inesperados (2.285678ms)
+✔ servidor Vue conserva CSP, Host, Origin y rutas restringidas (51.232039ms)
+✔ frontend técnico 07A conserva su ruta y API por defecto (23.12698ms)
+✔ cliente tipado consulta escenario real y crea ejemplo sin capital (42.259269ms)
+✔ archivo reconstruido por CORE-06 conserva capital y bytes de exportación (41.185543ms)
+✔ cliente rechaza respuestas incompatibles y no infiere éxito (1.29545ms)
+✔ cliente no envía parámetros inválidos ni reintenta mutaciones (0.834246ms)
+✔ sistema de diseño local y dependencias fijadas sin CDN en las vistas (1.800549ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 407.742358
+EXIT_CODE=0

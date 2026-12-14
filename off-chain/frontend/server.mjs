@@ -1,5 +1,7 @@
 // CORE-07A: servidor local de laboratorio. No cargar .env, wallets ni adaptadores.
 import {createServer} from 'node:http';
+import {createHash} from 'node:crypto';
+import {prepareProjectDraft} from '../application/project-draft.mjs';
 import {readFileSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
 import * as lab from '../application/scenario-lab.mjs';
@@ -24,6 +26,12 @@ function decode(text){
 }
 const shape=(o,keys)=>o&&typeof o==='object'&&!Array.isArray(o)&&Object.keys(o).length===keys.length&&keys.every(k=>Object.hasOwn(o,k));
 const requireShape=(o,keys)=>{if(!shape(o,keys))bad('request_shape');};
+// La huella vincula el borrador validado, su metadata y la identidad del motor.
+// No es una firma, autorización, token de sesión ni reserva de catálogo.
+function draftDigest(draft,prepared){
+  const canonical=x=>Array.isArray(x)?x.map(canonical):x!==null&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])])):x;
+  return createHash('sha256').update(JSON.stringify(canonical({domain:'grantflow-local-draft-confirmation/v1',draft,identity:prepared.info.identity,root:prepared.info.root,head:prepared.info.head}))).digest('hex');
+}
 export function createLabServer({staticFiles=files}={}){
   const scenarios=new Map();
   const get=k=>{if(!id(k)||!scenarios.has(k))bad('unknown_scenario');return scenarios.get(k).scenario;};
@@ -35,6 +43,23 @@ export function createLabServer({staticFiles=files}={}){
       case 'list':requireShape(x,['action']);return {status:'Listed',scenarios:[...scenarios.values()].map(r=>r.info),identity:lab.SCENARIO_IDENTITY};
       case 'example':requireShape(x,['action']);return {status:'Example',genesis:exampleGenesis()};
       case 'create':requireShape(x,['action','metadata','genesis']);available(x.metadata?.id);return put(lab.createScenario(x.genesis,x.metadata));
+      case 'prepareDraft':{
+        requireShape(x,['action','draft']);const p=prepareProjectDraft(x.draft);
+        if(p.status!=='PreparedGenesis')return p;
+        return {status:p.status,scope:'LocalTemporary',draftDigest:draftDigest(x.draft,p),info:p.info,preview:p.preview,effectiveAuthorization:false};
+      }
+      case 'confirmDraft':{
+        requireShape(x,['action','draft','expectedDigest']);
+        if(typeof x.expectedDigest!=='string'||!/^[a-f0-9]{64}$/.test(x.expectedDigest))bad('draft_digest');
+        const p=prepareProjectDraft(x.draft);
+        if(p.status!=='PreparedGenesis')bad('draft_invalid');
+        if(draftDigest(x.draft,p)!==x.expectedDigest)bad('draft_changed');
+        available(p.metadata.id);
+        const r=lab.createScenario(p.genesis,p.metadata);
+        if(r.status!=='Created')return r;
+        if(r.info.root!==p.info.root||r.info.head!==p.info.head)bad('draft_identity_changed');
+        return {...put(r),draftDigest:x.expectedDigest,scope:'LocalTemporary'};
+      }
       case 'inspect':requireShape(x,['action','id']);return lab.inspectScenario(get(x.id));
       case 'fork':requireShape(x,['action','id','head','metadata']);available(x.metadata?.id);return put(lab.forkScenario(current(x.id,x.head),x.metadata));
       case 'plan':requireShape(x,['action','id','request']);return lab.prepareScenarioAllocation(get(x.id),x.request);
