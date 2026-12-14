@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: codec reproduce archivo y huellas originales, conserva bigint y rechaza ambiguedad
+ok 1 - codec reproduce archivo y huellas originales, conserva bigint y rechaza ambiguedad
+  ---
+  duration_ms: 2.811156
+  type: 'test'
+  ...
+# Subtest: catalogo y cabeza usan consultas agrupadas y ambito explicito
+ok 2 - catalogo y cabeza usan consultas agrupadas y ambito explicito
+  ---
+  duration_ms: 0.909999
+  type: 'test'
+  ...
+# Subtest: vista verifica digest e identidad, sin replay y con version exacta
+ok 3 - vista verifica digest e identidad, sin replay y con version exacta
+  ---
+  duration_ms: 1.952674
+  type: 'test'
+  ...
+# Subtest: historial paginado valida continuidad local y no usa N mas uno
+ok 4 - historial paginado valida continuidad local y no usa N mas uno
+  ---
+  duration_ms: 0.844611
+  type: 'test'
+  ...
+# Subtest: restauracion reproduce bytes y rechaza discontinuidad y vista no derivada
+ok 5 - restauracion reproduce bytes y rechaza discontinuidad y vista no derivada
+  ---
+  duration_ms: 13.554418
+  type: 'test'
+  ...
+# Subtest: parametros invalidos se rechazan antes de SQL y acuse conserva revision exacta
+ok 6 - parametros invalidos se rechazan antes de SQL y acuse conserva revision exacta
+  ---
+  duration_ms: 0.483206
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 131.290183
