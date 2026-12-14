@@ -1,0 +1,18 @@
+FIXTURE token=69d8d38e-1c12-454c-a410-4bc077f8773e workspace_a=678a5e32-9463-4b40-876c-362c9aad5e25 workspace_b=ef3003d4-8a99-4e0d-800c-432ce315d04d
+✔ C3B SQL no grant or read only denies every mutation without receipts (236.45063ms)
+✔ C3B SQL same request key is bound to principal and replay needs mutation capability (273.340284ms)
+✔ C3B SQL revoked writer cannot replay but own receipt remains available (534.815396ms)
+✔ C3B SQL retire requires its own capability and returns exact durable outcome (234.653064ms)
+✔ C3B SQL revocation after authorized preparation prevents domain write and receipt (715.327433ms)
+LOCK_OBSERVED waiter=145024 holder=144905
+PASS C3B fixtures eliminados y ausencia verificada
+✔ C3B SQL definitive authority blocks revocation until atomic receipt commit (416.829376ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2947.228068
+EXIT_CODE=0

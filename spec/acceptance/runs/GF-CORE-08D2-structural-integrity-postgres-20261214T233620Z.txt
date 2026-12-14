@@ -1,0 +1,19 @@
+FIXTURE workspace=f41bdbc4-f5a0-4a40-9fd4-92ab17e0546c principal=d2:31b68f01-8917-4aab-8db0-bfa9dffc0115
+✔ D2 SQL structural triggers and parent foreign key active without public execution (661.859747ms)
+✔ D2 SQL genesis snapshot mismatch rolls back origin and event (232.908087ms)
+✔ D2 SQL initial revision and retired insertion are denied (207.480878ms)
+✔ D2 SQL batch rejects a splice and a gap even when all referenced events exist (207.56992ms)
+✔ D2 SQL unpublished step and inconsistent parent prefix are rejected (218.713716ms)
+✔ D2 SQL revision jumps rewinds foreign successor and capability mixing are rejected (221.828849ms)
+✔ D2 SQL retirement view is immutable and publication cannot omit its selected step (227.022536ms)
+PASS D2 fixtures eliminados y ausencia verificada
+✔ D2 SQL normal fork import replay and retirement preserve structure and retired state (277.221235ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2753.591445
+EXIT_CODE=0

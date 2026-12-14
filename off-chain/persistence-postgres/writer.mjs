@@ -120,9 +120,9 @@ export function createWriter(pool,workspace,principal){
       const b=p.body,e=b.entries.at(-1),position=b.entries.length,operation=p.operationBytes;
       const inserted=await one(c,`INSERT INTO gf_lab.event_node (workspace_id,origin_id,head,position,previous_head,snapshot_id,operation) VALUES ($1,$2,$3,$4,$5,$6,$7) ON CONFLICT (workspace_id,origin_id,head) DO NOTHING RETURNING head`,[workspace,row.origin_id,e.head,position,row.head,e.snapshotId,operation]);
       if(!inserted){const same=await one(c,`SELECT position,previous_head,snapshot_id,operation FROM gf_lab.event_node WHERE workspace_id=$1 AND origin_id=$2 AND head=$3`,[workspace,row.origin_id,e.head]);need(same&&same.position===position&&same.previous_head===row.head&&same.snapshot_id===e.snapshotId&&exact(same.operation,operation),'stored_event_conflict');}
-      await c.query(`INSERT INTO gf_lab.scenario_step (workspace_id,scenario_id,origin_id,position,head) VALUES ($1,$2,$3,$4,$5)`,[workspace,q.scenarioId,row.origin_id,position,e.head]);
       const next=(BigInt(row.revision)+1n).toString();
       const a=await c.query(`UPDATE gf_lab.scenario SET head=$3,revision=$4,operation_count=$5 WHERE workspace_id=$1 AND scenario_id=$2 AND head=$6 AND revision=$7 AND catalog_state='Active'`,[workspace,q.scenarioId,e.head,next,position,row.head,row.revision]);need(a.rowCount===1,'writer_cas');
+      await c.query(`INSERT INTO gf_lab.scenario_step (workspace_id,scenario_id,origin_id,position,head) VALUES ($1,$2,$3,$4,$5)`,[workspace,q.scenarioId,row.origin_id,position,e.head]);
       const v=await c.query(`UPDATE gf_lab.scenario_view SET head=$3,revision=$4,view_digest=$5,project_view=$6 WHERE workspace_id=$1 AND scenario_id=$2 AND head=$7 AND revision=$8`,[workspace,q.scenarioId,e.head,next,b.viewDigest,p.view,row.head,row.revision]);need(v.rowCount===1,'writer_view_cas');
       return result('apply',q.scenarioId,e.head,next,position);
     });},

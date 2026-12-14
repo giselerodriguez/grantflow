@@ -1,0 +1,50 @@
+NODE=v22.16.0
+FILE=writer.test.mjs
+✔ transaccion escritora confirma antes de retornar y libera cliente (1.188561ms)
+✔ fallo de escritura hace rollback y fallo de commit queda indeterminado (0.588331ms)
+✔ creacion deriva genesis y vista; acuse atomico y repeticion no ejecuta SQL de escritura (9.694298ms)
+✔ conflicto de clave y colision concurrente devuelven acuse sin mutacion (4.268007ms)
+✔ identidad reservada y genesis rechazada producen solo acuse definitivo (6.735857ms)
+✔ append verifica replay y cabeza bloqueada antes de insertar un sucesor (27.736445ms)
+✔ solicitud ambigua o version no canonica se rechaza antes de SQL (0.880053ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 123.714996
+FILE=catalogue-write.test.mjs
+✔ fork copia prefijo agrupado y deriva procedencia sin nuevos eventos (10.370503ms)
+✔ fork obsoleto o prefijo divergente no publica rama (11.269346ms)
+✔ import valida archivo y usa dos lotes de nodos y referencias (5.569549ms)
+✔ import rechaza digest falso y limite de operaciones antes de mutar (113.228282ms)
+✔ import conflicto de nodo existente revierte sin publicar (5.123463ms)
+✔ retiro incrementa revision sin alterar cabeza ni historial y repeticion conserva acuse (1.683161ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 249.303843
+FILE=authorized-writer.test.mjs
+✔ C3B every writer action denies before domain SQL with fixed capability (5.445516ms)
+✔ C3B create authorizes two transactions and persists atomic receipt with unchanged digest (4.43503ms)
+✔ C3B duplicate is authorized snapshot only and revoked duplicate denies before receipt (2.197886ms)
+✔ C3B preparation combines receipt and snapshot and definitive denial does not lock or persist domain (7.091017ms)
+✔ C3B retire uses retire capability at both boundaries and no replay snapshot (0.534286ms)
+✔ C3B definitive commit uncertainty is not retried and discards connection (3.039686ms)
+✔ C3B preparation is read only with writer role and rejects other capability or role (0.401225ms)
+✔ C3B invalid identity rejects before acquiring SQL connection (0.170477ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 150.399861
+EXIT_CODE=0
