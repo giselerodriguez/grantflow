@@ -1,0 +1,20 @@
+v22.16.0
+✔ borrador propio deriva genesis nominal sin capital ni autorizacion efectiva (8.834794ms)
+✔ vigencias independientes y roles simultaneos se preservan sin otorgar consentimientos (4.849537ms)
+✔ preparacion determinista y archivo reproducible con identidad original (17.882865ms)
+✔ proyecto propio admite aporte planificacion y preparacion de cierre mediante workflow existente (8.428873ms)
+✔ cantidades exactas de 256 bits y rechazo de conversiones ambiguas (2.427468ms)
+✔ referencias duplicadas y categorias incompatibles se rechazan con ruta (0.502114ms)
+✔ vencimientos y representacion explicita se comprueban sin inventar politicas (1.57865ms)
+✔ formas cerradas excluyen modalidad efectiva saldos getters y arrays dispersos (0.527902ms)
+✔ cardinalidades globales se acotan antes del replay y genesis vacia es explicita (26.957144ms)
+✔ politica declarada permite revision con consentimiento hipotetico explicito y no por omision (8.552626ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 183.683944
+EXIT_CODE=0

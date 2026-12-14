@@ -1,0 +1,44 @@
+v22.16.0
+✔ borrador propio deriva genesis nominal sin capital ni autorizacion efectiva (9.316949ms)
+✔ vigencias independientes y roles simultaneos se preservan sin otorgar consentimientos (5.193317ms)
+✔ preparacion determinista y archivo reproducible con identidad original (18.090573ms)
+✔ proyecto propio admite aporte planificacion y preparacion de cierre mediante workflow existente (7.901551ms)
+✔ cantidades exactas de 256 bits y rechazo de conversiones ambiguas (2.24656ms)
+✔ referencias duplicadas y categorias incompatibles se rechazan con ruta (0.462075ms)
+✔ vencimientos y representacion explicita se comprueban sin inventar politicas (1.261089ms)
+✔ formas cerradas excluyen modalidad efectiva saldos getters y arrays dispersos (0.378972ms)
+✔ cardinalidades globales se acotan antes del replay y genesis vacia es explicita (28.723116ms)
+✖ politica declarada permite revision con consentimiento hipotetico explicito y no por omision (4.833564ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 9
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 186.239469
+
+✖ failing tests:
+
+test at off-chain/tests/gf-core08c1-draft.test.mjs:41:1
+✖ politica declarada permite revision con consentimiento hipotetico explicito y no por omision (4.833564ms)
+  AssertionError [ERR_ASSERTION]: agreement_revision_or_policy
+  + actual - expected
+  
+  + 'Rejected'
+  - 'Prepared'
+  
+      at TestContext.<anonymous> (file:///tmp/gf08b2b-base/grantflow-main/off-chain/tests/gf-core08c1-draft.test.mjs:44:61)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'Rejected',
+    expected: 'Prepared',
+    operator: 'strictEqual'
+  }
+EXIT_CODE=1
