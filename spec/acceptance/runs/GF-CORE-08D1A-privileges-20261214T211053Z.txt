@@ -1,0 +1,23 @@
+BEGIN
+SET
+SET
+SET
+DO
+PASS 01 matriz efectiva de privilegios de datos
+INSERT 0 1
+SET
+DO
+RESET
+PASS 02 escritor no aprovisiona workspace y conserva escritura permitida
+SET
+DO
+RESET
+PASS 03 lector conserva lectura y no aprovisiona workspace
+SET
+DO
+RESET
+PASS 04 runtime no aprovisiona workspace
+ROLLBACK
+DO
+PASS 05 rollback sin datos de prueba
+EXIT_CODE=0

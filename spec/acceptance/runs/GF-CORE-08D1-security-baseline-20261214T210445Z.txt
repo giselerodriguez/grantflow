@@ -1,0 +1,109 @@
+BEGIN
+SET
+SET
+=== 1. IDENTIDAD DE INSTANCIA ===
+   database    | inspection_role |             version             | max_connections 
+---------------+-----------------+---------------------------------+-----------------
+ grantflow_lab | gf_admin        | 17.12 (Debian 17.12-1.pgdg13+1) | 100
+(1 row)
+
+=== 2. ROLES Y ATRIBUTOS ===
+    rolname     | rolcanlogin | rolsuper | rolcreatedb | rolcreaterole | rolreplication | rolbypassrls | rolinherit | rolconnlimit 
+----------------+-------------+----------+-------------+---------------+----------------+--------------+------------+--------------
+ gf_admin       | t           | t        | t           | t             | t              | t            | t          |           -1
+ gf_lab_reader  | t           | f        | f           | f             | f              | f            | f          |            8
+ gf_lab_runtime | f           | f        | f           | f             | f              | f            | t          |           -1
+ gf_lab_writer  | t           | f        | f           | f             | f              | f            | t          |            8
+(4 rows)
+
+=== 3. MEMBRESIAS ===
+    member     |  granted_role  | admin_option | inherit_option | set_option 
+---------------+----------------+--------------+----------------+------------
+ gf_lab_writer | gf_lab_runtime | f            | t              | t
+(1 row)
+
+=== 4. PRIVILEGIOS EFECTIVOS DE BASE Y ESQUEMA ===
+    rolname     | db_connect | db_create | db_temp | lab_usage | lab_create | public_create 
+----------------+------------+-----------+---------+-----------+------------+---------------
+ gf_lab_reader  | t          | f         | t       | t         | f          | f
+ gf_lab_runtime | t          | f         | t       | t         | f          | f
+ gf_lab_writer  | t          | f         | t       | t         | f          | f
+(3 rows)
+
+=== 5. PRIVILEGIOS EFECTIVOS POR TABLA ===
+    rolname     |     relation     | sel | ins | upd | del | trunc | trg 
+----------------+------------------+-----+-----+-----+-----+-------+-----
+ gf_lab_reader  | event_node       | t   | f   | f   | f   | f     | f
+ gf_lab_reader  | origin           | t   | f   | f   | f   | f     | f
+ gf_lab_reader  | request_receipt  | t   | f   | f   | f   | f     | f
+ gf_lab_reader  | scenario         | t   | f   | f   | f   | f     | f
+ gf_lab_reader  | scenario_step    | t   | f   | f   | f   | f     | f
+ gf_lab_reader  | scenario_view    | t   | f   | f   | f   | f     | f
+ gf_lab_reader  | schema_migration | t   | f   | f   | f   | f     | f
+ gf_lab_reader  | workspace        | t   | f   | f   | f   | f     | f
+ gf_lab_runtime | event_node       | t   | t   | f   | f   | f     | f
+ gf_lab_runtime | origin           | t   | t   | f   | f   | f     | f
+ gf_lab_runtime | request_receipt  | t   | t   | f   | f   | f     | f
+ gf_lab_runtime | scenario         | t   | t   | t   | f   | f     | f
+ gf_lab_runtime | scenario_step    | t   | t   | f   | f   | f     | f
+ gf_lab_runtime | scenario_view    | t   | t   | t   | f   | f     | f
+ gf_lab_runtime | schema_migration | t   | f   | f   | f   | f     | f
+ gf_lab_runtime | workspace        | t   | t   | f   | f   | f     | f
+ gf_lab_writer  | event_node       | t   | t   | f   | f   | f     | f
+ gf_lab_writer  | origin           | t   | t   | f   | f   | f     | f
+ gf_lab_writer  | request_receipt  | t   | t   | f   | f   | f     | f
+ gf_lab_writer  | scenario         | t   | t   | t   | f   | f     | f
+ gf_lab_writer  | scenario_step    | t   | t   | f   | f   | f     | f
+ gf_lab_writer  | scenario_view    | t   | t   | t   | f   | f     | f
+ gf_lab_writer  | schema_migration | t   | f   | f   | f   | f     | f
+ gf_lab_writer  | workspace        | t   | t   | f   | f   | f     | f
+(24 rows)
+
+=== 6. COLUMNAS ACTUALIZABLES ===
+    rolname     |   relation    |   column_name   
+----------------+---------------+-----------------
+ gf_lab_runtime | scenario      | head
+ gf_lab_runtime | scenario      | revision
+ gf_lab_runtime | scenario      | operation_count
+ gf_lab_runtime | scenario      | catalog_state
+ gf_lab_runtime | scenario_view | head
+ gf_lab_runtime | scenario_view | revision
+ gf_lab_runtime | scenario_view | view_digest
+ gf_lab_runtime | scenario_view | project_view
+ gf_lab_writer  | scenario      | head
+ gf_lab_writer  | scenario      | revision
+ gf_lab_writer  | scenario      | operation_count
+ gf_lab_writer  | scenario      | catalog_state
+ gf_lab_writer  | scenario_view | head
+ gf_lab_writer  | scenario_view | revision
+ gf_lab_writer  | scenario_view | view_digest
+ gf_lab_writer  | scenario_view | project_view
+(16 rows)
+
+=== 7. PROPIETARIOS Y RLS ===
+     relname      |  owner   | rls_enabled | rls_forced 
+------------------+----------+-------------+------------
+ event_node       | gf_admin | f           | f
+ origin           | gf_admin | f           | f
+ request_receipt  | gf_admin | f           | f
+ scenario         | gf_admin | f           | f
+ scenario_step    | gf_admin | f           | f
+ scenario_view    | gf_admin | f           | f
+ schema_migration | gf_admin | f           | f
+ workspace        | gf_admin | f           | f
+(8 rows)
+
+=== 8. POLITICAS RLS EXISTENTES ===
+ tablename | policyname | permissive | roles | cmd 
+-----------+------------+------------+-------+-----
+(0 rows)
+
+=== 9. MIGRACIONES INSTALADAS ===
+ version |                              sha256                              
+---------+------------------------------------------------------------------
+       1 | 2721602d00628a95c9a68784e89002efd39e03c79a0765bffa505cd4539bf7fc
+(1 row)
+
+ROLLBACK
+PASS inventario de seguridad completado sin modificaciones
+EXIT_CODE=0
