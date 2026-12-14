@@ -1,0 +1,21 @@
+BEGIN
+SET
+SET
+SET
+ pg_advisory_xact_lock 
+-----------------------
+ 
+(1 row)
+
+DO
+CREATE FUNCTION
+REVOKE
+GRANT
+DO
+CREATE POLICY
+CREATE POLICY
+DO
+INSERT 0 1
+COMMIT
+PASS migracion 004 aplicada
+EXIT_CODE=0

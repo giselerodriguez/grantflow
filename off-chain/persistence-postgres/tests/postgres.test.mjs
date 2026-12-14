@@ -18,7 +18,10 @@ test('lector puede leer migracion y no posee permisos de mutacion en las ocho ta
   const { rows } = await pool.query(`SELECT c.relname, has_table_privilege(c.oid,'SELECT') AS readable,
     has_table_privilege(c.oid,'INSERT') OR has_any_column_privilege(c.oid,'UPDATE') OR has_table_privilege(c.oid,'DELETE') OR has_table_privilege(c.oid,'TRUNCATE') AS writable
     FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname='gf_lab' AND c.relkind='r'`);
-  assert.equal(rows.length,8); assert.ok(rows.every(r=>r.readable&&!r.writable));
+  const privateNames=['auth_principal','auth_workspace_grant'];
+  assert.equal(rows.length,10);
+  assert.ok(rows.every(r=>!r.writable&&r.readable===!privateNames.includes(r.relname)));
+  assert.deepEqual(rows.filter(r=>!r.readable).map(r=>r.relname).sort(),privateNames);
   assert.equal((await pool.query('SELECT sha256 FROM gf_lab.schema_migration WHERE version=$1',[1])).rows[0].sha256,
     '2721602d00628a95c9a68784e89002efd39e03c79a0765bffa505cd4539bf7fc');
   // Desactivar read-only sólo en una transacción para comprobar permisos reales, sin modificar filas.

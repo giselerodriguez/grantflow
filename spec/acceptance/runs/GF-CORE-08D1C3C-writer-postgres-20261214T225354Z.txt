@@ -1,0 +1,19 @@
+✔ SQL escritor: privilegios minimos y genesis durable exacta (64.291787ms)
+✔ SQL escritor: solicitudes concurrentes iguales y conflicto de clave (386.032224ms)
+✔ SQL escritor: append concurrente desde misma cabeza y replay exacto (76.368712ms)
+✔ SQL escritor: solicitudes iguales de append comparten efecto y nodo (304.520365ms)
+✔ SQL escritor: rollback intermedio no deja evento vista ni acuse (623.815212ms)
+✔ SQL escritor: commit sin respuesta se reconcilia y reinicio restaura (480.892833ms)
+✔ SQL escritor: ramas independientes avanzan con otra fila bloqueada (73.677018ms)
+✔ SQL escritor: rechazo economico y ambito ajeno no modifican escenario (56.626207ms)
+PASS fixtures escritores retirados de ambos workspaces
+✔ SQL escritor: origen compartido y deduplicacion de sucesor entre escenarios (55.789308ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2785.206379
+EXIT_CODE=0

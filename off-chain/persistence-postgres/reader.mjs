@@ -1,4 +1,3 @@
-import {withReadTransaction} from './connection.mjs';
 import {AuthorityDenied,withAuthorizedRead,withAuthorizedPreparation} from './authority-transaction.mjs';
 import {encodeCanonical,decodeCanonical,domainDigest} from './codec.mjs';
 import {SCENARIO_IDENTITY,SCENARIO_LIMITS,importScenario,exportScenario,inspectScenario} from '../application/scenario-lab.mjs';
@@ -130,11 +129,4 @@ export function createReader(pool,workspace,principal){
     require(args.length===1&&uuid(args[0])&&args[0].length===36,'receipt_key');
     return receipt(principal,args[0]);
   }});
-}
-
-// TRANSITORIO C3A: sólo escritor histórico y regresiones de laboratorio.
-// No utilizar para HTTP. Eliminar al completar la adaptación del escritor y RLS.
-export function createLegacyLabReader(pool,workspace){
-  const run=work=>work(pool);
-  return buildReader(workspace,run,work=>withReadTransaction(pool,work),run);
 }

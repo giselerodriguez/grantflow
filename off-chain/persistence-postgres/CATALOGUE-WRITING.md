@@ -1,5 +1,7 @@
 # GF-CORE-08B3B — Catálogo durable hipotético
 
+> **Nota de vigencia (GF-CORE-08D1C3C):** este documento conserva el diseño histórico del incremento que describe. Para la API institucional actual, el estado de RLS, las migraciones y el presupuesto de consultas, consultar [GF-CORE-08D1C3C](../../spec/GF-CORE-08D1C3C-domain-rls.md). No usar las firmas anteriores ni ejecutar pruebas de versiones viejas contra el esquema actual sin adaptación.
+
 Extiende `createWriter` con `fork({key,scenarioId,expected,metadata})`, `import({key,archive,expectedDigest})` y `remove({key,scenarioId,expected})`. Mismo contexto confiable, UUID de solicitud, cabeza y revisión textual, acuses `Applied`/`Rejected`. No hay autenticación efectiva ni endpoint HTTP. La importación requiere el digest del archivo y preserva metadata y procedencia (que no es autorización). Una nueva rama o importación empieza con revisión SQL 0, aunque tenga operaciones históricas. Retirar es ocultar del catálogo: no es cierre económico, no elimina eventos, no libera identificadores y no habilita reactivación. Un reenvío con la clave original recupera su acuse incluso después de retirar.
 
 ## Transacciones y coste

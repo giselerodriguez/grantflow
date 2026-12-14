@@ -1,0 +1,57 @@
+GF-CORE-08D1C3C - validacion independiente
+Node v22.16.0
+PASS fuentes de base 288/288; manifiestos 18/18
+PASS inventario exacto de reemplazos: 10
+
+=== reader.test.mjs ===
+✔ codec reproduce archivo y huellas originales, conserva bigint y rechaza ambiguedad (2.232635ms)
+✔ catalogo y cabeza usan consultas agrupadas y ambito explicito (1.211426ms)
+✔ vista verifica digest e identidad, sin replay y con version exacta (1.765721ms)
+✔ historial paginado valida continuidad local y no usa N mas uno (1.101791ms)
+✔ restauracion reproduce bytes y rechaza discontinuidad y vista no derivada (11.722163ms)
+✔ parametros invalidos se rechazan antes de SQL y acuse conserva revision exacta (0.509558ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 123.388808
+
+=== authorized-reader.test.mjs ===
+✔ C3A all simple reader paths authorize once and preserve query shape (4.323066ms)
+✔ C3A restore authorizes one snapshot and reproduces exact archive (5.647272ms)
+✔ C3A own receipt binds principal and preserves exact response (0.587396ms)
+✔ C3A every operation denies without domain queries (1.359169ms)
+✔ C3A missing identity and principal override reject before SQL (0.49766ms)
+✔ C3A stale projection rejects and rolls back without retry (0.356488ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 114.505828
+
+=== authorized-writer.test.mjs ===
+✔ C3B every writer action denies before domain SQL with fixed capability (4.355294ms)
+✔ C3B create authorizes two transactions and persists atomic receipt with unchanged digest (4.208053ms)
+✔ C3B duplicate is authorized snapshot only and revoked duplicate denies before receipt (3.046322ms)
+✔ C3B preparation combines receipt and snapshot and definitive denial does not lock or persist domain (8.982518ms)
+✔ C3B retire uses retire capability at both boundaries and no replay snapshot (0.561917ms)
+✔ C3B definitive commit uncertainty is not retried and discards connection (2.979431ms)
+✔ C3B preparation is read only with writer role and rejects other capability or role (0.420514ms)
+✔ C3B invalid identity rejects before acquiring SQL connection (0.173221ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 130.742121
+
+PASS node --check cinco archivos de integracion modificados/nuevos
+PostgreSQL/Docker ausentes; migracion y pruebas reales NO ejecutadas; no se acreditan planes SQL.

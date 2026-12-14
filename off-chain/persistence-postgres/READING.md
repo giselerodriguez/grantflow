@@ -1,5 +1,7 @@
 # GF-CORE-08B2B — Repositorio lector y restauración
 
+> **Nota de vigencia (GF-CORE-08D1C3C):** este documento conserva el diseño histórico del incremento que describe. Para la API institucional actual, el estado de RLS, las migraciones y el presupuesto de consultas, consultar [GF-CORE-08D1C3C](../../spec/GF-CORE-08D1C3C-domain-rls.md). No usar las firmas anteriores ni ejecutar pruebas de versiones viejas contra el esquema actual sin adaptación.
+
 Uso interno: `createReader(pool, workspaceUuid)` recibe un ámbito confiable del servidor, no un workspace arbitrario del navegador. El principal de `receipt` debe proceder del mismo contexto de confianza. No hay autenticación institucional, RLS ni permisos de escritura de aplicación. Las consultas no dan acceso al catálogo retirado; los acuses se conservan incluso tras el retiro. No hay integración HTTP/Vue todavía.
 
 | Método | Contrato | Consultas de datos |

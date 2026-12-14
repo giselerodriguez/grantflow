@@ -1,5 +1,7 @@
 # GF-CORE-08B3A — primeras escrituras durables de simulaciones
 
+> **Nota de vigencia (GF-CORE-08D1C3C):** este documento conserva el diseño histórico del incremento que describe. Para la API institucional actual, el estado de RLS, las migraciones y el presupuesto de consultas, consultar [GF-CORE-08D1C3C](../../spec/GF-CORE-08D1C3C-domain-rls.md). No usar las firmas anteriores ni ejecutar pruebas de versiones viejas contra el esquema actual sin adaptación.
+
 Alcance: `createWriter(pool, workspace, principal)` con `create({key, genesis, metadata})` y `apply({key, scenarioId, expected:{head,revision}, operation})`. Sólo contexto interno confiable, UUID en minúscula, revisión int64 decimal canónica. Se usa el perfil hipotético existente, sin autoridad efectiva. Los UUID de escenarios y orígenes se generan en el servidor; el workspace debe existir (aprovisionamiento administrativo). No se habilita HTTP/Vue. `fork`, `import`, `remove`, aislamiento efectivo y reconciliación en cliente quedan pendientes.
 
 ## Seguridad

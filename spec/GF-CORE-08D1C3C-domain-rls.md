@@ -1,0 +1,34 @@
+# GF-CORE-08D1C3C — RLS de dominio y retiro del lector legado
+
+Estado de entrega: implementación local, ejecución PostgreSQL pendiente. Base aprobada: 08D1C3B (`1a06954dab57d7424e0438904c2a1c6a8662fc49`), 456 pruebas Node distintas y 25 grupos SQL independientes. Modelo A, laboratorio hipotético. No se expone HTTP ni se ejecutan activos reales.
+
+## Contratos vigentes
+
+- `createReader(pool, workspace, principal)` exige identidad institucional confiable; `receipt(key)` vincula principal y workspace. `list`, `head`, `inspect`, `history`, `restore` requieren `read`; `receipt` exige `own-receipt`. Se elimina `createLegacyLabReader`, no hay fallback. Los otros helpers de conexión que no son repositorios quedan disponibles sólo para infraestructura/pruebas de confianza.
+- `createWriter(pool, workspace, principal)` conserva `create`, `apply`, `fork`, `import` con `simulate` y `remove` con `retire`. La autoridad inicial usa snapshot de lectura en el login escritor; la definitiva adquiere locks de principal y concesión antes de los locks del dominio. El replay integral queda fuera de la conexión. El acuse de una repetición requiere la capacidad de mutación; el lector de acuses requiere `own-receipt`. Se conserva la semántica implementada en C1/C3A/C3B: `own-receipt` independiente de `read`, pero exige principal y concesión activos. No se cambia el modelo económico ni se identifica a un actor económico con un principal institucional.
+- `withAuthorizedRead`, `withAuthorizedPreparation`, `withAuthorizedWrite` son internos, con contexto local a una sola conexión/transacción. Un callback no debe fabricar contexto ni retener el cliente. No se autentica al usuario final aún. Una lectura admitida puede finalizar desde su snapshot de autoridad; las nuevas transacciones verifican la autoridad vigente. No se reintenta automáticamente un COMMIT incierto.
+
+## Migración 004
+
+Aplicar únicamente en el laboratorio local, después de 001/002/003 con huellas esperadas, con gf_admin, PostgreSQL 17.12 o posterior dentro de la rama 17 y sin operaciones concurrentes de aplicación. Conserva los datos y privilegios previos. No cambia las migraciones históricas. No aplicar dos veces. El registro de esquema y las 15 políticas se confirman en la misma transacción.
+
+| Tabla | SELECT | INSERT | UPDATE |
+|---|---|---|---|
+| workspace | lectura o mutación autorizada | no | no |
+| origin, event_node, scenario_step | lectura o mutación autorizada | simulate | no |
+| scenario, scenario_view | lectura o mutación autorizada | simulate | simulate/retire |
+| request_receipt | acuse propio; reconciliación o mutación autorizada | acuse propio y acción compatible | no |
+
+ENABLE y FORCE para las siete tablas. Las dos tablas privadas de autoridad conservan su RLS de 003. `schema_migration` queda fuera del ámbito privado, con permisos anteriores. No hay política DELETE ni acceso a aprovisionar workspace por los roles operativos. Las políticas conservan los GRANT de columnas y no los amplían. `rls_workspace(text[])` es STABLE, SECURITY INVOKER, con search_path fijo y EXECUTE revocado a PUBLIC. Comprueba contexto válido, rol efectivo, capacidad y autoridad activa mediante `auth_check`. Devuelve UUID o NULL. En `request_receipt` se añade la igualdad con el principal local. El login lector no puede simular, el login escritor no puede adoptar `read`/`own-receipt` como contexto de sus transacciones; el rol de grupo runtime no puede hacerse pasar por esos logins.
+
+## Garantías y límites
+
+Las políticas usan subconsultas escalares no correlacionadas para la autoridad y principal; los filtros explícitos existentes del repositorio se conservan. No se agrega un viaje SQL de aplicación, ni tablas, ni índices, ni pools. Sí se añaden comprobaciones dentro de las sentencias: pueden existir varios InitPlans en joins o en USING/WITH CHECK, no una promesa de una sola comprobación por solicitud. Se prueba un plan representativo con EXPLAIN ANALYZE, VERBOSE, JSON y TIMING OFF; la validación general de cardinalidad, p95/p99, latencia de locks y ocupación de pool pertenece a 08E. La defensa de ámbito no sustituye la revalidación/locks del escritor ni las restricciones de transición y límites acumulados D2/D3. RLS no obliga a que un UPDATE autorizado sea una transición económica válida, ni impide todos los canales laterales de FK/UNIQUE. En particular `retire` y `simulate` comparten UPDATE de columnas ya autorizadas: no se acredita integridad semántica contra SQL arbitrario. El administrador superusuario, el backend comprometido y las credenciales SQL compartidas comprometidas permanecen en la frontera de confianza; los GUC son modificables por el login SQL y no autentican identidad. No se declara seguridad frente a un cliente SQL arbitrario con credenciales. TEMP y revisión completa de privilegios transitivos siguen pendientes. No hay RLS en la memoria hipotética de SP-Reference ni cambios AE/GM/SP/Cardano.
+
+## Pruebas y trazabilidad
+
+`domain-rls-postgres.test.mjs`: ocho pruebas nuevas con logins reales, fixtures UUID aislados, comprobación de las siete tablas, contextos ausentes/malformados/sin concesión, ámbito sin WHERE, acuses por principal, escrituras fuera de ámbito, capacidades, revocación, row_security=off y un InitPlan representativo. Se comprueba SET ROLE runtime (sin acceso a datos) y rechazo de cambio a administrador/guard. Los fixtures crean tres escenarios en dos workspaces y acuses propios; los contadores administrativos comprueban ausencia de efectos de intentos rechazados. La limpieza se limita a UUID y etiqueta de esta ejecución. Si un proceso termina abruptamente, no asumir limpieza: conservar log e inspeccionar UUID exactos.
+
+Las regresiones históricas del lector usan ahora la API autorizada; la lectura mock conserva sus aserciones de dominio y añade el costo transaccional. Las regresiones SQL del escritor y catálogo usan consultas autorizadas cuando corresponde y conteos administrativos independientes para los efectos; el lock de escenario exige rowCount=1. La prueba histórica de conexión reconoce las 10 tablas, incluyendo las dos privadas de autoridad. Los documentos 08B se marcan históricos, sin reescribir sus resultados. Los controles históricos de esquema/privilegios 001/002 son específicos de esas versiones: no se ejecutan indiscriminadamente sobre 004. No se modifica el runner de instalación completa; su adaptación versionada y la instalación limpia siguen pendientes. No se alteran trabajos externos.
+
+No se acredita la puerta E completa: quedan autenticación final y aceptación adversarial integral, pérdidas físicas de conexión y recuperación durable, verificación de privilegios residuales, controles D2-D5 y 08E. Validación PostgreSQL de 004 y de las pruebas nuevas pendiente. No confundir las regresiones históricas con nuevas pruebas distintas.
