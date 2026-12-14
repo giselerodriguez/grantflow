@@ -1,0 +1,114 @@
+{
+  "increment": "GF-CORE-08B2A",
+  "status": "POSTGRES_READER_CONNECTION_LOCAL_VALIDATED",
+  "base_commit": "c5af91e4e3682d37b6b0b5caab942e182f158899",
+  "base_summary_sha256": "7043fabf980cbcb5b64800c168f1b00585e7917416467e6b5f43d926ab40516e",
+  "base_manifest_sha256": "4a27ac6ce8ebd57abf48e4a4e072f14fde2b8406e038806517ba791832f7641b",
+  "manifest_sha256": "3127c437a1d9d916bb338c79cf74febce465f5112b6f4354d6f1346dfce4ebfc",
+  "new_files_sha256": {
+    "infra/postgres/provision-reader.py": "ef358a00428e3e5ca181f7baefff45016baacce9f59faafdf2a482206ad399ae",
+    "off-chain/persistence-postgres/README.md": "b1642b4eef5a8d2552092e89dffa38e4b578bc28a63c365a66cded0013f2f819",
+    "off-chain/persistence-postgres/connection.mjs": "9ddb1cca35b8fba26b04a18709856a8f7b587e451317f40b63bc77a3ccc3062a",
+    "off-chain/persistence-postgres/package.json": "c4541a1a64e2a407727ef142320af2396cc1ced28fb7bf0706e1b1ac356908c9",
+    "off-chain/persistence-postgres/tests/connection.test.mjs": "548175584f7c7ec5f89c04b25080888e16bed13edb99892af66e26958c6e3d9c",
+    "off-chain/persistence-postgres/tests/postgres.test.mjs": "be27a2df4935c1e7210af7aebadd93a982fa6a79f499bc893dc133136a4b2510"
+  },
+  "driver": "pg@8.23.1",
+  "lockfile": {
+    "path": "off-chain/persistence-postgres/pnpm-lock.yaml",
+    "sha256": "65c233dc50b95a65ddf24667cc27457f37a12907018e898a4318e16706d703f9",
+    "pnpm": "12.29.0",
+    "frozen_install": true,
+    "supply_chain_policies": "PASS",
+    "dependency_audit": "No known vulnerabilities found"
+  },
+  "postgres": {
+    "version": "17.12",
+    "database": "grantflow_lab",
+    "schema": "gf_lab",
+    "role": "gf_lab_reader",
+    "pool_max": 8,
+    "role_connection_limit": 8,
+    "runtime_membership": false,
+    "table_mutation_permissions": false,
+    "read_isolation": "REPEATABLE READ"
+  },
+  "tests": {
+    "total": 8,
+    "passed": 8,
+    "failed": 0,
+    "unit": {
+      "passed": 4,
+      "names": [
+        "configuracion local fija, credencial privada y pool acotado",
+        "lectura usa un solo cliente y libera despues de commit",
+        "error de lectura ejecuta rollback y descarta conexion",
+        "fallo de rollback conserva error original y descarta conexion"
+      ]
+    },
+    "postgres_integration": {
+      "passed": 4,
+      "names": [
+        "conexion real: version, base, rol y limites",
+        "lector puede leer migracion y no posee permisos de mutacion en las ocho tablas",
+        "transaccion de lectura fija aislamiento y conserva bytes y enteros exactos",
+        "rollback tras error SQL y siguiente lectura disponible"
+      ]
+    }
+  },
+  "independent_unit_tests_passed": 4,
+  "independent_postgres_execution": false,
+  "cumulative_distinct_tests_accredited": 310,
+  "historical_sql_control_groups": 5,
+  "historical_tests_reexecuted": false,
+  "mandatory_repository_gates": [
+    "A: continuidad de ramas, posiciones y cardinalidad",
+    "B: retiro irreversible y revision monotona",
+    "C: idempotencia durable y conflictos concurrentes",
+    "D: limites acumulados del codec y exportabilidad",
+    "E: autenticidad de vistas, hashes y ambito de workspace"
+  ],
+  "reader_login_implemented": true,
+  "runtime_login_implemented": false,
+  "repository_implemented": false,
+  "workspace_isolation_validated": false,
+  "application_writes_exposed": false,
+  "effective_authorization": false,
+  "financial_execution": false,
+  "cores_modified": false,
+  "existing_dependencies_modified": false,
+  "production_ready": false,
+  "next_increment": "GF-CORE-08B2B",
+  "logs": {
+    "lockfile": {
+      "path": "spec/acceptance/runs/GF-CORE-08B2A-lockfile-20261214T122349Z.txt",
+      "sha256": "377a6fd806218899b535b2ea9da7b6151736cf515b415b999c9ffb48c3b586ed",
+      "exit_code": 0
+    },
+    "install": {
+      "path": "spec/acceptance/runs/GF-CORE-08B2A-install-20261214T122358Z.txt",
+      "sha256": "4acdcf3b0f5072bdd947fd31928082f55a2a1f618d7c16cabc52e9beda9bfdf0",
+      "exit_code": 0
+    },
+    "dependencies": {
+      "path": "spec/acceptance/runs/GF-CORE-08B2A-dependencies-20261214T122406Z.txt",
+      "sha256": "b33c11851e2499e08fb5678696ef29b3614e1655c24233faa19731f850114937",
+      "exit_code": 0
+    },
+    "provision-reader": {
+      "path": "spec/acceptance/runs/GF-CORE-08B2A-provision-reader-20261214T122411Z.txt",
+      "sha256": "40063b334834f4c32d0c10cd83fe9ddfdc242e8057a9f768bc801d9dc01bba23",
+      "exit_code": 0
+    },
+    "unit": {
+      "path": "spec/acceptance/runs/GF-CORE-08B2A-unit-20261214T122437Z.txt",
+      "sha256": "8cae0d5369f7e39a2f33888d529cd0ec8281fa9d845a7923954dab1284bc2e89",
+      "exit_code": 0
+    },
+    "postgres": {
+      "path": "spec/acceptance/runs/GF-CORE-08B2A-postgres-20261214T122450Z.txt",
+      "sha256": "837294fe9c91c20058732132aa404ce847cc1ed474992b575e9b4152ca8eda4f",
+      "exit_code": 0
+    }
+  }
+}

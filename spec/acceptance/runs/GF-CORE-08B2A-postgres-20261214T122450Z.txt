@@ -1,0 +1,14 @@
+$ node --test tests/postgres.test.mjs
+✔ conexion real: version, base, rol y limites (39.295676ms)
+✔ lector puede leer migracion y no posee permisos de mutacion en las ocho tablas (5.492328ms)
+✔ transaccion de lectura fija aislamiento y conserva bytes y enteros exactos (10.041907ms)
+✔ rollback tras error SQL y siguiente lectura disponible (8.330968ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 139.206952
+EXIT_CODE=0

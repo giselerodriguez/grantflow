@@ -1,0 +1,2 @@
+PASS gf_lab_reader creado; sin membresia runtime ni permisos de escritura otorgados
+EXIT_CODE=0

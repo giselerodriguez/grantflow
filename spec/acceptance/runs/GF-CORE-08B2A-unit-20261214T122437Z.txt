@@ -1,0 +1,14 @@
+$ node --test tests/connection.test.mjs
+✔ configuracion local fija, credencial privada y pool acotado (2.000214ms)
+✔ lectura usa un solo cliente y libera despues de commit (2.276229ms)
+✔ error de lectura ejecuta rollback y descarta conexion (0.378476ms)
+✔ fallo de rollback conserva error original y descarta conexion (0.252526ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 66.108431
+EXIT_CODE=0

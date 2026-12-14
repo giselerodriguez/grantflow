@@ -1,0 +1,22 @@
+{
+  "increment": "GF-CORE-08B2A",
+  "status": "READER_CONNECTION_LOCAL_VALIDATION_PENDING",
+  "base_commit_message": "feat(persistence): incorporar PostgreSQL y esquema relacional GF-CORE-08B1",
+  "base_parent_commit": "27264cec7dd1bad1e74ba9b1a9b9f19f4092c991",
+  "base_manifest_sha256": "4a27ac6ce8ebd57abf48e4a4e072f14fde2b8406e038806517ba791832f7641b",
+  "base_status": "POSTGRES_INFRASTRUCTURE_AND_SCHEMA_LOCAL_VALIDATED",
+  "new_files_sha256": {
+    "infra/postgres/provision-reader.py": "ef358a00428e3e5ca181f7baefff45016baacce9f59faafdf2a482206ad399ae",
+    "off-chain/persistence-postgres/README.md": "b1642b4eef5a8d2552092e89dffa38e4b578bc28a63c365a66cded0013f2f819",
+    "off-chain/persistence-postgres/connection.mjs": "9ddb1cca35b8fba26b04a18709856a8f7b587e451317f40b63bc77a3ccc3062a",
+    "off-chain/persistence-postgres/package.json": "c4541a1a64e2a407727ef142320af2396cc1ced28fb7bf0706e1b1ac356908c9",
+    "off-chain/persistence-postgres/tests/connection.test.mjs": "548175584f7c7ec5f89c04b25080888e16bed13edb99892af66e26958c6e3d9c",
+    "off-chain/persistence-postgres/tests/postgres.test.mjs": "be27a2df4935c1e7210af7aebadd93a982fa6a79f499bc893dc133136a4b2510"
+  },
+  "driver": "pg@8.23.1",
+  "lockfile_pending_local": "off-chain/persistence-postgres/pnpm-lock.yaml",
+  "unit_tests_executed": 4,
+  "integration_tests_pending": 4,
+  "existing_files_modified": false,
+  "application_writes_exposed": false
+}
