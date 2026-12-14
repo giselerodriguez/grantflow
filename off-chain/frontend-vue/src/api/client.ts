@@ -1,3 +1,5 @@
+import { readSimulation } from './simulation.ts';
+import type { PlanRequest, SimulationResult } from './simulation.ts';
 import { readPrepared } from './financial.ts';
 import type { PreparedRevision, RevisionCommand } from './financial.ts';
 import { info, isDigest, isId, object, view } from './contracts.ts';
@@ -11,13 +13,13 @@ const messages: Record<string, string> = {
   invalid_json: 'El documento no contiene JSON válido.',
 };
 export function createClient(transport: typeof fetch = fetch) {
-  async function call(action: string, fields: Obj, expected: string): Promise<Obj> {
+  async function call(action: string, fields: Obj, expected: string | string[]): Promise<Obj> {
     const response = await transport('/api', {
       method: 'POST', headers: { 'Content-Type': 'application/json', 'X-GrantFlow-Local': '1' },
       body: JSON.stringify({ ...fields, action }), credentials: 'same-origin', cache: 'no-store',
     });
     const data = object(await response.json());
-    if (!response.ok || data.status !== expected) {
+    if (!response.ok || !(typeof expected === 'string' ? data.status === expected : typeof data.status === 'string' && expected.includes(data.status))) {
       const reason = typeof data.reason === 'string' ? data.reason : `HTTP ${response.status}`;
       throw Error(Object.hasOwn(messages, reason) ? messages[reason] : `Operación no confirmada (${reason})`);
     }
@@ -58,6 +60,10 @@ export function createClient(transport: typeof fetch = fetch) {
     async remove(source: ScenarioInfo): Promise<void> {
       if (!isId(source.id) || !isDigest(source.head)) throw Error('Origen inválido');
       await call('remove', { id: source.id, head: source.head }, 'Removed');
+    },
+    async plan(source: ScenarioView, request: PlanRequest): Promise<SimulationResult> {
+      if (!isId(source.info.id) || !isDigest(source.info.head)) throw Error('Origen inválido');
+      return readSimulation(await call('plan', {id:source.info.id,request}, ['PreparedAllocation','NoAllocation','SettlementRejected','SelectionInfeasible']),source,request);
     },
     async prepareRevision(source: ScenarioInfo, command: RevisionCommand): Promise<PreparedRevision> {
       if (!isId(source.id) || !isDigest(source.head)) throw Error('Origen inválido');

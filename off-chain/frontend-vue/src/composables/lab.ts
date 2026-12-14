@@ -1,3 +1,4 @@
+import type { PlanRequest, SimulationResult } from '../api/simulation.ts';
 import { inject, ref, shallowRef } from 'vue';
 import type { InjectionKey } from 'vue';
 import { createClient } from '../api/client.ts';
@@ -36,6 +37,11 @@ export function createLab() {
     if (active.value?.info.id!==source.id || active.value.info.head!==source.head) throw Error('El escenario cambió. Prepará nuevamente la operación.');
   }
   return { catalog, active, busy, error, notice,
+    async plan(source: ScenarioView, request: PlanRequest): Promise<SimulationResult|null> {
+      let result: SimulationResult|null = null;
+      await run(async()=>{requireActive(source.info); result=await client.plan(source,request); notice.value='Consulta matemática finalizada. No se registró ningún desembolso.';});
+      return result;
+    },
     async prepareRevision(source: ScenarioInfo, command: RevisionCommand): Promise<PreparedRevision|null> {
       let result: PreparedRevision|null = null;
       await run(async()=>{requireActive(source); result=await client.prepareRevision(source,command); notice.value='Revisión preparada. Todavía no aplicada.';});

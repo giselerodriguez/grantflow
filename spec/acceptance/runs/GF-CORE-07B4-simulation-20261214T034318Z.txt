@@ -1,0 +1,83 @@
+TAP version 13
+# Subtest: consulta con capital cero conserva déficit y no prepara orden
+ok 1 - consulta con capital cero conserva déficit y no prepara orden
+  ---
+  duration_ms: 47.068177
+  type: 'test'
+  ...
+# Subtest: asignación de tres millones no reserva ni desembolsa capital
+ok 2 - asignación de tres millones no reserva ni desembolsa capital
+  ---
+  duration_ms: 26.645366
+  type: 'test'
+  ...
+# Subtest: O1 con cuatro compromisos requiere actores explícitos y registra 8 M
+ok 3 - O1 con cuatro compromisos requiere actores explícitos y registra 8 M
+  ---
+  duration_ms: 36.40582
+  type: 'test'
+  ...
+# Subtest: selección íntegra viable excluye demandas divisibles y liquida completa
+ok 4 - selección íntegra viable excluye demandas divisibles y liquida completa
+  ---
+  duration_ms: 23.921361
+  type: 'test'
+  ...
+# Subtest: selección íntegra inviable no expone líneas ni consentimientos
+ok 5 - selección íntegra inviable no expone líneas ni consentimientos
+  ---
+  duration_ms: 23.051071
+  type: 'test'
+  ...
+# Subtest: consulta futura respeta vencimiento sin avanzar el reloj
+ok 6 - consulta futura respeta vencimiento sin avanzar el reloj
+  ---
+  duration_ms: 10.846513
+  type: 'test'
+  ...
+# Subtest: cabeza anterior rechazada en consulta y escritura sin reintento
+ok 7 - cabeza anterior rechazada en consulta y escritura sin reintento
+  ---
+  duration_ms: 19.139499
+  type: 'test'
+  ...
+# Subtest: respuesta alterada en totales certificado destinatarios y actores se rechaza
+ok 8 - respuesta alterada en totales certificado destinatarios y actores se rechaza
+  ---
+  duration_ms: 15.892414
+  type: 'test'
+  ...
+# Subtest: resultado matemático sin admisión de SP no habilita liquidación
+ok 9 - resultado matemático sin admisión de SP no habilita liquidación
+  ---
+  duration_ms: 13.131235
+  type: 'test'
+  ...
+# Subtest: parámetros inválidos no generan solicitud ni admiten selección parcial
+ok 10 - parámetros inválidos no generan solicitud ni admiten selección parcial
+  ---
+  duration_ms: 6.953413
+  type: 'test'
+  ...
+# Subtest: O1 y O2 con revisiones desde clientes de Vue mantienen ramas independientes
+ok 11 - O1 y O2 con revisiones desde clientes de Vue mantienen ramas independientes
+  ---
+  duration_ms: 59.728786
+  type: 'test'
+  ...
+# Subtest: montos de asignación superiores al entero seguro conservan exactitud
+ok 12 - montos de asignación superiores al entero seguro conservan exactitud
+  ---
+  duration_ms: 14.122637
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 425.554227
+EXIT_CODE=0

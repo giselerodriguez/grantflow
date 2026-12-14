@@ -1,6 +1,7 @@
 import { createApp } from 'vue';
 import { createRouter, createWebHashHistory } from 'vue-router';
 import App from './App.vue';
+import SimulationView from './views/SimulationView.vue';
 import ProjectsView from './views/ProjectsView.vue';
 import OverviewView from './views/OverviewView.vue';
 import NeedsView from './views/NeedsView.vue';
@@ -18,6 +19,7 @@ const router = createRouter({ history: createWebHashHistory(), routes: [
   { path: '/necesidades', component: NeedsView },
   { path: '/acuerdos', component: AgreementsView },
   { path: '/compromisos', component: CommitmentsView },
+  { path: '/simulacion', component: SimulationView },
   { path: '/:pathMatch(.*)*', redirect: '/' },
 ] });
 createApp(App).provide(labKey, createLab()).use(router).mount('#app');
