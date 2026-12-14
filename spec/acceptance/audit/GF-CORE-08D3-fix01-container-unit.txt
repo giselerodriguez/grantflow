@@ -1,0 +1,41 @@
+GF-CORE-08D3 FIX01 — Evidencia independiente, no PostgreSQL real
+Node v22.16.0
+
+=== writer.test.mjs ===
+✔ transaccion escritora confirma antes de retornar y libera cliente (1.443887ms)
+✔ fallo de escritura hace rollback y fallo de commit queda indeterminado (0.734693ms)
+✔ creacion deriva genesis y vista; acuse atomico y repeticion no ejecuta SQL de escritura (10.444428ms)
+✔ conflicto de clave y colision concurrente devuelven acuse sin mutacion (4.844111ms)
+✔ identidad reservada y genesis rechazada producen solo acuse definitivo (5.719135ms)
+✔ append verifica replay y cabeza bloqueada antes de insertar un sucesor (51.355169ms)
+✔ solicitud ambigua o version no canonica se rechaza antes de SQL (1.121764ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 166.707385
+EXIT_CODE=0
+
+=== catalogue-write.test.mjs ===
+✔ fork copia prefijo agrupado y deriva procedencia sin nuevos eventos (15.810934ms)
+✔ fork obsoleto o prefijo divergente no publica rama (10.743106ms)
+✔ import valida archivo y usa dos lotes de nodos y referencias (4.747967ms)
+✔ import rechaza digest falso y limite de operaciones antes de mutar (158.911902ms)
+✔ import conflicto de nodo existente revierte sin publicar (4.661087ms)
+✔ retiro incrementa revision sin alterar cabeza ni historial y repeticion conserva acuse (1.504178ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 334.899757
+EXIT_CODE=0
+
+PASS sintaxis writer.mjs y writer-postgres.test.mjs
+PASS selector exacto de campañas y separación del intento previo (fixture sintético)
+PostgreSQL real: pendiente, no disponible en el contenedor.

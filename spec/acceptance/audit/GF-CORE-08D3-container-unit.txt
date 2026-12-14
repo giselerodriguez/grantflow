@@ -1,0 +1,111 @@
+GF-CORE-08D3 — Validación independiente de fuentes y pruebas
+Node v22.16.0
+PASS fuentes y manifiestos anteriores: 325
+PASS sintaxis Python y JavaScript de nuevas pruebas PostgreSQL
+PostgreSQL/Docker no disponibles en el contenedor; ejecución real pendiente.
+
+=== limits ===
+D3_COUNT_BOUNDARY operations=2048 bytes=1577493
+D3_BYTE_BOUNDARY operations=107 archive_bytes=16663927 budget=16699030 next_budget=16848318
+✔ D3 core actual 2047 and 2048 operations export exactly and next is rejected (3271.826015ms)
+✔ D3 core actual near 16 MiB archive roundtrips and next exceeds cumulative budget (7951.036362ms)
+✔ D3 restore budgets genesis and operations before decoding a withheld payload (10.946699ms)
+✔ D3 oversize transport is rejected before SQL and does not create a receipt (10.082612ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11367.442288
+EXIT_CODE=0
+
+=== reader ===
+✔ codec reproduce archivo y huellas originales, conserva bigint y rechaza ambiguedad (2.63199ms)
+✔ catalogo y cabeza usan consultas agrupadas y ambito explicito (1.446887ms)
+✔ vista verifica digest e identidad, sin replay y con version exacta (3.090689ms)
+✔ historial paginado valida continuidad local y no usa N mas uno (1.307638ms)
+✔ restauracion reproduce bytes y rechaza discontinuidad y vista no derivada (13.316134ms)
+✔ parametros invalidos se rechazan antes de SQL y acuse conserva revision exacta (0.972683ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 176.175255
+EXIT_CODE=0
+
+=== authorized-reader ===
+✔ C3A all simple reader paths authorize once and preserve query shape (4.768945ms)
+✔ C3A restore authorizes one snapshot and reproduces exact archive (5.408297ms)
+✔ C3A own receipt binds principal and preserves exact response (1.250541ms)
+✔ C3A every operation denies without domain queries (1.245093ms)
+✔ C3A missing identity and principal override reject before SQL (0.335225ms)
+✔ C3A stale projection rejects and rolls back without retry (0.716087ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 116.539452
+EXIT_CODE=0
+
+=== writer ===
+✔ transaccion escritora confirma antes de retornar y libera cliente (1.863874ms)
+✔ fallo de escritura hace rollback y fallo de commit queda indeterminado (0.862587ms)
+✔ creacion deriva genesis y vista; acuse atomico y repeticion no ejecuta SQL de escritura (16.621577ms)
+✔ conflicto de clave y colision concurrente devuelven acuse sin mutacion (6.602373ms)
+✔ identidad reservada y genesis rechazada producen solo acuse definitivo (6.777647ms)
+✔ append verifica replay y cabeza bloqueada antes de insertar un sucesor (23.579815ms)
+✔ solicitud ambigua o version no canonica se rechaza antes de SQL (0.976389ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 174.004291
+EXIT_CODE=0
+
+=== catalogue-write ===
+✔ fork copia prefijo agrupado y deriva procedencia sin nuevos eventos (13.271127ms)
+✔ fork obsoleto o prefijo divergente no publica rama (12.847799ms)
+✔ import valida archivo y usa dos lotes de nodos y referencias (5.312643ms)
+✔ import rechaza digest falso y limite de operaciones antes de mutar (230.50177ms)
+✔ import conflicto de nodo existente revierte sin publicar (4.823407ms)
+✔ retiro incrementa revision sin alterar cabeza ni historial y repeticion conserva acuse (1.755772ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 402.714672
+EXIT_CODE=0
+
+=== authorized-writer ===
+✔ C3B every writer action denies before domain SQL with fixed capability (5.894789ms)
+✔ C3B create authorizes two transactions and persists atomic receipt with unchanged digest (4.580922ms)
+✔ C3B duplicate is authorized snapshot only and revoked duplicate denies before receipt (2.985832ms)
+✔ C3B preparation combines receipt and snapshot and definitive denial does not lock or persist domain (10.364764ms)
+✔ C3B retire uses retire capability at both boundaries and no replay snapshot (1.197021ms)
+✔ C3B definitive commit uncertainty is not retried and discards connection (3.932557ms)
+✔ C3B preparation is read only with writer role and rejects other capability or role (0.613874ms)
+✔ C3B invalid identity rejects before acquiring SQL connection (0.210387ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 137.555245
+EXIT_CODE=0
+PASS 4 pruebas nuevas y 33 regresiones unitarias independientes.

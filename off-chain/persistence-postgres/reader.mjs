@@ -45,11 +45,18 @@ const stepColumns='t.position,t.head,e.previous_head,e.snapshot_id,e.operation';
 async function loadRestoreSnapshot(c,workspace,s,p){
   const one=async(client,sql,args)=>single((await client.query(sql,args)).rows);
   const r=await one(c,`SELECT ${viewColumns},o.genesis,o.genesis_snapshot_id ${viewFrom} WHERE ${active}`,[workspace,s]);if(!r)return null;
-  const h=header(r);pinned(h,p);const project=projection(r),genesis=decodeCanonical(r.genesis);
+  const h=header(r);pinned(h,p);
+  // Cota conservadora del formato CORE-06 v1: génesis + Σ(bytes(op)+512)
+  // <= 16 MiB - 8192. No sustituye el codec del sobre ni el replay.
+  require(Buffer.isBuffer(r.genesis),'stored_genesis');
+  const remaining=SCENARIO_LIMITS.bytes-8192-r.genesis.length;
+  require(remaining>=0,'stored_archive_budget');
+  const project=projection(r),genesis=decodeCanonical(r.genesis);
   require(snap(r.genesis_snapshot_id)&&domainDigest('grantflow/scenario-genesis/v1',{identity:SCENARIO_IDENTITY,genesis,snapshotId:r.genesis_snapshot_id})===h.root,'stored_root');
-  const {rows}=await c.query(`SELECT z.position,z.head,z.previous_head,z.snapshot_id,CASE WHEN sum(coalesce(octet_length(z.operation),0)) OVER () <= 16777216 THEN z.operation END AS operation,sum(coalesce(octet_length(z.operation),0)) OVER () AS total_bytes FROM (SELECT ${stepColumns} ${steps} ORDER BY t.position LIMIT 2050) z ORDER BY z.position`,[workspace,s]);
+  const {rows}=await c.query(`SELECT z.position,z.head,z.previous_head,z.snapshot_id,CASE WHEN sum(coalesce(octet_length(z.operation)::bigint+512,0)) OVER () <= $3::bigint THEN z.operation END AS operation,sum(coalesce(octet_length(z.operation)::bigint+512,0)) OVER () AS total_bytes FROM (SELECT ${stepColumns} ${steps} ORDER BY t.position LIMIT 2050) z ORDER BY z.position`,[workspace,s,remaining]);
   require(rows.length===h.operationCount+1,'stored_count');
-  const nodes=rows.map((x,i)=>{require(x.position===i&&BigInt(x.total_bytes)<=BigInt(SCENARIO_LIMITS.bytes),'stored_position');return step(x);});
+  require(rows.every(x=>x.total_bytes!=null&&BigInt(x.total_bytes)>=0n&&BigInt(x.total_bytes)<=BigInt(remaining)),'stored_archive_budget');
+  const nodes=rows.map((x,i)=>{require(x.position===i,'stored_position');return step(x);});
   require(nodes[0].head===h.root&&nodes[0].snapshotId===r.genesis_snapshot_id&&nodes.at(-1).head===h.head&&nodes.at(-1).snapshotId===r.snapshot_id,'stored_chain');
   for(let i=1;i<nodes.length;i++)require(nodes[i].previousHead===nodes[i-1].head,'stored_chain');
   const body={identity:SCENARIO_IDENTITY,metadata:{id:h.id,label:h.label},parent:h.parent,genesis,root:h.root,entries:nodes.slice(1).map(x=>({operation:x.operation,snapshotId:x.snapshotId,head:x.head})),head:h.head,snapshotId:r.snapshot_id,viewDigest:r.view_digest};

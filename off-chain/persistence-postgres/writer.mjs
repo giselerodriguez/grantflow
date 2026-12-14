@@ -118,7 +118,9 @@ export function createWriter(pool,workspace,principal){
       need(row.operation_count===p.previousCount&&p.body.root===p.previousRoot&&p.body.entries.length===row.operation_count+1,'prepared_count');
       if(BigInt(row.revision)===maxRevision)return reject('revision_limit');
       const b=p.body,e=b.entries.at(-1),position=b.entries.length,operation=p.operationBytes;
-      const inserted=await one(c,`INSERT INTO gf_lab.event_node (workspace_id,origin_id,head,position,previous_head,snapshot_id,operation) VALUES ($1,$2,$3,$4,$5,$6,$7) ON CONFLICT (workspace_id,origin_id,head) DO NOTHING RETURNING head`,[workspace,row.origin_id,e.head,position,row.head,e.snapshotId,operation]);
+      // Todos los índices únicos son árbitros: PK, clave con posición y génesis.
+      // Un conflicto sólo es reutilizable si la lectura posterior coincide exactamente.
+      const inserted=await one(c,`INSERT INTO gf_lab.event_node (workspace_id,origin_id,head,position,previous_head,snapshot_id,operation) VALUES ($1,$2,$3,$4,$5,$6,$7) ON CONFLICT DO NOTHING RETURNING head`,[workspace,row.origin_id,e.head,position,row.head,e.snapshotId,operation]);
       if(!inserted){const same=await one(c,`SELECT position,previous_head,snapshot_id,operation FROM gf_lab.event_node WHERE workspace_id=$1 AND origin_id=$2 AND head=$3`,[workspace,row.origin_id,e.head]);need(same&&same.position===position&&same.previous_head===row.head&&same.snapshot_id===e.snapshotId&&exact(same.operation,operation),'stored_event_conflict');}
       const next=(BigInt(row.revision)+1n).toString();
       const a=await c.query(`UPDATE gf_lab.scenario SET head=$3,revision=$4,operation_count=$5 WHERE workspace_id=$1 AND scenario_id=$2 AND head=$6 AND revision=$7 AND catalog_state='Active'`,[workspace,q.scenarioId,e.head,next,position,row.head,row.revision]);need(a.rowCount===1,'writer_cas');
@@ -156,8 +158,9 @@ export function createWriter(pool,workspace,principal){
     },async(c,q,p)=>{
       if(p.rejected)return p.rejected;const b=p.body;if(!await reserve(c,b.metadata.id))return reject('scenario_identity_reserved');
       const origin=await importedOrigin(c,p),args=[workspace,origin,p.heads,p.positions,p.previous,p.snapshots,p.operations];
-      // Un solo lote en orden de posición: los prefijos existentes se reutilizan.
-      await c.query(`INSERT INTO gf_lab.event_node (workspace_id,origin_id,head,position,previous_head,snapshot_id,operation) SELECT $1,$2,x.head,x.position,x.previous_head,x.snapshot_id,x.operation FROM unnest($3::text[],$4::int[],$5::text[],$6::text[],$7::bytea[]) AS x(head,position,previous_head,snapshot_id,operation) ORDER BY x.position ON CONFLICT (workspace_id,origin_id,head) DO NOTHING`,args);
+      // Un solo lote en orden de posición; arbitrar todos los índices únicos.
+      // La consulta siguiente verifica cada nodo, incluso los omitidos por conflicto.
+      await c.query(`INSERT INTO gf_lab.event_node (workspace_id,origin_id,head,position,previous_head,snapshot_id,operation) SELECT $1,$2,x.head,x.position,x.previous_head,x.snapshot_id,x.operation FROM unnest($3::text[],$4::int[],$5::text[],$6::text[],$7::bytea[]) AS x(head,position,previous_head,snapshot_id,operation) ORDER BY x.position ON CONFLICT DO NOTHING`,args);
       const verified=await one(c,`SELECT count(*)::int AS n FROM unnest($3::text[],$4::int[],$5::text[],$6::text[],$7::bytea[]) AS x(head,position,previous_head,snapshot_id,operation) JOIN gf_lab.event_node e ON e.workspace_id=$1 AND e.origin_id=$2 AND e.head=x.head AND e.position=x.position AND e.previous_head IS NOT DISTINCT FROM x.previous_head AND e.snapshot_id=x.snapshot_id AND e.operation IS NOT DISTINCT FROM x.operation`,args);
       need(verified?.n===p.heads.length,'stored_event_conflict');
       return publish(c,'import',origin,p,async scenarioId=>{

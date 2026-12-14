@@ -1,0 +1,53 @@
+✔ SQL escritor: privilegios minimos y genesis durable exacta (66.491564ms)
+✔ SQL escritor: solicitudes concurrentes iguales y conflicto de clave (350.254913ms)
+✔ SQL escritor: append concurrente desde misma cabeza y replay exacto (80.759637ms)
+✔ SQL escritor: solicitudes iguales de append comparten efecto y nodo (347.432797ms)
+✔ SQL escritor: rollback intermedio no deja evento vista ni acuse (603.026672ms)
+✔ SQL escritor: commit sin respuesta se reconcilia y reinicio restaura (325.426715ms)
+✔ SQL escritor: ramas independientes avanzan con otra fila bloqueada (74.852979ms)
+✔ SQL escritor: rechazo economico y ambito ajeno no modifican escenario (50.20218ms)
+PASS fixtures escritores retirados de ambos workspaces
+✖ SQL escritor: origen compartido y deduplicacion de sucesor entre escenarios (53.323454ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 8
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2500.647481
+
+✖ failing tests:
+
+test at tests/writer-postgres.test.mjs:34:1
+✖ SQL escritor: origen compartido y deduplicacion de sucesor entre escenarios (53.323454ms)
+  error: duplicate key value violates unique constraint "event_node_workspace_id_origin_id_head_position_key"
+      at /home/gisele/proyectos/grantflow/off-chain/persistence-postgres/node_modules/.pnpm/pg@8.23.1/node_modules/pg/lib/client.js:694:17
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async one (file:///home/gisele/proyectos/grantflow/off-chain/persistence-postgres/writer.mjs:14:44)
+      at async file:///home/gisele/proyectos/grantflow/off-chain/persistence-postgres/writer.mjs:121:22
+      at async file:///home/gisele/proyectos/grantflow/off-chain/persistence-postgres/writer.mjs:61:17
+      at async scoped (file:///home/gisele/proyectos/grantflow/off-chain/persistence-postgres/authority-transaction.mjs:58:20)
+      at async Promise.all (index 0)
+      at async TestContext.<anonymous> (file:///home/gisele/proyectos/grantflow/off-chain/persistence-postgres/tests/writer-postgres.test.mjs:34:723)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    length: 237,
+    severity: 'ERROR',
+    code: '23505',
+    detail: undefined,
+    hint: undefined,
+    position: undefined,
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: undefined,
+    schema: 'gf_lab',
+    table: 'event_node',
+    column: undefined,
+    dataType: undefined,
+    constraint: 'event_node_workspace_id_origin_id_head_position_key',
+    file: 'nbtinsert.c',
+    line: '666',
+    routine: '_bt_check_unique'
+  }
+EXIT_CODE=1

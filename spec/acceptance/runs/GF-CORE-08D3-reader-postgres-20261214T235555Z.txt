@@ -1,0 +1,14 @@
+✔ SQL real: catalogo keyset, retirados y aislamiento de consultas por workspace (32.716167ms)
+✔ SQL real: vista y paginas ancladas a cabeza y revision (22.516025ms)
+✔ SQL real: reconstruccion de dos ramas y recibo exacto (25.26564ms)
+PASS fixtures retirados de ambos workspaces
+✔ SQL real: vista rehasheada pero no derivada no puede restaurarse (109.825281ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 604.139693
+EXIT_CODE=0

@@ -1,0 +1,15 @@
+D3_COUNT_BOUNDARY operations=2048 bytes=1577493
+D3_BYTE_BOUNDARY operations=107 archive_bytes=16663927 budget=16699030 next_budget=16848318
+✔ D3 core actual 2047 and 2048 operations export exactly and next is rejected (4249.358888ms)
+✔ D3 core actual near 16 MiB archive roundtrips and next exceeds cumulative budget (7173.933751ms)
+✔ D3 restore budgets genesis and operations before decoding a withheld payload (16.002096ms)
+✔ D3 oversize transport is rejected before SQL and does not create a receipt (9.441793ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11551.905427
+EXIT_CODE=0

@@ -1,0 +1,18 @@
+✔ SQL catalogo: fork exacto comparte nodos y evoluciona independientemente (348.372086ms)
+✔ SQL catalogo: fork concurrente idempotente y version fuente obsoleta (329.53469ms)
+✔ SQL catalogo: import sin padre local, archivo exacto y deduplicacion (68.718466ms)
+✔ SQL catalogo: import concurrente y reserva de identidad (312.512343ms)
+✔ SQL catalogo: import invalido y limite de operaciones no mutan dominio (858.451914ms)
+✔ SQL catalogo: rollback de fork e import no publica estado parcial (1739.276477ms)
+✔ SQL catalogo: retiro irreversible conserva historial y acuse durable (517.393833ms)
+PASS fixtures catalogo retirados de ambos workspaces
+✔ SQL catalogo: retiro compite con append sin rebase ni reactivacion (31.029372ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4721.688369
+EXIT_CODE=0

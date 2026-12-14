@@ -1,0 +1,18 @@
+FIXTURE workspace=50add548-3113-4775-ab40-be2866f25c19 principal=d3:c060c7c5-d5a5-4c95-8c9c-ae94e3127630
+D3_COUNT_BOUNDARY operations=2048 bytes=1577493
+✔ D3 SQL import 2047 append 2048 replay exact and reject 2049 atomically (6597.226664ms)
+D3_BYTE_BOUNDARY operations=107 archive_bytes=16663927 budget=16699030 next_budget=16848318
+✔ D3 SQL import near 16 MiB exact replay and reject successor without partial state (25231.380475ms)
+✔ D3 SQL transport above byte limit leaves no domain or receipt (435.396008ms)
+D3_WITHHELD_PAYLOAD rows=3 operation_bytes=0 budget_charge=16778240
+PASS D3 fixtures eliminados y ausencia verificada
+✔ D3 SQL aggregate restore bound withholds oversized stored payloads before transfer (238.570208ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 33222.365548
+EXIT_CODE=0
