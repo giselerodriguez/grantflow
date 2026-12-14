@@ -52,7 +52,8 @@ function initialAgreement(a,c,needs) {
 function initialState(g) {
   const keys=['profile','mode','originSnapshotId','context','project','denomination','openerId','hypothesis','agreements','needs'];
   const withPolicies=g!==null&&typeof g==='object'&&Object.hasOwn(g,'agreementRevisionPolicies');
-  if (!shape(g,withPolicies?[...keys,'agreementRevisionPolicies']:keys)) return rejected('genesis_shape');
+  const withClosing=g!==null&&typeof g==='object'&&Object.hasOwn(g,'closingAuthorities');
+  if (!shape(g,[...keys,...(withPolicies?['agreementRevisionPolicies']:[]),...(withClosing?['closingAuthorities']:[])])) return rejected('genesis_shape');
   if (g.profile!=='nominal-absolute/v1' || g.mode!=='Hypothetical') return rejected('profile_or_mode');
   const c=g.context,p=g.project,u=g.denomination;
   if (!context(c) || !id(g.originSnapshotId) || !id(g.openerId) || !assumption(g.hypothesis,'HypotheticalGenesis',g.openerId) || !shape(p,[...scope,'phase','validFrom','validUntil']) || !same(p,c) || p.phase!=='Open' || !window(p) || !active(p,c.at)) return rejected('project_or_hypothesis');
@@ -73,9 +74,10 @@ function initialState(g) {
     agreements.add(a.agreementId);
   }
   if(withPolicies&&!validPolicies(g.agreementRevisionPolicies,g.agreements,c))return rejected('genesis_revision_policies');
+  if(withClosing&&(!dense(g.closingAuthorities,limits.agreements)||!g.closingAuthorities.length||!g.closingAuthorities.every(id)||new Set(g.closingAuthorities).size!==g.closingAuthorities.length))return rejected('genesis_closing_authorities');
   const hash=digest(g.originSnapshotId,'openProject',g), snapshotId=`spref-${hash}`;
   const snapshot=structuredClone({profile:g.profile,mode:g.mode,snapshotId,context:c,project:p,agreements:g.agreements,commitments:[],needs:g.needs});
-  return {snapshot,originSnapshotId:g.originSnapshotId,denomination:structuredClone(u),openerId:g.openerId,agreementRevisionPolicies:structuredClone(g.agreementRevisionPolicies??[]),initialVersionEvidenceIds:[...g.agreements.map(a=>a.evidenceId),...g.needs.flatMap(n=>[n.valuation.evidenceId,n.authorization.evidenceId])],hypotheses:[{...g.hypothesis,at:c.at,digest:hash,snapshotId}]};
+  return {snapshot,originSnapshotId:g.originSnapshotId,denomination:structuredClone(u),openerId:g.openerId,closingAuthorities:structuredClone(g.closingAuthorities??[]),agreementRevisionPolicies:structuredClone(g.agreementRevisionPolicies??[]),initialVersionEvidenceIds:[...g.agreements.map(a=>a.evidenceId),...g.needs.flatMap(n=>[n.valuation.evidenceId,n.authorization.evidenceId])],hypotheses:[{...g.hypothesis,at:c.at,digest:hash,snapshotId}]};
 }
 // Validación de una orden sobre el registro privado, sin aceptar resultados AE/GM.
 // El predecesor es un control de cabeza; la intención vincula sólo estados relevantes.
@@ -89,6 +91,7 @@ function evidenceIds(r) {
   const ids=new Set([...r.hypotheses.map(h=>h.id),...(r.initialVersionEvidenceIds??[])]);
   for(const o of history(r)) for(const e of o.evidence) ids.add(e.id);
   for(const v of revisions(r)){ids.add(v.bundleId);for(const e of v.evidence)ids.add(e.evidenceId??e.id);}
+  for(const v of lifecycle(r)) for(const e of v.evidence??[]) ids.add(e.id);
   return ids;
 }
 // El saldo y los consumos se revalidan, no son cláusulas consentidas.
@@ -251,6 +254,29 @@ function revisionConsents(v,x,evidence){
   return required.size?null:rows.sort((a,b)=>cmp(a.partyId??a.actorId,b.partyId??b.actorId));
 }
 
+// GF-CORE-04D: salidas terminales sin veto posterior al vencimiento.
+const lifecycle = r => r.lifecycle??[];
+const lifecycleKeys=[...scope,'mode','expectedSnapshotId','at'];
+function lifecycleCommand(r,x,extra=[]){
+  return shape(x,[...lifecycleKeys,...extra])&&same(x,r.snapshot.context)&&x.mode==='Hypothetical'&&x.expectedSnapshotId===r.snapshot.snapshotId&&uint(x.at)&&x.at>=r.snapshot.context.at;
+}
+function closingIntent(r,x){
+  const p=r.snapshot.project;
+  if(!lifecycleCommand(r,x)||p.phase!=='Open')return rejected('closing_scope_head_or_phase');
+  const expired=x.at>=p.validUntil;
+  const requiredActors=expired?[]:[...r.closingAuthorities].sort(cmp);
+  if(!expired&&!requiredActors.length)return rejected('early_closing_authority_missing');
+  return {status:'Prepared',reason:expired?'ProjectExpired':'EarlyConsent',requiredActors,intentDigest:digest(r.hypotheses[0].digest,'hypothetical-closing-intent/v1',{command:x,project:p,requiredActors}),effectiveAuthorization:false};
+}
+function closingEvidence(r,v,evidence){
+  if(!dense(evidence,limits.agreements)||evidence.length!==v.requiredActors.length)return null;
+  const seen=versionEvidenceIds(r),actors=new Set(v.requiredActors),rows=[];
+  for(const e of evidence){
+    if(!shape(e,['kind','id','actorId','intentDigest'])||e.kind!=='HypotheticalClosingConsent'||!id(e.id)||seen.has(e.id)||e.intentDigest!==v.intentDigest||!actors.delete(e.actorId))return null;
+    seen.add(e.id);rows.push({...e});
+  }
+  return actors.size?null:rows.sort((a,b)=>cmp(a.actorId,b.actorId));
+}
 const token=Symbol('reference-state');
 // No exportamos constructor ni referencias internas. Las ramas comparten sólo
 // objetos internos que nunca se mutan; las lecturas devuelven copias separadas.
@@ -326,6 +352,51 @@ class ReferenceState {
     const next={...snap,snapshotId,context:{...snap.context,at:x.at},agreements,needs};
     return {...applied(new ReferenceState(token,{...r,snapshot:next,revisions:[...revisions(r),receipt],revisionEvidence:(r.revisionEvidence??0)+consents.length}),snapshotId),receipt:structuredClone(receipt)};
   }
+  static prepareClosing(s,x){
+    if(!ReferenceState.valid(s))return rejected('reference_state_required');
+    return closingIntent(s.#record,x);
+  }
+  static lifecycle(s){
+    if(!ReferenceState.valid(s))throw new TypeError('reference_state_required');
+    return structuredClone(lifecycle(s.#record));
+  }
+  static closingAuthorities(s){
+    if(!ReferenceState.valid(s))throw new TypeError('reference_state_required');
+    return structuredClone(s.#record.closingAuthorities);
+  }
+  static #transition(s,x,kind,details,changes){
+    const r=s.#record,snap=r.snapshot;
+    const snapshotId=`spref-${digest(snap.snapshotId,kind,{command:x,details})}`;
+    const receipt={kind,mode:'Hypothetical',...Object.fromEntries(scope.map(k=>[k,x[k]])),at:x.at,previousSnapshotId:snap.snapshotId,snapshotId,...details,effectiveAuthorization:false};
+    const next={...snap,...changes,snapshotId,context:{...snap.context,at:x.at}};
+    return {...applied(new ReferenceState(token,{...r,snapshot:next,lifecycle:[...lifecycle(r),receipt]}),snapshotId),receipt:structuredClone(receipt)};
+  }
+  static beginClosing(s,x,evidence){
+    if(!ReferenceState.valid(s))return rejected('reference_state_required');
+    const r=s.#record,v=closingIntent(r,x);
+    if(v.status==='Rejected')return v;
+    const consents=closingEvidence(r,v,evidence);
+    if(!consents)return rejected('closing_consent');
+    return ReferenceState.#transition(s,x,'HypotheticalBeginClosing',{reason:v.reason,intentDigest:v.intentDigest,evidence:consents},{project:{...r.snapshot.project,phase:'Closing'}});
+  }
+  static retire(s,x){
+    if(!ReferenceState.valid(s))return rejected('reference_state_required');
+    const r=s.#record,snap=r.snapshot,p=snap.project;
+    if(!lifecycleCommand(r,x,['commitmentId'])||!id(x.commitmentId)||!['Open','Closing'].includes(p.phase))return rejected('retire_scope_head_or_phase');
+    const c=snap.commitments.find(c=>c.commitmentId===x.commitmentId);
+    if(!c||c.status!=='Live'||c.version===MAX||c.capital!==c.disbursed+c.returned+c.remaining)return rejected('retire_commitment');
+    if(p.phase!=='Closing'&&x.at<c.validUntil)return rejected('retire_not_eligible');
+    const successor={...c,version:c.version+1n,status:'Retired',returned:c.returned+c.remaining,remaining:0n};
+    const commitments=snap.commitments.map(i=>i===c?successor:i);
+    return ReferenceState.#transition(s,x,'HypotheticalRetirement',{reason:p.phase==='Closing'?'ProjectClosing':'CommitmentExpired',commitmentId:c.commitmentId,agreementId:c.agreementId,assetId:r.denomination.assetId,refundOwnerId:c.refundOwnerId,amount:c.remaining,beforeVersion:c.version,afterVersion:successor.version,payments:c.remaining===0n?[]:[{recipientId:c.refundOwnerId,amount:c.remaining}]},{commitments});
+  }
+  static finishClosing(s,x){
+    if(!ReferenceState.valid(s))return rejected('reference_state_required');
+    const r=s.#record,snap=r.snapshot;
+    if(!lifecycleCommand(r,x)||snap.project.phase!=='Closing')return rejected('finish_scope_head_or_phase');
+    if(snap.commitments.some(c=>c.status!=='Retired'||c.remaining!==0n||c.capital!==c.disbursed+c.returned))return rejected('finish_live_commitments');
+    return ReferenceState.#transition(s,x,'HypotheticalFinishClosing',{retiredCommitments:snap.commitments.length},{project:{...snap.project,phase:'Closed'}});
+  }
   static commit(s,x) {
     if(!ReferenceState.valid(s)) return rejected('reference_state_required');
     const r=s.#record, snap=r.snapshot,c=snap.context,p=snap.project;
@@ -355,3 +426,10 @@ export const readAgreementRevisionPolicies=state=>ReferenceState.policies(state)
 export const readRevisions=state=>ReferenceState.revisions(state);
 export const prepareFinancialRevision=(state,command)=>ReferenceState.prepareRevision(state,command);
 export const reviseFinancialTerms=(state,command,evidence)=>ReferenceState.revise(state,command,evidence);
+
+export const prepareClosing=(state,command)=>ReferenceState.prepareClosing(state,command);
+export const beginClosing=(state,command,evidence=[])=>ReferenceState.beginClosing(state,command,evidence);
+export const retireCommitment=(state,command)=>ReferenceState.retire(state,command);
+export const finishClosing=(state,command)=>ReferenceState.finishClosing(state,command);
+export const readLifecycle=(state)=>ReferenceState.lifecycle(state);
+export const readClosingAuthorities=(state)=>ReferenceState.closingAuthorities(state);

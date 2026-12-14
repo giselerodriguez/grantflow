@@ -1,0 +1,137 @@
+TAP version 13
+# Subtest: vertical completo: O1 revisiones O2 recuperación y cierre con déficit de 1 M
+ok 1 - vertical completo: O1 revisiones O2 recuperación y cierre con déficit de 1 M
+  ---
+  duration_ms: 21.803877
+  type: 'test'
+  ...
+# Subtest: cierre anticipado exige todas las autoridades pactadas en génesis
+ok 2 - cierre anticipado exige todas las autoridades pactadas en génesis
+  ---
+  duration_ms: 2.487997
+  type: 'test'
+  ...
+# Subtest: opener no tiene facultad de cierre implícita y no puede suministrar política
+ok 3 - opener no tiene facultad de cierre implícita y no puede suministrar política
+  ---
+  duration_ms: 1.770569
+  type: 'test'
+  ...
+# Subtest: política de cierre rechaza duplicados ids inválidos arrays dispersos y getters
+ok 4 - política de cierre rechaza duplicados ids inválidos arrays dispersos y getters
+  ---
+  duration_ms: 0.835966
+  type: 'test'
+  ...
+# Subtest: al vencer proyecto se inicia cierre sin firmas aun sin política
+ok 5 - al vencer proyecto se inicia cierre sin firmas aun sin política
+  ---
+  duration_ms: 0.941172
+  type: 'test'
+  ...
+# Subtest: compromiso vencido recupera en proyecto abierto con límites y valoración independientes
+ok 6 - compromiso vencido recupera en proyecto abierto con límites y valoración independientes
+  ---
+  duration_ms: 0.859942
+  type: 'test'
+  ...
+# Subtest: retirar vencido conserva consumo y no reinicia máximo al constituir otro
+ok 7 - retirar vencido conserva consumo y no reinicia máximo al constituir otro
+  ---
+  duration_ms: 2.079351
+  type: 'test'
+  ...
+# Subtest: un compromiso vivo no vencido no puede retirarse unilateralmente
+ok 8 - un compromiso vivo no vencido no puede retirarse unilateralmente
+  ---
+  duration_ms: 1.181572
+  type: 'test'
+  ...
+# Subtest: cierre permite recuperar antes del vencimiento propio sin consentimiento adicional
+ok 9 - cierre permite recuperar antes del vencimiento propio sin consentimiento adicional
+  ---
+  duration_ms: 1.312356
+  type: 'test'
+  ...
+# Subtest: retira saldo cero sin inventar transferencia y exige extinguirlo antes de cerrar
+ok 10 - retira saldo cero sin inventar transferencia y exige extinguirlo antes de cerrar
+  ---
+  duration_ms: 1.403671
+  type: 'test'
+  ...
+# Subtest: no permite importe destino ni consentimiento inyectados en devolución
+ok 11 - no permite importe destino ni consentimiento inyectados en devolución
+  ---
+  duration_ms: 2.009785
+  type: 'test'
+  ...
+# Subtest: cierre con remanente y cierre desde Open se rechazan
+ok 12 - cierre con remanente y cierre desde Open se rechazan
+  ---
+  duration_ms: 1.06613
+  type: 'test'
+  ...
+# Subtest: proyecto vacío se cierra sin retiros y sin consentimiento final
+ok 13 - proyecto vacío se cierra sin retiros y sin consentimiento final
+  ---
+  duration_ms: 0.628596
+  type: 'test'
+  ...
+# Subtest: Closing y Closed impiden nuevas altas liquidaciones y revisiones
+ok 14 - Closing y Closed impiden nuevas altas liquidaciones y revisiones
+  ---
+  duration_ms: 2.775712
+  type: 'test'
+  ...
+# Subtest: replay de inicio retiro y cierre se rechaza aun actualizando cabeza
+ok 15 - replay de inicio retiro y cierre se rechaza aun actualizando cabeza
+  ---
+  duration_ms: 1.737135
+  type: 'test'
+  ...
+# Subtest: cabeza temporal modo y contexto se verifican en todas las salidas
+ok 16 - cabeza temporal modo y contexto se verifican en todas las salidas
+  ---
+  duration_ms: 2.474594
+  type: 'test'
+  ...
+# Subtest: consentimiento de cierre vincula cabeza contenido y no reutiliza evidencias
+ok 17 - consentimiento de cierre vincula cabeza contenido y no reutiliza evidencias
+  ---
+  duration_ms: 1.759371
+  type: 'test'
+  ...
+# Subtest: recibos y política copiados no alteran estados ni ramas
+ok 18 - recibos y política copiados no alteran estados ni ramas
+  ---
+  duration_ms: 0.71864
+  type: 'test'
+  ...
+# Subtest: dos ramas alternativas no equivalen a exclusión persistente
+ok 19 - dos ramas alternativas no equivalen a exclusión persistente
+  ---
+  duration_ms: 1.18426
+  type: 'test'
+  ...
+# Subtest: límite máximo temporal permite recuperación y cierre en el mismo instante
+ok 20 - límite máximo temporal permite recuperación y cierre en el mismo instante
+  ---
+  duration_ms: 0.780467
+  type: 'test'
+  ...
+# Subtest: SP aislado ejecuta inicio retiro y cierre sin AE ni GM
+ok 21 - SP aislado ejecuta inicio retiro y cierre sin AE ni GM
+  ---
+  duration_ms: 31.41625
+  type: 'test'
+  ...
+1..21
+# tests 21
+# suites 0
+# pass 21
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 170.375444
+EXIT_CODE=0
