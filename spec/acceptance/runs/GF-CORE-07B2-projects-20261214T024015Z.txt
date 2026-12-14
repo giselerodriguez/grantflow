@@ -1,0 +1,65 @@
+TAP version 13
+# Subtest: resumen y participantes se derivan de una sola inspección real
+ok 1 - resumen y participantes se derivan de una sola inspección real
+  ---
+  duration_ms: 42.530058
+  type: 'test'
+  ...
+# Subtest: titular de devolución independiente y roles contextualizados tras un aporte
+ok 2 - titular de devolución independiente y roles contextualizados tras un aporte
+  ---
+  duration_ms: 26.012036
+  type: 'test'
+  ...
+# Subtest: bifurca con cabeza explícita y conserva origen y operaciones
+ok 3 - bifurca con cabeza explícita y conserva origen y operaciones
+  ---
+  duration_ms: 18.723502
+  type: 'test'
+  ...
+# Subtest: rama independiente y retiro de catálogo no alteran el origen
+ok 4 - rama independiente y retiro de catálogo no alteran el origen
+  ---
+  duration_ms: 29.292642
+  type: 'test'
+  ...
+# Subtest: cabeza obsoleta rechaza bifurcación y retiro sin reintentos
+ok 5 - cabeza obsoleta rechaza bifurcación y retiro sin reintentos
+  ---
+  duration_ms: 12.658583
+  type: 'test'
+  ...
+# Subtest: identificadores inválidos y duplicados no alteran catálogo
+ok 6 - identificadores inválidos y duplicados no alteran catálogo
+  ---
+  duration_ms: 11.516564
+  type: 'test'
+  ...
+# Subtest: gráficos exactos en geometría acotada y sin división por cero
+ok 7 - gráficos exactos en geometría acotada y sin división por cero
+  ---
+  duration_ms: 11.017323
+  type: 'test'
+  ...
+# Subtest: rechaza respuestas de lectura inconsistentes y origen falso
+ok 8 - rechaza respuestas de lectura inconsistentes y origen falso
+  ---
+  duration_ms: 8.302049
+  type: 'test'
+  ...
+# Subtest: una necesidad con exceso histórico conserva importe y demanda de otras necesidades
+ok 9 - una necesidad con exceso histórico conserva importe y demanda de otras necesidades
+  ---
+  duration_ms: 25.46834
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 315.743065
+EXIT_CODE=0

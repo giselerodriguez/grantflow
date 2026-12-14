@@ -196,3 +196,19 @@
   .skip-link:focus { top: 8px; }
   @media (max-width: 800px) { .app-grid { grid-template-columns: minmax(0,1fr); } .sidebar { border-right: 0; border-bottom: 1px solid var(--gf-outline-variant); } .nav-pending { display: none; } }
 }
+
+/* Gráficos de lectura; los tamaños se expresan mediante atributos SVG, no estilos inline. */
+@layer components {
+  .chart-track { fill: var(--gf-surface-container-highest); }
+  .chart-disbursed { fill: var(--gf-primary); }
+  .chart-returned { fill: var(--gf-warning); }
+  .chart-remaining { fill: var(--gf-secondary); }
+  .chart-key { display: inline-block; width: .7rem; height: .7rem; margin-right: .45rem; border-radius: 2px; }
+  .key-disbursed { background: var(--gf-primary); }
+  .key-returned { background: var(--gf-warning); }
+  .key-remaining { background: var(--gf-secondary); }
+  .participant-table { border-collapse: collapse; width: 100%; text-align: left; }
+  .participant-table th, .participant-table td { padding: .8rem .65rem; border-bottom: 1px solid var(--gf-outline-variant); vertical-align: top; }
+  .participant-table th { font-size: .8rem; color: var(--gf-on-surface-variant); }
+  .participant-table td { overflow-wrap: anywhere; }
+}

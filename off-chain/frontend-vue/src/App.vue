@@ -5,7 +5,7 @@ import { useLab } from './composables/lab.ts';
 const { catalog, active, busy, error, notice, refresh, select } = useLab();
 const dark = ref(window.matchMedia('(prefers-color-scheme: dark)').matches);
 watch(dark, v => document.documentElement.classList.toggle('dark', v), { immediate: true });
-const pending = ['Participantes', 'Necesidades', 'Acuerdos', 'Compromisos', 'Simulación', 'Comparación', 'Historial', 'Recuperación y cierre'];
+const pending = ['Necesidades', 'Acuerdos', 'Compromisos', 'Simulación', 'Comparación', 'Historial', 'Recuperación y cierre'];
 function choose(event: Event) { void select((event.target as HTMLSelectElement).value); }
 function skip() { document.getElementById('contenido')?.focus(); }
 onMounted(refresh);
@@ -33,11 +33,12 @@ onMounted(refresh);
       <nav aria-label="Navegación principal" class="flex flex-col gap-1">
         <RouterLink class="nav-item" to="/">Laboratorio de proyectos</RouterLink>
         <RouterLink class="nav-item" to="/resumen">Resumen financiero</RouterLink>
+        <RouterLink class="nav-item" to="/participantes">Participantes</RouterLink>
         <p class="eyebrow mt-5 mb-1">Próximos incrementos</p>
         <span v-for="item in pending" :key="item" class="nav-item nav-pending" aria-disabled="true">{{ item }}</span>
       </nav>
       <p class="text-xs muted mt-7">Catálogo temporal · Exportá los escenarios antes de apagar el servidor.</p>
-      <p class="text-xs muted mt-3">CORE-07B1 · Infraestructura y lectura</p>
+      <p class="text-xs muted mt-3">CORE-07B2 · Proyectos y lectura financiera</p>
     </aside>
     <main id="contenido" tabindex="-1" class="content p-4 md:p-8" :aria-busy="busy">
       <div v-if="error" role="alert" class="notice notice-error mb-4">{{ error }}</div>

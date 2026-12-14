@@ -46,6 +46,17 @@ export function createClient(transport: typeof fetch = fetch) {
       if (r.id !== id) throw Error('Identidad de creación inválida');
       return r;
     },
+    async fork(source: ScenarioInfo, id: string, label: string): Promise<ScenarioInfo> {
+      const meta = metadata(id, label);
+      if (!isId(source.id) || !isDigest(source.head) || source.id === id) throw Error('Origen o identificador de rama inválido');
+      const r = info((await call('fork', { id: source.id, head: source.head, metadata: meta }, 'Forked')).info);
+      if (r.id !== id || r.root !== source.root || r.head !== source.head || r.operationCount !== source.operationCount || r.parent?.id !== source.id || r.parent.head !== source.head || r.parent.operationCount !== source.operationCount) throw Error('Bifurcación incompatible');
+      return r;
+    },
+    async remove(source: ScenarioInfo): Promise<void> {
+      if (!isId(source.id) || !isDigest(source.head)) throw Error('Origen inválido');
+      await call('remove', { id: source.id, head: source.head }, 'Removed');
+    },
     async importArchive(archive: string, expectedDigest: string | null): Promise<ScenarioInfo> {
       if (new TextEncoder().encode(archive).byteLength > 16 * 1024 * 1024) throw Error('Archivo superior a 16 MiB');
       if (expectedDigest !== null && !isDigest(expectedDigest)) throw Error('Huella esperada inválida');

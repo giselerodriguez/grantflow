@@ -17,7 +17,11 @@ export function createLab() {
   }
   async function selectInternal(id: string) {
     active.value = null; // nunca dejar la vista de otra rama como si fuese la activa
-    if (id) active.value = await client.inspect(id);
+    if (id) {
+      const inspected = await client.inspect(id);
+      catalog.value = catalog.value.map(i => i.id === id ? inspected.info : i);
+      active.value = inspected;
+    }
   }
   async function refreshInternal(preferred?: string) {
     const prior = preferred ?? active.value?.info.id;
@@ -32,6 +36,18 @@ export function createLab() {
     createExample: (id: string, label: string) => run(async () => {
       const created = await client.createExample(id, label);
       await refreshInternal(created.id); notice.value = 'Escenario creado. Sin aportes constituidos.';
+    }),
+    forkActive: (id: string, label: string) => run(async () => {
+      const source = active.value?.info;
+      if (!source) throw Error('Seleccioná un escenario');
+      const fork = await client.fork(source, id, label);
+      await refreshInternal(fork.id); notice.value = 'Rama creada. El escenario de origen permanece intacto.';
+    }),
+    removeActive: () => run(async () => {
+      const source = active.value?.info;
+      if (!source) throw Error('Seleccioná un escenario');
+      await client.remove(source);
+      await refreshInternal(); notice.value = 'Escenario retirado del catálogo temporal.';
     }),
     importFile: (file: File, digest: string) => run(async () => {
       if (file.size > 16 * 1024 * 1024) throw Error('Archivo superior a 16 MiB');
