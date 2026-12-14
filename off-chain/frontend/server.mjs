@@ -24,7 +24,7 @@ function decode(text){
 }
 const shape=(o,keys)=>o&&typeof o==='object'&&!Array.isArray(o)&&Object.keys(o).length===keys.length&&keys.every(k=>Object.hasOwn(o,k));
 const requireShape=(o,keys)=>{if(!shape(o,keys))bad('request_shape');};
-export function createLabServer(){
+export function createLabServer({staticFiles=files}={}){
   const scenarios=new Map();
   const get=k=>{if(!id(k)||!scenarios.has(k))bad('unknown_scenario');return scenarios.get(k).scenario;};
   const available=k=>{if(!id(k)||scenarios.has(k))bad('scenario_id');if(scenarios.size>=MAX_SCENARIOS)bad('catalog_limit');};
@@ -53,7 +53,7 @@ export function createLabServer(){
     const json=(status,data)=>{res.writeHead(status,{'Content-Type':'application/json; charset=utf-8'});res.end(encode(data));};
     const host=`127.0.0.1:${server.address()?.port}`;
     if(req.headers.host!==host){json(403,reject('host'));return;}
-    if(req.method==='GET'&&files.has(req.url)){const f=files.get(req.url);res.writeHead(200,{'Content-Type':f.type});res.end(f.bytes);return;}
+    if(req.method==='GET'&&staticFiles.has(req.url)){const f=staticFiles.get(req.url);res.writeHead(200,{'Content-Type':f.type});res.end(f.bytes);return;}
     if(req.method!=='POST'||req.url!=='/api'){json(404,reject('route'));return;}
     if(req.headers.origin!==`http://${host}`||req.headers['content-type']!=='application/json'||req.headers['x-grantflow-local']!=='1'){json(403,reject('origin_or_content_type'));return;}
     let size=0;const chunks=[];

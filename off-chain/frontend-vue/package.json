@@ -1,0 +1,26 @@
+{
+  "name": "grantflow-vue-lab",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {"node": ">=22.12.0", "pnpm": ">=10"},
+  "scripts": {
+    "check": "vue-tsc --noEmit -p tsconfig.json",
+    "build": "vite build && node verify-build.mjs",
+    "dev": "pnpm run build && node server.mjs",
+    "serve": "node server.mjs",
+    "test": "node --experimental-strip-types --test --test-reporter=tap ../tests/gf-core07b1-vue.test.mjs"
+  },
+  "dependencies": {
+    "vue": "3.5.47",
+    "vue-router": "4.6.4"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.3.5",
+    "@vitejs/plugin-vue": "6.1.0",
+    "tailwindcss": "4.3.5",
+    "typescript": "5.9.3",
+    "vite": "7.3.8",
+    "vue-tsc": "3.4.1"
+  }
+}

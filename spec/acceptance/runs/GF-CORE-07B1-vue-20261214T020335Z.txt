@@ -1,0 +1,78 @@
+$ node --experimental-strip-types --test --test-reporter=tap ../tests/gf-core07b1-vue.test.mjs
+TAP version 13
+# Subtest: importes exactos sin Number y formato argentino
+ok 1 - importes exactos sin Number y formato argentino
+  ---
+  duration_ms: 9.935982
+  type: 'test'
+  ...
+# Subtest: activos de build locales y mapa cerrado
+ok 2 - activos de build locales y mapa cerrado
+  ---
+  duration_ms: 3.153674
+  type: 'test'
+  ...
+# Subtest: rechaza activos externos, inline y enlaces inexistentes
+ok 3 - rechaza activos externos, inline y enlaces inexistentes
+  ---
+  duration_ms: 1.45736
+  type: 'test'
+  ...
+# Subtest: rechaza symlinks, mapas fuente y archivos inesperados
+ok 4 - rechaza symlinks, mapas fuente y archivos inesperados
+  ---
+  duration_ms: 1.123689
+  type: 'test'
+  ...
+# Subtest: servidor Vue conserva CSP, Host, Origin y rutas restringidas
+ok 5 - servidor Vue conserva CSP, Host, Origin y rutas restringidas
+  ---
+  duration_ms: 46.847886
+  type: 'test'
+  ...
+# Subtest: frontend técnico 07A conserva su ruta y API por defecto
+ok 6 - frontend técnico 07A conserva su ruta y API por defecto
+  ---
+  duration_ms: 11.485442
+  type: 'test'
+  ...
+# Subtest: cliente tipado consulta escenario real y crea ejemplo sin capital
+ok 7 - cliente tipado consulta escenario real y crea ejemplo sin capital
+  ---
+  duration_ms: 25.114547
+  type: 'test'
+  ...
+# Subtest: archivo reconstruido por CORE-06 conserva capital y bytes de exportación
+ok 8 - archivo reconstruido por CORE-06 conserva capital y bytes de exportación
+  ---
+  duration_ms: 28.728331
+  type: 'test'
+  ...
+# Subtest: cliente rechaza respuestas incompatibles y no infiere éxito
+ok 9 - cliente rechaza respuestas incompatibles y no infiere éxito
+  ---
+  duration_ms: 1.188336
+  type: 'test'
+  ...
+# Subtest: cliente no envía parámetros inválidos ni reintenta mutaciones
+ok 10 - cliente no envía parámetros inválidos ni reintenta mutaciones
+  ---
+  duration_ms: 0.311558
+  type: 'test'
+  ...
+# Subtest: sistema de diseño local y dependencias fijadas sin CDN en las vistas
+ok 11 - sistema de diseño local y dependencias fijadas sin CDN en las vistas
+  ---
+  duration_ms: 0.833706
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 259.244714
+EXIT_CODE=0
