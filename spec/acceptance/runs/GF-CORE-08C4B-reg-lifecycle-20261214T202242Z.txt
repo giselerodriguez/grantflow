@@ -1,0 +1,19 @@
+✔ comparación adaptativa con prefijo común y diferencias exactas sin escritura (136.441394ms)
+✔ comparación rechaza rama obsoleta y temporalidad incompatible (52.234901ms)
+✔ proyecciones no comparables se mantienen nulas y no equivalen a cero (30.060022ms)
+✔ comparación rechaza diferencias alteradas certificado inconsistente e informe distinto (45.075002ms)
+✔ historial vacío y cadena de aportes liquidación y revisiones comprobados con una exportación (81.142966ms)
+✔ historial rechaza archivo alterado y cabeza de otra instantánea (30.090678ms)
+✔ cierre anticipado exige consentimiento explícito y no cambia estado al preparar (14.0826ms)
+✔ vencimiento permite retiro independiente y cierre sin veto con titular de devolución propio (16.404196ms)
+✔ ciclo adaptativo O1 O2 recuperación y cierre conserva capital y déficit histórico (58.429158ms)
+✔ cabeza obsoleta impide cierre y no dispara reintentos (10.206076ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 595.621309
+EXIT_CODE=0

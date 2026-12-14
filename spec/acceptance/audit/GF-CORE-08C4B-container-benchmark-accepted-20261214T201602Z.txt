@@ -1,0 +1,19 @@
+(node:1878) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"scope":"local-http-same-process-not-browser","node":"v22.16.0","warmup":10,"samples":100,"commitments":[4,128],"concurrency":[1,4],"baseline":"misma inspección y proyección sin retención débil, no binario histórico"}
+{"case":"setup","commitments":4,"archiveBytes":9068}
+{"name":"inspect_without_digest","commitments":4,"concurrency":1,"samples":100,"httpRequests":100,"p50_ms":1.109,"p95_ms":1.919,"p99_ms":4.182,"max_ms":5.145}
+{"name":"inspect_with_observation","commitments":4,"concurrency":1,"samples":100,"httpRequests":100,"p50_ms":1.155,"p95_ms":2.26,"p99_ms":3.232,"max_ms":3.46}
+{"name":"export_verified","commitments":4,"concurrency":1,"samples":100,"httpRequests":100,"p50_ms":2.559,"p95_ms":6.319,"p99_ms":7.04,"max_ms":7.764}
+{"name":"inspect_without_digest","commitments":4,"concurrency":4,"samples":100,"httpRequests":100,"p50_ms":3.303,"p95_ms":5.812,"p99_ms":6.567,"max_ms":6.863}
+{"name":"inspect_with_observation","commitments":4,"concurrency":4,"samples":100,"httpRequests":100,"p50_ms":3.374,"p95_ms":5.508,"p99_ms":6.018,"max_ms":6.274}
+{"name":"export_verified","commitments":4,"concurrency":4,"samples":100,"httpRequests":100,"p50_ms":8.604,"p95_ms":20.358,"p99_ms":26.58,"max_ms":26.745}
+{"case":"setup","commitments":128,"archiveBytes":107413}
+{"name":"inspect_without_digest","commitments":128,"concurrency":1,"samples":100,"httpRequests":100,"p50_ms":2.408,"p95_ms":3.577,"p99_ms":5.062,"max_ms":5.445}
+{"name":"inspect_with_observation","commitments":128,"concurrency":1,"samples":100,"httpRequests":100,"p50_ms":2.605,"p95_ms":3.724,"p99_ms":4.634,"max_ms":5.329}
+{"name":"export_verified","commitments":128,"concurrency":1,"samples":100,"httpRequests":100,"p50_ms":14.623,"p95_ms":19.306,"p99_ms":22.986,"max_ms":24.068}
+{"name":"inspect_without_digest","commitments":128,"concurrency":4,"samples":100,"httpRequests":100,"p50_ms":7.488,"p95_ms":12.998,"p99_ms":13.741,"max_ms":16.594}
+{"name":"inspect_with_observation","commitments":128,"concurrency":4,"samples":100,"httpRequests":100,"p50_ms":7.678,"p95_ms":13.239,"p99_ms":14.351,"max_ms":14.842}
+{"name":"export_verified","commitments":128,"concurrency":4,"samples":100,"httpRequests":100,"p50_ms":49.765,"p95_ms":58.933,"p99_ms":60.466,"max_ms":60.633}
+PASS benchmark dirigido: 1200 solicitudes medidas; sin escrituras durante muestras
+EXIT_CODE=0

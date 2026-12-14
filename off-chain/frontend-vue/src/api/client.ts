@@ -1,4 +1,5 @@
-import {readComparison,readHistory,readClosing} from './lifecycle.ts';
+import {hasObservedProject, rememberObservedProject, readHistory} from './observed-archive.ts';
+import {readComparison,readClosing} from './lifecycle.ts';
 import type {Comparison,History,ClosingCommand,PreparedClosing} from './lifecycle.ts';
 import { readSimulation } from './simulation.ts';
 import type { PlanRequest, SimulationResult } from './simulation.ts';
@@ -78,6 +79,23 @@ export function createClient(transport: typeof fetch = fetch) {
     if (!isId(id) || !label.trim() || label.length > 128) throw Error('Completá un identificador válido y un nombre de hasta 128 caracteres.');
     return { id, label: label.trim() };
   }
+  async function inspect(id: string): Promise<ScenarioView> {
+    if (!isId(id)) throw Error('Identificador inválido');
+    const raw = await call('inspect', {id}, 'Inspected');
+    const observed = view(raw, id);
+    rememberObservedProject(observed, raw.project);
+    return observed;
+  }
+  async function checkedHistory(source: ScenarioView): Promise<History> {
+    if (!isId(source.info.id) || !isDigest(source.info.head) || !hasObservedProject(source)) throw Error('Instantánea sin observación válida. Actualizá el escenario.');
+    const r = await call('export', {id:source.info.id, head:source.info.head}, 'Exported');
+    if (typeof r.archive !== 'string' || !isDigest(r.archiveDigest) || r.effectiveAuthorization !== false) throw Error('Archivo inválido');
+    return readHistory(r.archive, r.archiveDigest, source);
+  }
+  async function exportVerified(source: ScenarioView): Promise<{archive:string; digest:string}> {
+    const {archive, digest} = await checkedHistory(source);
+    return {archive, digest};
+  }
   return {
     async list(): Promise<ScenarioInfo[]> {
       const r = await call('list', {}, 'Listed');
@@ -86,10 +104,7 @@ export function createClient(transport: typeof fetch = fetch) {
       if (new Set(items.map(x => x.id)).size !== items.length) throw Error('Catálogo duplicado');
       return items;
     },
-    async inspect(id: string): Promise<ScenarioView> {
-      if (!isId(id)) throw Error('Identificador inválido');
-      return view(await call('inspect', { id }, 'Inspected'), id);
-    },
+    inspect,
     async prepareDraft(draft: Obj): Promise<DraftPreview> {
       const r = await call('prepareDraft', {draft}, ['PreparedGenesis','Rejected']);
       if (r.status === 'Rejected') {
@@ -150,11 +165,8 @@ export function createClient(transport: typeof fetch = fetch) {
       if(!isId(source.info.id)||!isId(other.id)||source.info.root!==other.root||source.info.id===other.id)throw Error('Ramas incompatibles');
       return readComparison(await call('compare',{id:source.info.id,other:other.id,request},'Compared'),source,other,request);
     },
-    async history(source:ScenarioView):Promise<History>{
-      const r=await call('export',{id:source.info.id},'Exported');
-      if(typeof r.archive!=='string'||!isDigest(r.archiveDigest)||r.effectiveAuthorization!==false)throw Error('Archivo inválido');
-      return readHistory(r.archive,r.archiveDigest,source);
-    },
+    history: checkedHistory,
+    exportVerified,
     async prepareClosing(source:ScenarioView,command:ClosingCommand):Promise<PreparedClosing>{
       return readClosing(await call('closing',{id:source.info.id,command},'Prepared'),source,command);
     },
@@ -186,11 +198,10 @@ export function createClient(transport: typeof fetch = fetch) {
         return r;
       }, 'Reconstrucción de archivo');
     },
+    // Compatibilidad de pruebas/herramientas: toma una instantánea nueva.
+    // Para una vista ya observada usar exportVerified (una sola solicitud).
     async exportArchive(id: string): Promise<{ archive: string; digest: string }> {
-      if (!isId(id)) throw Error('Identificador inválido');
-      const r = await call('export', { id }, 'Exported');
-      if (typeof r.archive !== 'string' || !isDigest(r.archiveDigest)) throw Error('Exportación inválida');
-      return { archive: r.archive, digest: r.archiveDigest };
+      return exportVerified(await inspect(id));
     },
   };
 }

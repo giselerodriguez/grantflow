@@ -1,0 +1,11 @@
+✔ composable descarga una vez los bytes verificados y no vuelve a consultar la vista (52.1513ms)
+✔ composable no descarga ante cabeza obsoleta ni respuesta alterada y no reintenta (27.199148ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 305.192905
+EXIT_CODE=0

@@ -1,0 +1,15 @@
+(node:1749) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ archivo real de 08C4A reconstruido en proceso independiente y reproducido byte por byte (66.444473ms)
+✔ importación HTTP real del archivo del usuario conserva roles límites y vigencias sin capital implícito (145.907885ms)
+✔ importación semántica rechaza vista rehasheada identidad alterada y digest esperado ajeno (24.362897ms)
+✔ proyecto propio multifinanciador por HTTP: preparación adaptación comparación liquidación recuperación cierre y replay (167.725972ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 640.411913
+EXIT_CODE=0

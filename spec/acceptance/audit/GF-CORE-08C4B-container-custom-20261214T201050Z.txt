@@ -1,0 +1,38 @@
+(node:1218) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ archivo real de 08C4A reconstruido en proceso independiente y reproducido byte por byte (83.528317ms)
+✖ importación HTTP real del archivo del usuario conserva roles límites y vigencias sin capital implícito (76.518702ms)
+✔ importación semántica rechaza vista rehasheada identidad alterada y digest esperado ajeno (35.153632ms)
+✔ proyecto propio multifinanciador por HTTP: preparación adaptación comparación liquidación recuperación cierre y replay (196.628367ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 3
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 587.673331
+
+✖ failing tests:
+
+test at off-chain/tests/gf-core08c4b-custom-project.test.mjs:44:1
+✖ importación HTTP real del archivo del usuario conserva roles límites y vigencias sin capital implícito (76.518702ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   '$bigint': '0'
+  -   '$bigint': '300000000'
+    }
+  
+      at TestContext.<anonymous> (file:///tmp/gf4b/grantflow-main/off-chain/tests/gf-core08c4b-custom-project.test.mjs:53:129)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { '$bigint': '0' },
+    expected: { '$bigint': '300000000' },
+    operator: 'deepStrictEqual'
+  }
+EXIT_CODE=1

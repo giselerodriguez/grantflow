@@ -6,7 +6,7 @@ import {readFileSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
 import * as lab from '../application/scenario-lab.mjs';
 import {exampleGenesis} from './example.mjs';
-const files=new Map([['/',['index.html','text/html; charset=utf-8']],['/app.js',['app.js','text/javascript; charset=utf-8']],['/style.css',['style.css','text/css; charset=utf-8']]].map(([route,[file,type]])=>[route,{type,bytes:readFileSync(new URL(file,import.meta.url))}]));
+const files=new Map([['/',['index.html','text/html; charset=utf-8']],['/app.js',['app.js','text/javascript; charset=utf-8']],['/style.css',['style.css','text/css; charset=utf-8']],['/archive-verification.mjs',['archive-verification.mjs','text/javascript; charset=utf-8']]].map(([route,[file,type]])=>[route,{type,bytes:readFileSync(new URL(file,import.meta.url))}]));
 const MAX_BODY=34*1024*1024,MAX_SCENARIOS=16;
 const id=x=>typeof x==='string'&&/^[A-Za-z0-9._:-]{1,128}$/.test(x);
 const bad=reason=>{throw new Error(reason);};
@@ -67,7 +67,7 @@ export function createLabServer({staticFiles=files}={}){
       case 'closing':requireShape(x,['action','id','command']);return lab.prepareScenarioClosing(get(x.id),x.command);
       case 'apply':requireShape(x,['action','id','head','operation']);return put(lab.appendScenarioOperation(current(x.id,x.head),x.operation));
       case 'compare':requireShape(x,['action','id','other','request']);return lab.compareScenarios(get(x.id),get(x.other),x.request);
-      case 'export':requireShape(x,['action','id']);return lab.exportScenario(get(x.id));
+      case 'export':requireShape(x,['action','id','head']);return lab.exportScenario(current(x.id,x.head));
       case 'import':{requireShape(x,['action','archive','expectedDigest']);if(scenarios.size>=MAX_SCENARIOS)bad('catalog_limit');const r=lab.importScenario(x.archive,x.expectedDigest===null?undefined:x.expectedDigest);if(r.status==='Restored'){available(r.info.id);return put(r);}return r;}
       case 'remove':requireShape(x,['action','id','head']);current(x.id,x.head);scenarios.delete(x.id);return {status:'Removed'};
       default:bad('unsupported_action');

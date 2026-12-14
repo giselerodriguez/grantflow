@@ -1,0 +1,21 @@
+(node:1795) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ comparación adaptativa con prefijo común y diferencias exactas sin escritura (235.31968ms)
+✔ comparación rechaza rama obsoleta y temporalidad incompatible (87.356766ms)
+✔ proyecciones no comparables se mantienen nulas y no equivalen a cero (53.936753ms)
+✔ comparación rechaza diferencias alteradas certificado inconsistente e informe distinto (71.694101ms)
+✔ historial vacío y cadena de aportes liquidación y revisiones comprobados con una exportación (99.813427ms)
+✔ historial rechaza archivo alterado y cabeza de otra instantánea (25.170769ms)
+✔ cierre anticipado exige consentimiento explícito y no cambia estado al preparar (26.796378ms)
+✔ vencimiento permite retiro independiente y cierre sin veto con titular de devolución propio (30.716652ms)
+✔ ciclo adaptativo O1 O2 recuperación y cierre conserva capital y déficit histórico (112.20871ms)
+✔ cabeza obsoleta impide cierre y no dispara reintentos (33.763782ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 997.32515
+EXIT_CODE=0

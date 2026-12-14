@@ -3,25 +3,13 @@ import {amount,formatAmount,info,isDigest,isId,object} from './contracts.ts';
 import type {Obj,ScenarioInfo,ScenarioView,WireAmount} from './contracts.ts';
 import {parseInteger} from './financial.ts';
 import type {PlanRequest} from './simulation.ts';
+import {canonicalWire as canonical} from '../../../frontend/archive-verification.mjs';
+export {readHistory} from './observed-archive.ts';
+export type {History, HistoryEntry} from '../../../frontend/archive-verification.mjs';
 const int=(v:unknown)=>BigInt(amount(v).$bigint);
 function requireCondition(ok:unknown): asserts ok {if(!ok)throw Error('Respuesta o transición incompatible. Actualizá el escenario.');}
 const count=(v:unknown):number=>{requireCondition(typeof v==='number'&&Number.isSafeInteger(v)&&v>=0&&v<=2048);return v;};
 const same=(a:unknown,b:unknown)=>canonical(a)===canonical(b);
-// Solo datos JSON de la API; misma ordenación de claves que el archivo del laboratorio.
-function canonical(v:unknown):string{
-  let nodes=0;
-  function walk(x:unknown,depth:number):unknown{
-    requireCondition(++nodes<=1_000_000&&depth<=48);
-    if(x===null||typeof x==='string'||typeof x==='boolean')return x;
-    if(typeof x==='number'){requireCondition(Number.isSafeInteger(x)&&!Object.is(x,-0));return x;}
-    if(Array.isArray(x))return x.map(a=>walk(a,depth+1));
-    const o=object(x),keys=Object.keys(o).sort();
-    requireCondition(!keys.some(k=>['__proto__','constructor','prototype'].includes(k)));
-    if(Object.hasOwn(o,'$bigint')){signed(o);return o;}
-    return Object.fromEntries(keys.map(k=>[k,walk(o[k],depth+1)]));
-  }
-  return JSON.stringify(walk(v,0));
-}
 function signed(v:unknown):bigint{const o=object(v);requireCondition(Object.keys(o).length===1&&typeof o.$bigint==='string'&&/^(0|-?[1-9][0-9]{0,308})$/.test(o.$bigint));return BigInt(o.$bigint);}
 export function formatDifference(v:unknown,unit:string){if(v===null)return 'No comparable';const n=signed(v);return `${n<0n?'−':n>0n?'+':''}${formatAmount({$bigint:(n<0n?-n:n).toString()},unit)}`;}
 function sameInfo(a:ScenarioInfo,b:ScenarioInfo){return same(a,b);}
@@ -55,26 +43,6 @@ export function readComparison(raw:unknown,v:ScenarioView,other:ScenarioInfo,req
   const rows=pairs.map(([label,key,a,b])=>{const d=dif[key];if(a===null||b===null){requireCondition(d===null);return {label,left:a,right:b,difference:null};}const n=signed(d);requireCondition(n===int(b)-int(a));return {label,left:a,right:b,difference:{$bigint:n.toString()}};});
   const {comparisonRecord,...report}=r;requireCondition(typeof comparisonRecord==='string'&&comparisonRecord.length<=16*1024*1024&&canonical(report)===comparisonRecord);
   return {left,right,commonPrefix:{operationCount:n,head},rows,record:comparisonRecord};
-}
-export type HistoryEntry={index:number;kind:string;at:WireAmount;head:string;snapshotId:string;operation:Obj};
-export type History={entries:HistoryEntry[];digest:string;archive:string};
-export async function readHistory(archive:string,digest:string,v:ScenarioView):Promise<History>{
-  requireCondition(new TextEncoder().encode(archive).length<=16*1024*1024&&isDigest(digest));
-  const envelope=object(JSON.parse(archive)),b=object(envelope.body),m=object(b.metadata);
-  requireCondition(envelope.archiveDigest===digest&&canonical(envelope)===archive&&m.id===v.info.id&&m.label===v.info.label&&b.root===v.info.root&&b.head===v.info.head&&b.snapshotId===v.snapshotId&&same(b.parent,v.info.parent)&&Array.isArray(b.entries)&&b.entries.length===v.info.operationCount&&b.entries.length<=2048);
-  const hash=async(domain:string,value:unknown)=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(canonical([domain,value])))),n=>n.toString(16).padStart(2,'0')).join('');
-  requireCondition(await hash('grantflow/scenario-archive/v1',b)===digest);
-  const initialSnapshot=b.entries.length?object(object(object(b.entries[0]).operation).command).expectedSnapshotId:v.snapshotId;
-  requireCondition(typeof initialSnapshot==='string'&&/^spref-[a-f0-9]{64}$/.test(initialSnapshot)&&await hash('grantflow/scenario-genesis/v1',{identity:b.identity,genesis:b.genesis,snapshotId:initialSnapshot})===v.info.root);
-  let previous=v.info.root,previousSnapshot=initialSnapshot;let last=int(object(object(b.genesis).context).at);const entries:HistoryEntry[]=[];
-  const kinds=new Set(['CommitFunds','Settlement','Revision','BeginClosing','RetireCommitment','FinishClosing']);
-  for(const raw of b.entries){const e=object(raw),operation=object(e.operation),command=object(operation.command),kind=operation.kind,at=amount(command.at),head=e.head,snapshotId=e.snapshotId;
-    requireCondition(typeof kind==='string'&&kinds.has(kind)&&isDigest(head)&&typeof snapshotId==='string'&&/^spref-[a-f0-9]{64}$/.test(snapshotId)&&int(at)>=last&&command.mode==='Hypothetical'&&command.projectId===v.projectId&&command.scenarioId===v.context.scenarioId&&command.unitId===v.unitId&&command.expectedSnapshotId===previousSnapshot);
-    requireCondition(await hash('grantflow/scenario-step/v1',{previous,operation,snapshotId})===head);
-    entries.push({index:entries.length+1,kind,at,head,snapshotId,operation});previous=head;previousSnapshot=snapshotId;last=int(at);
-  }
-  requireCondition(previous===v.info.head&&previousSnapshot===v.snapshotId&&last===int(v.context.at)&&(!v.info.parent||(v.info.parent.operationCount===0?v.info.root:entries[v.info.parent.operationCount-1]?.head)===v.info.parent.head));
-  return {entries,digest,archive};
 }
 export type ClosingCommand=Obj&{at:WireAmount;expectedSnapshotId:string};
 export type PreparedClosing={command:ClosingCommand;reason:'ProjectExpired'|'EarlyConsent';intentDigest:string;requiredActors:string[]};

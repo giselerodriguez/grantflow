@@ -1,0 +1,13 @@
+✔ archivo real de 08C4A reconstruido en proceso independiente y reproducido byte por byte (46.53646ms)
+✔ importación HTTP real del archivo del usuario conserva roles límites y vigencias sin capital implícito (100.282499ms)
+✔ importación semántica rechaza vista rehasheada identidad alterada y digest esperado ajeno (18.592581ms)
+✔ proyecto propio multifinanciador por HTTP: preparación adaptación comparación liquidación recuperación cierre y replay (134.719633ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 426.456082
+EXIT_CODE=0

@@ -1,3 +1,4 @@
+import {observedProjectDigest, verifyArchive} from './archive-verification.mjs';
 const $=id=>document.getElementById(id);
 const value=id=>$(id).value;
 const J=x=>JSON.stringify(x,null,2);
@@ -35,7 +36,18 @@ bind('example',async()=>{$('genesis').value=J(check(await api('example'),'Exampl
 bind('create',async()=>{const r=check(await api('create',{metadata:meta(),genesis:JSON.parse(value('genesis'))}),'Created');await refresh(r.info.id);notice('Escenario creado. Capital inicial cero.');});
 bind('fork',async()=>{const v=needView();const r=check(await api('fork',{id:v.info.id,head:v.info.head,metadata:meta()}),'Forked');await refresh(r.info.id);notice('Rama creada sin alterar su origen.');});
 $('active').addEventListener('change',async()=>{if(busy)return;busy=true;$('active').disabled=true;try{await refresh();notice('Escenario seleccionado.');}catch(e){notice(e.message,true);}finally{busy=false;$('active').disabled=false;}});
-bind('export',async()=>{const r=check(await api('export',{id:needView().info.id}),'Exported');download(view.info.id+'.json',r.archive);notice('Archivo exportado. Huella lógica: '+r.archiveDigest);});
+bind('export', async () => {
+  const v = needView(), s = v.project.snapshot;
+  const r = check(await api('export', {id:v.info.id, head:v.info.head}), 'Exported');
+  if (r.effectiveAuthorization !== false) throw Error('Exportación incompatible');
+  await verifyArchive(r.archive, r.archiveDigest, {
+    info:v.info, profile:v.project.profile, projectId:s.context.projectId,
+    unitId:s.context.unitId, snapshotId:s.snapshotId, context:s.context,
+    viewDigest:await observedProjectDigest(v.project),
+  });
+  download(v.info.id+'.json', r.archive);
+  notice('Archivo comprobado y exportado. Huella lógica: '+r.archiveDigest);
+});
 bind('import',async()=>{const file=$('file').files[0];if(!file||file.size>16*1024*1024)throw Error('Elegí un archivo de hasta 16 MiB');const r=check(await api('import',{archive:new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(await file.arrayBuffer()),expectedDigest:value('digest').trim()||null}),'Restored');await refresh(r.info.id);notice('Escenario reconstruido y verificado.');});
 bind('remove',async()=>{const v=needView();if(!window.confirm('Quitar del catálogo temporal. ¿Exportaste el escenario si querés conservarlo?'))return;check(await api('remove',{id:v.info.id,head:v.info.head}),'Removed');await refresh();notice('Escenario retirado del catálogo.');});
 function showPlan(r){const d=$('projection');d.replaceChildren(text('h3',r.status));if(r.plan){const grid=text('div','','metrics');for(const [label,k] of [['Asignación matemática','total'],['Déficit proyectado','uncovered'],['Corte verificado','cutCapacity']])if(r.plan[k]!==undefined)metric(grid,label,fmt(r.plan[k]));d.append(grid);}if(r.reason)d.append(text('p',r.reason));}

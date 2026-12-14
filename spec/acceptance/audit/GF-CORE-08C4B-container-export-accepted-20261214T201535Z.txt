@@ -1,0 +1,18 @@
+(node:1719) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ exportación HTTP exige forma cerrada y cabeza explícita sin vía antigua por ID (68.082067ms)
+✔ dos clientes: cabeza obsoleta rechaza descarga e historial sin refresco ni reintento (21.783511ms)
+✔ descarga e historial comparten verificador y una solicitud por instantánea observada (33.511957ms)
+✔ descarga rechaza respuesta incompatible o efectiva sin entregar bytes (22.554633ms)
+✔ archivo rehasheado con metadata identidad o cadena ajena no coincide con instantánea observada (37.49358ms)
+✔ verificación wire rechaza enteros sobre 1024 bits y codificaciones ambiguas (0.389427ms)
+✔ frontend técnico y Vue usan la misma verificación antes de descargar (27.037307ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 395.897367
+EXIT_CODE=0

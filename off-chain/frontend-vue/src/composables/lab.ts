@@ -149,13 +149,15 @@ export function createLab(client = createClient()) {
       await afterWrite(() => refreshCreated(restored)); notice.value = 'Escenario reconstruido por el laboratorio.';
     }),
     exportActive: () => run(async () => {
-      const id = active.value?.info.id;
-      if (!id) throw Error('Seleccioná un escenario');
-      const { archive, digest } = await client.exportArchive(id);
+      const source = active.value;
+      if (!source) throw Error('Seleccioná un escenario');
+      const { archive, digest } = await client.exportVerified(source);
+      requireActive(source.info);
+      const id = source.info.id;
       const url = URL.createObjectURL(new Blob([archive], { type: 'application/json' }));
       const a = document.createElement('a'); a.href = url; a.download = `${id}.json`; a.click();
       window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-      notice.value = `Archivo exportado. Huella lógica: ${digest}`;
+      notice.value = `Archivo comprobado y exportado. Huella lógica: ${digest}`;
     }),
   };
 }

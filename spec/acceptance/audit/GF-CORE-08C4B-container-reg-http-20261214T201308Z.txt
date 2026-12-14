@@ -1,0 +1,20 @@
+✔ sirve HTML, JavaScript y CSS con política de contenido local (42.604961ms)
+✔ rechaza host, origen, encabezado y rutas no admitidos (36.260384ms)
+✔ rechaza JSON malformado, claves reservadas, enteros ambiguos y campos extra (17.953117ms)
+✔ ejemplo editable no crea capital ni escenarios (24.846158ms)
+✔ catálogo identifica ramas y rechaza IDs repetidos o desconocidos (27.979317ms)
+✔ cuatro aportes y primera liquidación a través de HTTP (70.716888ms)
+✔ evidencia ausente y cabeza obsoleta no cambian la rama (52.028677ms)
+✔ ramas, revisiones, comparación, O2 y cierre por API real (152.950464ms)
+✔ exporta, retira e importa exactamente el mismo escenario (41.847896ms)
+✔ modo efectivo y catálogo por encima de su cuota se rechazan (49.449186ms)
+✔ dos solicitudes con una misma cabeza solo aplican un sucesor del catálogo (31.331502ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 694.154279
+EXIT_CODE=0
