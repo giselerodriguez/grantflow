@@ -1,0 +1,33 @@
+BEGIN
+SET
+SET
+SET
+INSERT 0 2
+INSERT 0 6
+INSERT 0 5
+INSERT 0 2
+SET
+DO
+PASS 01 capacidades explicitas y rechazo por defecto
+DO
+PASS 02 lector sin acceso directo ni guard de escritura
+RESET
+SET
+DO
+PASS 03 guard escritor sin autoconcesion
+RESET
+UPDATE 1
+UPDATE 1
+SET
+DO
+PASS 04 revocacion secuencial de capacidad y principal
+RESET
+SET
+DO
+RESET
+DO
+PASS 05 guard sin escritura y RLS forzada en autoridad privada
+ROLLBACK
+DO
+PASS 06 rollback sin residuos
+EXIT_CODE=0
