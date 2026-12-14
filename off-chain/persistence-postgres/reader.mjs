@@ -1,4 +1,5 @@
 import {withReadTransaction} from './connection.mjs';
+import {AuthorityDenied,withAuthorizedRead} from './authority-transaction.mjs';
 import {encodeCanonical,decodeCanonical,domainDigest} from './codec.mjs';
 import {SCENARIO_IDENTITY,SCENARIO_LIMITS,importScenario,exportScenario,inspectScenario} from '../application/scenario-lab.mjs';
 const hash=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x);
@@ -41,12 +42,10 @@ function step(r){require(Number.isInteger(r.position)&&r.position>=0&&r.position
   return {position:r.position,head:r.head,previousHead:r.previous_head,snapshotId:r.snapshot_id,operation};
 }
 const stepColumns='t.position,t.head,e.previous_head,e.snapshot_id,e.operation';
-// workspace y principal son contexto confiable de aplicación, nunca parámetros de HTTP sin autenticar.
-export function createReader(pool,workspace){
+// Capa privada de consultas. Los ejecutores determinan la frontera transaccional.
+function buildReader(workspace,run,runRestore,runReceipt){
   require(uuid(workspace),'workspace_id');
   const one=async(c,sql,args)=>single((await c.query(sql,args)).rows);
-  // Una sentencia tiene su propia instantánea; no agregar BEGIN/COMMIT a lecturas simples.
-  const run=fn=>fn(pool);
   const target=s=>require(uuid(s),'scenario_id');
   const pin=p=>{require(p&&hash(p.head)&&revision(p.revision),'expected_version');return {head:p.head,revision:p.revision};};
   return Object.freeze({
@@ -70,12 +69,12 @@ export function createReader(pool,workspace){
       for(let i=1;i<nodes.length;i++)require(nodes[i].previousHead===nodes[i-1].head,'stored_chain');
       if(nodes.at(-1).position===h.operationCount)require(nodes.at(-1).head===h.head,'stored_head');
       const items=nodes.slice(1,pageSize+1);return {header:h,items,next:nodes.length>pageSize+1?items.at(-1).position:null};});},
-    receipt(principal,key){require(id(principal)&&uuid(key),'receipt_key');return run(async c=>{
+    receipt(principal,key){require(id(principal)&&uuid(key),'receipt_key');return runReceipt(async c=>{
       const r=await one(c,`SELECT request_digest,action,scenario_id,outcome,response,result_head,result_revision::text AS result_revision FROM gf_lab.request_receipt WHERE workspace_id=$1 AND principal_id=$2 AND request_key=$3`,[workspace,principal,key]);
       if(!r)return null;require(hash(r.request_digest)&&['Applied','Rejected'].includes(r.outcome)&&['create','import','fork','apply','remove'].includes(r.action),'stored_receipt');
       require(r.scenario_id===null||uuid(r.scenario_id),'stored_receipt');require(r.result_head===null?r.result_revision===null:hash(r.result_head)&&revision(r.result_revision)&&uuid(r.scenario_id),'stored_receipt');
       require(r.outcome!=='Applied'||r.result_head!==null,'stored_receipt');return {...r,response:decodeCanonical(r.response)};});},
-    restore(s,p){target(s);p=pin(p);return withReadTransaction(pool,async c=>{
+    restore(s,p){target(s);p=pin(p);return runRestore(async c=>{
       const r=await one(c,`SELECT ${viewColumns},o.genesis,o.genesis_snapshot_id ${viewFrom} WHERE ${active}`,[workspace,s]);if(!r)return null;
       const h=header(r);pinned(h,p);const project=projection(r),genesis=decodeCanonical(r.genesis);
       require(snap(r.genesis_snapshot_id)&&domainDigest('grantflow/scenario-genesis/v1',{identity:SCENARIO_IDENTITY,genesis,snapshotId:r.genesis_snapshot_id})===h.root,'stored_root');
@@ -94,4 +93,24 @@ export function createReader(pool,workspace){
       require(exportScenario(restored.scenario).archive===result.archive,'replay_archive');return {...result,scenario:restored.scenario,verified:'Replay'};
     });},
   });
+}
+
+// API interna institucional: el adaptador de confianza resuelve la identidad.
+// No acepta un principal por operación ni permite elegir la capacidad del SQL.
+export function createReader(pool,workspace,principal){
+  if(!uuid(workspace)||workspace.length!==36||!id(principal)||/[^A-Za-z0-9._:-]/.test(principal))throw new AuthorityDenied();
+  const run=work=>withAuthorizedRead(pool,{workspace,principal,capability:'read'},work);
+  const runReceipt=work=>withAuthorizedRead(pool,{workspace,principal,capability:'own-receipt'},work);
+  const {receipt,...methods}=buildReader(workspace,run,run,runReceipt);
+  return Object.freeze({...methods,receipt(...args){
+    require(args.length===1&&uuid(args[0])&&args[0].length===36,'receipt_key');
+    return receipt(principal,args[0]);
+  }});
+}
+
+// TRANSITORIO C3A: sólo escritor histórico y regresiones de laboratorio.
+// No utilizar para HTTP. Eliminar al completar la adaptación del escritor y RLS.
+export function createLegacyLabReader(pool,workspace){
+  const run=work=>work(pool);
+  return buildReader(workspace,run,work=>withReadTransaction(pool,work),run);
 }

@@ -5,7 +5,7 @@ import {execFileSync} from 'node:child_process';
 import {openWriterPool,CommitOutcomeUnknown} from '../writer-connection.mjs';
 import {openReaderPool} from '../connection.mjs';
 import {createWriter} from '../writer.mjs';
-import {createReader} from '../reader.mjs';
+import {createLegacyLabReader as createReader} from '../reader.mjs';
 import {exampleGenesis} from '../../frontend/example.mjs';
 import {createScenario,appendScenarioOperation,exportScenario} from '../../application/scenario-lab.mjs';
 const workspace=randomUUID(),foreign=randomUUID(),label='GF-CORE-08B3A-fixture',principal='local';

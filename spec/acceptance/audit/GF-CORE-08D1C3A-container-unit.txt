@@ -1,0 +1,9 @@
+GF-CORE-08D1C3A — Resumen de ejecución independiente (no transcripción literal)
+Node v22.16.0
+node --check tests/authorized-reader-postgres.test.mjs: exit 0
+node --test --test-reporter=spec tests/authorized-reader.test.mjs: 6/6 PASS; fail 0; skipped 0; cancelled 0
+node --test --test-reporter=spec tests/reader.test.mjs: 6/6 PASS; fail 0; skipped 0; cancelled 0
+node --test --test-reporter=spec tests/writer.test.mjs: 7/7 PASS; fail 0; skipped 0; cancelled 0
+node --test --test-reporter=spec tests/catalogue-write.test.mjs: 6/6 PASS; fail 0; skipped 0; cancelled 0
+Total 6 nuevas + 19 regresiones; no contabilizar las regresiones como nuevas.
+PostgreSQL real: no ejecutado; psql y docker no disponibles en contenedor.

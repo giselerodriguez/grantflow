@@ -1,0 +1,15 @@
+✔ fork copia prefijo agrupado y deriva procedencia sin nuevos eventos (8.885514ms)
+✔ fork obsoleto o prefijo divergente no publica rama (11.541087ms)
+✔ import valida archivo y usa dos lotes de nodos y referencias (4.767703ms)
+✔ import rechaza digest falso y limite de operaciones antes de mutar (135.397502ms)
+✔ import conflicto de nodo existente revierte sin publicar (4.91575ms)
+✔ retiro incrementa revision sin alterar cabeza ni historial y repeticion conserva acuse (1.088925ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 255.376395
+EXIT_CODE=0

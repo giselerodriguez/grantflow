@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {fixture} from './reader-fixture.mjs';
 import {openReaderPool} from '../connection.mjs';
-import {createReader} from '../reader.mjs';
+import {createLegacyLabReader as createReader} from '../reader.mjs';
 import {encodeCanonical,decodeCanonical,domainDigest} from '../codec.mjs';
 const f=fixture(), pool=await openReaderPool();
 const pin=x=>({head:x.row.head,revision:x.row.revision});

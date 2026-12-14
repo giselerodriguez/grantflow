@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {fixture} from './reader-fixture.mjs';
-import {createReader} from '../reader.mjs';
+import {createLegacyLabReader as createReader} from '../reader.mjs';
 import {encodeCanonical,decodeCanonical,domainDigest} from '../codec.mjs';
 const f=fixture(), {row,steps,ex}=f.base, pin={head:row.head,revision:row.revision};
 function mock(responses){const calls=[],control=[];const query=async(sql,args)=>{if(!args){control.push(sql);return {rows:[]};}calls.push({sql,args});assert.ok(responses.length);return {rows:responses.shift()};};return {calls,control,pool:{query,async connect(){return {query,release(){}};}}};}

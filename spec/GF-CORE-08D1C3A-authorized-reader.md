@@ -1,0 +1,21 @@
+# GF-CORE-08D1C3A — Lector institucional y acuses propios
+
+Estado: implementación y aceptación unitaria independiente; integración PostgreSQL pendiente. Modelo A. El repositorio durable aún no se expone por HTTP.
+
+## Contrato
+
+`createReader(pool, workspace, principal)` exige contexto resuelto por un adaptador interno confiable; no autentica al principal. Las cinco operaciones de dominio (`list`, `head`, `inspect`, `history`, `restore`) usan exclusivamente `withAuthorizedRead` con capacidad fija `read`. `receipt(key)` usa capacidad fija `own-receipt`, workspace y principal capturados al construir el lector. No acepta un principal ni capacidad por solicitud. Un principal sin concesión recibe `AuthorityDenied`, no un catálogo vacío. Un recurso no localizado dentro de un ámbito autorizado devuelve el resultado preexistente de ausencia. Un acuse ajeno nunca se busca mediante la API; una misma clave en dos principales devuelve sólo el acuse propio. La capacidad de reconciliación es independiente de escritura y lectura, pero requiere principal y concesión activos. No reejecuta mutaciones.
+
+Las consultas existentes y filtros explícitos se comparten en `buildReader` privado. No se duplican verificaciones de digest, paginación, anclaje o replay. Todas las consultas de una operación autorizada comparten cliente e instantánea REPEATABLE READ READ ONLY. Replay integral de `restore` después de COMMIT y devolución del cliente. Una lectura iniciada con autoridad vigente puede terminar con su instantánea; las nuevas operaciones revalidan. No hay lock de autoridad de escritura para lecturas.
+
+## Transición deliberada y límites
+
+`createLegacyLabReader(pool, workspace)` conserva el contrato histórico sin autorización, **sólo** para el escritor no integrado y cuatro archivos de regresión histórica explícitamente adaptados al nombre. No hay fallback automático del lector institucional. El cambio en writer.mjs es exclusivamente el alias de importación; no cambia su comportamiento. El export legado y sus consumidores deben desaparecer de las rutas activas antes del cierre C3; las pruebas históricas deben adaptarse al nuevo contrato, preservando historia Git. No activar RLS de dominio antes de integrar también las escrituras. Con credenciales SQL compartidas aún se puede consultar directamente cualquier workspace; no afirmar aislamiento SQL ni autenticación de usuario final. C3B: autorización de preparación y definitiva del escritor, acuses idempotentes; C3C: RLS de dominio, eliminación del camino legado, pruebas de omisión de filtros. C4: identidad autenticada y controles restantes. Puerta E y HTTP escritor bloqueados.
+
+## Auditoría técnica
+
+Cinco viajes SQL para cada lectura simple o acuse (antes uno; +4), seis para restore (antes cuatro; +2), incluidos cuatro viajes fijos de la transacción autorizada. Denegación normal: tres viajes, sin consulta de dominio. No se agregan consultas por fila, ni tablas, ni índices, ni dependencias. No se cambia la forma de SQL de dominio; medición de planes, cardinalidad, p95/p99 y ocupación del pool pendiente de 08E. El tiempo de transacción incluye decodificación y ensamblado del archivo, pero no replay integral. No mantener locks de escritura durante AE o replay. No afirmar que el costo de transacciones por lectura es despreciable. No se modifica AE/GM/SP, Vue ni Cardano.
+
+## Evidencia
+
+Seis pruebas unitarias nuevas y seis pruebas PostgreSQL nuevas. Pruebas unitarias: seis rutas, fan-out, denegación sin SQL de dominio, identidad obligatoria y acuse ligado al principal, exactitud de archivo y rollback por versión obsoleta. Integración: dos workspaces y tres principales aleatorios, cuatro escenarios sintéticos (incluido retirado), tres acuses con igual clave pero distintos principales, concesiones de lectura/reconciliación distintas, revocación y desactivación global. Se reutiliza el fixture de dominio anterior; limpieza administrativa por UUID y etiqueta y comprobación de ausencia. Login lector real, pool de un cliente. No ejecuta las pruebas de escritura real ni modifica la instalación. Regresiones unitarias independientes de lector, escritor y catálogo (19), sin contarlas como nuevas. No se ejecutó PostgreSQL en contenedor. Las huellas de evidencias recientes informadas deben comprobarse en WSL, también la del log C2A por su resumen de aceptación.

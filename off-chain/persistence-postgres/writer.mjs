@@ -1,5 +1,5 @@
 import {randomUUID,createHash} from 'node:crypto';
-import {createReader} from './reader.mjs';
+import {createLegacyLabReader as createReader} from './reader.mjs';
 import {withWriteTransaction} from './writer-connection.mjs';
 import {encodeCanonical,decodeCanonical,domainDigest} from './codec.mjs';
 import {createScenario,appendScenarioOperation,inspectScenario,exportScenario,forkScenario,importScenario,SCENARIO_LIMITS} from '../application/scenario-lab.mjs';
