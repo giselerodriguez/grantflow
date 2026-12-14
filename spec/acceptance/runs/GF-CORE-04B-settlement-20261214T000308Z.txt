@@ -1,0 +1,173 @@
+TAP version 13
+# Subtest: liquidación manual positiva conserva C D R S e históricos
+ok 1 - liquidación manual positiva conserva C D R S e históricos
+  ---
+  duration_ms: 6.486484
+  type: 'test'
+  ...
+# Subtest: vertical: O1 de AE desembolsa 8 M y deja saldo 4 M
+ok 2 - vertical: O1 de AE desembolsa 8 M y deja saldo 4 M
+  ---
+  duration_ms: 7.561903
+  type: 'test'
+  ...
+# Subtest: agrupa dos financiadores y destinatarios sin duplicar pagos
+ok 3 - agrupa dos financiadores y destinatarios sin duplicar pagos
+  ---
+  duration_ms: 2.035347
+  type: 'test'
+  ...
+# Subtest: rechaza agregado superior al saldo de un compromiso
+ok 4 - rechaza agregado superior al saldo de un compromiso
+  ---
+  duration_ms: 1.138625
+  type: 'test'
+  ...
+# Subtest: rechaza agregado superior al máximo común del acuerdo
+ok 5 - rechaza agregado superior al máximo común del acuerdo
+  ---
+  duration_ms: 0.874348
+  type: 'test'
+  ...
+# Subtest: rechaza agregado superior al máximo común de categoría
+ok 6 - rechaza agregado superior al máximo común de categoría
+  ---
+  duration_ms: 0.761572
+  type: 'test'
+  ...
+# Subtest: rechaza máximo de necesidad por acuerdo agregado entre compromisos
+ok 7 - rechaza máximo de necesidad por acuerdo agregado entre compromisos
+  ---
+  duration_ms: 1.202824
+  type: 'test'
+  ...
+# Subtest: rechaza demanda excedida globalmente entre acuerdos
+ok 8 - rechaza demanda excedida globalmente entre acuerdos
+  ---
+  duration_ms: 0.704896
+  type: 'test'
+  ...
+# Subtest: rechaza máximo autorizado global aunque la demanda alcance
+ok 9 - rechaza máximo autorizado global aunque la demanda alcance
+  ---
+  duration_ms: 0.798127
+  type: 'test'
+  ...
+# Subtest: FULL_REQUIRED admite sólo cobertura íntegra agregada
+ok 10 - FULL_REQUIRED admite sólo cobertura íntegra agregada
+  ---
+  duration_ms: 1.198208
+  type: 'test'
+  ...
+# Subtest: rechaza orden completa con línea inválida, sin aplicar las demás
+ok 11 - rechaza orden completa con línea inválida, sin aplicar las demás
+  ---
+  duration_ms: 1.327808
+  type: 'test'
+  ...
+# Subtest: vigencias semiabiertas de proyecto acuerdo compromiso valoración y autorización
+ok 12 - vigencias semiabiertas de proyecto acuerdo compromiso valoración y autorización
+  ---
+  duration_ms: 3.138421
+  type: 'test'
+  ...
+# Subtest: consentimiento hipotético exige todos los financiadores y autoridades de gasto
+ok 13 - consentimiento hipotético exige todos los financiadores y autoridades de gasto
+  ---
+  duration_ms: 2.218489
+  type: 'test'
+  ...
+# Subtest: huella vincula cantidad destinatario identidad de orden tiempo y ámbito
+ok 14 - huella vincula cantidad destinatario identidad de orden tiempo y ámbito
+  ---
+  duration_ms: 2.91677
+  type: 'test'
+  ...
+# Subtest: huella vincula versión y contenido de las reglas, autoridad y denominación
+ok 15 - huella vincula versión y contenido de las reglas, autoridad y denominación
+  ---
+  duration_ms: 4.46418
+  type: 'test'
+  ...
+# Subtest: orden canónica independiente de permutación de líneas y evidencias
+ok 16 - orden canónica independiente de permutación de líneas y evidencias
+  ---
+  duration_ms: 6.583451
+  type: 'test'
+  ...
+# Subtest: replay de orden y evidencia incluso con cabeza actual y otro id
+ok 17 - replay de orden y evidencia incluso con cabeza actual y otro id
+  ---
+  duration_ms: 1.976754
+  type: 'test'
+  ...
+# Subtest: cambio ajeno conserva consentimiento pero exige cabeza actual
+ok 18 - cambio ajeno conserva consentimiento pero exige cabeza actual
+  ---
+  duration_ms: 1.410834
+  type: 'test'
+  ...
+# Subtest: consumo relacionado se revalida sin renovar consentimiento si todavía cabe
+ok 19 - consumo relacionado se revalida sin renovar consentimiento si todavía cabe
+  ---
+  duration_ms: 3.487898
+  type: 'test'
+  ...
+# Subtest: órdenes individualmente admisibles no exceden juntas la capacidad
+ok 20 - órdenes individualmente admisibles no exceden juntas la capacidad
+  ---
+  duration_ms: 1.022781
+  type: 'test'
+  ...
+# Subtest: revalidación posterior conserva todos los consumos y no reinicia topes
+ok 21 - revalidación posterior conserva todos los consumos y no reinicia topes
+  ---
+  duration_ms: 1.252752
+  type: 'test'
+  ...
+# Subtest: rechaza float cero negativo getters arrays dispersos exceso de líneas y campos extra
+ok 22 - rechaza float cero negativo getters arrays dispersos exceso de líneas y campos extra
+  ---
+  duration_ms: 2.457543
+  type: 'test'
+  ...
+# Subtest: recibos comandos y ramas no permiten mutar el estado anterior o sucesor
+ok 23 - recibos comandos y ramas no permiten mutar el estado anterior o sucesor
+  ---
+  duration_ms: 0.901608
+  type: 'test'
+  ...
+# Subtest: cantidades exactas máximas y total de lote superior a 256 bits
+ok 24 - cantidades exactas máximas y total de lote superior a 256 bits
+  ---
+  duration_ms: 0.761392
+  type: 'test'
+  ...
+# Subtest: SP liquida de forma aislada sin AE ni GM ni dependencias npm
+ok 25 - SP liquida de forma aislada sin AE ni GM ni dependencias npm
+  ---
+  duration_ms: 33.276372
+  type: 'test'
+  ...
+# Subtest: enumeración independiente de 48 órdenes sobre dos financiadores
+ok 26 - enumeración independiente de 48 órdenes sobre dos financiadores
+  ---
+  duration_ms: 23.024722
+  type: 'test'
+  ...
+# Subtest: preparar no reserva capital y el tiempo de ejecución no retrocede
+ok 27 - preparar no reserva capital y el tiempo de ejecución no retrocede
+  ---
+  duration_ms: 2.462311
+  type: 'test'
+  ...
+1..27
+# tests 27
+# suites 0
+# pass 27
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 205.828095
+EXIT_CODE=0
