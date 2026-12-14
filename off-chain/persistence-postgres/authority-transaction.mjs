@@ -8,19 +8,19 @@ const principal = /^[A-Za-z0-9._:-]{1,128}$/;
 export class AuthorityDenied extends Error {
   constructor() { super('authority_denied'); this.name = 'AuthorityDenied'; }
 }
-function validate(scope, writing, work) {
+function validate(scope, mode, work) {
   if (!scope || typeof work !== 'function') throw new AuthorityDenied();
   const { workspace, principal: actor, capability } = scope;
   if (typeof workspace !== 'string' || workspace.length !== 36 || !uuid.test(workspace)
     || typeof actor !== 'string' || !actor.length || actor.length > 128 || /[^A-Za-z0-9._:-]/.test(actor) || !principal.test(actor)
-    || !capabilities.has(capability) || (writing && !['simulate', 'retire'].includes(capability))) throw new AuthorityDenied();
+    || !capabilities.has(capability) || (mode !== 'read' && !['simulate', 'retire'].includes(capability))) throw new AuthorityDenied();
   return [workspace, actor, capability];
 }
 const clean = `coalesce(current_setting('gf.workspace_id', true), '') = ''
   AND coalesce(current_setting('gf.principal_id', true), '') = ''
   AND coalesce(current_setting('gf.capability', true), '') = ''`;
-const guard = (writing) => `SELECT current_user::text AS role, (${clean}) AS clean,
-  CASE WHEN current_user = '${writing ? 'gf_lab_writer' : 'gf_lab_reader'}' AND (${clean})
+const guard = (writing, role) => `SELECT current_user::text AS role, (${clean}) AS clean,
+  CASE WHEN current_user = '${role}' AND (${clean})
   THEN gf_lab.${writing ? 'auth_lock_write' : 'auth_check'}($1::uuid, $2::text, $3::text)
   ELSE false END AS allowed`;
 const contextSql = `SELECT set_config('gf.workspace_id', $1, true) AS workspace,
@@ -29,8 +29,10 @@ const contextSql = `SELECT set_config('gf.workspace_id', $1, true) AS workspace,
 function expectCommand(result, expected) {
   if (result?.command !== expected) throw new Error('transaction_protocol_invalid');
 }
-async function scoped(pool, scope, work, writing) {
-  const args = validate(scope, writing, work); // copiar antes del primer await
+async function scoped(pool, scope, work, mode) {
+  const writing = mode === 'write';
+  const role = mode === 'read' ? 'gf_lab_reader' : 'gf_lab_writer';
+  const args = validate(scope, mode, work); // copiar antes del primer await
   const client = await pool.connect();
   let destroy = true, broken = false, begun = false, cleanSession = false, committing = false;
   const onError = () => { broken = true; };
@@ -39,9 +41,9 @@ async function scoped(pool, scope, work, writing) {
     expectCommand(await client.query(writing ? 'BEGIN ISOLATION LEVEL READ COMMITTED READ WRITE'
       : 'BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY'), 'BEGIN');
     begun = true;
-    const check = await client.query(guard(writing), args);
+    const check = await client.query(guard(writing, role), args);
     const row = check.rows?.length === 1 ? check.rows[0] : null;
-    if (row?.role !== (writing ? 'gf_lab_writer' : 'gf_lab_reader') || row.clean !== true)
+    if (row?.role !== role || row.clean !== true)
       throw new Error('authority_connection_context_invalid');
     cleanSession = true;
     if (row.allowed !== true) throw new AuthorityDenied();
@@ -85,5 +87,7 @@ async function scoped(pool, scope, work, writing) {
     client.release(destroy || broken);
   }
 }
-export const withAuthorizedRead = (pool, scope, work) => scoped(pool, scope, work, false);
-export const withAuthorizedWrite = (pool, scope, work) => scoped(pool, scope, work, true);
+export const withAuthorizedRead = (pool, scope, work) => scoped(pool, scope, work, 'read');
+export const withAuthorizedWrite = (pool, scope, work) => scoped(pool, scope, work, 'write');
+// Snapshot inicial del escritor: mismo login, sólo lectura y sin locks de autoridad.
+export const withAuthorizedPreparation = (pool, scope, work) => scoped(pool, scope, work, 'prepare');

@@ -1,5 +1,5 @@
 import {withReadTransaction} from './connection.mjs';
-import {AuthorityDenied,withAuthorizedRead} from './authority-transaction.mjs';
+import {AuthorityDenied,withAuthorizedRead,withAuthorizedPreparation} from './authority-transaction.mjs';
 import {encodeCanonical,decodeCanonical,domainDigest} from './codec.mjs';
 import {SCENARIO_IDENTITY,SCENARIO_LIMITS,importScenario,exportScenario,inspectScenario} from '../application/scenario-lab.mjs';
 const hash=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x);
@@ -42,6 +42,45 @@ function step(r){require(Number.isInteger(r.position)&&r.position>=0&&r.position
   return {position:r.position,head:r.head,previousHead:r.previous_head,snapshotId:r.snapshot_id,operation};
 }
 const stepColumns='t.position,t.head,e.previous_head,e.snapshot_id,e.operation';
+// Primitiva privada: el llamador debe estar dentro de una transacción.
+async function loadRestoreSnapshot(c,workspace,s,p){
+  const one=async(client,sql,args)=>single((await client.query(sql,args)).rows);
+  const r=await one(c,`SELECT ${viewColumns},o.genesis,o.genesis_snapshot_id ${viewFrom} WHERE ${active}`,[workspace,s]);if(!r)return null;
+  const h=header(r);pinned(h,p);const project=projection(r),genesis=decodeCanonical(r.genesis);
+  require(snap(r.genesis_snapshot_id)&&domainDigest('grantflow/scenario-genesis/v1',{identity:SCENARIO_IDENTITY,genesis,snapshotId:r.genesis_snapshot_id})===h.root,'stored_root');
+  const {rows}=await c.query(`SELECT z.position,z.head,z.previous_head,z.snapshot_id,CASE WHEN sum(coalesce(octet_length(z.operation),0)) OVER () <= 16777216 THEN z.operation END AS operation,sum(coalesce(octet_length(z.operation),0)) OVER () AS total_bytes FROM (SELECT ${stepColumns} ${steps} ORDER BY t.position LIMIT 2050) z ORDER BY z.position`,[workspace,s]);
+  require(rows.length===h.operationCount+1,'stored_count');
+  const nodes=rows.map((x,i)=>{require(x.position===i&&BigInt(x.total_bytes)<=BigInt(SCENARIO_LIMITS.bytes),'stored_position');return step(x);});
+  require(nodes[0].head===h.root&&nodes[0].snapshotId===r.genesis_snapshot_id&&nodes.at(-1).head===h.head&&nodes.at(-1).snapshotId===r.snapshot_id,'stored_chain');
+  for(let i=1;i<nodes.length;i++)require(nodes[i].previousHead===nodes[i-1].head,'stored_chain');
+  const body={identity:SCENARIO_IDENTITY,metadata:{id:h.id,label:h.label},parent:h.parent,genesis,root:h.root,entries:nodes.slice(1).map(x=>({operation:x.operation,snapshotId:x.snapshotId,head:x.head})),head:h.head,snapshotId:r.snapshot_id,viewDigest:r.view_digest};
+  const archiveDigest=domainDigest('grantflow/scenario-archive/v1',body);const archive=encodeCanonical({body,archiveDigest}).toString('utf8');
+  // Replay integral después de liberar el cliente SQL (ver abajo).
+  return {header:h,project,archive,archiveDigest};
+}
+export function replayRestoreSnapshot(result){
+  if(!result)return null;const restored=importScenario(result.archive,result.archiveDigest);require(restored.status==='Restored','replay_rejected');
+  require(encodeCanonical(inspectScenario(restored.scenario).project).equals(encodeCanonical(result.project)),'replay_view');
+  require(exportScenario(restored.scenario).archive===result.archive,'replay_archive');return {...result,scenario:restored.scenario,verified:'Replay'};
+}
+async function loadReceipt(c,workspace,principal,key){
+  const {rows}=await c.query(`SELECT request_digest,action,scenario_id,outcome,response,result_head,result_revision::text AS result_revision FROM gf_lab.request_receipt WHERE workspace_id=$1 AND principal_id=$2 AND request_key=$3`,[workspace,principal,key]);
+  return single(rows);
+}
+// Entrada interna de preparación: no exporta la primitiva SQL sin autorización.
+// Los datos iniciales y el acuse comparten una instantánea y un único cliente.
+export function prepareWriterRead(pool,scope,key,target=null){
+  const {workspace,principal,capability}=scope;
+  require(uuid(key)&&key.length===36,'receipt_key');
+  if(target)require(uuid(target.scenarioId)&&target.scenarioId.length===36&&hash(target.expected?.head)&&revision(target.expected?.revision),'expected_version');
+  const pinnedTarget=target?{scenarioId:target.scenarioId,expected:{...target.expected}}:null;
+  return withAuthorizedPreparation(pool,{workspace,principal,capability},async c=>{
+    const previous=await loadReceipt(c,workspace,principal,key);if(previous)return {previous};
+    if(!pinnedTarget)return {};
+    try{return {snapshot:await loadRestoreSnapshot(c,workspace,pinnedTarget.scenarioId,pinnedTarget.expected)};}
+    catch(e){if(e.message==='stale_scenario')return {stale:true};throw e;}
+  });
+}
 // Capa privada de consultas. Los ejecutores determinan la frontera transaccional.
 function buildReader(workspace,run,runRestore,runReceipt){
   require(uuid(workspace),'workspace_id');
@@ -70,28 +109,13 @@ function buildReader(workspace,run,runRestore,runReceipt){
       if(nodes.at(-1).position===h.operationCount)require(nodes.at(-1).head===h.head,'stored_head');
       const items=nodes.slice(1,pageSize+1);return {header:h,items,next:nodes.length>pageSize+1?items.at(-1).position:null};});},
     receipt(principal,key){require(id(principal)&&uuid(key),'receipt_key');return runReceipt(async c=>{
-      const r=await one(c,`SELECT request_digest,action,scenario_id,outcome,response,result_head,result_revision::text AS result_revision FROM gf_lab.request_receipt WHERE workspace_id=$1 AND principal_id=$2 AND request_key=$3`,[workspace,principal,key]);
+      const r=await loadReceipt(c,workspace,principal,key);
       if(!r)return null;require(hash(r.request_digest)&&['Applied','Rejected'].includes(r.outcome)&&['create','import','fork','apply','remove'].includes(r.action),'stored_receipt');
       require(r.scenario_id===null||uuid(r.scenario_id),'stored_receipt');require(r.result_head===null?r.result_revision===null:hash(r.result_head)&&revision(r.result_revision)&&uuid(r.scenario_id),'stored_receipt');
       require(r.outcome!=='Applied'||r.result_head!==null,'stored_receipt');return {...r,response:decodeCanonical(r.response)};});},
     restore(s,p){target(s);p=pin(p);return runRestore(async c=>{
-      const r=await one(c,`SELECT ${viewColumns},o.genesis,o.genesis_snapshot_id ${viewFrom} WHERE ${active}`,[workspace,s]);if(!r)return null;
-      const h=header(r);pinned(h,p);const project=projection(r),genesis=decodeCanonical(r.genesis);
-      require(snap(r.genesis_snapshot_id)&&domainDigest('grantflow/scenario-genesis/v1',{identity:SCENARIO_IDENTITY,genesis,snapshotId:r.genesis_snapshot_id})===h.root,'stored_root');
-      const {rows}=await c.query(`SELECT z.position,z.head,z.previous_head,z.snapshot_id,CASE WHEN sum(coalesce(octet_length(z.operation),0)) OVER () <= 16777216 THEN z.operation END AS operation,sum(coalesce(octet_length(z.operation),0)) OVER () AS total_bytes FROM (SELECT ${stepColumns} ${steps} ORDER BY t.position LIMIT 2050) z ORDER BY z.position`,[workspace,s]);
-      require(rows.length===h.operationCount+1,'stored_count');
-      const nodes=rows.map((x,i)=>{require(x.position===i&&BigInt(x.total_bytes)<=BigInt(SCENARIO_LIMITS.bytes),'stored_position');return step(x);});
-      require(nodes[0].head===h.root&&nodes[0].snapshotId===r.genesis_snapshot_id&&nodes.at(-1).head===h.head&&nodes.at(-1).snapshotId===r.snapshot_id,'stored_chain');
-      for(let i=1;i<nodes.length;i++)require(nodes[i].previousHead===nodes[i-1].head,'stored_chain');
-      const body={identity:SCENARIO_IDENTITY,metadata:{id:h.id,label:h.label},parent:h.parent,genesis,root:h.root,entries:nodes.slice(1).map(x=>({operation:x.operation,snapshotId:x.snapshotId,head:x.head})),head:h.head,snapshotId:r.snapshot_id,viewDigest:r.view_digest};
-      const archiveDigest=domainDigest('grantflow/scenario-archive/v1',body);const archive=encodeCanonical({body,archiveDigest}).toString('utf8');
-      // Replay integral después de liberar el cliente SQL (ver abajo).
-      return {header:h,project,archive,archiveDigest};
-    }).then(result=>{
-      if(!result)return null;const restored=importScenario(result.archive,result.archiveDigest);require(restored.status==='Restored','replay_rejected');
-      require(encodeCanonical(inspectScenario(restored.scenario).project).equals(encodeCanonical(result.project)),'replay_view');
-      require(exportScenario(restored.scenario).archive===result.archive,'replay_archive');return {...result,scenario:restored.scenario,verified:'Replay'};
-    });},
+      return loadRestoreSnapshot(c,workspace,s,p);
+    }).then(replayRestoreSnapshot);},
   });
 }
 

@@ -1,0 +1,15 @@
+✔ codec reproduce archivo y huellas originales, conserva bigint y rechaza ambiguedad (2.514325ms)
+✔ catalogo y cabeza usan consultas agrupadas y ambito explicito (0.697413ms)
+✔ vista verifica digest e identidad, sin replay y con version exacta (1.487541ms)
+✔ historial paginado valida continuidad local y no usa N mas uno (0.786026ms)
+✔ restauracion reproduce bytes y rechaza discontinuidad y vista no derivada (8.884289ms)
+✔ parametros invalidos se rechazan antes de SQL y acuse conserva revision exacta (0.460399ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 91.624344
+EXIT_CODE=0

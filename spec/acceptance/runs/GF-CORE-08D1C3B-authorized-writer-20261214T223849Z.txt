@@ -1,0 +1,17 @@
+✔ C3B every writer action denies before domain SQL with fixed capability (4.409276ms)
+✔ C3B create authorizes two transactions and persists atomic receipt with unchanged digest (4.492876ms)
+✔ C3B duplicate is authorized snapshot only and revoked duplicate denies before receipt (1.71145ms)
+✔ C3B preparation combines receipt and snapshot and definitive denial does not lock or persist domain (6.027658ms)
+✔ C3B retire uses retire capability at both boundaries and no replay snapshot (0.56711ms)
+✔ C3B definitive commit uncertainty is not retried and discards connection (2.869694ms)
+✔ C3B preparation is read only with writer role and rejects other capability or role (0.313186ms)
+✔ C3B invalid identity rejects before acquiring SQL connection (0.152952ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 103.286381
+EXIT_CODE=0

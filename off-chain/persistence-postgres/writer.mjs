@@ -1,6 +1,6 @@
 import {randomUUID,createHash} from 'node:crypto';
-import {createLegacyLabReader as createReader} from './reader.mjs';
-import {withWriteTransaction} from './writer-connection.mjs';
+import {prepareWriterRead,replayRestoreSnapshot} from './reader.mjs';
+import {AuthorityDenied,withAuthorizedWrite} from './authority-transaction.mjs';
 import {encodeCanonical,decodeCanonical,domainDigest} from './codec.mjs';
 import {createScenario,appendScenarioOperation,inspectScenario,exportScenario,forkScenario,importScenario,SCENARIO_LIMITS} from '../application/scenario-lab.mjs';
 const uuid=x=>typeof x==='string'&&/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/.test(x);
@@ -23,9 +23,9 @@ function prepare(r){
   need(domainDigest('grantflow/scenario-view/v1',project)===body.viewDigest,'prepared_view');
   return {body,view:encodeCanonical(project)};
 }
-// Contexto interno confiable. No es autorización multiusuario ni API HTTP.
+// Contexto interno confiable: identidad resuelta por el adaptador, no autenticación ni API HTTP.
 export function createWriter(pool,workspace,principal){
-  need(uuid(workspace)&&id(principal),'writer_context');const reader=createReader(pool,workspace);
+  if(!uuid(workspace)||workspace.length!==36||!id(principal)||/[^A-Za-z0-9._:-]/.test(principal))throw new AuthorityDenied();
   const receipt=async(c,key)=>one(c,`SELECT request_digest,action,scenario_id,outcome,response,result_head,result_revision::text AS result_revision FROM gf_lab.request_receipt WHERE workspace_id=$1 AND principal_id=$2 AND request_key=$3`,[workspace,principal,key]);
   function replay(row,digest,action){
     if(row.request_digest!==digest)return reject('idempotency_conflict');
@@ -48,9 +48,13 @@ export function createWriter(pool,workspace,principal){
     }else{q=decodeCanonical(encodeCanonical(input));need(shape(q,fields[action])&&uuid(q.key),'writer_request');request=q;}
     if(['apply','fork','remove'].includes(action))need(uuid(q.scenarioId)&&shape(q.expected,['head','revision'])&&hash(q.expected.head)&&rev(q.expected.revision),'writer_version');
     const digest=domainDigest('grantflow/lab-request/v1',{workspace,principal,action,request});
-    const previous=await receipt(pool,q.key);if(previous)return replay(previous,digest,action);
-    const prepared=await prepareOutside(q);
-    return withWriteTransaction(pool,async c=>{
+    const scope={workspace,principal,capability:action==='remove'?'retire':'simulate'};
+    // Una sola instantánea autorizada para acuse y datos iniciales; no retener
+    // conexión durante replay/cálculo. Una repetición es lectura sin efectos.
+    const initial=await prepareWriterRead(pool,scope,q.key,['apply','fork'].includes(action)?{scenarioId:q.scenarioId,expected:q.expected}:null);
+    if(initial.previous)return replay(initial.previous,digest,action);
+    const prepared=await prepareOutside(q,initial);
+    return withAuthorizedWrite(pool,scope,async c=>{
       await lock(c,'grantflow/lab-request-lock/v1',[workspace,principal,q.key]);
       // READ COMMITTED: sentencia posterior al lock observa el COMMIT de un competidor.
       const prior=await receipt(c,q.key);if(prior)return replay(prior,digest,action);
@@ -98,8 +102,9 @@ export function createWriter(pool,workspace,principal){
       await c.query(`INSERT INTO gf_lab.scenario_view (workspace_id,scenario_id,head,revision,view_digest,project_view) VALUES ($1,$2,$3,0,$4,$5)`,[workspace,scenarioId,b.root,b.viewDigest,p.view]);
       return result('create',scenarioId,b.root,'0',0);
     });},
-    apply(input){return execute('apply',input,async q=>{
-      let restored;try{restored=await reader.restore(q.scenarioId,q.expected);}catch(e){if(e.message==='stale_scenario')return {rejected:reject('stale_scenario')};throw e;}
+    apply(input){return execute('apply',input,(q,initial)=>{
+      if(initial.stale)return {rejected:reject('stale_scenario')};
+      const restored=replayRestoreSnapshot(initial.snapshot);
       if(!restored)return {rejected:reject('scenario_not_found')};
       const p=prepare(appendScenarioOperation(restored.scenario,q.operation));
       if(p.rejected)return p;const b=p.body,e=b.entries.at(-1);
@@ -121,8 +126,9 @@ export function createWriter(pool,workspace,principal){
       const v=await c.query(`UPDATE gf_lab.scenario_view SET head=$3,revision=$4,view_digest=$5,project_view=$6 WHERE workspace_id=$1 AND scenario_id=$2 AND head=$7 AND revision=$8`,[workspace,q.scenarioId,e.head,next,b.viewDigest,p.view,row.head,row.revision]);need(v.rowCount===1,'writer_view_cas');
       return result('apply',q.scenarioId,e.head,next,position);
     });},
-    fork(input){return execute('fork',input,async q=>{
-      let restored;try{restored=await reader.restore(q.scenarioId,q.expected);}catch(e){if(e.message==='stale_scenario')return {rejected:reject('stale_scenario')};throw e;}
+    fork(input){return execute('fork',input,(q,initial)=>{
+      if(initial.stale)return {rejected:reject('stale_scenario')};
+      const restored=replayRestoreSnapshot(initial.snapshot);
       if(!restored)return {rejected:reject('scenario_not_found')};
       const p=prepare(forkScenario(restored.scenario,q.metadata));if(p.rejected)return p;
       if(!validLabel(p.body))return {rejected:reject('scenario_metadata')};

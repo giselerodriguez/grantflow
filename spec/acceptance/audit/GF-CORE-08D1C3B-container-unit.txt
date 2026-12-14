@@ -1,0 +1,116 @@
+Node v22.16.0
+
+=== node --test --test-reporter=spec tests/authorized-writer.test.mjs ===
+✔ C3B every writer action denies before domain SQL with fixed capability (5.633304ms)
+✔ C3B create authorizes two transactions and persists atomic receipt with unchanged digest (4.68108ms)
+✔ C3B duplicate is authorized snapshot only and revoked duplicate denies before receipt (3.478909ms)
+✔ C3B preparation combines receipt and snapshot and definitive denial does not lock or persist domain (11.942336ms)
+✔ C3B retire uses retire capability at both boundaries and no replay snapshot (0.539563ms)
+✔ C3B definitive commit uncertainty is not retried and discards connection (3.021882ms)
+✔ C3B preparation is read only with writer role and rejects other capability or role (0.520805ms)
+✔ C3B invalid identity rejects before acquiring SQL connection (0.174914ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 163.017116
+EXIT_CODE=0
+
+=== node --test --test-reporter=spec tests/authorized-reader.test.mjs ===
+✔ C3A all simple reader paths authorize once and preserve query shape (5.438611ms)
+✔ C3A restore authorizes one snapshot and reproduces exact archive (6.292307ms)
+✔ C3A own receipt binds principal and preserves exact response (0.802999ms)
+✔ C3A every operation denies without domain queries (1.764007ms)
+✔ C3A missing identity and principal override reject before SQL (0.601186ms)
+✔ C3A stale projection rejects and rolls back without retry (0.316487ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 161.199678
+EXIT_CODE=0
+
+=== node --test --test-reporter=spec tests/reader.test.mjs ===
+✔ codec reproduce archivo y huellas originales, conserva bigint y rechaza ambiguedad (2.580997ms)
+✔ catalogo y cabeza usan consultas agrupadas y ambito explicito (1.238105ms)
+✔ vista verifica digest e identidad, sin replay y con version exacta (1.669144ms)
+✔ historial paginado valida continuidad local y no usa N mas uno (1.032746ms)
+✔ restauracion reproduce bytes y rechaza discontinuidad y vista no derivada (11.570847ms)
+✔ parametros invalidos se rechazan antes de SQL y acuse conserva revision exacta (0.400934ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 148.761013
+EXIT_CODE=0
+
+=== node --test --test-reporter=spec tests/writer.test.mjs ===
+✔ transaccion escritora confirma antes de retornar y libera cliente (1.409844ms)
+✔ fallo de escritura hace rollback y fallo de commit queda indeterminado (0.558381ms)
+✔ creacion deriva genesis y vista; acuse atomico y repeticion no ejecuta SQL de escritura (9.994153ms)
+✔ conflicto de clave y colision concurrente devuelven acuse sin mutacion (4.387398ms)
+✔ identidad reservada y genesis rechazada producen solo acuse definitivo (4.492405ms)
+✔ append verifica replay y cabeza bloqueada antes de insertar un sucesor (20.254456ms)
+✔ solicitud ambigua o version no canonica se rechaza antes de SQL (0.8029ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 128.815679
+EXIT_CODE=0
+
+=== node --test --test-reporter=spec tests/catalogue-write.test.mjs ===
+✔ fork copia prefijo agrupado y deriva procedencia sin nuevos eventos (11.345416ms)
+✔ fork obsoleto o prefijo divergente no publica rama (11.438989ms)
+✔ import valida archivo y usa dos lotes de nodos y referencias (5.167793ms)
+✔ import rechaza digest falso y limite de operaciones antes de mutar (136.921006ms)
+✔ import conflicto de nodo existente revierte sin publicar (5.005589ms)
+✔ retiro incrementa revision sin alterar cabeza ni historial y repeticion conserva acuse (1.599148ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 269.552473
+EXIT_CODE=0
+
+=== node --test --test-reporter=spec tests/authority-transaction.test.mjs ===
+✔ authority read pins connection and binds parameters (2.720597ms)
+✔ authority write revalidates before work and confirms once (0.330588ms)
+✔ authority invalid scope never acquires connection (1.057182ms)
+✔ authority denial rolls back without entering callback (0.268365ms)
+✔ authority dirty session and wrong role are discarded (0.496999ms)
+✔ authority callback failure preserves original after confirmed rollback (0.270177ms)
+✔ authority failed rollback destroys connection and preserves error (0.295845ms)
+✔ authority failed begin destroys connection without executing callback (0.215394ms)
+✔ authority uncertain write commit discards without retry or rollback (0.585652ms)
+✔ authority explicit rollback command never reports success (0.490929ms)
+✔ authority active client error destroys connection (0.268274ms)
+✔ authority snapshots scope before acquiring connection (0.130707ms)
+✔ authority failed read commit discards without claiming financial uncertainty (0.170987ms)
+✔ authority invalid installed context aborts before work and discards (0.183446ms)
+✔ authority unexpected commit response is unknown for writing (0.220382ms)
+✔ authority connection acquisition failure never runs work (0.133271ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 86.168246
+EXIT_CODE=0

@@ -1,0 +1,16 @@
+✔ transaccion escritora confirma antes de retornar y libera cliente (1.137976ms)
+✔ fallo de escritura hace rollback y fallo de commit queda indeterminado (0.540325ms)
+✔ creacion deriva genesis y vista; acuse atomico y repeticion no ejecuta SQL de escritura (9.572359ms)
+✔ conflicto de clave y colision concurrente devuelven acuse sin mutacion (4.879678ms)
+✔ identidad reservada y genesis rechazada producen solo acuse definitivo (4.635481ms)
+✔ append verifica replay y cabeza bloqueada antes de insertar un sucesor (18.571789ms)
+✔ solicitud ambigua o version no canonica se rechaza antes de SQL (0.910451ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 106.133339
+EXIT_CODE=0

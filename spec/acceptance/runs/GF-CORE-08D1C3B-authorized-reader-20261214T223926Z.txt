@@ -1,0 +1,15 @@
+✔ C3A all simple reader paths authorize once and preserve query shape (3.601438ms)
+✔ C3A restore authorizes one snapshot and reproduces exact archive (5.386969ms)
+✔ C3A own receipt binds principal and preserves exact response (0.350038ms)
+✔ C3A every operation denies without domain queries (1.012588ms)
+✔ C3A missing identity and principal override reject before SQL (0.324754ms)
+✔ C3A stale projection rejects and rolls back without retry (0.204519ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 91.724592
+EXIT_CODE=0

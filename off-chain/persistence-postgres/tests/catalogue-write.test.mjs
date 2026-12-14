@@ -1,12 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
+import {EventEmitter} from 'node:events';
 import {createWriter} from '../writer.mjs';
 import {domainDigest,encodeCanonical,decodeCanonical} from '../codec.mjs';
 import {fixture} from './reader-fixture.mjs';
 import {SCENARIO_LIMITS} from '../../application/scenario-lab.mjs';
 const principal='local',f=fixture(),base=f.base,pin={head:base.row.head,revision:base.row.revision};
-function scripted(responses){const calls=[],control=[];const query=async(sql,args)=>{if(!args){control.push(sql);return {rows:[]};}calls.push({sql,args});const next=responses.shift();assert.ok(next,sql);assert.match(sql,next[0]);return {rows:next[1]??[],rowCount:next[2]??(next[1]??[]).length};};return {calls,control,pool:{query,async connect(){return {query,release(){}};}}};}
+function scripted(responses){const calls=[],control=[];const query=async(sql,args)=>{if(!args){control.push(sql);return {command:sql.startsWith('BEGIN')?'BEGIN':sql,rows:[]};}if(sql.includes(' AS allowed'))return {rows:[{role:'gf_lab_writer',clean:true,allowed:true}]};if(sql.includes('set_config('))return {rows:[{workspace:args[0],principal:args[1],capability:args[2]}]};calls.push({sql,args});const next=responses.shift();assert.ok(next,sql);assert.match(sql,next[0]);return {rows:next[1]??[],rowCount:next[2]??(next[1]??[]).length};};return {calls,control,pool:{query,async connect(){return Object.assign(new EventEmitter(),{query,release(){}});}}};}
 const start=[[/SELECT request_digest/,[]]],lock=[[/pg_advisory_xact_lock/,[]],[/SELECT request_digest/,[]]],reserve=[[/pg_advisory_xact_lock/,[]],[/SELECT scenario_id/,[]]],receipt=[/INSERT INTO gf_lab.request_receipt/,[]];
 const row={origin_id:f.origin,head:pin.head,revision:pin.revision,operation_count:base.row.operation_count,catalog_state:'Active'};
 const replay=[[/SELECT .*o.genesis,/, [base.row]],[/SELECT z.position/,base.steps.map(x=>({...x,total_bytes:'100'}))]];
