@@ -1,0 +1,18 @@
+FIXTURE token=7eda0fa3-d54b-4637-b6e2-6f7605c75606 workspace_a=f4c43b41-935d-48c0-904b-0f31ab1029ec workspace_b=18d2817a-a741-49bb-8963-36314b7590a9
+✔ C2B SQL reader pool one alternates workspace and principal on same backend (183.026637ms)
+✔ C2B SQL denial and own receipt capability use effective authenticated reader role (8.079828ms)
+✔ C2B SQL writer guard and rollback clear scope on reused backend (29.017969ms)
+✔ C2B SQL aborted transaction cannot return success on COMMIT (8.733026ms)
+✔ C2B SQL contaminated session is rejected and physically discarded (34.256285ms)
+✔ C2B SQL parallel contexts remain independent on distinct connections (24.331239ms)
+PASS C2B fixtures eliminados y ausencia verificada
+✔ C2B SQL definitive write rejects revocation after authorized preparation (241.686884ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1007.19649
+EXIT_CODE=0

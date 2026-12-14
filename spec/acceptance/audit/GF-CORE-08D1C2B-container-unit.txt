@@ -1,0 +1,25 @@
+v22.16.0
+✔ authority read pins connection and binds parameters (3.133644ms)
+✔ authority write revalidates before work and confirms once (0.533122ms)
+✔ authority invalid scope never acquires connection (0.706804ms)
+✔ authority denial rolls back without entering callback (0.426372ms)
+✔ authority dirty session and wrong role are discarded (0.678801ms)
+✔ authority callback failure preserves original after confirmed rollback (0.436957ms)
+✔ authority failed rollback destroys connection and preserves error (1.471394ms)
+✔ authority failed begin destroys connection without executing callback (0.486852ms)
+✔ authority uncertain write commit discards without retry or rollback (1.059153ms)
+✔ authority explicit rollback command never reports success (1.170622ms)
+✔ authority active client error destroys connection (0.420773ms)
+✔ authority snapshots scope before acquiring connection (0.143446ms)
+✔ authority failed read commit discards without claiming financial uncertainty (0.176215ms)
+✔ authority invalid installed context aborts before work and discards (0.331119ms)
+✔ authority unexpected commit response is unknown for writing (0.236495ms)
+✔ authority connection acquisition failure never runs work (0.138769ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 93.334855
