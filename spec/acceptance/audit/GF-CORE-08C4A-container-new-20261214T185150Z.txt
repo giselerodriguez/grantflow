@@ -1,0 +1,24 @@
+(node:1781) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ referencias compartidas excluyen IDs inválidos y duplicados sin modificar el borrador (2.176712ms)
+✔ renombrar o quitar necesidad deja referencia obsoleta explícita y no la sustituye (0.249957ms)
+✔ renombrar acuerdo no reasigna política ni sus representaciones (0.370359ms)
+✔ categoría adicional válida no se restringe a necesidades existentes (4.846598ms)
+✔ conversión exacta de pesos admite coma y punto decimal sin separador de miles (0.430199ms)
+✔ conversión rechaza formatos ambiguos, cantidades negativas y redondeos (0.138719ms)
+✔ conversión conserva frontera exacta de 256 bits y rechaza su sucesor (0.168053ms)
+✔ conversión y símbolo monetario requieren par explícito ARS y ARS-centavo (17.908014ms)
+✔ solo cantidades monetarias usan conversión; instantes permanecen enteros explícitos (2.086976ms)
+✔ rechazo HTTP real explica categoría no cubierta y conserva código y ruta (35.016713ms)
+✔ rechazo nuevo sin traducción conocida conserva diagnóstico sin asumir aceptación (0.761639ms)
+✔ previsualización usa copia preparada y conserva exactamente importes convertidos (22.094377ms)
+✔ cableado estático: listas únicas, revisión desde snapshot, edición exacta y sin HTML arbitrario (0.733737ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 333.682575
+EXIT_CODE=0

@@ -17,6 +17,34 @@ const messages: Record<string, string> = {
   draft_invalid: 'El borrador ya no es válido. Preparalo nuevamente.',
   draft_digest: 'La huella del borrador no es válida.',
 };
+const reasons: Record<string, string> = {
+  object_shape: 'La estructura de los datos no coincide con el contrato del borrador.',
+  array_shape_or_limit: 'Revisá la cantidad de filas; se superó un límite o la colección es inválida.',
+  array_item: 'La fila no es válida.',
+  identifier: 'Ingresá un identificador válido.',
+  unsigned_decimal_string: 'Ingresá una cantidad entera válida en la unidad mínima.',
+  quantity_range: 'La cantidad supera el máximo de 256 bits.',
+  invalid_window: 'El inicio debe ser anterior al fin exclusivo de la vigencia.',
+  inactive_at_genesis: 'La vigencia debe incluir el instante de génesis del proyecto.',
+  duplicate_identifier: 'El identificador está repetido en esta colección. Usá un ID único.',
+  label: 'Revisá el nombre visible del escenario.',
+  draft_version: 'La versión del borrador no es compatible.',
+  explicit_closing_authorities: 'Declará al menos una autoridad de cierre.',
+  coverage: 'Elegí explícitamente el tipo de cobertura.',
+  positive_valuation: 'La valoración debe ser mayor que cero.',
+  empty_categories: 'Añadí al menos una categoría elegible al acuerdo.',
+  unknown_need: 'La necesidad referenciada no existe. Elegila en el paso Necesidades.',
+  category_not_covered: 'Añadí al acuerdo un límite para la categoría de esta necesidad, o elegí otra necesidad.',
+  unknown_agreement: 'El acuerdo referenciado no existe. Elegilo en el paso Acuerdos.',
+  funder_required: 'Incluí al financiador del acuerdo entre las partes requeridas.',
+  party_not_required: 'La parte representada debe estar en la lista de partes requeridas.',
+  grant_outside_policy: 'La vigencia de la representación debe estar contenida en la vigencia de la política.',
+  missing_party_grant: 'Declará una representación para cada parte requerida.',
+};
+function draftRejectionMessage(reason: string): string {
+  const message = Object.hasOwn(reasons, reason) ? reasons[reason] : 'El servidor rechazó el borrador. Revisá los datos indicados.';
+  return `${message} (Código: ${reason})`;
+}
 class ExplicitRejection extends Error {}
 export class UnconfirmedWrite extends Error {
   constructor(cause: unknown, context = '') {
@@ -66,7 +94,7 @@ export function createClient(transport: typeof fetch = fetch) {
       const r = await call('prepareDraft', {draft}, ['PreparedGenesis','Rejected']);
       if (r.status === 'Rejected') {
         if (r.effectiveAuthorization !== false || typeof r.path !== 'string' || typeof r.reason !== 'string') throw Error('Rechazo de borrador incompatible');
-        throw Error(`${r.path}: ${r.reason}`);
+        throw Error(`${r.path}: ${draftRejectionMessage(r.reason)}`);
       }
       const i = info(r.info), meta = object(draft.metadata), p = object(r.preview), totals = object(p.totals);
       if (r.scope !== 'LocalTemporary' || r.effectiveAuthorization !== false || !isDigest(r.draftDigest) || i.id !== meta.id || i.label !== meta.label || i.operationCount !== 0 || i.parent !== null) throw Error('Preparación de borrador incompatible');

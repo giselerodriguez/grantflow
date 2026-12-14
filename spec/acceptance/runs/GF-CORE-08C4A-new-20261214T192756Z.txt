@@ -1,0 +1,22 @@
+✔ referencias compartidas excluyen IDs inválidos y duplicados sin modificar el borrador (2.374145ms)
+✔ renombrar o quitar necesidad deja referencia obsoleta explícita y no la sustituye (0.397463ms)
+✔ renombrar acuerdo no reasigna política ni sus representaciones (0.285472ms)
+✔ categoría adicional válida no se restringe a necesidades existentes (6.95308ms)
+✔ conversión exacta de pesos admite coma y punto decimal sin separador de miles (0.43208ms)
+✔ conversión rechaza formatos ambiguos, cantidades negativas y redondeos (0.173099ms)
+✔ conversión conserva frontera exacta de 256 bits y rechaza su sucesor (0.23922ms)
+✔ conversión y símbolo monetario requieren par explícito ARS y ARS-centavo (45.35889ms)
+✔ solo cantidades monetarias usan conversión; instantes permanecen enteros explícitos (0.705575ms)
+✔ rechazo HTTP real explica categoría no cubierta y conserva código y ruta (35.602713ms)
+✔ rechazo nuevo sin traducción conocida conserva diagnóstico sin asumir aceptación (0.704402ms)
+✔ previsualización usa copia preparada y conserva exactamente importes convertidos (25.360243ms)
+✔ cableado estático: listas únicas, revisión desde snapshot, edición exacta y sin HTML arbitrario (0.826279ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 333.725141
+EXIT_CODE=0

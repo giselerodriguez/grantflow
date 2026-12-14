@@ -1,0 +1,16 @@
+✔ HTTP prepara borrador determinista sin constituir escenario ni entregar genesis (42.445291ms)
+✔ HTTP confirma solo borrador revisado y vuelve a derivar genesis exacta (28.688853ms)
+✔ HTTP rechaza cambios economicos y de presentacion con huella anterior (29.294527ms)
+✔ HTTP rechaza campos inyectados ambito arbitrario y origen no local (17.537104ms)
+✔ HTTP confirmaciones simultaneas reservan una sola identidad temporal (11.635843ms)
+✔ cliente rechaza previsualizacion incompatible y acuse alterado sin repetir escritura (11.298568ms)
+✔ cliente distingue rechazo explicito y respuesta perdida de confirmacion (11.468459ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 286.765818
+EXIT_CODE=0
