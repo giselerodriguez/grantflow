@@ -7,7 +7,7 @@ import type { RevisionCommand, PreparedRevision, Consent } from '../api/financia
 import { useLab } from '../composables/lab.ts';
 const props = defineProps<{source:ScenarioInfo; command:RevisionCommand; prepared:PreparedRevision}>();
 const emit = defineEmits<{cancel:[]}>();
-const {busy, active, applyOperation} = useLab();
+const {busy, active, reconciliation, applyOperation} = useLab();
 const consents = ref<Consent[]>(props.prepared.requiredParties.map(p=>({partyId:p,confirmed:false,actorId:'',grantId:''})));
 const error = ref('');
 const proposedLimits = computed(()=>{
@@ -28,7 +28,7 @@ async function apply(){
     <h2>Revisión preparada · {{ command.targetId }}</h2>
     <p class="muted text-sm mt-2">Todavía no se aplicó ningún cambio. Confirmá cada consentimiento como hipótesis explícita del escenario.</p>
     <p class="mt-3 font-semibold break-anywhere">{{ command.kind === 'Agreement' ? 'Máximo general propuesto: ' + formatAmount(amount(command.after.totalLimit),'ARS-centavo') : command.kind==='Valuation' ? 'Valoración propuesta: '+formatAmount(amount(command.after.amount),'ARS-centavo') : 'Máximo autorizado propuesto: '+formatAmount(amount(command.after.limit),'ARS-centavo') }}</p>
-    <div v-if="proposedLimits.length" class="overflow-x-auto mt-3"><table class="participant-table financial-table"><thead><tr><th scope="col">Ámbito propuesto</th><th scope="col">Máximo</th><th scope="col">Consumo conservado</th></tr></thead><tbody><tr v-for="r in proposedLimits" :key="r.label"><th scope="row">{{ r.label }}</th><td>{{ formatAmount(r.limit,'ARS-centavo') }}</td><td>{{ formatAmount(r.spent,'ARS-centavo') }}</td></tr></tbody></table></div>
+    <div v-if="proposedLimits.length" class="overflow-x-auto mt-3" tabindex="0" role="region" aria-label="Límites propuestos"><table class="participant-table financial-table"><thead><tr><th scope="col">Ámbito propuesto</th><th scope="col">Máximo</th><th scope="col">Consumo conservado</th></tr></thead><tbody><tr v-for="r in proposedLimits" :key="r.label"><th scope="row">{{ r.label }}</th><td>{{ formatAmount(r.limit,'ARS-centavo') }}</td><td>{{ formatAmount(r.spent,'ARS-centavo') }}</td></tr></tbody></table></div>
     <div v-if="command.kind==='Agreement'" class="muted text-sm mt-3">Las facultades son las registradas al abrir el escenario. Consultá su definición exportada; el servidor verifica los identificadores ingresados. La confirmación no concede autoridad real.</div>
     <fieldset :disabled="busy" class="grid gap-4 mt-4"><legend class="field-label">Partes requeridas por el servidor</legend>
       <div v-for="(c,i) in consents" :key="c.partyId" class="panel p-4 grid gap-3">
@@ -42,6 +42,6 @@ async function apply(){
     </fieldset>
     <details class="mt-4"><summary class="cursor-pointer text-sm">Contenido exacto y huella</summary><p class="mono break-anywhere text-xs mt-2">{{ prepared.intentDigest }}</p><pre class="technical-json mt-2">{{ JSON.stringify(command,null,2) }}</pre></details>
     <p v-if="error" role="alert" class="notice notice-error mt-3">{{ error }}</p>
-    <div class="flex flex-wrap gap-2 mt-4"><button class="button-primary" :disabled="busy||!ready" @click="apply">Aplicar revisión hipotética</button><button class="button-secondary" :disabled="busy" @click="emit('cancel')">Cancelar preparación</button></div>
+    <div class="flex flex-wrap gap-2 mt-4"><button class="button-primary" :disabled="busy||!!reconciliation||!ready" @click="apply">Aplicar revisión hipotética</button><button class="button-secondary" :disabled="busy" @click="emit('cancel')">Cancelar preparación</button></div>
   </section>
 </template>

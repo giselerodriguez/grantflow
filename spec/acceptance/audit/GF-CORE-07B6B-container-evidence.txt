@@ -1,0 +1,2253 @@
+GF-CORE-07B6B | Node v22.16.0 | entorno sin dependencias Vue instaladas
+Pruebas diferenciales: ejecución por archivo; antes = 07B6A, después = 07B6B.
+
+=== Diferencial original ===
+TAP version 13
+# (node:3719) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: creación aplicada con acuse perdido no se reintenta
+not ok 1 - creación aplicada con acuse perdido no se reintenta
+  ---
+  duration_ms: 72.815115
+  type: 'test'
+  location: '/tmp/gf07b6/grantflow-main/off-chain/tests/gf-core07b6b-catalogue.test.mjs:18:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The "uncertain" validation function is expected to return "true". Received false
+    
+    Caught error:
+    
+    TypeError: Respuesta perdida deliberadamente
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  stack: |-
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async TestContext.<anonymous> (file:///tmp/gf07b6/grantflow-main/off-chain/tests/gf-core07b6b-catalogue.test.mjs:19:28)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: bifurcación aplicada con acuse perdido conserva el origen
+not ok 2 - bifurcación aplicada con acuse perdido conserva el origen
+  ---
+  duration_ms: 44.357499
+  type: 'test'
+  location: '/tmp/gf07b6/grantflow-main/off-chain/tests/gf-core07b6b-catalogue.test.mjs:22:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The "uncertain" validation function is expected to return "true". Received false
+    
+    Caught error:
+    
+    TypeError: Respuesta perdida deliberadamente
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  stack: |-
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async TestContext.<anonymous> (file:///tmp/gf07b6/grantflow-main/off-chain/tests/gf-core07b6b-catalogue.test.mjs:24:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: retiro aplicado con acuse perdido no implica recuperación ni reintento
+not ok 3 - retiro aplicado con acuse perdido no implica recuperación ni reintento
+  ---
+  duration_ms: 19.931336
+  type: 'test'
+  location: '/tmp/gf07b6/grantflow-main/off-chain/tests/gf-core07b6b-catalogue.test.mjs:27:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The "uncertain" validation function is expected to return "true". Received false
+    
+    Caught error:
+    
+    TypeError: Respuesta perdida deliberadamente
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  stack: |-
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async TestContext.<anonymous> (file:///tmp/gf07b6/grantflow-main/off-chain/tests/gf-core07b6b-catalogue.test.mjs:29:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: importación aplicada con acuse perdido conserva el archivo original
+not ok 4 - importación aplicada con acuse perdido conserva el archivo original
+  ---
+  duration_ms: 41.187068
+  type: 'test'
+  location: '/tmp/gf07b6/grantflow-main/off-chain/tests/gf-core07b6b-catalogue.test.mjs:31:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The "uncertain" validation function is expected to return "true". Received false
+    
+    Caught error:
+    
+    TypeError: Respuesta perdida deliberadamente
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  stack: |-
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async TestContext.<anonymous> (file:///tmp/gf07b6/grantflow-main/off-chain/tests/gf-core07b6b-catalogue.test.mjs:33:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: lectura previa fallida y rechazo explícito no se confunden con escritura indeterminada
+ok 5 - lectura previa fallida y rechazo explícito no se confunden con escritura indeterminada
+  ---
+  duration_ms: 36.174622
+  type: 'test'
+  ...
+# Subtest: acuses de catálogo inconsistentes se clasifican como indeterminados
+not ok 6 - acuses de catálogo inconsistentes se clasifican como indeterminados
+  ---
+  duration_ms: 15.085849
+  type: 'test'
+  location: '/tmp/gf07b6/grantflow-main/off-chain/tests/gf-core07b6b-catalogue.test.mjs:43:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected rejection (uncertain).'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  stack: |-
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async TestContext.<anonymous> (file:///tmp/gf07b6/grantflow-main/off-chain/tests/gf-core07b6b-catalogue.test.mjs:46:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: rechazo contradictorio o respuesta de operación con procedencia alterada no confirma escritura
+not ok 7 - rechazo contradictorio o respuesta de operación con procedencia alterada no confirma escritura
+  ---
+  duration_ms: 10.899423
+  type: 'test'
+  location: '/tmp/gf07b6/grantflow-main/off-chain/tests/gf-core07b6b-catalogue.test.mjs:54:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The "uncertain" validation function is expected to return "true". Received false
+    
+    Caught error:
+    
+    Error: El escenario cambió. Actualizá su estado.
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  stack: |-
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async TestContext.<anonymous> (file:///tmp/gf07b6/grantflow-main/off-chain/tests/gf-core07b6b-catalogue.test.mjs:56:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: entradas hostiles no alteran catálogo ni contaminan prototipos
+ok 8 - entradas hostiles no alteran catálogo ni contaminan prototipos
+  ---
+  duration_ms: 23.494015
+  type: 'test'
+  ...
+# Subtest: contraste de pares declarados y regiones desplazables accesibles por teclado
+not ok 9 - contraste de pares declarados y regiones desplazables accesibles por teclado
+  ---
+  duration_ms: 2.243557
+  type: 'test'
+  location: '/tmp/gf07b6/grantflow-main/off-chain/tests/gf-core07b6b-catalogue.test.mjs:72:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /tabindex="0"/. Input:
+    
+    '<div class="overflow-x-auto mt-3">'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: '<div class="overflow-x-auto mt-3">'
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/gf07b6/grantflow-main/off-chain/tests/gf-core07b6b-catalogue.test.mjs:83:144)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 2
+# fail 7
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 644.945886
+EXIT_CODE=1
+
+=== Diferencial corregido ===
+TAP version 13
+# (node:3652) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: creación aplicada con acuse perdido no se reintenta
+ok 1 - creación aplicada con acuse perdido no se reintenta
+  ---
+  duration_ms: 71.445769
+  type: 'test'
+  ...
+# Subtest: bifurcación aplicada con acuse perdido conserva el origen
+ok 2 - bifurcación aplicada con acuse perdido conserva el origen
+  ---
+  duration_ms: 43.529789
+  type: 'test'
+  ...
+# Subtest: retiro aplicado con acuse perdido no implica recuperación ni reintento
+ok 3 - retiro aplicado con acuse perdido no implica recuperación ni reintento
+  ---
+  duration_ms: 20.308909
+  type: 'test'
+  ...
+# Subtest: importación aplicada con acuse perdido conserva el archivo original
+ok 4 - importación aplicada con acuse perdido conserva el archivo original
+  ---
+  duration_ms: 34.328351
+  type: 'test'
+  ...
+# Subtest: lectura previa fallida y rechazo explícito no se confunden con escritura indeterminada
+ok 5 - lectura previa fallida y rechazo explícito no se confunden con escritura indeterminada
+  ---
+  duration_ms: 24.432875
+  type: 'test'
+  ...
+# Subtest: acuses de catálogo inconsistentes se clasifican como indeterminados
+ok 6 - acuses de catálogo inconsistentes se clasifican como indeterminados
+  ---
+  duration_ms: 26.705429
+  type: 'test'
+  ...
+# Subtest: rechazo contradictorio o respuesta de operación con procedencia alterada no confirma escritura
+ok 7 - rechazo contradictorio o respuesta de operación con procedencia alterada no confirma escritura
+  ---
+  duration_ms: 18.835545
+  type: 'test'
+  ...
+# Subtest: entradas hostiles no alteran catálogo ni contaminan prototipos
+ok 8 - entradas hostiles no alteran catálogo ni contaminan prototipos
+  ---
+  duration_ms: 21.230724
+  type: 'test'
+  ...
+# Subtest: contraste de pares declarados y regiones desplazables accesibles por teclado
+ok 9 - contraste de pares declarados y regiones desplazables accesibles por teclado
+  ---
+  duration_ms: 2.868873
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 512.413601
+EXIT_CODE=0
+
+=== Verificación de exportaciones ===
+TAP version 13
+# (node:4249) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: cuatro exportaciones verifican caso adaptativo y conservación con déficit al cerrar
+ok 1 - cuatro exportaciones verifican caso adaptativo y conservación con déficit al cerrar
+  ---
+  duration_ms: 356.571318
+  type: 'test'
+  ...
+# Subtest: verificador de exportaciones rechaza informe alterado y archivo de fase equivocada
+ok 2 - verificador de exportaciones rechaza informe alterado y archivo de fase equivocada
+  ---
+  duration_ms: 281.053906
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1033.993218
+EXIT_CODE=0
+
+=== Regresión gf-core01-ae ===
+TAP version 13
+# Subtest: inicial: 8 M, déficit 2 M, remanente 4 M
+ok 1 - inicial: 8 M, déficit 2 M, remanente 4 M
+  ---
+  duration_ms: 10.143591
+  type: 'test'
+  ...
+# Subtest: ampliación hipotética previa: 10 M, déficit 0, remanente 2 M
+ok 2 - ampliación hipotética previa: 10 M, déficit 0, remanente 2 M
+  ---
+  duration_ms: 1.068985
+  type: 'test'
+  ...
+# Subtest: después de O1 y revaloración: 0 M, déficit 3 M, remanente 4 M
+ok 3 - después de O1 y revaloración: 0 M, déficit 3 M, remanente 4 M
+  ---
+  duration_ms: 2.760074
+  type: 'test'
+  ...
+# Subtest: rama con revisión de acuerdo A: 2 M, déficit 1 M, remanente 2 M
+ok 4 - rama con revisión de acuerdo A: 2 M, déficit 1 M, remanente 2 M
+  ---
+  duration_ms: 0.634291
+  type: 'test'
+  ...
+# Subtest: el límite agregado A no se duplica por dos compromisos
+ok 5 - el límite agregado A no se duplica por dos compromisos
+  ---
+  duration_ms: 5.030188
+  type: 'test'
+  ...
+# Subtest: certificado adulterado no acredita optimalidad
+ok 6 - certificado adulterado no acredita optimalidad
+  ---
+  duration_ms: 1.293683
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 124.256036
+EXIT_CODE=0
+
+=== Regresión gf-core02-ae-public ===
+TAP version 13
+# Subtest: API pública versionada sin solucionador ilimitado
+ok 1 - API pública versionada sin solucionador ilimitado
+  ---
+  duration_ms: 1.517128
+  type: 'test'
+  ...
+# Subtest: v1: óptimo y diagnóstico exacto
+ok 2 - v1: óptimo y diagnóstico exacto
+  ---
+  duration_ms: 6.229485
+  type: 'test'
+  ...
+# Subtest: v2: límite compartido y diagnóstico de capital no asignable
+ok 3 - v2: límite compartido y diagnóstico de capital no asignable
+  ---
+  duration_ms: 1.724553
+  type: 'test'
+  ...
+# Subtest: la factibilidad no implica optimalidad
+ok 4 - la factibilidad no implica optimalidad
+  ---
+  duration_ms: 2.205884
+  type: 'test'
+  ...
+# Subtest: rechaza corte falsificado sin emitir diagnóstico
+ok 5 - rechaza corte falsificado sin emitir diagnóstico
+  ---
+  duration_ms: 3.301169
+  type: 'test'
+  ...
+# Subtest: perfil desconocido y cantidad inválida no se degradan
+ok 6 - perfil desconocido y cantidad inválida no se degradan
+  ---
+  duration_ms: 0.422638
+  type: 'test'
+  ...
+# Subtest: cota de fuentes antes de resolver o verificar
+ok 7 - cota de fuentes antes de resolver o verificar
+  ---
+  duration_ms: 0.380712
+  type: 'test'
+  ...
+# Subtest: cotas de solución y certificado antes de iterar
+ok 8 - cotas de solución y certificado antes de iterar
+  ---
+  duration_ms: 0.843557
+  type: 'test'
+  ...
+# Subtest: cantidades exactas de 256 bits y totales mayores
+ok 9 - cantidades exactas de 256 bits y totales mayores
+  ---
+  duration_ms: 5.340297
+  type: 'test'
+  ...
+# Subtest: intercambio v1 y v2 conserva huellas canónicas y no mezcla perfiles
+ok 10 - intercambio v1 y v2 conserva huellas canónicas y no mezcla perfiles
+  ---
+  duration_ms: 9.717898
+  type: 'test'
+  ...
+# Subtest: resolver, verificar y diagnosticar no modifican datos planos
+ok 11 - resolver, verificar y diagnosticar no modifican datos planos
+  ---
+  duration_ms: 0.691798
+  type: 'test'
+  ...
+# Subtest: AE funciona aislado con sólo sus módulos y Node
+ok 12 - AE funciona aislado con sólo sus módulos y Node
+  ---
+  duration_ms: 66.239535
+  type: 'test'
+  ...
+# Subtest: agotamiento de trabajo no entrega flujo parcial
+ok 13 - agotamiento de trabajo no entrega flujo parcial
+  ---
+  duration_ms: 35.29902
+  type: 'test'
+  ...
+# Subtest: vectores de intercambio normativos conservan sus huellas
+ok 14 - vectores de intercambio normativos conservan sus huellas
+  ---
+  duration_ms: 0.975974
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 289.981949
+EXIT_CODE=0
+
+=== Regresión gf-core03a-gm ===
+TAP version 13
+# Subtest: máximos residuales exactos e identidad opaca
+ok 1 - máximos residuales exactos e identidad opaca
+  ---
+  duration_ms: 2.458645
+  type: 'test'
+  ...
+# Subtest: reducción bajo consumo conserva histórico y bloquea gasto
+ok 2 - reducción bajo consumo conserva histórico y bloquea gasto
+  ---
+  duration_ms: 0.337374
+  type: 'test'
+  ...
+# Subtest: vigencia semiabierta
+ok 3 - vigencia semiabierta
+  ---
+  duration_ms: 0.564141
+  type: 'test'
+  ...
+# Subtest: aislamiento de proyecto, escenario y unidad
+ok 4 - aislamiento de proyecto, escenario y unidad
+  ---
+  duration_ms: 0.492599
+  type: 'test'
+  ...
+# Subtest: rechaza categorías y necesidades duplicadas o huérfanas
+ok 5 - rechaza categorías y necesidades duplicadas o huérfanas
+  ---
+  duration_ms: 0.458544
+  type: 'test'
+  ...
+# Subtest: rechaza inconsistencias entre los tres agregados
+ok 6 - rechaza inconsistencias entre los tres agregados
+  ---
+  duration_ms: 0.384022
+  type: 'test'
+  ...
+# Subtest: no omite reglas desconocidas ni acepta floats
+ok 7 - no omite reglas desconocidas ni acepta floats
+  ---
+  duration_ms: 0.170872
+  type: 'test'
+  ...
+# Subtest: revisión amplía ámbitos sin reiniciar consumo
+ok 8 - revisión amplía ámbitos sin reiniciar consumo
+  ---
+  duration_ms: 0.453135
+  type: 'test'
+  ...
+# Subtest: revisión no cambia identidad ni reutiliza versión o evidencia
+ok 9 - revisión no cambia identidad ni reutiliza versión o evidencia
+  ---
+  duration_ms: 0.90902
+  type: 'test'
+  ...
+# Subtest: rechaza reinicio de consumo, eliminación o reclasificación
+ok 10 - rechaza reinicio de consumo, eliminación o reclasificación
+  ---
+  duration_ms: 1.709157
+  type: 'test'
+  ...
+# Subtest: no altera entradas y no concede autorización
+ok 11 - no altera entradas y no concede autorización
+  ---
+  duration_ms: 0.859789
+  type: 'test'
+  ...
+# Subtest: vertical: GM deriva límites y AE verifica máximos 0 y 2
+ok 12 - vertical: GM deriva límites y AE verifica máximos 0 y 2
+  ---
+  duration_ms: 3.860375
+  type: 'test'
+  ...
+# Subtest: rechaza ids malformados, getters y arrays dispersos
+ok 13 - rechaza ids malformados, getters y arrays dispersos
+  ---
+  duration_ms: 0.708597
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 131.070776
+EXIT_CODE=0
+
+=== Regresión gf-core03b-consent ===
+TAP version 13
+# Subtest: consentimiento hipotético completo y API versionada
+ok 1 - consentimiento hipotético completo y API versionada
+  ---
+  duration_ms: 6.036237
+  type: 'test'
+  ...
+# Subtest: sin consentimiento de todas las partes no se admite revisión
+ok 2 - sin consentimiento de todas las partes no se admite revisión
+  ---
+  duration_ms: 2.637809
+  type: 'test'
+  ...
+# Subtest: el financiador no puede omitirse de la política previa
+ok 3 - el financiador no puede omitirse de la política previa
+  ---
+  duration_ms: 1.282789
+  type: 'test'
+  ...
+# Subtest: una facultad de otro actor o parte no satisface consentimiento
+ok 4 - una facultad de otro actor o parte no satisface consentimiento
+  ---
+  duration_ms: 1.604153
+  type: 'test'
+  ...
+# Subtest: un mismo actor puede representar dos partes con facultades explícitas
+ok 5 - un mismo actor puede representar dos partes con facultades explícitas
+  ---
+  duration_ms: 0.517808
+  type: 'test'
+  ...
+# Subtest: reutilización de evidencias o doble conteo de una parte
+ok 6 - reutilización de evidencias o doble conteo de una parte
+  ---
+  duration_ms: 0.62499
+  type: 'test'
+  ...
+# Subtest: cambiar máximos o ámbitos invalida el consentimiento anterior
+ok 7 - cambiar máximos o ámbitos invalida el consentimiento anterior
+  ---
+  duration_ms: 3.479645
+  type: 'test'
+  ...
+# Subtest: vinculación exacta al estado anterior y snapshot
+ok 8 - vinculación exacta al estado anterior y snapshot
+  ---
+  duration_ms: 1.178261
+  type: 'test'
+  ...
+# Subtest: no se traslada consentimiento entre escenarios proyectos unidades o acuerdos
+ok 9 - no se traslada consentimiento entre escenarios proyectos unidades o acuerdos
+  ---
+  duration_ms: 1.565921
+  type: 'test'
+  ...
+# Subtest: política y facultades versionadas quedan vinculadas al contenido
+ok 10 - política y facultades versionadas quedan vinculadas al contenido
+  ---
+  duration_ms: 1.951386
+  type: 'test'
+  ...
+# Subtest: intervalos semiabiertos de acuerdo política facultad y evidencia
+ok 11 - intervalos semiabiertos de acuerdo política facultad y evidencia
+  ---
+  duration_ms: 1.540078
+  type: 'test'
+  ...
+# Subtest: no admite prórrogas ni cambios de vigencia en este corte
+ok 12 - no admite prórrogas ni cambios de vigencia en este corte
+  ---
+  duration_ms: 0.66209
+  type: 'test'
+  ...
+# Subtest: no permite reiniciar históricos ni saltar versión con consentimiento
+ok 13 - no permite reiniciar históricos ni saltar versión con consentimiento
+  ---
+  duration_ms: 0.251331
+  type: 'test'
+  ...
+# Subtest: rechaza modo efectivo y evidencia de otra operación
+ok 14 - rechaza modo efectivo y evidencia de otra operación
+  ---
+  duration_ms: 0.646687
+  type: 'test'
+  ...
+# Subtest: rechaza facultades incompletas duplicadas o fuera de ventana
+ok 15 - rechaza facultades incompletas duplicadas o fuera de ventana
+  ---
+  duration_ms: 1.214021
+  type: 'test'
+  ...
+# Subtest: entradas inmutables y rechazo de getters arrays dispersos y exceso de cardinalidad
+ok 16 - entradas inmutables y rechazo de getters arrays dispersos y exceso de cardinalidad
+  ---
+  duration_ms: 0.959299
+  type: 'test'
+  ...
+# Subtest: vertical: sólo la revisión consentida habilita hipótesis de flujo 2
+ok 17 - vertical: sólo la revisión consentida habilita hipótesis de flujo 2
+  ---
+  duration_ms: 4.338113
+  type: 'test'
+  ...
+# Subtest: huella canónica de intención coincide con vector independiente
+ok 18 - huella canónica de intención coincide con vector independiente
+  ---
+  duration_ms: 0.515958
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 144.534212
+EXIT_CODE=0
+
+=== Regresión gf-core03c-valuation ===
+TAP version 13
+# Subtest: API versionada y residual inicial exacto
+ok 1 - API versionada y residual inicial exacto
+  ---
+  duration_ms: 1.526423
+  type: 'test'
+  ...
+# Subtest: revalorar conserva pago e invalida autorización anterior
+ok 2 - revalorar conserva pago e invalida autorización anterior
+  ---
+  duration_ms: 0.465869
+  type: 'test'
+  ...
+# Subtest: nueva autorización restaura capacidad sin borrar histórico
+ok 3 - nueva autorización restaura capacidad sin borrar histórico
+  ---
+  duration_ms: 0.806426
+  type: 'test'
+  ...
+# Subtest: valoración reducida bajo consumo conserva exceso
+ok 4 - valoración reducida bajo consumo conserva exceso
+  ---
+  duration_ms: 0.303009
+  type: 'test'
+  ...
+# Subtest: máximo autorizado inferior al pago conserva demanda
+ok 5 - máximo autorizado inferior al pago conserva demanda
+  ---
+  duration_ms: 0.273881
+  type: 'test'
+  ...
+# Subtest: máximo y valoración son límites independientes
+ok 6 - máximo y valoración son límites independientes
+  ---
+  duration_ms: 0.192174
+  type: 'test'
+  ...
+# Subtest: ventanas de valoración y autorización independientes y semiabiertas
+ok 7 - ventanas de valoración y autorización independientes y semiabiertas
+  ---
+  duration_ms: 1.521068
+  type: 'test'
+  ...
+# Subtest: FULL_REQUIRED no admite autorización insuficiente
+ok 8 - FULL_REQUIRED no admite autorización insuficiente
+  ---
+  duration_ms: 0.297544
+  type: 'test'
+  ...
+# Subtest: revisión rechaza alterar identidad destinatario autoridad o histórico
+ok 9 - revisión rechaza alterar identidad destinatario autoridad o histórico
+  ---
+  duration_ms: 0.711866
+  type: 'test'
+  ...
+# Subtest: revisión rechaza saltos evidencia reutilizada prórroga y retroactividad
+ok 10 - revisión rechaza saltos evidencia reutilizada prórroga y retroactividad
+  ---
+  duration_ms: 1.198351
+  type: 'test'
+  ...
+# Subtest: no permite revisar valoración y autorización en el mismo predicado
+ok 11 - no permite revisar valoración y autorización en el mismo predicado
+  ---
+  duration_ms: 0.323414
+  type: 'test'
+  ...
+# Subtest: revisión de autorización exige nueva versión y valoración vigente
+ok 12 - revisión de autorización exige nueva versión y valoración vigente
+  ---
+  duration_ms: 0.383279
+  type: 'test'
+  ...
+# Subtest: rechaza ámbitos cruzados y modo efectivo
+ok 13 - rechaza ámbitos cruzados y modo efectivo
+  ---
+  duration_ms: 0.160719
+  type: 'test'
+  ...
+# Subtest: rechaza cantidades inválidas getters y vínculos de versión falsos
+ok 14 - rechaza cantidades inválidas getters y vínculos de versión falsos
+  ---
+  duration_ms: 1.249491
+  type: 'test'
+  ...
+# Subtest: no modifica estados ni contexto
+ok 15 - no modifica estados ni contexto
+  ---
+  duration_ms: 0.927871
+  type: 'test'
+  ...
+# Subtest: fórmulas exactas fijo porcentaje y porcentaje con tope
+ok 16 - fórmulas exactas fijo porcentaje y porcentaje con tope
+  ---
+  duration_ms: 0.658735
+  type: 'test'
+  ...
+# Subtest: obligación y máximo coexisten con redondeos distintos sin disponer capital
+ok 17 - obligación y máximo coexisten con redondeos distintos sin disponer capital
+  ---
+  duration_ms: 0.261089
+  type: 'test'
+  ...
+# Subtest: fórmula exige base agregada versionada y vigencia
+ok 18 - fórmula exige base agregada versionada y vigencia
+  ---
+  duration_ms: 0.577582
+  type: 'test'
+  ...
+# Subtest: rechaza razones no reducidas fuera de rango y exigibilidad incompleta
+ok 19 - rechaza razones no reducidas fuera de rango y exigibilidad incompleta
+  ---
+  duration_ms: 0.2575
+  type: 'test'
+  ...
+# Subtest: porcentaje exacto al límite de 256 bits
+ok 20 - porcentaje exacto al límite de 256 bits
+  ---
+  duration_ms: 0.175766
+  type: 'test'
+  ...
+# Subtest: vertical: demanda permanece visible con autorización obsoleta o insuficiente
+ok 21 - vertical: demanda permanece visible con autorización obsoleta o insuficiente
+  ---
+  duration_ms: 3.870284
+  type: 'test'
+  ...
+1..21
+# tests 21
+# suites 0
+# pass 21
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 129.393351
+EXIT_CODE=0
+
+=== Regresión gf-core03d-projection ===
+TAP version 13
+# Subtest: API y vector inicial: 8 M de 10 M
+ok 1 - API y vector inicial: 8 M de 10 M
+  ---
+  duration_ms: 12.607949
+  type: 'test'
+  ...
+# Subtest: ampliación hipotética previa: 10 M de 10 M
+ok 2 - ampliación hipotética previa: 10 M de 10 M
+  ---
+  duration_ms: 5.553439
+  type: 'test'
+  ...
+# Subtest: posterior a O1 y revisión: 0 M de 3 M
+ok 3 - posterior a O1 y revisión: 0 M de 3 M
+  ---
+  duration_ms: 3.631582
+  type: 'test'
+  ...
+# Subtest: rama con revisión de A: 2 M de 3 M
+ok 4 - rama con revisión de A: 2 M de 3 M
+  ---
+  duration_ms: 1.11735
+  type: 'test'
+  ...
+# Subtest: autorización común global no se duplica entre acuerdos
+ok 5 - autorización común global no se duplica entre acuerdos
+  ---
+  duration_ms: 2.717883
+  type: 'test'
+  ...
+# Subtest: autorización obsoleta conserva demanda económica
+ok 6 - autorización obsoleta conserva demanda económica
+  ---
+  duration_ms: 1.138299
+  type: 'test'
+  ...
+# Subtest: vencimientos de proyecto acuerdo compromiso valoración autorización son independientes
+ok 7 - vencimientos de proyecto acuerdo compromiso valoración autorización son independientes
+  ---
+  duration_ms: 8.060522
+  type: 'test'
+  ...
+# Subtest: fase Closing conserva saldos y demanda pero no propone gasto
+ok 8 - fase Closing conserva saldos y demanda pero no propone gasto
+  ---
+  duration_ms: 1.281436
+  type: 'test'
+  ...
+# Subtest: promesas y modalidad efectiva no entran a la proyección
+ok 9 - promesas y modalidad efectiva no entran a la proyección
+  ---
+  duration_ms: 1.232684
+  type: 'test'
+  ...
+# Subtest: reconciliación de capital consumos de acuerdo y pagos de necesidades
+ok 10 - reconciliación de capital consumos de acuerdo y pagos de necesidades
+  ---
+  duration_ms: 1.127173
+  type: 'test'
+  ...
+# Subtest: rechaza identidades duplicadas ámbitos cruzados y enlaces huérfanos
+ok 11 - rechaza identidades duplicadas ámbitos cruzados y enlaces huérfanos
+  ---
+  duration_ms: 2.153612
+  type: 'test'
+  ...
+# Subtest: compromiso retirado conserva históricos y no recupera capacidad
+ok 12 - compromiso retirado conserva históricos y no recupera capacidad
+  ---
+  duration_ms: 0.81345
+  type: 'test'
+  ...
+# Subtest: selección FULL_REQUIRED explícita y cobertura íntegra
+ok 13 - selección FULL_REQUIRED explícita y cobertura íntegra
+  ---
+  duration_ms: 1.110807
+  type: 'test'
+  ...
+# Subtest: selección íntegra inviable no devuelve líneas parciales
+ok 14 - selección íntegra inviable no devuelve líneas parciales
+  ---
+  duration_ms: 0.790213
+  type: 'test'
+  ...
+# Subtest: limita cardinalidad antes de resolver y rechaza getters
+ok 15 - limita cardinalidad antes de resolver y rechaza getters
+  ---
+  duration_ms: 0.227939
+  type: 'test'
+  ...
+# Subtest: máximo de red coincide con enumeración independiente de dos financiadores
+ok 16 - máximo de red coincide con enumeración independiente de dos financiadores
+  ---
+  duration_ms: 29.630267
+  type: 'test'
+  ...
+# Subtest: límite de categoría compartido entre dos necesidades y dos compromisos
+ok 17 - límite de categoría compartido entre dos necesidades y dos compromisos
+  ---
+  duration_ms: 0.432529
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 234.987042
+EXIT_CODE=0
+
+=== Regresión gf-core04a-reference ===
+TAP version 13
+# Subtest: apertura hipotética nominal sin capital ni consumos
+ok 1 - apertura hipotética nominal sin capital ni consumos
+  ---
+  duration_ms: 9.391184
+  type: 'test'
+  ...
+# Subtest: ingreso hipotético positivo crea C igual a S y D R cero
+ok 2 - ingreso hipotético positivo crea C igual a S y D R cero
+  ---
+  duration_ms: 1.663106
+  type: 'test'
+  ...
+# Subtest: dos compromisos de un acuerdo no consumen ni duplican máximos
+ok 3 - dos compromisos de un acuerdo no consumen ni duplican máximos
+  ---
+  duration_ms: 3.184787
+  type: 'test'
+  ...
+# Subtest: titular de devolución explícito no se confunde con financiador
+ok 4 - titular de devolución explícito no se confunde con financiador
+  ---
+  duration_ms: 0.808422
+  type: 'test'
+  ...
+# Subtest: rechaza importes cero negativos float y mayores a 256 bits
+ok 5 - rechaza importes cero negativos float y mayores a 256 bits
+  ---
+  duration_ms: 1.262673
+  type: 'test'
+  ...
+# Subtest: no admite promesas ni modalidad efectiva ni banderas de autorización
+ok 6 - no admite promesas ni modalidad efectiva ni banderas de autorización
+  ---
+  duration_ms: 2.041194
+  type: 'test'
+  ...
+# Subtest: rechaza denominación no nominal y ámbitos cruzados
+ok 7 - rechaza denominación no nominal y ámbitos cruzados
+  ---
+  duration_ms: 0.893917
+  type: 'test'
+  ...
+# Subtest: rechaza históricos inyectados y versiones iniciales alteradas
+ok 8 - rechaza históricos inyectados y versiones iniciales alteradas
+  ---
+  duration_ms: 0.46937
+  type: 'test'
+  ...
+# Subtest: rechaza necesidades no aprobadas y autorización inicial incompatible
+ok 9 - rechaza necesidades no aprobadas y autorización inicial incompatible
+  ---
+  duration_ms: 0.694577
+  type: 'test'
+  ...
+# Subtest: rechaza duplicados y relaciones huérfanas en apertura
+ok 10 - rechaza duplicados y relaciones huérfanas en apertura
+  ---
+  duration_ms: 1.061115
+  type: 'test'
+  ...
+# Subtest: vencimientos semiabiertos independientes en apertura
+ok 11 - vencimientos semiabiertos independientes en apertura
+  ---
+  duration_ms: 1.352146
+  type: 'test'
+  ...
+# Subtest: vencimientos de proyecto acuerdo compromiso y tiempo no retrocede
+ok 12 - vencimientos de proyecto acuerdo compromiso y tiempo no retrocede
+  ---
+  duration_ms: 2.565288
+  type: 'test'
+  ...
+# Subtest: acuerdo vigente y actor hipotético vinculados al ingreso
+ok 13 - acuerdo vigente y actor hipotético vinculados al ingreso
+  ---
+  duration_ms: 0.764992
+  type: 'test'
+  ...
+# Subtest: replay y snapshot obsoleto rechazados en una misma rama
+ok 14 - replay y snapshot obsoleto rechazados en una misma rama
+  ---
+  duration_ms: 0.533097
+  type: 'test'
+  ...
+# Subtest: ramas aisladas y huellas deterministas vinculadas a contenido
+ok 15 - ramas aisladas y huellas deterministas vinculadas a contenido
+  ---
+  duration_ms: 1.71326
+  type: 'test'
+  ...
+# Subtest: lecturas y comandos no permiten alterar estado ni fabricar handle
+ok 16 - lecturas y comandos no permiten alterar estado ni fabricar handle
+  ---
+  duration_ms: 1.15321
+  type: 'test'
+  ...
+# Subtest: rechaza getters arrays dispersos y cardinalidades excesivas
+ok 17 - rechaza getters arrays dispersos y cardinalidades excesivas
+  ---
+  duration_ms: 0.65458
+  type: 'test'
+  ...
+# Subtest: cota de compromisos y totales exactos superiores a 256 bits
+ok 18 - cota de compromisos y totales exactos superiores a 256 bits
+  ---
+  duration_ms: 348.702451
+  type: 'test'
+  ...
+# Subtest: vertical: capital constituido 12 M y máximo AE 8 M sin desembolsos
+ok 19 - vertical: capital constituido 12 M y máximo AE 8 M sin desembolsos
+  ---
+  duration_ms: 3.091072
+  type: 'test'
+  ...
+# Subtest: SP ejecuta apertura aislado sin módulos de otros núcleos
+ok 20 - SP ejecuta apertura aislado sin módulos de otros núcleos
+  ---
+  duration_ms: 59.27241
+  type: 'test'
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 20
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 530.807624
+EXIT_CODE=0
+
+=== Regresión gf-core04b-settlement ===
+TAP version 13
+# Subtest: liquidación manual positiva conserva C D R S e históricos
+ok 1 - liquidación manual positiva conserva C D R S e históricos
+  ---
+  duration_ms: 8.09166
+  type: 'test'
+  ...
+# Subtest: vertical: O1 de AE desembolsa 8 M y deja saldo 4 M
+ok 2 - vertical: O1 de AE desembolsa 8 M y deja saldo 4 M
+  ---
+  duration_ms: 11.153003
+  type: 'test'
+  ...
+# Subtest: agrupa dos financiadores y destinatarios sin duplicar pagos
+ok 3 - agrupa dos financiadores y destinatarios sin duplicar pagos
+  ---
+  duration_ms: 3.103173
+  type: 'test'
+  ...
+# Subtest: rechaza agregado superior al saldo de un compromiso
+ok 4 - rechaza agregado superior al saldo de un compromiso
+  ---
+  duration_ms: 2.093483
+  type: 'test'
+  ...
+# Subtest: rechaza agregado superior al máximo común del acuerdo
+ok 5 - rechaza agregado superior al máximo común del acuerdo
+  ---
+  duration_ms: 2.12691
+  type: 'test'
+  ...
+# Subtest: rechaza agregado superior al máximo común de categoría
+ok 6 - rechaza agregado superior al máximo común de categoría
+  ---
+  duration_ms: 1.780504
+  type: 'test'
+  ...
+# Subtest: rechaza máximo de necesidad por acuerdo agregado entre compromisos
+ok 7 - rechaza máximo de necesidad por acuerdo agregado entre compromisos
+  ---
+  duration_ms: 1.439481
+  type: 'test'
+  ...
+# Subtest: rechaza demanda excedida globalmente entre acuerdos
+ok 8 - rechaza demanda excedida globalmente entre acuerdos
+  ---
+  duration_ms: 2.136164
+  type: 'test'
+  ...
+# Subtest: rechaza máximo autorizado global aunque la demanda alcance
+ok 9 - rechaza máximo autorizado global aunque la demanda alcance
+  ---
+  duration_ms: 2.045301
+  type: 'test'
+  ...
+# Subtest: FULL_REQUIRED admite sólo cobertura íntegra agregada
+ok 10 - FULL_REQUIRED admite sólo cobertura íntegra agregada
+  ---
+  duration_ms: 2.754109
+  type: 'test'
+  ...
+# Subtest: rechaza orden completa con línea inválida, sin aplicar las demás
+ok 11 - rechaza orden completa con línea inválida, sin aplicar las demás
+  ---
+  duration_ms: 4.186421
+  type: 'test'
+  ...
+# Subtest: vigencias semiabiertas de proyecto acuerdo compromiso valoración y autorización
+ok 12 - vigencias semiabiertas de proyecto acuerdo compromiso valoración y autorización
+  ---
+  duration_ms: 7.071053
+  type: 'test'
+  ...
+# Subtest: consentimiento hipotético exige todos los financiadores y autoridades de gasto
+ok 13 - consentimiento hipotético exige todos los financiadores y autoridades de gasto
+  ---
+  duration_ms: 4.688343
+  type: 'test'
+  ...
+# Subtest: huella vincula cantidad destinatario identidad de orden tiempo y ámbito
+ok 14 - huella vincula cantidad destinatario identidad de orden tiempo y ámbito
+  ---
+  duration_ms: 3.541542
+  type: 'test'
+  ...
+# Subtest: huella vincula versión y contenido de las reglas, autoridad y denominación
+ok 15 - huella vincula versión y contenido de las reglas, autoridad y denominación
+  ---
+  duration_ms: 7.476683
+  type: 'test'
+  ...
+# Subtest: orden canónica independiente de permutación de líneas y evidencias
+ok 16 - orden canónica independiente de permutación de líneas y evidencias
+  ---
+  duration_ms: 2.091124
+  type: 'test'
+  ...
+# Subtest: replay de orden y evidencia incluso con cabeza actual y otro id
+ok 17 - replay de orden y evidencia incluso con cabeza actual y otro id
+  ---
+  duration_ms: 3.217296
+  type: 'test'
+  ...
+# Subtest: cambio ajeno conserva consentimiento pero exige cabeza actual
+ok 18 - cambio ajeno conserva consentimiento pero exige cabeza actual
+  ---
+  duration_ms: 2.409862
+  type: 'test'
+  ...
+# Subtest: consumo relacionado se revalida sin renovar consentimiento si todavía cabe
+ok 19 - consumo relacionado se revalida sin renovar consentimiento si todavía cabe
+  ---
+  duration_ms: 1.302091
+  type: 'test'
+  ...
+# Subtest: órdenes individualmente admisibles no exceden juntas la capacidad
+ok 20 - órdenes individualmente admisibles no exceden juntas la capacidad
+  ---
+  duration_ms: 1.990191
+  type: 'test'
+  ...
+# Subtest: revalidación posterior conserva todos los consumos y no reinicia topes
+ok 21 - revalidación posterior conserva todos los consumos y no reinicia topes
+  ---
+  duration_ms: 3.765074
+  type: 'test'
+  ...
+# Subtest: rechaza float cero negativo getters arrays dispersos exceso de líneas y campos extra
+ok 22 - rechaza float cero negativo getters arrays dispersos exceso de líneas y campos extra
+  ---
+  duration_ms: 3.427087
+  type: 'test'
+  ...
+# Subtest: recibos comandos y ramas no permiten mutar el estado anterior o sucesor
+ok 23 - recibos comandos y ramas no permiten mutar el estado anterior o sucesor
+  ---
+  duration_ms: 2.57575
+  type: 'test'
+  ...
+# Subtest: cantidades exactas máximas y total de lote superior a 256 bits
+ok 24 - cantidades exactas máximas y total de lote superior a 256 bits
+  ---
+  duration_ms: 1.580183
+  type: 'test'
+  ...
+# Subtest: SP liquida de forma aislada sin AE ni GM ni dependencias npm
+ok 25 - SP liquida de forma aislada sin AE ni GM ni dependencias npm
+  ---
+  duration_ms: 57.380513
+  type: 'test'
+  ...
+# Subtest: enumeración independiente de 48 órdenes sobre dos financiadores
+ok 26 - enumeración independiente de 48 órdenes sobre dos financiadores
+  ---
+  duration_ms: 29.572222
+  type: 'test'
+  ...
+# Subtest: preparar no reserva capital y el tiempo de ejecución no retrocede
+ok 27 - preparar no reserva capital y el tiempo de ejecución no retrocede
+  ---
+  duration_ms: 1.890157
+  type: 'test'
+  ...
+1..27
+# tests 27
+# suites 0
+# pass 27
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 275.632805
+EXIT_CODE=0
+
+=== Regresión gf-core04c-revision ===
+TAP version 13
+# Subtest: vertical: O1 revisión de valoración autorización y acuerdo O2 sin históricos artificiales
+ok 1 - vertical: O1 revisión de valoración autorización y acuerdo O2 sin históricos artificiales
+  ---
+  duration_ms: 33.694641
+  type: 'test'
+  ...
+# Subtest: política de acuerdo se fija en génesis y no se suministra con el comando
+ok 2 - política de acuerdo se fija en génesis y no se suministra con el comando
+  ---
+  duration_ms: 6.053074
+  type: 'test'
+  ...
+# Subtest: política declarada exige financiador facultades y unicidad
+ok 3 - política declarada exige financiador facultades y unicidad
+  ---
+  duration_ms: 1.902218
+  type: 'test'
+  ...
+# Subtest: consentimiento de acuerdo coincide exactamente con contrato de GM
+ok 4 - consentimiento de acuerdo coincide exactamente con contrato de GM
+  ---
+  duration_ms: 6.102112
+  type: 'test'
+  ...
+# Subtest: faltan partes o se sustituyen representantes y facultades
+ok 5 - faltan partes o se sustituyen representantes y facultades
+  ---
+  duration_ms: 8.564437
+  type: 'test'
+  ...
+# Subtest: vigencia de política facultad y evidencia se verifica al ejecutar
+ok 6 - vigencia de política facultad y evidencia se verifica al ejecutar
+  ---
+  duration_ms: 3.936342
+  type: 'test'
+  ...
+# Subtest: revisar valoración conserva autorización anterior y GM la declara obsoleta
+ok 7 - revisar valoración conserva autorización anterior y GM la declara obsoleta
+  ---
+  duration_ms: 2.172799
+  type: 'test'
+  ...
+# Subtest: nueva autorización vincula exactamente valoración vigente y conserva históricos
+ok 8 - nueva autorización vincula exactamente valoración vigente y conserva históricos
+  ---
+  duration_ms: 3.014637
+  type: 'test'
+  ...
+# Subtest: autoridad de valoración no sustituye a la de autorización
+ok 9 - autoridad de valoración no sustituye a la de autorización
+  ---
+  duration_ms: 3.540906
+  type: 'test'
+  ...
+# Subtest: reducción por debajo de pago conserva exceso y no habilita nuevos pagos
+ok 10 - reducción por debajo de pago conserva exceso y no habilita nuevos pagos
+  ---
+  duration_ms: 4.389439
+  type: 'test'
+  ...
+# Subtest: reducción de máximo de acuerdo conserva histórico y bloquea gasto
+ok 11 - reducción de máximo de acuerdo conserva histórico y bloquea gasto
+  ---
+  duration_ms: 2.650335
+  type: 'test'
+  ...
+# Subtest: rechaza borrar ámbitos reiniciar consumos o incorporar históricos ficticios
+ok 12 - rechaza borrar ámbitos reiniciar consumos o incorporar históricos ficticios
+  ---
+  duration_ms: 5.627497
+  type: 'test'
+  ...
+# Subtest: rechaza cambios de identidad vigencia y versiones no sucesoras
+ok 13 - rechaza cambios de identidad vigencia y versiones no sucesoras
+  ---
+  duration_ms: 5.877136
+  type: 'test'
+  ...
+# Subtest: rechaza retroceso temporal vencimiento y sustitución de cabeza o modalidad
+ok 14 - rechaza retroceso temporal vencimiento y sustitución de cabeza o modalidad
+  ---
+  duration_ms: 2.887459
+  type: 'test'
+  ...
+# Subtest: replay cruzado entre revisiones liquidaciones e ingresos
+ok 15 - replay cruzado entre revisiones liquidaciones e ingresos
+  ---
+  duration_ms: 4.630498
+  type: 'test'
+  ...
+# Subtest: consentimiento de liquidación relacionado queda obsoleto tras revisión aplicada
+ok 16 - consentimiento de liquidación relacionado queda obsoleto tras revisión aplicada
+  ---
+  duration_ms: 3.198894
+  type: 'test'
+  ...
+# Subtest: revisión ajena no invalida consentimiento de liquidación aún admisible
+ok 17 - revisión ajena no invalida consentimiento de liquidación aún admisible
+  ---
+  duration_ms: 1.369845
+  type: 'test'
+  ...
+# Subtest: copias de política recibo y comando no mutan estados ni ramas
+ok 18 - copias de política recibo y comando no mutan estados ni ramas
+  ---
+  duration_ms: 1.836973
+  type: 'test'
+  ...
+# Subtest: rechaza getters listas dispersas y campos extra sin ejecutar getter
+ok 19 - rechaza getters listas dispersas y campos extra sin ejecutar getter
+  ---
+  duration_ms: 3.173174
+  type: 'test'
+  ...
+# Subtest: SP revisa de forma aislada sin AE ni GM
+ok 20 - SP revisa de forma aislada sin AE ni GM
+  ---
+  duration_ms: 74.09767
+  type: 'test'
+  ...
+# Subtest: revisión de acuerdo invalida consentimiento de orden relacionada aunque aún sea factible
+ok 21 - revisión de acuerdo invalida consentimiento de orden relacionada aunque aún sea factible
+  ---
+  duration_ms: 2.717242
+  type: 'test'
+  ...
+# Subtest: evidencia de acuerdo vencida o fuera de facultad no activa revisión
+ok 22 - evidencia de acuerdo vencida o fuera de facultad no activa revisión
+  ---
+  duration_ms: 3.081793
+  type: 'test'
+  ...
+1..22
+# tests 22
+# suites 0
+# pass 22
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 317.940468
+EXIT_CODE=0
+
+=== Regresión gf-core04d-recovery ===
+TAP version 13
+# Subtest: vertical completo: O1 revisiones O2 recuperación y cierre con déficit de 1 M
+ok 1 - vertical completo: O1 revisiones O2 recuperación y cierre con déficit de 1 M
+  ---
+  duration_ms: 29.232156
+  type: 'test'
+  ...
+# Subtest: cierre anticipado exige todas las autoridades pactadas en génesis
+ok 2 - cierre anticipado exige todas las autoridades pactadas en génesis
+  ---
+  duration_ms: 5.00029
+  type: 'test'
+  ...
+# Subtest: opener no tiene facultad de cierre implícita y no puede suministrar política
+ok 3 - opener no tiene facultad de cierre implícita y no puede suministrar política
+  ---
+  duration_ms: 3.871246
+  type: 'test'
+  ...
+# Subtest: política de cierre rechaza duplicados ids inválidos arrays dispersos y getters
+ok 4 - política de cierre rechaza duplicados ids inválidos arrays dispersos y getters
+  ---
+  duration_ms: 2.73568
+  type: 'test'
+  ...
+# Subtest: al vencer proyecto se inicia cierre sin firmas aun sin política
+ok 5 - al vencer proyecto se inicia cierre sin firmas aun sin política
+  ---
+  duration_ms: 1.713654
+  type: 'test'
+  ...
+# Subtest: compromiso vencido recupera en proyecto abierto con límites y valoración independientes
+ok 6 - compromiso vencido recupera en proyecto abierto con límites y valoración independientes
+  ---
+  duration_ms: 1.154908
+  type: 'test'
+  ...
+# Subtest: retirar vencido conserva consumo y no reinicia máximo al constituir otro
+ok 7 - retirar vencido conserva consumo y no reinicia máximo al constituir otro
+  ---
+  duration_ms: 3.058679
+  type: 'test'
+  ...
+# Subtest: un compromiso vivo no vencido no puede retirarse unilateralmente
+ok 8 - un compromiso vivo no vencido no puede retirarse unilateralmente
+  ---
+  duration_ms: 2.543104
+  type: 'test'
+  ...
+# Subtest: cierre permite recuperar antes del vencimiento propio sin consentimiento adicional
+ok 9 - cierre permite recuperar antes del vencimiento propio sin consentimiento adicional
+  ---
+  duration_ms: 5.254222
+  type: 'test'
+  ...
+# Subtest: retira saldo cero sin inventar transferencia y exige extinguirlo antes de cerrar
+ok 10 - retira saldo cero sin inventar transferencia y exige extinguirlo antes de cerrar
+  ---
+  duration_ms: 3.923156
+  type: 'test'
+  ...
+# Subtest: no permite importe destino ni consentimiento inyectados en devolución
+ok 11 - no permite importe destino ni consentimiento inyectados en devolución
+  ---
+  duration_ms: 5.37855
+  type: 'test'
+  ...
+# Subtest: cierre con remanente y cierre desde Open se rechazan
+ok 12 - cierre con remanente y cierre desde Open se rechazan
+  ---
+  duration_ms: 1.791115
+  type: 'test'
+  ...
+# Subtest: proyecto vacío se cierra sin retiros y sin consentimiento final
+ok 13 - proyecto vacío se cierra sin retiros y sin consentimiento final
+  ---
+  duration_ms: 0.604091
+  type: 'test'
+  ...
+# Subtest: Closing y Closed impiden nuevas altas liquidaciones y revisiones
+ok 14 - Closing y Closed impiden nuevas altas liquidaciones y revisiones
+  ---
+  duration_ms: 4.350617
+  type: 'test'
+  ...
+# Subtest: replay de inicio retiro y cierre se rechaza aun actualizando cabeza
+ok 15 - replay de inicio retiro y cierre se rechaza aun actualizando cabeza
+  ---
+  duration_ms: 3.993665
+  type: 'test'
+  ...
+# Subtest: cabeza temporal modo y contexto se verifican en todas las salidas
+ok 16 - cabeza temporal modo y contexto se verifican en todas las salidas
+  ---
+  duration_ms: 4.013323
+  type: 'test'
+  ...
+# Subtest: consentimiento de cierre vincula cabeza contenido y no reutiliza evidencias
+ok 17 - consentimiento de cierre vincula cabeza contenido y no reutiliza evidencias
+  ---
+  duration_ms: 2.373027
+  type: 'test'
+  ...
+# Subtest: recibos y política copiados no alteran estados ni ramas
+ok 18 - recibos y política copiados no alteran estados ni ramas
+  ---
+  duration_ms: 1.305039
+  type: 'test'
+  ...
+# Subtest: dos ramas alternativas no equivalen a exclusión persistente
+ok 19 - dos ramas alternativas no equivalen a exclusión persistente
+  ---
+  duration_ms: 1.944278
+  type: 'test'
+  ...
+# Subtest: límite máximo temporal permite recuperación y cierre en el mismo instante
+ok 20 - límite máximo temporal permite recuperación y cierre en el mismo instante
+  ---
+  duration_ms: 1.554408
+  type: 'test'
+  ...
+# Subtest: SP aislado ejecuta inicio retiro y cierre sin AE ni GM
+ok 21 - SP aislado ejecuta inicio retiro y cierre sin AE ni GM
+  ---
+  duration_ms: 45.905566
+  type: 'test'
+  ...
+1..21
+# tests 21
+# suites 0
+# pass 21
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 249.009168
+EXIT_CODE=0
+
+=== Regresión gf-core05-workflow ===
+TAP version 13
+# Subtest: vertical de aplicación: cuatro máximos, dos liquidaciones y cierre con déficit
+ok 1 - vertical de aplicación: cuatro máximos, dos liquidaciones y cierre con déficit
+  ---
+  duration_ms: 38.217371
+  type: 'test'
+  ...
+# Subtest: preparar orden deriva destinatarios y no reserva ni desembolsa
+ok 2 - preparar orden deriva destinatarios y no reserva ni desembolsa
+  ---
+  duration_ms: 2.658284
+  type: 'test'
+  ...
+# Subtest: consulta futura usa vigencia sin avanzar el reloj ni permitir retroceso
+ok 3 - consulta futura usa vigencia sin avanzar el reloj ni permitir retroceso
+  ---
+  duration_ms: 4.970225
+  type: 'test'
+  ...
+# Subtest: cabeza obsoleta y replay no se rebasan automáticamente
+ok 4 - cabeza obsoleta y replay no se rebasan automáticamente
+  ---
+  duration_ms: 3.01518
+  type: 'test'
+  ...
+# Subtest: alteración del destinatario y de evidencia no produce efectos
+ok 5 - alteración del destinatario y de evidencia no produce efectos
+  ---
+  duration_ms: 3.31913
+  type: 'test'
+  ...
+# Subtest: selección íntegra inviable conserva estado y no entrega orden
+ok 6 - selección íntegra inviable conserva estado y no entrega orden
+  ---
+  duration_ms: 2.584512
+  type: 'test'
+  ...
+# Subtest: selección íntegra viable se prepara y se liquida completa
+ok 7 - selección íntegra viable se prepara y se liquida completa
+  ---
+  duration_ms: 5.812071
+  type: 'test'
+  ...
+# Subtest: operaciones desconocidas, campos extra y getters del sobre se rechazan
+ok 8 - operaciones desconocidas, campos extra y getters del sobre se rechazan
+  ---
+  duration_ms: 1.689254
+  type: 'test'
+  ...
+# Subtest: estado plano y modalidad efectiva no ingresan a la aplicación
+ok 9 - estado plano y modalidad efectiva no ingresan a la aplicación
+  ---
+  duration_ms: 3.610508
+  type: 'test'
+  ...
+# Subtest: revisión exige evidencia explícita y las copias no cambian el estado
+ok 10 - revisión exige evidencia explícita y las copias no cambian el estado
+  ---
+  duration_ms: 3.646024
+  type: 'test'
+  ...
+# Subtest: conformidad GM SP e independiente: máximos y cobertura en 48 casos
+ok 11 - conformidad GM SP e independiente: máximos y cobertura en 48 casos
+  ---
+  duration_ms: 62.86619
+  type: 'test'
+  ...
+# Subtest: conformidad de revisiones de valoración y autorización en casos compartidos
+ok 12 - conformidad de revisiones de valoración y autorización en casos compartidos
+  ---
+  duration_ms: 5.225914
+  type: 'test'
+  ...
+# Subtest: conformidad de máximos históricos: revisión no puede reiniciar consumos
+ok 13 - conformidad de máximos históricos: revisión no puede reiniciar consumos
+  ---
+  duration_ms: 4.900188
+  type: 'test'
+  ...
+# Subtest: SP conserva controles adicionales a GM: evidencia histórica y política previa
+ok 14 - SP conserva controles adicionales a GM: evidencia histórica y política previa
+  ---
+  duration_ms: 3.757083
+  type: 'test'
+  ...
+# Subtest: conformidad agregada de dos compromisos contra máximos compartidos en 36 casos
+ok 15 - conformidad agregada de dos compromisos contra máximos compartidos en 36 casos
+  ---
+  duration_ms: 38.773865
+  type: 'test'
+  ...
+# Subtest: aplicación admite orden manual factible no óptima con consentimiento explícito
+ok 16 - aplicación admite orden manual factible no óptima con consentimiento explícito
+  ---
+  duration_ms: 1.886848
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 312.875357
+EXIT_CODE=0
+
+=== Regresión gf-core06-scenario ===
+TAP version 13
+# Subtest: creación hipotética registra origen, versión y huella sin capital
+ok 1 - creación hipotética registra origen, versión y huella sin capital
+  ---
+  duration_ms: 9.421823
+  type: 'test'
+  ...
+# Subtest: ramas de origen común reproducen los cuatro máximos y el cierre financiero
+ok 2 - ramas de origen común reproducen los cuatro máximos y el cierre financiero
+  ---
+  duration_ms: 77.108949
+  type: 'test'
+  ...
+# Subtest: persistencia guarda operaciones y no copias financieras importables
+ok 3 - persistencia guarda operaciones y no copias financieras importables
+  ---
+  duration_ms: 8.156942
+  type: 'test'
+  ...
+# Subtest: reproducción en otro proceso y bytes canónicos idénticos
+ok 4 - reproducción en otro proceso y bytes canónicos idénticos
+  ---
+  duration_ms: 97.962887
+  type: 'test'
+  ...
+# Subtest: replay, cabeza obsoleta y evidencia ausente no agregan operaciones
+ok 5 - replay, cabeza obsoleta y evidencia ausente no agregan operaciones
+  ---
+  duration_ms: 7.581312
+  type: 'test'
+  ...
+# Subtest: entradas y vistas no exponen estado mutable ni permiten estado plano
+ok 6 - entradas y vistas no exponen estado mutable ni permiten estado plano
+  ---
+  duration_ms: 1.943831
+  type: 'test'
+  ...
+# Subtest: identidad de rama no cambia identificadores económicos ni consentimiento previo
+ok 7 - identidad de rama no cambia identificadores económicos ni consentimiento previo
+  ---
+  duration_ms: 6.619075
+  type: 'test'
+  ...
+# Subtest: comparación exige mismo origen y tiempo común no anterior
+ok 8 - comparación exige mismo origen y tiempo común no anterior
+  ---
+  duration_ms: 7.651543
+  type: 'test'
+  ...
+# Subtest: selección íntegra inviable no se traduce en asignación cero
+ok 9 - selección íntegra inviable no se traduce en asignación cero
+  ---
+  duration_ms: 6.874749
+  type: 'test'
+  ...
+# Subtest: manipulación sin recalcular huella y huella externa distinta se rechazan
+ok 10 - manipulación sin recalcular huella y huella externa distinta se rechazan
+  ---
+  duration_ms: 7.308513
+  type: 'test'
+  ...
+# Subtest: huella recalculada no permite inventar saldos ni cabezas
+ok 11 - huella recalculada no permite inventar saldos ni cabezas
+  ---
+  duration_ms: 16.394202
+  type: 'test'
+  ...
+# Subtest: cambio de versión o huella de implementación impide reproducción
+ok 12 - cambio de versión o huella de implementación impide reproducción
+  ---
+  duration_ms: 9.063685
+  type: 'test'
+  ...
+# Subtest: procedencia de bifurcación exige prefijo reproducido
+ok 13 - procedencia de bifurcación exige prefijo reproducido
+  ---
+  duration_ms: 11.041284
+  type: 'test'
+  ...
+# Subtest: modo efectivo y estados arbitrarios no se importan ni ejecutan
+ok 14 - modo efectivo y estados arbitrarios no se importan ni ejecutan
+  ---
+  duration_ms: 5.331567
+  type: 'test'
+  ...
+# Subtest: codec rechaza duplicados, enteros no canónicos y claves reservadas
+ok 15 - codec rechaza duplicados, enteros no canónicos y claves reservadas
+  ---
+  duration_ms: 4.810587
+  type: 'test'
+  ...
+# Subtest: getters, arrays dispersos, ciclos y archivo excesivo se rechazan
+ok 16 - getters, arrays dispersos, ciclos y archivo excesivo se rechazan
+  ---
+  duration_ms: 74.97228
+  type: 'test'
+  ...
+# Subtest: cantidades superiores al entero seguro se preservan sin ambigüedad
+ok 17 - cantidades superiores al entero seguro se preservan sin ambigüedad
+  ---
+  duration_ms: 5.827241
+  type: 'test'
+  ...
+# Subtest: informe comparativo conserva parámetros y se verifica tras restaurar ambas ramas
+ok 18 - informe comparativo conserva parámetros y se verifica tras restaurar ambas ramas
+  ---
+  duration_ms: 26.864407
+  type: 'test'
+  ...
+# Subtest: archivo con fuente instalada distinta se rechaza en un proceso independiente
+ok 19 - archivo con fuente instalada distinta se rechaza en un proceso independiente
+  ---
+  duration_ms: 84.513591
+  type: 'test'
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 590.164675
+EXIT_CODE=0
+
+=== Regresión gf-core07a-frontend ===
+TAP version 13
+# Subtest: sirve HTML, JavaScript y CSS con política de contenido local
+ok 1 - sirve HTML, JavaScript y CSS con política de contenido local
+  ---
+  duration_ms: 43.395446
+  type: 'test'
+  ...
+# Subtest: rechaza host, origen, encabezado y rutas no admitidos
+ok 2 - rechaza host, origen, encabezado y rutas no admitidos
+  ---
+  duration_ms: 33.455447
+  type: 'test'
+  ...
+# Subtest: rechaza JSON malformado, claves reservadas, enteros ambiguos y campos extra
+ok 3 - rechaza JSON malformado, claves reservadas, enteros ambiguos y campos extra
+  ---
+  duration_ms: 20.468009
+  type: 'test'
+  ...
+# Subtest: ejemplo editable no crea capital ni escenarios
+ok 4 - ejemplo editable no crea capital ni escenarios
+  ---
+  duration_ms: 22.609212
+  type: 'test'
+  ...
+# Subtest: catálogo identifica ramas y rechaza IDs repetidos o desconocidos
+ok 5 - catálogo identifica ramas y rechaza IDs repetidos o desconocidos
+  ---
+  duration_ms: 19.057567
+  type: 'test'
+  ...
+# Subtest: cuatro aportes y primera liquidación a través de HTTP
+ok 6 - cuatro aportes y primera liquidación a través de HTTP
+  ---
+  duration_ms: 55.232366
+  type: 'test'
+  ...
+# Subtest: evidencia ausente y cabeza obsoleta no cambian la rama
+ok 7 - evidencia ausente y cabeza obsoleta no cambian la rama
+  ---
+  duration_ms: 46.600536
+  type: 'test'
+  ...
+# Subtest: ramas, revisiones, comparación, O2 y cierre por API real
+ok 8 - ramas, revisiones, comparación, O2 y cierre por API real
+  ---
+  duration_ms: 154.26432
+  type: 'test'
+  ...
+# Subtest: exporta, retira e importa exactamente el mismo escenario
+ok 9 - exporta, retira e importa exactamente el mismo escenario
+  ---
+  duration_ms: 53.036543
+  type: 'test'
+  ...
+# Subtest: modo efectivo y catálogo por encima de su cuota se rechazan
+ok 10 - modo efectivo y catálogo por encima de su cuota se rechazan
+  ---
+  duration_ms: 58.940285
+  type: 'test'
+  ...
+# Subtest: dos solicitudes con una misma cabeza solo aplican un sucesor del catálogo
+ok 11 - dos solicitudes con una misma cabeza solo aplican un sucesor del catálogo
+  ---
+  duration_ms: 32.466585
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 655.224192
+EXIT_CODE=0
+
+=== Regresión gf-core07b1-vue ===
+TAP version 13
+# (node:4064) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: importes exactos sin Number y formato argentino
+ok 1 - importes exactos sin Number y formato argentino
+  ---
+  duration_ms: 16.482954
+  type: 'test'
+  ...
+# Subtest: activos de build locales y mapa cerrado
+ok 2 - activos de build locales y mapa cerrado
+  ---
+  duration_ms: 4.569886
+  type: 'test'
+  ...
+# Subtest: rechaza activos externos, inline y enlaces inexistentes
+ok 3 - rechaza activos externos, inline y enlaces inexistentes
+  ---
+  duration_ms: 3.721092
+  type: 'test'
+  ...
+# Subtest: rechaza symlinks, mapas fuente y archivos inesperados
+ok 4 - rechaza symlinks, mapas fuente y archivos inesperados
+  ---
+  duration_ms: 2.420949
+  type: 'test'
+  ...
+# Subtest: servidor Vue conserva CSP, Host, Origin y rutas restringidas
+ok 5 - servidor Vue conserva CSP, Host, Origin y rutas restringidas
+  ---
+  duration_ms: 62.677196
+  type: 'test'
+  ...
+# Subtest: frontend técnico 07A conserva su ruta y API por defecto
+ok 6 - frontend técnico 07A conserva su ruta y API por defecto
+  ---
+  duration_ms: 27.870737
+  type: 'test'
+  ...
+# Subtest: cliente tipado consulta escenario real y crea ejemplo sin capital
+ok 7 - cliente tipado consulta escenario real y crea ejemplo sin capital
+  ---
+  duration_ms: 36.642069
+  type: 'test'
+  ...
+# Subtest: archivo reconstruido por CORE-06 conserva capital y bytes de exportación
+ok 8 - archivo reconstruido por CORE-06 conserva capital y bytes de exportación
+  ---
+  duration_ms: 43.025552
+  type: 'test'
+  ...
+# Subtest: cliente rechaza respuestas incompatibles y no infiere éxito
+ok 9 - cliente rechaza respuestas incompatibles y no infiere éxito
+  ---
+  duration_ms: 1.390609
+  type: 'test'
+  ...
+# Subtest: cliente no envía parámetros inválidos ni reintenta mutaciones
+ok 10 - cliente no envía parámetros inválidos ni reintenta mutaciones
+  ---
+  duration_ms: 0.453773
+  type: 'test'
+  ...
+# Subtest: sistema de diseño local y dependencias fijadas sin CDN en las vistas
+ok 11 - sistema de diseño local y dependencias fijadas sin CDN en las vistas
+  ---
+  duration_ms: 1.380496
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 468.338206
+EXIT_CODE=0
+
+=== Regresión gf-core07b2-projects ===
+TAP version 13
+# (node:4083) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: resumen y participantes se derivan de una sola inspección real
+ok 1 - resumen y participantes se derivan de una sola inspección real
+  ---
+  duration_ms: 101.119974
+  type: 'test'
+  ...
+# Subtest: titular de devolución independiente y roles contextualizados tras un aporte
+ok 2 - titular de devolución independiente y roles contextualizados tras un aporte
+  ---
+  duration_ms: 43.094463
+  type: 'test'
+  ...
+# Subtest: bifurca con cabeza explícita y conserva origen y operaciones
+ok 3 - bifurca con cabeza explícita y conserva origen y operaciones
+  ---
+  duration_ms: 68.772606
+  type: 'test'
+  ...
+# Subtest: rama independiente y retiro de catálogo no alteran el origen
+ok 4 - rama independiente y retiro de catálogo no alteran el origen
+  ---
+  duration_ms: 70.126067
+  type: 'test'
+  ...
+# Subtest: cabeza obsoleta rechaza bifurcación y retiro sin reintentos
+ok 5 - cabeza obsoleta rechaza bifurcación y retiro sin reintentos
+  ---
+  duration_ms: 25.608242
+  type: 'test'
+  ...
+# Subtest: identificadores inválidos y duplicados no alteran catálogo
+ok 6 - identificadores inválidos y duplicados no alteran catálogo
+  ---
+  duration_ms: 22.186425
+  type: 'test'
+  ...
+# Subtest: gráficos exactos en geometría acotada y sin división por cero
+ok 7 - gráficos exactos en geometría acotada y sin división por cero
+  ---
+  duration_ms: 17.615767
+  type: 'test'
+  ...
+# Subtest: rechaza respuestas de lectura inconsistentes y origen falso
+ok 8 - rechaza respuestas de lectura inconsistentes y origen falso
+  ---
+  duration_ms: 12.799501
+  type: 'test'
+  ...
+# Subtest: una necesidad con exceso histórico conserva importe y demanda de otras necesidades
+ok 9 - una necesidad con exceso histórico conserva importe y demanda de otras necesidades
+  ---
+  duration_ms: 43.530512
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 681.46555
+EXIT_CODE=0
+
+=== Regresión gf-core07b3-financial ===
+TAP version 13
+# (node:4102) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: pesos a centavos exactos y límites de entrada sin coma flotante
+ok 1 - pesos a centavos exactos y límites de entrada sin coma flotante
+  ---
+  duration_ms: 3.304807
+  type: 'test'
+  ...
+# Subtest: vista agrupada conserva versiones ámbitos titulares y vigencias
+ok 2 - vista agrupada conserva versiones ámbitos titulares y vigencias
+  ---
+  duration_ms: 66.767355
+  type: 'test'
+  ...
+# Subtest: constituye tres millones desde formulario y refresca sin recalcular AE
+ok 3 - constituye tres millones desde formulario y refresca sin recalcular AE
+  ---
+  duration_ms: 40.996931
+  type: 'test'
+  ...
+# Subtest: aporte requiere hipótesis y unidad soportada; SP rechaza aporte cero
+ok 4 - aporte requiere hipótesis y unidad soportada; SP rechaza aporte cero
+  ---
+  duration_ms: 27.895427
+  type: 'test'
+  ...
+# Subtest: revaloración y autorización son dos transiciones con consentimiento explícito
+ok 5 - revaloración y autorización son dos transiciones con consentimiento explícito
+  ---
+  duration_ms: 80.748026
+  type: 'test'
+  ...
+# Subtest: revisión de acuerdo amplía ámbitos sin borrar consumos ni duplicar capital
+ok 6 - revisión de acuerdo amplía ámbitos sin borrar consumos ni duplicar capital
+  ---
+  duration_ms: 37.737283
+  type: 'test'
+  ...
+# Subtest: facultades incorrectas y acuerdo sin política son rechazados por servidor
+ok 7 - facultades incorrectas y acuerdo sin política son rechazados por servidor
+  ---
+  duration_ms: 27.274261
+  type: 'test'
+  ...
+# Subtest: cabeza obsoleta no reintenta ni actualiza automáticamente consentimiento
+ok 8 - cabeza obsoleta no reintenta ni actualiza automáticamente consentimiento
+  ---
+  duration_ms: 24.085083
+  type: 'test'
+  ...
+# Subtest: preparación rechaza modalidad efectiva huella ajena y partes duplicadas
+ok 9 - preparación rechaza modalidad efectiva huella ajena y partes duplicadas
+  ---
+  duration_ms: 19.115606
+  type: 'test'
+  ...
+# Subtest: vista rechaza ámbito ajeno y autorización de otra necesidad
+ok 10 - vista rechaza ámbito ajeno y autorización de otra necesidad
+  ---
+  duration_ms: 10.962529
+  type: 'test'
+  ...
+# Subtest: respuesta de escritura incompatible no se presenta como operación aplicada
+ok 11 - respuesta de escritura incompatible no se presenta como operación aplicada
+  ---
+  duration_ms: 16.264579
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 646.286495
+EXIT_CODE=0
+
+=== Regresión gf-core07b4-simulation ===
+TAP version 13
+# (node:4121) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: consulta con capital cero conserva déficit y no prepara orden
+ok 1 - consulta con capital cero conserva déficit y no prepara orden
+  ---
+  duration_ms: 84.991639
+  type: 'test'
+  ...
+# Subtest: asignación de tres millones no reserva ni desembolsa capital
+ok 2 - asignación de tres millones no reserva ni desembolsa capital
+  ---
+  duration_ms: 40.523912
+  type: 'test'
+  ...
+# Subtest: O1 con cuatro compromisos requiere actores explícitos y registra 8 M
+ok 3 - O1 con cuatro compromisos requiere actores explícitos y registra 8 M
+  ---
+  duration_ms: 70.070914
+  type: 'test'
+  ...
+# Subtest: selección íntegra viable excluye demandas divisibles y liquida completa
+ok 4 - selección íntegra viable excluye demandas divisibles y liquida completa
+  ---
+  duration_ms: 91.173494
+  type: 'test'
+  ...
+# Subtest: selección íntegra inviable no expone líneas ni consentimientos
+ok 5 - selección íntegra inviable no expone líneas ni consentimientos
+  ---
+  duration_ms: 50.175797
+  type: 'test'
+  ...
+# Subtest: consulta futura respeta vencimiento sin avanzar el reloj
+ok 6 - consulta futura respeta vencimiento sin avanzar el reloj
+  ---
+  duration_ms: 31.402452
+  type: 'test'
+  ...
+# Subtest: cabeza anterior rechazada en consulta y escritura sin reintento
+ok 7 - cabeza anterior rechazada en consulta y escritura sin reintento
+  ---
+  duration_ms: 39.915261
+  type: 'test'
+  ...
+# Subtest: respuesta alterada en totales certificado destinatarios y actores se rechaza
+ok 8 - respuesta alterada en totales certificado destinatarios y actores se rechaza
+  ---
+  duration_ms: 23.891989
+  type: 'test'
+  ...
+# Subtest: resultado matemático sin admisión de SP no habilita liquidación
+ok 9 - resultado matemático sin admisión de SP no habilita liquidación
+  ---
+  duration_ms: 26.610189
+  type: 'test'
+  ...
+# Subtest: parámetros inválidos no generan solicitud ni admiten selección parcial
+ok 10 - parámetros inválidos no generan solicitud ni admiten selección parcial
+  ---
+  duration_ms: 22.241763
+  type: 'test'
+  ...
+# Subtest: O1 y O2 con revisiones desde clientes de Vue mantienen ramas independientes
+ok 11 - O1 y O2 con revisiones desde clientes de Vue mantienen ramas independientes
+  ---
+  duration_ms: 115.865253
+  type: 'test'
+  ...
+# Subtest: montos de asignación superiores al entero seguro conservan exactitud
+ok 12 - montos de asignación superiores al entero seguro conservan exactitud
+  ---
+  duration_ms: 20.50791
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 854.713651
+EXIT_CODE=0
+
+=== Regresión gf-core07b5-lifecycle ===
+TAP version 13
+# (node:4140) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: comparación adaptativa con prefijo común y diferencias exactas sin escritura
+ok 1 - comparación adaptativa con prefijo común y diferencias exactas sin escritura
+  ---
+  duration_ms: 236.169607
+  type: 'test'
+  ...
+# Subtest: comparación rechaza rama obsoleta y temporalidad incompatible
+ok 2 - comparación rechaza rama obsoleta y temporalidad incompatible
+  ---
+  duration_ms: 95.97613
+  type: 'test'
+  ...
+# Subtest: proyecciones no comparables se mantienen nulas y no equivalen a cero
+ok 3 - proyecciones no comparables se mantienen nulas y no equivalen a cero
+  ---
+  duration_ms: 48.606914
+  type: 'test'
+  ...
+# Subtest: comparación rechaza diferencias alteradas certificado inconsistente e informe distinto
+ok 4 - comparación rechaza diferencias alteradas certificado inconsistente e informe distinto
+  ---
+  duration_ms: 79.999695
+  type: 'test'
+  ...
+# Subtest: historial vacío y cadena de aportes liquidación y revisiones comprobados con una exportación
+ok 5 - historial vacío y cadena de aportes liquidación y revisiones comprobados con una exportación
+  ---
+  duration_ms: 91.797224
+  type: 'test'
+  ...
+# Subtest: historial rechaza archivo alterado y cabeza de otra instantánea
+ok 6 - historial rechaza archivo alterado y cabeza de otra instantánea
+  ---
+  duration_ms: 40.631881
+  type: 'test'
+  ...
+# Subtest: cierre anticipado exige consentimiento explícito y no cambia estado al preparar
+ok 7 - cierre anticipado exige consentimiento explícito y no cambia estado al preparar
+  ---
+  duration_ms: 36.057499
+  type: 'test'
+  ...
+# Subtest: vencimiento permite retiro independiente y cierre sin veto con titular de devolución propio
+ok 8 - vencimiento permite retiro independiente y cierre sin veto con titular de devolución propio
+  ---
+  duration_ms: 28.438642
+  type: 'test'
+  ...
+# Subtest: ciclo adaptativo O1 O2 recuperación y cierre conserva capital y déficit histórico
+ok 9 - ciclo adaptativo O1 O2 recuperación y cierre conserva capital y déficit histórico
+  ---
+  duration_ms: 119.116346
+  type: 'test'
+  ...
+# Subtest: cabeza obsoleta impide cierre y no dispara reintentos
+ok 10 - cabeza obsoleta impide cierre y no dispara reintentos
+  ---
+  duration_ms: 22.53584
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1080.941603
+EXIT_CODE=0
+
+=== Regresión gf-core07b6a-audit ===
+TAP version 13
+# (node:4159) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: rechaza saldo individual incoherente aunque los totales globales cierren
+ok 1 - rechaza saldo individual incoherente aunque los totales globales cierren
+  ---
+  duration_ms: 71.332724
+  type: 'test'
+  ...
+# Subtest: rechaza compromisos huérfanos y titular de financiación incoherente
+ok 2 - rechaza compromisos huérfanos y titular de financiación incoherente
+  ---
+  duration_ms: 36.854009
+  type: 'test'
+  ...
+# Subtest: rechaza suma de compromisos distinta de los totales registrados
+ok 3 - rechaza suma de compromisos distinta de los totales registrados
+  ---
+  duration_ms: 27.68676
+  type: 'test'
+  ...
+# Subtest: rechaza consumo de acuerdo o ámbito alterado y huellas inválidas
+ok 4 - rechaza consumo de acuerdo o ámbito alterado y huellas inválidas
+  ---
+  duration_ms: 12.383887
+  type: 'test'
+  ...
+# Subtest: respuesta perdida tras escritura real informa resultado indeterminado sin reintentar
+ok 5 - respuesta perdida tras escritura real informa resultado indeterminado sin reintentar
+  ---
+  duration_ms: 21.491348
+  type: 'test'
+  ...
+# Subtest: respuesta de escritura ilegible o incompatible exige reconciliación
+ok 6 - respuesta de escritura ilegible o incompatible exige reconciliación
+  ---
+  duration_ms: 22.588534
+  type: 'test'
+  ...
+# Subtest: dos escrituras simultáneas con misma cabeza solo aplican una
+ok 7 - dos escrituras simultáneas con misma cabeza solo aplican una
+  ---
+  duration_ms: 15.964519
+  type: 'test'
+  ...
+# Subtest: lectura posterior a escritura conserva una sola consulta y no hace reintentos
+ok 8 - lectura posterior a escritura conserva una sola consulta y no hace reintentos
+  ---
+  duration_ms: 18.300449
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 471.666397
+EXIT_CODE=0
+
+=== Chequeo TypeScript: módulos API únicamente ===
+tsc --noEmit --strict --target ES2022 --module esnext --moduleResolution bundler --allowImportingTsExtensions --lib ES2022,DOM off-chain/frontend-vue/src/api/client.ts off-chain/frontend-vue/src/api/contracts.ts off-chain/frontend-vue/src/api/financial.ts off-chain/frontend-vue/src/api/lifecycle.ts off-chain/frontend-vue/src/api/simulation.ts
+EXIT_CODE=0
+No ejecutado: pruebas del composable con Vue real, build SFC, navegador.

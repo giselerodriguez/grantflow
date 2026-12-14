@@ -2,7 +2,7 @@
 import { ref, watch } from 'vue';
 import { RouterLink } from 'vue-router';
 import { useLab } from '../composables/lab.ts';
-const { catalog, active, busy, refresh, select, createExample, importFile, exportActive, forkActive, removeActive } = useLab();
+const { catalog, active, busy, reconciliation, refresh, select, createExample, importFile, exportActive, forkActive, removeActive } = useLab();
 const id = ref('base'), label = ref('Proyecto de extensión'), digest = ref('');
 const file = ref<File | null>(null);
 const branchId = ref('alternativa'), branchLabel = ref('Alternativa'), confirmRemove = ref(false);
@@ -34,14 +34,14 @@ function restore() { if (file.value) void importFile(file.value, digest.value); 
         <p class="muted text-xs">Conserva las operaciones previas. No modifica el origen ni duplica fondos reales.</p>
         <div><label class="field-label" for="branch-id">Identificador de la rama</label><input id="branch-id" v-model="branchId" class="field w-full" required maxlength="128" :disabled="busy" /></div>
         <div><label class="field-label" for="branch-name">Nombre de la rama</label><input id="branch-name" v-model="branchLabel" class="field w-full" required maxlength="128" :disabled="busy" /></div>
-        <button class="button-primary justify-self-start" type="submit" :disabled="busy || catalog.length >= 16">Bifurcar escenario</button>
+        <button class="button-primary justify-self-start" type="submit" :disabled="busy || !!reconciliation || catalog.length >= 16">Bifurcar escenario</button>
       </form>
       <div class="grid gap-3 content-start">
         <p class="text-sm font-medium">Retirar del catálogo temporal</p>
         <p class="muted text-sm">Exportá el escenario si querés conservarlo. Quitar una rama del catálogo no recupera capital ni cierra el proyecto.</p>
         <button class="button-secondary justify-self-start" :disabled="busy" @click="exportActive()">Exportar antes de retirar</button>
         <label class="flex items-start gap-2 text-sm"><input v-model="confirmRemove" type="checkbox" class="mt-1" :disabled="busy" />Confirmo que quiero quitar este escenario del catálogo.</label>
-        <button class="button-secondary justify-self-start" :disabled="busy || !confirmRemove" @click="remove">Quitar escenario</button>
+        <button class="button-secondary justify-self-start" :disabled="busy || !!reconciliation || !confirmRemove" @click="remove">Quitar escenario</button>
       </div>
     </div>
   </section>
@@ -50,14 +50,14 @@ function restore() { if (file.value) void importFile(file.value, digest.value); 
       <form class="grid gap-3 mt-4" @submit.prevent="createExample(id, label)">
         <div><label class="field-label" for="new-id">Identificador</label><input id="new-id" v-model="id" class="field w-full" required maxlength="128" :disabled="busy" /></div>
         <div><label class="field-label" for="new-label">Nombre del escenario</label><input id="new-label" v-model="label" class="field w-full" required maxlength="128" :disabled="busy" /></div>
-        <button class="button-primary justify-self-start" :disabled="busy" type="submit">Crear ejemplo</button>
+        <button class="button-primary justify-self-start" :disabled="busy || !!reconciliation" type="submit">Crear ejemplo</button>
       </form>
     </section>
     <section class="panel p-5"><h2>Reconstruir escenario</h2><p class="muted text-sm mt-2">El laboratorio verifica las versiones, la huella y cada operación del archivo.</p>
       <form class="grid gap-3 mt-4" @submit.prevent="restore">
         <div><label class="field-label" for="archive">Archivo JSON (hasta 16 MiB)</label><input id="archive" class="field w-full" type="file" accept=".json,application/json" :disabled="busy" @change="chooseFile" /></div>
         <div><label class="field-label" for="digest">Huella lógica esperada (opcional)</label><input id="digest" v-model="digest" class="field w-full mono" maxlength="64" :disabled="busy" /></div>
-        <button class="button-primary justify-self-start" type="submit" :disabled="busy || !file">Reconstruir</button>
+        <button class="button-primary justify-self-start" type="submit" :disabled="busy || !!reconciliation || !file">Reconstruir</button>
       </form>
     </section>
   </div>

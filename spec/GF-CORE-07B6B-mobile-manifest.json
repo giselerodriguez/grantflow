@@ -1,0 +1,23 @@
+{
+  "increment": "GF-CORE-07B6B-mobile",
+  "amends": "GF-CORE-07B6B",
+  "original_manifest_sha256": "9f86bf9f7f7c8a0bdbfa87c5c3b8a5b20ca88763ca328de4d225a7eb78a3ec1b",
+  "scope": "Ajuste responsive: diálogo modal nativo, menú único, foco, teclado, cierre y reflujo; sin cambios de contratos o dependencias.",
+  "replaced_files_before_sha256": {
+    "off-chain/frontend-vue/src/App.vue": "de8f05cf742fe1a288365eb63583a7fbf0df7f80aa5a9ca76259332edd6e5df7",
+    "off-chain/frontend-vue/src/style.css": "e88508c443cc0f3f5e7b3eea38aaee807d04ea8eb94ca16ac118cc5ad9d72023"
+  },
+  "replaced_files_after_sha256": {
+    "off-chain/frontend-vue/src/App.vue": "77efb3ff3fdccb34a9f649bc6bdc14cb49a80ee9f0366fa5e1df3e0ee5c89f66",
+    "off-chain/frontend-vue/src/style.css": "a3aafe35c3b9433186f01f17c865fd5b0a148ce7353a4ff50596a17192d360e0"
+  },
+  "lockfile_sha256": "30df652dd07c2b918f3067090dac01e9a7838061ec0f72609eb85eb9a2e441c6",
+  "validation": {
+    "typecheck_pending": true,
+    "build_pending": true,
+    "browser_pending": true,
+    "financial_tests_unchanged": true,
+    "targeted_existing_static_contrast_test": "PASS 1/1 in container (not DOM acceptance)",
+    "static_menu_routes_and_single_selector": "PASS 10 routes; one selector; one showModal; no inline style"
+  }
+}

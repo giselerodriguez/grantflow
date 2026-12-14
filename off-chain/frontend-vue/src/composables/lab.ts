@@ -2,21 +2,38 @@ import type {Comparison,History,ClosingCommand,PreparedClosing} from '../api/lif
 import type { PlanRequest, SimulationResult } from '../api/simulation.ts';
 import { inject, ref, shallowRef } from 'vue';
 import type { InjectionKey } from 'vue';
-import { createClient } from '../api/client.ts';
+import { createClient, UnconfirmedWrite } from '../api/client.ts';
 import type { Obj, ScenarioInfo, ScenarioView } from '../api/contracts.ts';
 
 import type { PreparedRevision, RevisionCommand } from '../api/financial.ts';
 
-export function createLab() {
-  const client = createClient();
+export function createLab(client = createClient()) {
   const catalog = shallowRef<ScenarioInfo[]>([]);
   const active = shallowRef<ScenarioView | null>(null);
   const busy = ref(false), error = ref(''), notice = ref('');
+  const reconciliation = ref(''), refreshedAfterWrite = ref(false);
+  function requireReconciled() {
+    if (reconciliation.value) throw Error('Hay una escritura pendiente de reconciliación. Actualizá y comprobá el estado antes de operar.');
+  }
+  function invalidate(message: string) {
+    active.value = null; catalog.value = [];
+    reconciliation.value = message; refreshedAfterWrite.value = false;
+  }
+  async function afterWrite(refresh: () => Promise<void>) {
+    try { await refresh(); }
+    catch {
+      const message = 'Operación confirmada, pero no se pudo actualizar la vista. Actualizá el catálogo; no repitas la operación.';
+      invalidate(message); throw Error(message);
+    }
+  }
   async function run(task: () => Promise<void>) {
     if (busy.value) return;
     busy.value = true; error.value = ''; notice.value = '';
     try { await task(); }
-    catch (e) { error.value = e instanceof Error ? e.message : 'No se pudo confirmar la operación.'; }
+    catch (e) {
+      if (e instanceof UnconfirmedWrite) invalidate(e.message);
+      error.value = e instanceof Error ? e.message : 'No se pudo confirmar la operación.';
+    }
     finally { busy.value = false; }
   }
   async function selectInternal(id: string) {
@@ -25,7 +42,9 @@ export function createLab() {
       const inspected = await client.inspect(id);
       catalog.value = catalog.value.map(i => i.id === id ? inspected.info : i);
       active.value = inspected;
+      return inspected;
     }
+    return null;
   }
   async function refreshInternal(preferred?: string) {
     const prior = preferred ?? active.value?.info.id;
@@ -34,10 +53,20 @@ export function createLab() {
     const id = catalog.value.some(i => i.id === prior) ? prior : catalog.value[0]?.id;
     await selectInternal(id ?? '');
   }
+  async function refreshCreated(created: ScenarioInfo) {
+    await refreshInternal(created.id);
+    if (active.value?.info.id !== created.id || active.value.info.head !== created.head) throw Error('Estado posterior distinto del acuse');
+  }
   function requireActive(source: ScenarioInfo) {
     if (active.value?.info.id!==source.id || active.value.info.head!==source.head) throw Error('El escenario cambió. Prepará nuevamente la operación.');
   }
-  return { catalog, active, busy, error, notice,
+  return { catalog, active, busy, error, notice, reconciliation, refreshedAfterWrite,
+    acknowledgeReconciliation: () => {
+      if (!busy.value && reconciliation.value && refreshedAfterWrite.value) {
+        reconciliation.value = ''; refreshedAfterWrite.value = false; error.value = '';
+        notice.value = 'Reconciliación reconocida por el operador.';
+      }
+    },
     async plan(source: ScenarioView, request: PlanRequest): Promise<SimulationResult|null> {
       let result: SimulationResult|null = null;
       await run(async()=>{requireActive(source.info); result=await client.plan(source,request); notice.value='Consulta matemática finalizada. No se registró ningún desembolso.';});
@@ -58,38 +87,44 @@ export function createLab() {
       return result;
     },
     applyOperation: (source: ScenarioInfo, operation: Obj) => run(async()=>{
-      requireActive(source);
+      requireReconciled(); requireActive(source);
       active.value=null; // nunca mantener una cabeza posiblemente obsoleta tras un intento de escritura
       const applied = await client.applyOperation(source,operation);
       // El acuse de escritura y la lectura posterior son dos resultados distintos.
       catalog.value = catalog.value.map(i => i.id === applied.id ? applied : i);
-      try { await selectInternal(source.id); }
-      catch { throw Error('Operación hipotética confirmada, pero no se pudo actualizar la vista. Actualizá el catálogo; no repitas la operación.'); }
+      await afterWrite(async () => {
+        const inspected = await selectInternal(source.id);
+        if (inspected?.info.head !== applied.head) throw Error('Cabeza posterior distinta del acuse');
+      });
       notice.value='Operación hipotética aplicada. Estado y registro actualizados.';
     }),
-    refresh: () => run(() => refreshInternal()),
-    select: (id: string) => run(() => selectInternal(id)),
+    refresh: () => run(async () => { refreshedAfterWrite.value = false; await refreshInternal(); if (reconciliation.value) refreshedAfterWrite.value = true; }),
+    select: (id: string) => run(async () => { await selectInternal(id); }),
     createExample: (id: string, label: string) => run(async () => {
+      requireReconciled();
       const created = await client.createExample(id, label);
-      await refreshInternal(created.id); notice.value = 'Escenario creado. Sin aportes constituidos.';
+      await afterWrite(() => refreshCreated(created)); notice.value = 'Escenario creado. Sin aportes constituidos.';
     }),
     forkActive: (id: string, label: string) => run(async () => {
+      requireReconciled();
       const source = active.value?.info;
       if (!source) throw Error('Seleccioná un escenario');
       const fork = await client.fork(source, id, label);
-      await refreshInternal(fork.id); notice.value = 'Rama creada. El escenario de origen permanece intacto.';
+      await afterWrite(() => refreshCreated(fork)); notice.value = 'Rama creada. El escenario de origen permanece intacto.';
     }),
     removeActive: () => run(async () => {
+      requireReconciled();
       const source = active.value?.info;
       if (!source) throw Error('Seleccioná un escenario');
       await client.remove(source);
-      await refreshInternal(); notice.value = 'Escenario retirado del catálogo temporal.';
+      await afterWrite(async () => { await refreshInternal(); if (catalog.value.some(i => i.id === source.id)) throw Error('Retiro no reconciliado'); }); notice.value = 'Escenario retirado del catálogo temporal.';
     }),
     importFile: (file: File, digest: string) => run(async () => {
+      requireReconciled();
       if (file.size > 16 * 1024 * 1024) throw Error('Archivo superior a 16 MiB');
       const archive = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(await file.arrayBuffer());
       const restored = await client.importArchive(archive, digest.trim() || null);
-      await refreshInternal(restored.id); notice.value = 'Escenario reconstruido por el laboratorio.';
+      await afterWrite(() => refreshCreated(restored)); notice.value = 'Escenario reconstruido por el laboratorio.';
     }),
     exportActive: () => run(async () => {
       const id = active.value?.info.id;

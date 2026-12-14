@@ -16,8 +16,8 @@ const messages: Record<string, string> = {
 };
 class ExplicitRejection extends Error {}
 export class UnconfirmedWrite extends Error {
-  constructor(cause: unknown) {
-    super('Resultado indeterminado: respuesta ausente o incompatible; no se confirmó la escritura. Actualizá el catálogo y comprobá el historial antes de volver a intentar.', {cause});
+  constructor(cause: unknown, context = '') {
+    super(`${context ? context + '. ' : ''}Resultado indeterminado: respuesta ausente o incompatible; no se confirmó la escritura. Actualizá el catálogo y comprobá el historial antes de volver a intentar.`, {cause});
   }
 }
 export function createClient(transport: typeof fetch = fetch) {
@@ -30,10 +30,14 @@ export function createClient(transport: typeof fetch = fetch) {
     if (!response.ok || !(typeof expected === 'string' ? data.status === expected : typeof data.status === 'string' && expected.includes(data.status))) {
       const reason = typeof data.reason === 'string' ? data.reason : `HTTP ${response.status}`;
       const message = Object.hasOwn(messages, reason) ? messages[reason] : `Operación no confirmada (${reason})`;
-      if (data.status === 'Rejected' && data.effectiveAuthorization === false && typeof data.reason === 'string') throw new ExplicitRejection(message);
+      if (Object.keys(data).length === 3 && data.status === 'Rejected' && data.effectiveAuthorization === false && typeof data.reason === 'string') throw new ExplicitRejection(message);
       throw Error(message);
     }
     return data;
+  }
+  async function write<T>(task: () => Promise<T>, context = ''): Promise<T> {
+    try { return await task(); }
+    catch (e) { if (e instanceof ExplicitRejection) throw e; throw new UnconfirmedWrite(e, context); }
   }
   function metadata(id: string, label: string) {
     if (!isId(id) || !label.trim() || label.length > 128) throw Error('Completá un identificador válido y un nombre de hasta 128 caracteres.');
@@ -56,22 +60,29 @@ export function createClient(transport: typeof fetch = fetch) {
       const e = await call('example', {}, 'Example');
       const g = object(e.genesis);
       if (g.mode !== 'Hypothetical' || g.profile !== 'nominal-absolute/v1') throw Error('Ejemplo incompatible');
-      const r = info((await call('create', { metadata: meta, genesis: g }, 'Created')).info);
-      if (r.id !== id) throw Error('Identidad de creación inválida');
-      return r;
+      return write(async () => {
+        const response = await call('create', { metadata: meta, genesis: g }, 'Created');
+        const r = info(response.info);
+        if (response.effectiveAuthorization !== false || r.id !== id || r.label !== meta.label || r.operationCount !== 0 || r.parent !== null) throw Error('Identidad de creación inválida');
+        return r;
+      }, `Creación de ${id}`);
     },
     async fork(source: ScenarioInfo, id: string, label: string): Promise<ScenarioInfo> {
       const meta = metadata(id, label);
       if (!isId(source.id) || !isDigest(source.head) || source.id === id) throw Error('Origen o identificador de rama inválido');
-      const response = await call('fork', { id: source.id, head: source.head, metadata: meta }, 'Forked');
-      let r: ScenarioInfo;
-      try { r = info(response.info); } catch { throw Error('Bifurcación incompatible'); }
-      if (r.id !== id || r.root !== source.root || r.head !== source.head || r.operationCount !== source.operationCount || r.parent?.id !== source.id || r.parent.head !== source.head || r.parent.operationCount !== source.operationCount) throw Error('Bifurcación incompatible');
-      return r;
+      return write(async () => {
+        const response = await call('fork', { id: source.id, head: source.head, metadata: meta }, 'Forked');
+        const r = info(response.info);
+        if (response.effectiveAuthorization !== false || r.id !== id || r.label !== meta.label || r.root !== source.root || r.head !== source.head || r.operationCount !== source.operationCount || r.parent?.id !== source.id || r.parent.head !== source.head || r.parent.operationCount !== source.operationCount) throw Error('Bifurcación incompatible');
+        return r;
+      }, `Bifurcación incompatible o sin acuse (${source.id} → ${id})`);
     },
     async remove(source: ScenarioInfo): Promise<void> {
       if (!isId(source.id) || !isDigest(source.head)) throw Error('Origen inválido');
-      await call('remove', { id: source.id, head: source.head }, 'Removed');
+      await write(async () => {
+        const response = await call('remove', { id: source.id, head: source.head }, 'Removed');
+        if (Object.keys(response).length !== 1) throw Error('Acuse de retiro incompatible');
+      }, `Retiro de ${source.id}`);
     },
     async plan(source: ScenarioView, request: PlanRequest): Promise<SimulationResult> {
       if (!isId(source.info.id) || !isDigest(source.info.head)) throw Error('Origen inválido');
@@ -98,17 +109,24 @@ export function createClient(transport: typeof fetch = fetch) {
       try {
         const result = await call('apply', {id:source.id, head:source.head, operation}, 'Applied');
         const next = info(result.info);
-        if (result.effectiveAuthorization!==false || next.id!==source.id || next.root!==source.root || next.head===source.head || next.operationCount!==source.operationCount+1) throw Error('Respuesta de operación incompatible.');
+        if (result.effectiveAuthorization!==false || next.id!==source.id || next.label!==source.label || next.root!==source.root || JSON.stringify(next.parent)!==JSON.stringify(source.parent) || next.head===source.head || next.operationCount!==source.operationCount+1) throw Error('Respuesta de operación incompatible.');
         return next;
       } catch (e) {
         if (e instanceof ExplicitRejection) throw e;
-        throw new UnconfirmedWrite(e);
+        throw new UnconfirmedWrite(e, `Operación en ${source.id}`);
       }
     },
     async importArchive(archive: string, expectedDigest: string | null): Promise<ScenarioInfo> {
       if (new TextEncoder().encode(archive).byteLength > 16 * 1024 * 1024) throw Error('Archivo superior a 16 MiB');
       if (expectedDigest !== null && !isDigest(expectedDigest)) throw Error('Huella esperada inválida');
-      return info((await call('import', { archive, expectedDigest }, 'Restored')).info);
+      return write(async () => {
+        const response = await call('import', { archive, expectedDigest }, 'Restored');
+        const r = info(response.info), envelope = object(JSON.parse(archive)), b = object(envelope.body), meta = object(b.metadata);
+        const parent = b.parent === null ? null : object(b.parent);
+        const parentMatches = parent === null ? r.parent === null : r.parent !== null && r.parent.id === parent.id && r.parent.head === parent.head && r.parent.operationCount === parent.operationCount;
+        if (response.effectiveAuthorization !== false || r.id !== meta.id || r.label !== meta.label || r.root !== b.root || r.head !== b.head || !Array.isArray(b.entries) || r.operationCount !== b.entries.length || !parentMatches || (expectedDigest !== null && envelope.archiveDigest !== expectedDigest)) throw Error('Reconstrucción incompatible');
+        return r;
+      }, 'Reconstrucción de archivo');
     },
     async exportArchive(id: string): Promise<{ archive: string; digest: string }> {
       if (!isId(id)) throw Error('Identificador inválido');

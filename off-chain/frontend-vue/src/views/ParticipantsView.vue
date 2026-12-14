@@ -14,7 +14,7 @@ const filtered = computed(() => {
     <div class="page-head"><div class="min-w-0"><p class="eyebrow">Proyecto / {{ active.info.id }}</p><h1>Participantes</h1><p class="muted mt-2">Identidades y roles derivados de los acuerdos, necesidades y compromisos de la instantánea.</p></div><span class="pill">{{ active.participants.length }} identidades</span></div>
     <section class="panel p-5">
       <div class="section-head"><div><h2>Relaciones económicas registradas</h2><p class="muted text-sm mt-1">Una identidad puede asumir varios roles, cada uno con su ámbito.</p></div><div><label class="field-label" for="participant-filter">Buscar por identidad, rol o ámbito</label><input id="participant-filter" v-model="query" class="field w-full" maxlength="128" /></div></div>
-      <div v-if="filtered.length" class="overflow-x-auto mt-4">
+      <div v-if="filtered.length" class="overflow-x-auto mt-4" tabindex="0" role="region" aria-label="Participantes del proyecto">
         <table class="participant-table"><thead><tr><th scope="col">Identidad</th><th scope="col">Rol y ámbito registrado</th></tr></thead><tbody>
           <tr v-for="p in filtered" :key="p.id"><th scope="row" class="mono break-anywhere">{{ p.id }}</th><td><div v-for="r in p.roles" :key="r.role" class="mb-3 last:mb-0"><span class="pill">{{ r.role }}</span><p class="muted text-xs mt-1 break-anywhere">{{ r.scopes.join(' · ') }}</p></div></td></tr>
         </tbody></table>

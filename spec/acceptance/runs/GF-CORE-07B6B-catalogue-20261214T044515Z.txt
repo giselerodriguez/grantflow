@@ -1,0 +1,65 @@
+TAP version 13
+# Subtest: creación aplicada con acuse perdido no se reintenta
+ok 1 - creación aplicada con acuse perdido no se reintenta
+  ---
+  duration_ms: 36.393472
+  type: 'test'
+  ...
+# Subtest: bifurcación aplicada con acuse perdido conserva el origen
+ok 2 - bifurcación aplicada con acuse perdido conserva el origen
+  ---
+  duration_ms: 17.872012
+  type: 'test'
+  ...
+# Subtest: retiro aplicado con acuse perdido no implica recuperación ni reintento
+ok 3 - retiro aplicado con acuse perdido no implica recuperación ni reintento
+  ---
+  duration_ms: 10.251713
+  type: 'test'
+  ...
+# Subtest: importación aplicada con acuse perdido conserva el archivo original
+ok 4 - importación aplicada con acuse perdido conserva el archivo original
+  ---
+  duration_ms: 18.409035
+  type: 'test'
+  ...
+# Subtest: lectura previa fallida y rechazo explícito no se confunden con escritura indeterminada
+ok 5 - lectura previa fallida y rechazo explícito no se confunden con escritura indeterminada
+  ---
+  duration_ms: 9.589552
+  type: 'test'
+  ...
+# Subtest: acuses de catálogo inconsistentes se clasifican como indeterminados
+ok 6 - acuses de catálogo inconsistentes se clasifican como indeterminados
+  ---
+  duration_ms: 19.455206
+  type: 'test'
+  ...
+# Subtest: rechazo contradictorio o respuesta de operación con procedencia alterada no confirma escritura
+ok 7 - rechazo contradictorio o respuesta de operación con procedencia alterada no confirma escritura
+  ---
+  duration_ms: 9.17606
+  type: 'test'
+  ...
+# Subtest: entradas hostiles no alteran catálogo ni contaminan prototipos
+ok 8 - entradas hostiles no alteran catálogo ni contaminan prototipos
+  ---
+  duration_ms: 17.59776
+  type: 'test'
+  ...
+# Subtest: contraste de pares declarados y regiones desplazables accesibles por teclado
+ok 9 - contraste de pares declarados y regiones desplazables accesibles por teclado
+  ---
+  duration_ms: 2.292278
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 263.861673
+EXIT_CODE=0

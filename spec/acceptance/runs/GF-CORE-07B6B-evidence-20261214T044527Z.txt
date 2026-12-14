@@ -1,0 +1,23 @@
+TAP version 13
+# Subtest: cuatro exportaciones verifican caso adaptativo y conservación con déficit al cerrar
+ok 1 - cuatro exportaciones verifican caso adaptativo y conservación con déficit al cerrar
+  ---
+  duration_ms: 132.442348
+  type: 'test'
+  ...
+# Subtest: verificador de exportaciones rechaza informe alterado y archivo de fase equivocada
+ok 2 - verificador de exportaciones rechaza informe alterado y archivo de fase equivocada
+  ---
+  duration_ms: 108.209501
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 363.489716
+EXIT_CODE=0

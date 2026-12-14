@@ -218,3 +218,35 @@
   .financial-table td:not(:last-child) { min-width: 7rem; }
   .technical-json { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 24rem; overflow: auto; font-size: .75rem; }
 }
+
+/* CORE-07B6B: foco visible y reflujo sin estilos en línea. */
+@layer components {
+  .topbar :focus-visible { outline-color: #FFFFFF; }
+  .stat { flex-wrap: wrap; overflow-wrap: anywhere; }
+  .stat dd { min-width: 0; overflow-wrap: anywhere; }
+  .field { max-width: 100%; }
+  .technical-json:focus-visible, .overflow-x-auto:focus-visible { outline-offset: -2px; }
+  @media (max-width: 480px) { .topbar { flex-wrap: wrap; padding-block: .5rem; } }
+}
+
+/* CORE-07B6B: menú lateral modal nativo, sin duplicar el selector ni las rutas. */
+@layer components {
+  .drawer-heading { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: .75rem; }
+  .menu-toggle, .drawer-close { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 44px; height: 44px; border-radius: 6px; cursor: pointer; }
+  .menu-toggle { border: 1px solid #87BBCE; color: #FFFFFF; }
+  .drawer-close { border: 1px solid var(--gf-outline); color: var(--gf-on-surface); }
+  .mobile-drawer { position: fixed; inset: 0 auto 0 0; margin: 0; padding: 0; width: min(20rem, calc(100vw - 2.75rem)); max-width: 100%; height: 100%; height: 100dvh; max-height: none; overflow-y: auto; overscroll-behavior: contain; color: var(--gf-on-surface); border: 0; border-right: 1px solid var(--gf-outline-variant); box-shadow: 12px 0 40px #0003; }
+  .mobile-drawer:not([open]) { display: none; }
+  .mobile-drawer[open] { animation: drawer-enter .16s ease-out; }
+  .mobile-drawer::backdrop { background: rgb(0 0 0 / .54); }
+  .drawer-inner { padding: 1rem; padding-bottom: max(1rem, env(safe-area-inset-bottom)); min-height: 100%; }
+  .mobile-drawer .nav-item { min-height: 44px; }
+  html:has(.mobile-drawer[open]) { overflow: hidden; }
+  @keyframes drawer-enter { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+  @media (prefers-reduced-motion: reduce) { .mobile-drawer[open] { animation: none; } }
+  @media (max-width: 800px) {
+    .topbar { padding-inline: .75rem; padding-block: .4rem; flex-wrap: wrap; gap: .5rem; }
+    .topbar-actions { gap: .5rem; min-width: 0; justify-content: flex-start; }
+    .topbar .theme-button { min-height: 44px; }
+  }
+}

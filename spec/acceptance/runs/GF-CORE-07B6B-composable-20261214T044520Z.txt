@@ -1,0 +1,41 @@
+TAP version 13
+# Subtest: doble envío durante escritura pendiente se excluye antes de otra solicitud
+ok 1 - doble envío durante escritura pendiente se excluye antes de otra solicitud
+  ---
+  duration_ms: 49.067403
+  type: 'test'
+  ...
+# Subtest: acuse financiero perdido bloquea escrituras incluso tras navegar hasta reconciliar explícitamente
+ok 2 - acuse financiero perdido bloquea escrituras incluso tras navegar hasta reconciliar explícitamente
+  ---
+  duration_ms: 30.447927
+  type: 'test'
+  ...
+# Subtest: escritura confirmada con inspección fallida no se presenta como rechazada
+ok 3 - escritura confirmada con inspección fallida no se presenta como rechazada
+  ---
+  duration_ms: 16.645549
+  type: 'test'
+  ...
+# Subtest: catálogo con acuse perdido no permite otra mutación y se reconcilia sin reenvío
+ok 4 - catálogo con acuse perdido no permite otra mutación y se reconcilia sin reenvío
+  ---
+  duration_ms: 17.1755
+  type: 'test'
+  ...
+# Subtest: lectura tardía y selección simultánea no mezclan instantáneas ni conceden acuse falso
+ok 5 - lectura tardía y selección simultánea no mezclan instantáneas ni conceden acuse falso
+  ---
+  duration_ms: 13.601235
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 280.319993
+EXIT_CODE=0
