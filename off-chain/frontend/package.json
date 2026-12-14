@@ -1,0 +1,12 @@
+{
+  "name": "grantflow-scenario-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "node server.mjs",
+    "test": "node --test --test-reporter=tap ../tests/gf-core07a-frontend.test.mjs",
+    "check": "node --check app.js && node --check server.mjs && node --check example.mjs"
+  }
+}
