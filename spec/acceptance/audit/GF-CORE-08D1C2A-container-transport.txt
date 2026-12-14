@@ -1,0 +1,8 @@
+PASS base_files_sha256 269
+PASS base_manifests_sha256 13
+PASS new_files_sha256 3
+PASS sintaxis Python 3.13.5
+PASS transporte simulado: identidad, marcadores, orden asincrona, cierre
+PASS transporte simulado: EOF antes del marcador se rechaza
+POSTGRES_EXECUTED=false
+EXIT_CODE=0

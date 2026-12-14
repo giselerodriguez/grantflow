@@ -1,0 +1,22 @@
+FIXTURE token=8f01e0726d3b45aab1c70099340952ce workspace_a=13e7a239-b8c5-493a-8bb0-c61595a0fbb0 workspace_b=363c4669-774b-40ac-98d1-773f4484772b
+SESSIONS observer=118754 writer=118761 admin=118768 other=118775
+LOCK_OBSERVED waiter=118768 holder=118761
+PASS C2A-01 escritor primero y revocacion posterior
+LOCK_OBSERVED waiter=118761 holder=118768
+LOCK_OBSERVED waiter=118761 holder=118768
+LOCK_OBSERVED waiter=118761 holder=118768
+LOCK_OBSERVED waiter=118761 holder=118768
+PASS C2A-02 revocacion primero deniega escritura
+PASS C2A-03 locks compartidos compatibles
+LOCK_OBSERVED waiter=118768 holder=118761
+LOCK_OBSERVED waiter=118761 holder=118768
+PASS C2A-04 desactivacion global serializada en ambos ordenes
+PASS C2A-05 concesiones independientes sin bloqueo global
+LOCK_OBSERVED waiter=118768 holder=118761
+PASS C2A-06 rollback escritor libera autoridad
+LOCK_OBSERVED waiter=118761 holder=118768
+PASS C2A-07 rollback de revocacion conserva autoridad
+PASS C2A-08 comprobacion inicial no sustituye revalidacion
+CLEANUP fixture eliminado y ausencia verificada
+PASS C2A-09 limpieza sin residuos
+EXIT_CODE=0
