@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: transaccion escritora confirma antes de retornar y libera cliente
+ok 1 - transaccion escritora confirma antes de retornar y libera cliente
+  ---
+  duration_ms: 1.213591
+  type: 'test'
+  ...
+# Subtest: fallo de escritura hace rollback y fallo de commit queda indeterminado
+ok 2 - fallo de escritura hace rollback y fallo de commit queda indeterminado
+  ---
+  duration_ms: 0.642744
+  type: 'test'
+  ...
+# Subtest: creacion deriva genesis y vista; acuse atomico y repeticion no ejecuta SQL de escritura
+ok 3 - creacion deriva genesis y vista; acuse atomico y repeticion no ejecuta SQL de escritura
+  ---
+  duration_ms: 8.789155
+  type: 'test'
+  ...
+# Subtest: conflicto de clave y colision concurrente devuelven acuse sin mutacion
+ok 4 - conflicto de clave y colision concurrente devuelven acuse sin mutacion
+  ---
+  duration_ms: 17.374627
+  type: 'test'
+  ...
+# Subtest: identidad reservada y genesis rechazada producen solo acuse definitivo
+ok 5 - identidad reservada y genesis rechazada producen solo acuse definitivo
+  ---
+  duration_ms: 6.787394
+  type: 'test'
+  ...
+# Subtest: append verifica replay y cabeza bloqueada antes de insertar un sucesor
+ok 6 - append verifica replay y cabeza bloqueada antes de insertar un sucesor
+  ---
+  duration_ms: 35.511955
+  type: 'test'
+  ...
+# Subtest: solicitud ambigua o version no canonica se rechaza antes de SQL
+ok 7 - solicitud ambigua o version no canonica se rechaza antes de SQL
+  ---
+  duration_ms: 1.249685
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 202.079728

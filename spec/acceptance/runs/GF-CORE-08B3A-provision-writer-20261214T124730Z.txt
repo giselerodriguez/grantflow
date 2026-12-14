@@ -1,0 +1,2 @@
+PASS gf_lab_writer creado; miembro runtime de simulaciones, sin privilegios administrativos
+EXIT_CODE=0
