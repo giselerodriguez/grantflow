@@ -1,0 +1,17 @@
+✔ C4 identity: stable principal derives from verified issuer and subject (3.432972ms)
+✔ C4 identity: rejects wrong key signature algorithm and malformed encoding (0.937553ms)
+✔ C4 identity: issuer audience validity and lifetime fail closed (1.682165ms)
+✔ C4 identity: signed extra or duplicate claims cannot select authority (1.025072ms)
+✔ C4 gateway: forged identity and invalid routes never acquire SQL (2.066606ms)
+✔ C4 gateway: reader and receipt use only verified principal and fixed capability (1.729511ms)
+✔ C4 gateway: valid signature never replaces membership or mutation capability (3.10939ms)
+✔ C4 gateway: masks internal errors but preserves unknown commit without retry (16.948402ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 100.010462
+EXIT_CODE=0

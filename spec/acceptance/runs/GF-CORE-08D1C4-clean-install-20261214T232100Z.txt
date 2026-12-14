@@ -1,0 +1,12 @@
+FRESH_CONTAINER=grantflow-c4-fresh-80835f1288104c9d9762d95b3cd5e044
+PASS C4 fresh migration=001 sha256=2721602d00628a95c9a68784e89002efd39e03c79a0765bffa505cd4539bf7fc
+PASS C4 fresh controles históricos 001: 5/5 (regresión)
+PASS C4 fresh bootstrap y logins SCRAM
+PASS C4 fresh migration=002 sha256=8cd3c16383f3fb4eb7ac982f42c0c6c2b0e33d02541ec149a65500953e1e87c4
+PASS C4 fresh migration=003 sha256=6efb7f61d794ff43c11dd391a3c65aebc9ece8e8b8be52472793081671200714
+PASS C4 fresh migration=004 sha256=3419eb31ced3a20e5530119e533e2a3b1543086bc3695edc937ba39c95de7e03
+PASS C4 fresh migration=005 sha256=1bc51c18b1cc4682efdd25475974c0a564b7b12a7c89037395d4246e75cd008c
+PASS C4 fresh esquema final y frontera SQL
+PASS C4 fresh contenedor descartado
+PASS C4 instalación limpia 001-005
+EXIT_CODE=0

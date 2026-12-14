@@ -1,0 +1,20 @@
+FIXTURE token=561eebc2-355f-4073-a07a-5fe3f0b19603 workspace_a=c678c8d3-bd40-4418-aaf7-d4bb6921bfbc workspace_b=c4cbd58c-0c70-455d-b4b5-f0fa53719f4a
+✔ C3C SQL seven domain tables force RLS and operational roles cannot bypass ownership (374.501943ms)
+✔ C3C SQL missing malformed and unauthorized context exposes no domain rows (203.459873ms)
+✔ C3C SQL omitted workspace filters remain scoped on all seven tables (42.110947ms)
+✔ C3C SQL receipt scope binds principal and requires current read permission (28.073948ms)
+✔ C3C SQL writer cannot insert foreign workspace or principal receipts nor update foreign rows (206.694487ms)
+✔ C3C SQL reader cannot mutate and retire cannot insert economic nodes or simulate receipt (321.1454ms)
+✔ C3C SQL revoked grants and row_security off fail closed for new statements (588.758228ms)
+RLS_INITPLAN [{"name":"InitPlan 1","loops":1,"rows":1}]
+PASS C3C fixtures eliminados y ausencia verificada
+✔ C3C SQL authority predicate is uncorrelated initplan in representative history scan (16.200193ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2211.167321
+EXIT_CODE=0

@@ -1,5 +1,7 @@
 # PostgreSQL de laboratorio — GF-CORE-08B1
 
+> Documento histórico de la migración 001. La secuencia vigente 001–005, la frontera institucional y la campaña aislada de instalación se describen en [GF-CORE-08D1C4](../../spec/GF-CORE-08D1C4-institutional-identity.md). No reaplicar migraciones ni reprovisionar una instancia existente.
+
 Infraestructura local y migración inicial del repositorio de simulaciones. No es SP-PostgreSQL financiero. No modifica AE, GM, SP-Reference, archivos de escenario, frontend ni dependencias Node. Sin datos reales, sin publicación externa.
 
 ## Entorno

@@ -1,0 +1,18 @@
+BEGIN
+SET
+SET
+SET
+ pg_advisory_xact_lock 
+-----------------------
+ 
+(1 row)
+
+DO
+REVOKE
+GRANT ROLE
+CREATE FUNCTION
+DO
+INSERT 0 1
+COMMIT
+PASS migracion 005 aplicada
+EXIT_CODE=0

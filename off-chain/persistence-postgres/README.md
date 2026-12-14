@@ -1,6 +1,6 @@
 # GF-CORE-08B2A — Conexión lectora PostgreSQL
 
-> **Nota de vigencia (GF-CORE-08D1C3C):** este documento conserva el diseño histórico del incremento que describe. Para la API institucional actual, el estado de RLS, las migraciones y el presupuesto de consultas, consultar [GF-CORE-08D1C3C](../../spec/GF-CORE-08D1C3C-domain-rls.md). No usar las firmas anteriores ni ejecutar pruebas de versiones viejas contra el esquema actual sin adaptación.
+> **Nota de vigencia (GF-CORE-08D1C4):** este documento conserva el diseño histórico del incremento que describe. Consultar [GF-CORE-08D1C3C](../../spec/GF-CORE-08D1C3C-domain-rls.md) para RLS y presupuesto SQL, y [GF-CORE-08D1C4](../../spec/GF-CORE-08D1C4-institutional-identity.md) para el contrato actual de identidad, acuse completo y privilegios. No usar firmas o pruebas de versiones antiguas contra el esquema actual sin adaptación.
 
 Primer tramo de 08B2. Paquete aislado del frontend y del off-chain histórico. `pg` 8.23.1 exacto; pnpm 12.29.0. Generar lockfile en WSL y conservarlo en el commit; no cambiar los lockfiles existentes. Instalar con `--frozen-lockfile --ignore-scripts` después de resolver el lockfile; auditar antes de ejecutar el driver. No se incluye lockfile inventado. Los tests unitarios no importan pg; los de integración requieren servidor 17.12 y cuenta lectora real.
 

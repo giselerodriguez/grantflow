@@ -1,0 +1,17 @@
+FIXTURE token=6e1efcac-b2e1-4b47-87ee-2ac9d2c011da workspace_a=6408ea0d-f44c-4d54-a041-a91fc7bec52f workspace_b=cd5b0321-7eb5-49a2-8efe-34bd44ebff99
+✔ C3A SQL authorized catalog pagination and foreign resource isolation (35.157229ms)
+✔ C3A SQL views history and exact replay remain coherent (36.057413ms)
+✔ C3A SQL every route denies absent workspace grant (6.727472ms)
+✔ C3A SQL same key for distinct principals never returns foreign receipt (11.206834ms)
+✔ C4 SQL full receipt requires current scenario reading (3.387288ms)
+PASS C3A fixtures eliminados y ausencia verificada
+✔ C3A SQL revocation is checked on each new reader request (649.61111ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1371.623954
+EXIT_CODE=0

@@ -50,7 +50,7 @@ test('C3C SQL missing malformed and unauthorized context exposes no domain rows'
   for(const pool of [reader,writer])assert.deepEqual(await raw(pool,null,allScopes),emptyScopes);
   for(const values of [['not-a-uuid',p,'read'],[a,'bad actor','read'],[a,p,'bad'],[a,absent,'read'],[b,q,'read'],[a,p,'simulate'],[a,z,'read']])assert.deepEqual(await raw(reader,values,allScopes),emptyScopes);
   for(const values of [[a,p,'read'],[a,z,'simulate'],[b,q,'simulate']])assert.deepEqual(await raw(writer,values,allScopes),emptyScopes);
-  assert.deepEqual(await raw(writer,[a,p,'simulate'],async c=>{await c.query('SET LOCAL ROLE gf_lab_runtime');return allScopes(c);}),emptyScopes);
+  await assert.rejects(raw(writer,[a,p,'simulate'],c=>c.query('SET LOCAL ROLE gf_lab_runtime')),denied);
   for(const pool of [reader,writer])for(const role of ['gf_admin','gf_lab_auth_guard'])await assert.rejects(raw(pool,null,c=>c.query(`SET LOCAL ROLE ${role}`)),denied);
 });
 test('C3C SQL omitted workspace filters remain scoped on all seven tables',async()=>{
@@ -63,14 +63,16 @@ test('C3C SQL omitted workspace filters remain scoped on all seven tables',async
   assert.equal(first.rows[0].pid,second.rows[0].pid);assert.equal(first.rows[0].workspace,a);assert.equal(second.rows[0].workspace,b);
   assert.equal((await reader.query('SELECT count(*)::int AS n FROM gf_lab.workspace')).rows[0].n,0);
 });
-test('C3C SQL receipt scope binds principal even with same key and independent reconciliation',async()=>{
-  for(const [w,actor,key] of [[a,p,qa.key],[a,q,qpeer.key],[b,p,qb.key],[a,z,zkey]]){
+test('C3C SQL receipt scope binds principal and requires current read permission',async()=>{
+  for(const [w,actor,key] of [[a,p,qa.key],[a,q,qpeer.key],[b,p,qb.key]]){
     await withAuthorizedRead(reader,scope(w,actor,'own-receipt'),async c=>{
       const {rows}=await c.query('SELECT workspace_id::text AS workspace,principal_id,request_key::text AS key FROM gf_lab.request_receipt');
       assert.deepEqual(rows,[{workspace:w,principal_id:actor,key}]);
       const scopes=await allScopes(c);assert.deepEqual(scopes,{...emptyScopes,request_receipt:[w]});
     });
   }
+  await assert.rejects(createReader(reader,a,z).receipt(zkey),{name:'AuthorityDenied'});
+  assert.deepEqual(await raw(reader,[a,z,'own-receipt'],allScopes),emptyScopes);
   assert.deepEqual((await createReader(reader,a,p).receipt(qa.key)).response,sa);
   assert.deepEqual((await createReader(reader,b,p).receipt(qb.key)).response,sb);
 });
@@ -95,7 +97,7 @@ test('C3C SQL reader cannot mutate and retire cannot insert economic nodes or si
 });
 test('C3C SQL revoked grants and row_security off fail closed for new statements',async()=>{
   sql(`UPDATE gf_lab.auth_workspace_grant SET can_read=false WHERE workspace_id='${a}' AND principal_id='${p}';`);
-  try{assert.deepEqual(await raw(reader,[a,p,'read'],allScopes),emptyScopes);assert.deepEqual(await raw(writer,[a,p,'simulate'],allScopes),emptyScopes);assert.deepEqual(await raw(reader,[a,p,'own-receipt'],allScopes),{...emptyScopes,request_receipt:[a]});}
+  try{assert.deepEqual(await raw(reader,[a,p,'read'],allScopes),emptyScopes);assert.deepEqual(await raw(writer,[a,p,'simulate'],allScopes),emptyScopes);assert.deepEqual(await raw(reader,[a,p,'own-receipt'],allScopes),emptyScopes);}
   finally{sql(`UPDATE gf_lab.auth_workspace_grant SET can_read=true WHERE workspace_id='${a}' AND principal_id='${p}';`);}
   sql(`UPDATE gf_lab.auth_principal SET active=false WHERE principal_id='${p}';`);
   try{assert.deepEqual(await raw(reader,[a,p,'own-receipt'],allScopes),emptyScopes);assert.deepEqual(await raw(writer,[b,p,'simulate'],allScopes),emptyScopes);}

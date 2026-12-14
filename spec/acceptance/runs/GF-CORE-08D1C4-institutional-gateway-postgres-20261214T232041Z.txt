@@ -1,0 +1,18 @@
+FIXTURE token=cd85a184-a3b9-4f08-aab8-141483b45ec9 workspace_a=51faf8f0-e1ab-4b6a-afb2-1248bd899323 workspace_b=ef9a14ca-00d9-4ccc-b334-438c367f5643
+✔ C4 SQL: forged identity and forbidden workspace cannot create effects or receipts (381.329905ms)
+✔ C4 SQL: verified principals isolate identical request keys and exact receipts (56.260811ms)
+✔ C4 SQL: revoked simulate still allows own full receipt only while read and receipt remain (617.744905ms)
+✔ C4 SQL: principal deactivation invalidates previously signed assertions (247.982015ms)
+✔ C4 SQL: real logins lack TEMP SET ROLE and direct authority-table access (116.394099ms)
+LIMIT MODEL_A shared SQL credential remains trusted
+PASS C4 fixtures eliminados y ausencia verificada
+✔ C4 SQL: trusted model residual is explicit and does not authenticate SQL context (11.051386ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1860.491089
+EXIT_CODE=0
