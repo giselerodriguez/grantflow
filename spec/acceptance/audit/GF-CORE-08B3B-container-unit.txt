@@ -1,0 +1,103 @@
+GF-CORE-08B3B — Node v22.16.0; SQL simulado, SP-Reference real
+
+Nuevas pruebas:
+TAP version 13
+# Subtest: fork copia prefijo agrupado y deriva procedencia sin nuevos eventos
+ok 1 - fork copia prefijo agrupado y deriva procedencia sin nuevos eventos
+  ---
+  duration_ms: 9.899134
+  type: 'test'
+  ...
+# Subtest: fork obsoleto o prefijo divergente no publica rama
+ok 2 - fork obsoleto o prefijo divergente no publica rama
+  ---
+  duration_ms: 10.289813
+  type: 'test'
+  ...
+# Subtest: import valida archivo y usa dos lotes de nodos y referencias
+ok 3 - import valida archivo y usa dos lotes de nodos y referencias
+  ---
+  duration_ms: 4.462155
+  type: 'test'
+  ...
+# Subtest: import rechaza digest falso y limite de operaciones antes de mutar
+ok 4 - import rechaza digest falso y limite de operaciones antes de mutar
+  ---
+  duration_ms: 185.975148
+  type: 'test'
+  ...
+# Subtest: import conflicto de nodo existente revierte sin publicar
+ok 5 - import conflicto de nodo existente revierte sin publicar
+  ---
+  duration_ms: 4.487872
+  type: 'test'
+  ...
+# Subtest: retiro incrementa revision sin alterar cabeza ni historial y repeticion conserva acuse
+ok 6 - retiro incrementa revision sin alterar cabeza ni historial y repeticion conserva acuse
+  ---
+  duration_ms: 1.389379
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 348.260639
+
+Regresion dirigida escritor 08B3A (no suma pruebas distintas):
+TAP version 13
+# Subtest: transaccion escritora confirma antes de retornar y libera cliente
+ok 1 - transaccion escritora confirma antes de retornar y libera cliente
+  ---
+  duration_ms: 1.25478
+  type: 'test'
+  ...
+# Subtest: fallo de escritura hace rollback y fallo de commit queda indeterminado
+ok 2 - fallo de escritura hace rollback y fallo de commit queda indeterminado
+  ---
+  duration_ms: 0.564106
+  type: 'test'
+  ...
+# Subtest: creacion deriva genesis y vista; acuse atomico y repeticion no ejecuta SQL de escritura
+ok 3 - creacion deriva genesis y vista; acuse atomico y repeticion no ejecuta SQL de escritura
+  ---
+  duration_ms: 9.590209
+  type: 'test'
+  ...
+# Subtest: conflicto de clave y colision concurrente devuelven acuse sin mutacion
+ok 4 - conflicto de clave y colision concurrente devuelven acuse sin mutacion
+  ---
+  duration_ms: 4.591156
+  type: 'test'
+  ...
+# Subtest: identidad reservada y genesis rechazada producen solo acuse definitivo
+ok 5 - identidad reservada y genesis rechazada producen solo acuse definitivo
+  ---
+  duration_ms: 4.51154
+  type: 'test'
+  ...
+# Subtest: append verifica replay y cabeza bloqueada antes de insertar un sucesor
+ok 6 - append verifica replay y cabeza bloqueada antes de insertar un sucesor
+  ---
+  duration_ms: 34.223432
+  type: 'test'
+  ...
+# Subtest: solicitud ambigua o version no canonica se rechaza antes de SQL
+ok 7 - solicitud ambigua o version no canonica se rechaza antes de SQL
+  ---
+  duration_ms: 1.135674
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 134.370266

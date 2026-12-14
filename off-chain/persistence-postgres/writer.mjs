@@ -1,8 +1,8 @@
-import {randomUUID} from 'node:crypto';
+import {randomUUID,createHash} from 'node:crypto';
 import {createReader} from './reader.mjs';
 import {withWriteTransaction} from './writer-connection.mjs';
 import {encodeCanonical,decodeCanonical,domainDigest} from './codec.mjs';
-import {createScenario,appendScenarioOperation,inspectScenario,exportScenario} from '../application/scenario-lab.mjs';
+import {createScenario,appendScenarioOperation,inspectScenario,exportScenario,forkScenario,importScenario,SCENARIO_LIMITS} from '../application/scenario-lab.mjs';
 const uuid=x=>typeof x==='string'&&/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/.test(x);
 const id=x=>typeof x==='string'&&/^[A-Za-z0-9._:-]{1,128}$/.test(x);
 const hash=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x);
@@ -36,10 +36,18 @@ export function createWriter(pool,workspace,principal){
     return r;
   }
   async function execute(action,input,prepareOutside,persist){
-    const q=decodeCanonical(encodeCanonical(input));
-    need(shape(q,action==='create'?['key','genesis','metadata']:['key','scenarioId','expected','operation'])&&uuid(q.key),'writer_request');
-    if(action==='apply')need(uuid(q.scenarioId)&&shape(q.expected,['head','revision'])&&hash(q.expected.head)&&rev(q.expected.revision),'writer_version');
-    const digest=domainDigest('grantflow/lab-request/v1',{workspace,principal,action,request:q});
+    const fields={create:['key','genesis','metadata'],apply:['key','scenarioId','expected','operation'],fork:['key','scenarioId','expected','metadata'],import:['key','archive','expectedDigest'],remove:['key','scenarioId','expected']};
+    let q,request;
+    if(action==='import'){
+      // No envolver un archivo de 16 MiB en otro JSON: las comillas escapadas
+      // modificarían artificialmente el límite. El digest compromete sus bytes exactos.
+      need(shape(input,fields.import)&&Object.getPrototypeOf(input)===Object.prototype&&Reflect.ownKeys(input).length===3&&fields.import.every(k=>{const d=Object.getOwnPropertyDescriptor(input,k);return d?.enumerable&&'value'in d;}),'writer_request');
+      q={key:input.key,archive:input.archive,expectedDigest:input.expectedDigest};
+      need(uuid(q.key)&&hash(q.expectedDigest)&&typeof q.archive==='string'&&q.archive.isWellFormed()&&Buffer.byteLength(q.archive)<=SCENARIO_LIMITS.bytes,'writer_archive');
+      request={key:q.key,expectedDigest:q.expectedDigest,archiveSha256:createHash('sha256').update(q.archive,'utf8').digest('hex')};
+    }else{q=decodeCanonical(encodeCanonical(input));need(shape(q,fields[action])&&uuid(q.key),'writer_request');request=q;}
+    if(['apply','fork','remove'].includes(action))need(uuid(q.scenarioId)&&shape(q.expected,['head','revision'])&&hash(q.expected.head)&&rev(q.expected.revision),'writer_version');
+    const digest=domainDigest('grantflow/lab-request/v1',{workspace,principal,action,request});
     const previous=await receipt(pool,q.key);if(previous)return replay(previous,digest,action);
     const prepared=await prepareOutside(q);
     return withWriteTransaction(pool,async c=>{
@@ -51,6 +59,24 @@ export function createWriter(pool,workspace,principal){
       await c.query(`INSERT INTO gf_lab.request_receipt (workspace_id,principal_id,request_key,request_digest,action,scenario_id,outcome,response,result_head,result_revision) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)`,[workspace,principal,q.key,digest,action,applied?out.scenarioId:null,out.status,encodeCanonical(out),applied?out.head:null,applied?out.revision:null]);
       return out;
     });
+  }
+  const locked=async(c,q)=>one(c,`SELECT origin_id,head,revision::text AS revision,operation_count,catalog_state FROM gf_lab.scenario WHERE workspace_id=$1 AND scenario_id=$2 FOR UPDATE`,[workspace,q.scenarioId]);
+  const versionFailure=(row,q)=>!row||row.catalog_state!=='Active'?reject('scenario_not_found'):row.head!==q.expected.head||row.revision!==q.expected.revision?reject('stale_scenario'):null;
+  const reserve=async(c,visible)=>{await lock(c,'grantflow/lab-visible-lock/v1',[workspace,visible]);return !await one(c,'SELECT scenario_id FROM gf_lab.scenario WHERE workspace_id=$1 AND visible_id=$2',[workspace,visible]);};
+  function validLabel(b){return b.metadata.label.isWellFormed()&&!b.metadata.label.includes('\0');}
+  async function publish(c,action,origin,p,steps){
+    const b=p.body,scenarioId=randomUUID(),count=b.entries.length;
+    await c.query(`INSERT INTO gf_lab.scenario (workspace_id,scenario_id,origin_id,visible_id,label,head,revision,operation_count,catalog_state,parent_visible_id,parent_head,parent_count) VALUES ($1,$2,$3,$4,$5,$6,0,$7,'Active',$8,$9,$10)`,[workspace,scenarioId,origin,b.metadata.id,b.metadata.label,b.head,count,b.parent?.id??null,b.parent?.head??null,b.parent?.operationCount??null]);
+    await steps(scenarioId);
+    await c.query(`INSERT INTO gf_lab.scenario_view (workspace_id,scenario_id,head,revision,view_digest,project_view) VALUES ($1,$2,$3,0,$4,$5)`,[workspace,scenarioId,b.head,b.viewDigest,p.view]);
+    return result(action,scenarioId,b.head,'0',count);
+  }
+  async function importedOrigin(c,p){
+    const b=p.body,proposed=randomUUID();
+    const inserted=await one(c,`INSERT INTO gf_lab.origin (workspace_id,origin_id,root,implementation_identity,genesis,genesis_snapshot_id) VALUES ($1,$2,$3,$4,$5,$6) ON CONFLICT (workspace_id,root) DO NOTHING RETURNING origin_id`,[workspace,proposed,b.root,p.identityBytes,p.genesisBytes,p.genesisSnapshot]);
+    if(inserted)return inserted.origin_id;
+    const old=await one(c,`SELECT origin_id,implementation_identity,genesis,genesis_snapshot_id FROM gf_lab.origin WHERE workspace_id=$1 AND root=$2`,[workspace,b.root]);
+    need(old&&exact(old.implementation_identity,p.identityBytes)&&exact(old.genesis,p.genesisBytes)&&old.genesis_snapshot_id===p.genesisSnapshot,'stored_origin_conflict');return old.origin_id;
   }
   return Object.freeze({
     create(input){return execute('create',input,q=>{
@@ -94,6 +120,50 @@ export function createWriter(pool,workspace,principal){
       const a=await c.query(`UPDATE gf_lab.scenario SET head=$3,revision=$4,operation_count=$5 WHERE workspace_id=$1 AND scenario_id=$2 AND head=$6 AND revision=$7 AND catalog_state='Active'`,[workspace,q.scenarioId,e.head,next,position,row.head,row.revision]);need(a.rowCount===1,'writer_cas');
       const v=await c.query(`UPDATE gf_lab.scenario_view SET head=$3,revision=$4,view_digest=$5,project_view=$6 WHERE workspace_id=$1 AND scenario_id=$2 AND head=$7 AND revision=$8`,[workspace,q.scenarioId,e.head,next,b.viewDigest,p.view,row.head,row.revision]);need(v.rowCount===1,'writer_view_cas');
       return result('apply',q.scenarioId,e.head,next,position);
+    });},
+    fork(input){return execute('fork',input,async q=>{
+      let restored;try{restored=await reader.restore(q.scenarioId,q.expected);}catch(e){if(e.message==='stale_scenario')return {rejected:reject('stale_scenario')};throw e;}
+      if(!restored)return {rejected:reject('scenario_not_found')};
+      const p=prepare(forkScenario(restored.scenario,q.metadata));if(p.rejected)return p;
+      if(!validLabel(p.body))return {rejected:reject('scenario_metadata')};
+      return p;
+    },async(c,q,p)=>{
+      const row=await locked(c,q),failure=versionFailure(row,q);if(failure)return failure;if(p.rejected)return p.rejected;
+      const b=p.body;need(b.head===row.head&&b.entries.length===row.operation_count,'prepared_count');
+      if(!await reserve(c,b.metadata.id))return reject('scenario_identity_reserved');
+      return publish(c,'fork',row.origin_id,p,async scenarioId=>{
+        const copy=await c.query(`INSERT INTO gf_lab.scenario_step (workspace_id,scenario_id,origin_id,position,head) SELECT workspace_id,$3,origin_id,position,head FROM gf_lab.scenario_step WHERE workspace_id=$1 AND scenario_id=$2 ORDER BY position RETURNING position,head`,[workspace,q.scenarioId,scenarioId]);
+        need(copy.rowCount===row.operation_count+1,'fork_count');
+        const expected=[b.root,...b.entries.map(e=>e.head)];
+        need(copy.rows.every(r=>expected[r.position]===r.head),'fork_chain');
+      });
+    });},
+    import(input){return execute('import',input,q=>{
+      const r=importScenario(q.archive,q.expectedDigest),p=prepare(r);if(p.rejected)return p;
+      const b=p.body;if(!validLabel(b))return {rejected:reject('scenario_metadata')};
+      need(exportScenario(r.scenario).archive===q.archive,'import_archive');
+      const genesis=createScenario(b.genesis,b.metadata);need(genesis.status==='Created','import_genesis');
+      const genesisSnapshot=inspectScenario(genesis.scenario).project.snapshot.snapshotId;
+      const heads=[b.root],previous=[null],snapshots=[genesisSnapshot],operations=[null],positions=[0];
+      for(const e of b.entries){previous.push(heads.at(-1));heads.push(e.head);snapshots.push(e.snapshotId);operations.push(encodeCanonical(e.operation));positions.push(positions.length);}
+      return {...p,genesisSnapshot,genesisBytes:encodeCanonical(b.genesis),identityBytes:encodeCanonical(b.identity),heads,previous,snapshots,operations,positions};
+    },async(c,q,p)=>{
+      if(p.rejected)return p.rejected;const b=p.body;if(!await reserve(c,b.metadata.id))return reject('scenario_identity_reserved');
+      const origin=await importedOrigin(c,p),args=[workspace,origin,p.heads,p.positions,p.previous,p.snapshots,p.operations];
+      // Un solo lote en orden de posición: los prefijos existentes se reutilizan.
+      await c.query(`INSERT INTO gf_lab.event_node (workspace_id,origin_id,head,position,previous_head,snapshot_id,operation) SELECT $1,$2,x.head,x.position,x.previous_head,x.snapshot_id,x.operation FROM unnest($3::text[],$4::int[],$5::text[],$6::text[],$7::bytea[]) AS x(head,position,previous_head,snapshot_id,operation) ORDER BY x.position ON CONFLICT (workspace_id,origin_id,head) DO NOTHING`,args);
+      const verified=await one(c,`SELECT count(*)::int AS n FROM unnest($3::text[],$4::int[],$5::text[],$6::text[],$7::bytea[]) AS x(head,position,previous_head,snapshot_id,operation) JOIN gf_lab.event_node e ON e.workspace_id=$1 AND e.origin_id=$2 AND e.head=x.head AND e.position=x.position AND e.previous_head IS NOT DISTINCT FROM x.previous_head AND e.snapshot_id=x.snapshot_id AND e.operation IS NOT DISTINCT FROM x.operation`,args);
+      need(verified?.n===p.heads.length,'stored_event_conflict');
+      return publish(c,'import',origin,p,async scenarioId=>{
+        const copy=await c.query(`INSERT INTO gf_lab.scenario_step (workspace_id,scenario_id,origin_id,position,head) SELECT $1,$2,$3,x.position,x.head FROM unnest($4::int[],$5::text[]) AS x(position,head) ORDER BY x.position`,[workspace,scenarioId,origin,p.positions,p.heads]);need(copy.rowCount===p.heads.length,'import_count');
+      });
+    });},
+    remove(input){return execute('remove',input,()=>null,async(c,q)=>{
+      const row=await locked(c,q),failure=versionFailure(row,q);if(failure)return failure;
+      if(BigInt(row.revision)===maxRevision)return reject('revision_limit');const next=(BigInt(row.revision)+1n).toString();
+      const a=await c.query(`UPDATE gf_lab.scenario SET catalog_state='Retired',revision=$3 WHERE workspace_id=$1 AND scenario_id=$2 AND head=$4 AND revision=$5 AND catalog_state='Active'`,[workspace,q.scenarioId,next,row.head,row.revision]);need(a.rowCount===1,'writer_cas');
+      const v=await c.query(`UPDATE gf_lab.scenario_view SET revision=$3 WHERE workspace_id=$1 AND scenario_id=$2 AND head=$4 AND revision=$5`,[workspace,q.scenarioId,next,row.head,row.revision]);need(v.rowCount===1,'writer_view_cas');
+      return result('remove',q.scenarioId,row.head,next,row.operation_count);
     });}
   });
 }
