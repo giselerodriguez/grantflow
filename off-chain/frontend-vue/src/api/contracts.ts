@@ -73,6 +73,7 @@ export function info(v: unknown): ScenarioInfo {
   const o = object(v);
   if (!isId(o.id) || !isDigest(o.head) || !isDigest(o.root) || o.mode !== 'Hypothetical' || o.effectiveAuthorization !== false) throw Error('Identidad o modalidad inválida');
   const operationCount = count(o.operationCount);
+  if (operationCount > 2048 || (operationCount === 0 && o.head !== o.root)) throw Error('Identidad de historial inconsistente');
   let parent: ScenarioInfo['parent'] = null;
   if (o.parent !== null) {
     const p = object(o.parent);
@@ -138,6 +139,35 @@ export function view(v: unknown, expectedId: string): ScenarioView {
   const totals = { capital: amount(t.capital), disbursed: amount(t.disbursed), returned: amount(t.returned), remaining: amount(t.remaining) };
   const economicDemand = amount(p.economicDemand), historicalExcess = amount(p.historicalExcess);
   if (integer(totals.capital) !== integer(totals.disbursed) + integer(totals.returned) + integer(totals.remaining) || paid !== integer(totals.disbursed) || pending !== integer(economicDemand) || excess !== integer(historicalExcess)) throw Error('Totales de lectura inconsistentes');
+  // Reconciliación de lectura, no admisibilidad: mapas y una pasada por relación.
+  const inconsistent = () => { throw Error('Instantánea financiera inconsistente'); };
+  const byAgreement = new Map(agreementRows.map(a => [a.agreementId, a]));
+  const byNeed = new Map(needRows.map(n => [n.id, n]));
+  const disbursedByAgreement = new Map<string, bigint>(), paidByNeed = new Map<string, bigint>();
+  const sums = {capital:0n, disbursed:0n, returned:0n, remaining:0n};
+  const balanceFields = ['capital','disbursed','returned','remaining'] as const;
+  for (const c of commitmentRows) {
+    const a = byAgreement.get(c.agreementId);
+    if (!a || a.funderId !== c.funderId || integer(c.capital) !== integer(c.disbursed) + integer(c.returned) + integer(c.remaining) || (c.status === 'Retired' && integer(c.remaining) !== 0n) || (phase === 'Closed' && c.status !== 'Retired')) inconsistent();
+    for (const k of balanceFields) sums[k] += integer(c[k]);
+    disbursedByAgreement.set(c.agreementId, (disbursedByAgreement.get(c.agreementId) ?? 0n) + integer(c.disbursed));
+  }
+  if (balanceFields.some(k => sums[k] !== integer(totals[k]))) inconsistent();
+  for (const a of agreementRows) {
+    const byCategory = new Map(a.categories.map(c => [c.categoryId, c]));
+    const seenNeeds = new Set<string>(), categorySpent = new Map<string, bigint>();
+    let agreementSpent = 0n;
+    if (byCategory.size !== a.categories.length) inconsistent();
+    for (const n of a.needs) {
+      const q = integer(n.spent);
+      if (seenNeeds.has(n.needId) || !byCategory.has(n.categoryId) || byNeed.get(n.needId)?.categoryId !== n.categoryId) inconsistent();
+      seenNeeds.add(n.needId); agreementSpent += q;
+      categorySpent.set(n.categoryId, (categorySpent.get(n.categoryId) ?? 0n) + q);
+      paidByNeed.set(n.needId, (paidByNeed.get(n.needId) ?? 0n) + q);
+    }
+    if (agreementSpent !== integer(a.spent) || agreementSpent !== (disbursedByAgreement.get(a.agreementId) ?? 0n) || a.categories.some(c => integer(c.spent) !== (categorySpent.get(c.categoryId) ?? 0n))) inconsistent();
+  }
+  if (needRows.some(n => integer(n.paid) !== (paidByNeed.get(n.id) ?? 0n)) || typeof s.snapshotId !== 'string' || !/^spref-[a-f0-9]{64}$/.test(s.snapshotId)) inconsistent();
   return { info: i, profile: p.profile, projectId: string(c.projectId), unitId: string(c.unitId), phase, snapshotId: string(s.snapshotId), totals,
     economicDemand, historicalExcess, budget: wire(budget), needs: needRows, context, projectWindow:windowOf(project), agreements:agreementRows, commitments:commitmentRows,
     participants: [...participants].map(([id, roles]) => ({ id, roles: [...roles].map(([role, scopes]) => ({role, scopes: [...scopes]})) })),

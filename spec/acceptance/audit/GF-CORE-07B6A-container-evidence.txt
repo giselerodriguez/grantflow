@@ -1,0 +1,708 @@
+GF-CORE-07B6A | Entorno de auditoria Node v22.16.0 | no es evidencia de WSL ni navegador
+
+=== RED: snapshot original, pruebas nuevas | sha256 d0af6c9a38d938eb2e363a95c7a3e63149c601ae022424cfa4491c0eaf9d30d0 ===
+TAP version 13
+# (node:2617) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: rechaza saldo individual incoherente aunque los totales globales cierren
+not ok 1 - rechaza saldo individual incoherente aunque los totales globales cierren
+  ---
+  duration_ms: 94.041106
+  type: 'test'
+  location: '/tmp/gf07b6/grantflow-main/off-chain/tests/gf-core07b6a-audit.test.mjs:19:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/gf07b6/grantflow-main/off-chain/tests/gf-core07b6a-audit.test.mjs:19:209)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: rechaza compromisos huérfanos y titular de financiación incoherente
+not ok 2 - rechaza compromisos huérfanos y titular de financiación incoherente
+  ---
+  duration_ms: 52.301893
+  type: 'test'
+  location: '/tmp/gf07b6/grantflow-main/off-chain/tests/gf-core07b6a-audit.test.mjs:20:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/gf07b6/grantflow-main/off-chain/tests/gf-core07b6a-audit.test.mjs:20:300)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: rechaza suma de compromisos distinta de los totales registrados
+not ok 3 - rechaza suma de compromisos distinta de los totales registrados
+  ---
+  duration_ms: 30.352198
+  type: 'test'
+  location: '/tmp/gf07b6/grantflow-main/off-chain/tests/gf-core07b6a-audit.test.mjs:21:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/gf07b6/grantflow-main/off-chain/tests/gf-core07b6a-audit.test.mjs:21:247)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: rechaza consumo de acuerdo o ámbito alterado y huellas inválidas
+not ok 4 - rechaza consumo de acuerdo o ámbito alterado y huellas inválidas
+  ---
+  duration_ms: 20.103046
+  type: 'test'
+  location: '/tmp/gf07b6/grantflow-main/off-chain/tests/gf-core07b6a-audit.test.mjs:22:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/gf07b6/grantflow-main/off-chain/tests/gf-core07b6a-audit.test.mjs:22:365)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: respuesta perdida tras escritura real informa resultado indeterminado sin reintentar
+not ok 5 - respuesta perdida tras escritura real informa resultado indeterminado sin reintentar
+  ---
+  duration_ms: 22.644505
+  type: 'test'
+  location: '/tmp/gf07b6/grantflow-main/off-chain/tests/gf-core07b6a-audit.test.mjs:23:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /resultado indeterminado/i. Input:
+    
+    'TypeError: fallo de transporte simulado'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+  error: 'fallo de transporte simulado'
+  name: 'TypeError'
+  stack: |-
+    file:///tmp/gf07b6/grantflow-main/off-chain/tests/gf-core07b6a-audit.test.mjs:23:322
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async call (file:///tmp/gf07b6/grantflow-main/off-chain/frontend-vue/src/api/client.ts:19:22)
+    async Object.applyOperation (file:///tmp/gf07b6/grantflow-main/off-chain/frontend-vue/src/api/client.ts:88:22)
+    async waitForActual (node:assert:566:5)
+    async Function.rejects (node:assert:687:25)
+    async TestContext.<anonymous> (file:///tmp/gf07b6/grantflow-main/off-chain/tests/gf-core07b6a-audit.test.mjs:23:371)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  operator: 'rejects'
+  stack: |-
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async TestContext.<anonymous> (file:///tmp/gf07b6/grantflow-main/off-chain/tests/gf-core07b6a-audit.test.mjs:23:371)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: respuesta de escritura ilegible o incompatible exige reconciliación
+not ok 6 - respuesta de escritura ilegible o incompatible exige reconciliación
+  ---
+  duration_ms: 18.117369
+  type: 'test'
+  location: '/tmp/gf07b6/grantflow-main/off-chain/tests/gf-core07b6a-audit.test.mjs:24:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /resultado indeterminado/i. Input:
+    
+    `SyntaxError: Unexpected token 'o', "no-json" is not valid JSON`
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+  error: `Unexpected token 'o', "no-json" is not valid JSON`
+  name: 'SyntaxError'
+  stack: |-
+    JSON.parse (<anonymous>)
+    parseJSONFromBytes (node:internal/deps/undici/undici:5738:19)
+    successSteps (node:internal/deps/undici/undici:5719:27)
+    fullyReadBody (node:internal/deps/undici/undici:4609:9)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async consumeBody (node:internal/deps/undici/undici:5728:7)
+    async call (file:///tmp/gf07b6/grantflow-main/off-chain/frontend-vue/src/api/client.ts:23:25)
+    async Object.applyOperation (file:///tmp/gf07b6/grantflow-main/off-chain/frontend-vue/src/api/client.ts:88:22)
+    async waitForActual (node:assert:566:5)
+    async Function.rejects (node:assert:687:25)
+  operator: 'rejects'
+  stack: |-
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async TestContext.<anonymous> (file:///tmp/gf07b6/grantflow-main/off-chain/tests/gf-core07b6a-audit.test.mjs:24:376)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: dos escrituras simultáneas con misma cabeza solo aplican una
+ok 7 - dos escrituras simultáneas con misma cabeza solo aplican una
+  ---
+  duration_ms: 20.165617
+  type: 'test'
+  ...
+# Subtest: lectura posterior a escritura conserva una sola consulta y no hace reintentos
+ok 8 - lectura posterior a escritura conserva una sola consulta y no hace reintentos
+  ---
+  duration_ms: 22.920448
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 2
+# fail 6
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 662.695819
+
+=== CORRECCIÓN: pruebas nuevas | sha256 be74e1f32b857b5c4e02e9ade07485c44488b363bb731662510ffb26fc54dbe0 ===
+TAP version 13
+# (node:2936) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: rechaza saldo individual incoherente aunque los totales globales cierren
+ok 1 - rechaza saldo individual incoherente aunque los totales globales cierren
+  ---
+  duration_ms: 94.621498
+  type: 'test'
+  ...
+# Subtest: rechaza compromisos huérfanos y titular de financiación incoherente
+ok 2 - rechaza compromisos huérfanos y titular de financiación incoherente
+  ---
+  duration_ms: 37.753281
+  type: 'test'
+  ...
+# Subtest: rechaza suma de compromisos distinta de los totales registrados
+ok 3 - rechaza suma de compromisos distinta de los totales registrados
+  ---
+  duration_ms: 26.431905
+  type: 'test'
+  ...
+# Subtest: rechaza consumo de acuerdo o ámbito alterado y huellas inválidas
+ok 4 - rechaza consumo de acuerdo o ámbito alterado y huellas inválidas
+  ---
+  duration_ms: 17.004285
+  type: 'test'
+  ...
+# Subtest: respuesta perdida tras escritura real informa resultado indeterminado sin reintentar
+ok 5 - respuesta perdida tras escritura real informa resultado indeterminado sin reintentar
+  ---
+  duration_ms: 20.713777
+  type: 'test'
+  ...
+# Subtest: respuesta de escritura ilegible o incompatible exige reconciliación
+ok 6 - respuesta de escritura ilegible o incompatible exige reconciliación
+  ---
+  duration_ms: 14.398947
+  type: 'test'
+  ...
+# Subtest: dos escrituras simultáneas con misma cabeza solo aplican una
+ok 7 - dos escrituras simultáneas con misma cabeza solo aplican una
+  ---
+  duration_ms: 16.940444
+  type: 'test'
+  ...
+# Subtest: lectura posterior a escritura conserva una sola consulta y no hace reintentos
+ok 8 - lectura posterior a escritura conserva una sola consulta y no hace reintentos
+  ---
+  duration_ms: 15.550921
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 493.246651
+
+=== REGRESIÓN 07A | sha256 7cb9891efb558421367e49c25da123261fdd505a7a959e38912f0ece9e25f837 ===
+TAP version 13
+# Subtest: sirve HTML, JavaScript y CSS con política de contenido local
+ok 1 - sirve HTML, JavaScript y CSS con política de contenido local
+  ---
+  duration_ms: 41.805146
+  type: 'test'
+  ...
+# Subtest: rechaza host, origen, encabezado y rutas no admitidos
+ok 2 - rechaza host, origen, encabezado y rutas no admitidos
+  ---
+  duration_ms: 32.881725
+  type: 'test'
+  ...
+# Subtest: rechaza JSON malformado, claves reservadas, enteros ambiguos y campos extra
+ok 3 - rechaza JSON malformado, claves reservadas, enteros ambiguos y campos extra
+  ---
+  duration_ms: 23.276002
+  type: 'test'
+  ...
+# Subtest: ejemplo editable no crea capital ni escenarios
+ok 4 - ejemplo editable no crea capital ni escenarios
+  ---
+  duration_ms: 27.585966
+  type: 'test'
+  ...
+# Subtest: catálogo identifica ramas y rechaza IDs repetidos o desconocidos
+ok 5 - catálogo identifica ramas y rechaza IDs repetidos o desconocidos
+  ---
+  duration_ms: 36.076615
+  type: 'test'
+  ...
+# Subtest: cuatro aportes y primera liquidación a través de HTTP
+ok 6 - cuatro aportes y primera liquidación a través de HTTP
+  ---
+  duration_ms: 75.356699
+  type: 'test'
+  ...
+# Subtest: evidencia ausente y cabeza obsoleta no cambian la rama
+ok 7 - evidencia ausente y cabeza obsoleta no cambian la rama
+  ---
+  duration_ms: 62.0804
+  type: 'test'
+  ...
+# Subtest: ramas, revisiones, comparación, O2 y cierre por API real
+ok 8 - ramas, revisiones, comparación, O2 y cierre por API real
+  ---
+  duration_ms: 186.908012
+  type: 'test'
+  ...
+# Subtest: exporta, retira e importa exactamente el mismo escenario
+ok 9 - exporta, retira e importa exactamente el mismo escenario
+  ---
+  duration_ms: 69.355
+  type: 'test'
+  ...
+# Subtest: modo efectivo y catálogo por encima de su cuota se rechazan
+ok 10 - modo efectivo y catálogo por encima de su cuota se rechazan
+  ---
+  duration_ms: 88.405923
+  type: 'test'
+  ...
+# Subtest: dos solicitudes con una misma cabeza solo aplican un sucesor del catálogo
+ok 11 - dos solicitudes con una misma cabeza solo aplican un sucesor del catálogo
+  ---
+  duration_ms: 44.849806
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 862.640901
+
+=== REGRESIÓN 07B1 | sha256 3516903d8579eee1f8b5045c1ea9002efd19cd58fb76e50c1ce5f8246c3e9fa9 ===
+TAP version 13
+# (node:2996) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: importes exactos sin Number y formato argentino
+ok 1 - importes exactos sin Number y formato argentino
+  ---
+  duration_ms: 81.208656
+  type: 'test'
+  ...
+# Subtest: activos de build locales y mapa cerrado
+ok 2 - activos de build locales y mapa cerrado
+  ---
+  duration_ms: 29.683541
+  type: 'test'
+  ...
+# Subtest: rechaza activos externos, inline y enlaces inexistentes
+ok 3 - rechaza activos externos, inline y enlaces inexistentes
+  ---
+  duration_ms: 22.537651
+  type: 'test'
+  ...
+# Subtest: rechaza symlinks, mapas fuente y archivos inesperados
+ok 4 - rechaza symlinks, mapas fuente y archivos inesperados
+  ---
+  duration_ms: 26.760981
+  type: 'test'
+  ...
+# Subtest: servidor Vue conserva CSP, Host, Origin y rutas restringidas
+ok 5 - servidor Vue conserva CSP, Host, Origin y rutas restringidas
+  ---
+  duration_ms: 273.047503
+  type: 'test'
+  ...
+# Subtest: frontend técnico 07A conserva su ruta y API por defecto
+ok 6 - frontend técnico 07A conserva su ruta y API por defecto
+  ---
+  duration_ms: 77.284114
+  type: 'test'
+  ...
+# Subtest: cliente tipado consulta escenario real y crea ejemplo sin capital
+ok 7 - cliente tipado consulta escenario real y crea ejemplo sin capital
+  ---
+  duration_ms: 166.252598
+  type: 'test'
+  ...
+# Subtest: archivo reconstruido por CORE-06 conserva capital y bytes de exportación
+ok 8 - archivo reconstruido por CORE-06 conserva capital y bytes de exportación
+  ---
+  duration_ms: 177.062267
+  type: 'test'
+  ...
+# Subtest: cliente rechaza respuestas incompatibles y no infiere éxito
+ok 9 - cliente rechaza respuestas incompatibles y no infiere éxito
+  ---
+  duration_ms: 3.985347
+  type: 'test'
+  ...
+# Subtest: cliente no envía parámetros inválidos ni reintenta mutaciones
+ok 10 - cliente no envía parámetros inválidos ni reintenta mutaciones
+  ---
+  duration_ms: 0.762647
+  type: 'test'
+  ...
+# Subtest: sistema de diseño local y dependencias fijadas sin CDN en las vistas
+ok 11 - sistema de diseño local y dependencias fijadas sin CDN en las vistas
+  ---
+  duration_ms: 3.378432
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1827.118523
+
+=== REGRESIÓN 07B2 | sha256 3a3432bcabc5c6d65bb5009f0eaa3c8e777b372c7af1c908a0718f5e6054d4fd ===
+TAP version 13
+# (node:2782) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: resumen y participantes se derivan de una sola inspección real
+ok 1 - resumen y participantes se derivan de una sola inspección real
+  ---
+  duration_ms: 61.892469
+  type: 'test'
+  ...
+# Subtest: titular de devolución independiente y roles contextualizados tras un aporte
+ok 2 - titular de devolución independiente y roles contextualizados tras un aporte
+  ---
+  duration_ms: 30.396158
+  type: 'test'
+  ...
+# Subtest: bifurca con cabeza explícita y conserva origen y operaciones
+ok 3 - bifurca con cabeza explícita y conserva origen y operaciones
+  ---
+  duration_ms: 28.000222
+  type: 'test'
+  ...
+# Subtest: rama independiente y retiro de catálogo no alteran el origen
+ok 4 - rama independiente y retiro de catálogo no alteran el origen
+  ---
+  duration_ms: 44.139875
+  type: 'test'
+  ...
+# Subtest: cabeza obsoleta rechaza bifurcación y retiro sin reintentos
+ok 5 - cabeza obsoleta rechaza bifurcación y retiro sin reintentos
+  ---
+  duration_ms: 22.354848
+  type: 'test'
+  ...
+# Subtest: identificadores inválidos y duplicados no alteran catálogo
+ok 6 - identificadores inválidos y duplicados no alteran catálogo
+  ---
+  duration_ms: 15.332833
+  type: 'test'
+  ...
+# Subtest: gráficos exactos en geometría acotada y sin división por cero
+ok 7 - gráficos exactos en geometría acotada y sin división por cero
+  ---
+  duration_ms: 14.786662
+  type: 'test'
+  ...
+# Subtest: rechaza respuestas de lectura inconsistentes y origen falso
+ok 8 - rechaza respuestas de lectura inconsistentes y origen falso
+  ---
+  duration_ms: 10.605445
+  type: 'test'
+  ...
+# Subtest: una necesidad con exceso histórico conserva importe y demanda de otras necesidades
+ok 9 - una necesidad con exceso histórico conserva importe y demanda de otras necesidades
+  ---
+  duration_ms: 37.931457
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 486.026608
+
+=== REGRESIÓN 07B3 | sha256 01447a2d4f92daecba2e918df78fc127edd9f2e07bc9195cfecdb287d818c77e ===
+TAP version 13
+# (node:3026) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: pesos a centavos exactos y límites de entrada sin coma flotante
+ok 1 - pesos a centavos exactos y límites de entrada sin coma flotante
+  ---
+  duration_ms: 5.021934
+  type: 'test'
+  ...
+# Subtest: vista agrupada conserva versiones ámbitos titulares y vigencias
+ok 2 - vista agrupada conserva versiones ámbitos titulares y vigencias
+  ---
+  duration_ms: 66.121344
+  type: 'test'
+  ...
+# Subtest: constituye tres millones desde formulario y refresca sin recalcular AE
+ok 3 - constituye tres millones desde formulario y refresca sin recalcular AE
+  ---
+  duration_ms: 32.208957
+  type: 'test'
+  ...
+# Subtest: aporte requiere hipótesis y unidad soportada; SP rechaza aporte cero
+ok 4 - aporte requiere hipótesis y unidad soportada; SP rechaza aporte cero
+  ---
+  duration_ms: 33.143482
+  type: 'test'
+  ...
+# Subtest: revaloración y autorización son dos transiciones con consentimiento explícito
+ok 5 - revaloración y autorización son dos transiciones con consentimiento explícito
+  ---
+  duration_ms: 65.093132
+  type: 'test'
+  ...
+# Subtest: revisión de acuerdo amplía ámbitos sin borrar consumos ni duplicar capital
+ok 6 - revisión de acuerdo amplía ámbitos sin borrar consumos ni duplicar capital
+  ---
+  duration_ms: 38.959384
+  type: 'test'
+  ...
+# Subtest: facultades incorrectas y acuerdo sin política son rechazados por servidor
+ok 7 - facultades incorrectas y acuerdo sin política son rechazados por servidor
+  ---
+  duration_ms: 23.270083
+  type: 'test'
+  ...
+# Subtest: cabeza obsoleta no reintenta ni actualiza automáticamente consentimiento
+ok 8 - cabeza obsoleta no reintenta ni actualiza automáticamente consentimiento
+  ---
+  duration_ms: 22.841291
+  type: 'test'
+  ...
+# Subtest: preparación rechaza modalidad efectiva huella ajena y partes duplicadas
+ok 9 - preparación rechaza modalidad efectiva huella ajena y partes duplicadas
+  ---
+  duration_ms: 9.334417
+  type: 'test'
+  ...
+# Subtest: vista rechaza ámbito ajeno y autorización de otra necesidad
+ok 10 - vista rechaza ámbito ajeno y autorización de otra necesidad
+  ---
+  duration_ms: 13.016129
+  type: 'test'
+  ...
+# Subtest: respuesta de escritura incompatible no se presenta como operación aplicada
+ok 11 - respuesta de escritura incompatible no se presenta como operación aplicada
+  ---
+  duration_ms: 12.419641
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 667.362488
+
+=== REGRESIÓN 07B4 | sha256 6c8cb8679520a9f2311a5d9440265a81105ccafd827fbd63b4743a3b369e8530 ===
+TAP version 13
+# (node:2807) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: consulta con capital cero conserva déficit y no prepara orden
+ok 1 - consulta con capital cero conserva déficit y no prepara orden
+  ---
+  duration_ms: 92.549205
+  type: 'test'
+  ...
+# Subtest: asignación de tres millones no reserva ni desembolsa capital
+ok 2 - asignación de tres millones no reserva ni desembolsa capital
+  ---
+  duration_ms: 50.474235
+  type: 'test'
+  ...
+# Subtest: O1 con cuatro compromisos requiere actores explícitos y registra 8 M
+ok 3 - O1 con cuatro compromisos requiere actores explícitos y registra 8 M
+  ---
+  duration_ms: 71.093507
+  type: 'test'
+  ...
+# Subtest: selección íntegra viable excluye demandas divisibles y liquida completa
+ok 4 - selección íntegra viable excluye demandas divisibles y liquida completa
+  ---
+  duration_ms: 60.009982
+  type: 'test'
+  ...
+# Subtest: selección íntegra inviable no expone líneas ni consentimientos
+ok 5 - selección íntegra inviable no expone líneas ni consentimientos
+  ---
+  duration_ms: 37.397165
+  type: 'test'
+  ...
+# Subtest: consulta futura respeta vencimiento sin avanzar el reloj
+ok 6 - consulta futura respeta vencimiento sin avanzar el reloj
+  ---
+  duration_ms: 20.310995
+  type: 'test'
+  ...
+# Subtest: cabeza anterior rechazada en consulta y escritura sin reintento
+ok 7 - cabeza anterior rechazada en consulta y escritura sin reintento
+  ---
+  duration_ms: 28.593104
+  type: 'test'
+  ...
+# Subtest: respuesta alterada en totales certificado destinatarios y actores se rechaza
+ok 8 - respuesta alterada en totales certificado destinatarios y actores se rechaza
+  ---
+  duration_ms: 23.271053
+  type: 'test'
+  ...
+# Subtest: resultado matemático sin admisión de SP no habilita liquidación
+ok 9 - resultado matemático sin admisión de SP no habilita liquidación
+  ---
+  duration_ms: 18.842784
+  type: 'test'
+  ...
+# Subtest: parámetros inválidos no generan solicitud ni admiten selección parcial
+ok 10 - parámetros inválidos no generan solicitud ni admiten selección parcial
+  ---
+  duration_ms: 13.638674
+  type: 'test'
+  ...
+# Subtest: O1 y O2 con revisiones desde clientes de Vue mantienen ramas independientes
+ok 11 - O1 y O2 con revisiones desde clientes de Vue mantienen ramas independientes
+  ---
+  duration_ms: 87.240768
+  type: 'test'
+  ...
+# Subtest: montos de asignación superiores al entero seguro conservan exactitud
+ok 12 - montos de asignación superiores al entero seguro conservan exactitud
+  ---
+  duration_ms: 21.954714
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 871.584302
+
+=== REGRESIÓN 07B5 | sha256 cecc7687604c340b22d98d92fe260f02e2e7b06098fd0ebe827034eb97c41096 ===
+TAP version 13
+# (node:2832) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: comparación adaptativa con prefijo común y diferencias exactas sin escritura
+ok 1 - comparación adaptativa con prefijo común y diferencias exactas sin escritura
+  ---
+  duration_ms: 479.498654
+  type: 'test'
+  ...
+# Subtest: comparación rechaza rama obsoleta y temporalidad incompatible
+ok 2 - comparación rechaza rama obsoleta y temporalidad incompatible
+  ---
+  duration_ms: 120.557563
+  type: 'test'
+  ...
+# Subtest: proyecciones no comparables se mantienen nulas y no equivalen a cero
+ok 3 - proyecciones no comparables se mantienen nulas y no equivalen a cero
+  ---
+  duration_ms: 166.599881
+  type: 'test'
+  ...
+# Subtest: comparación rechaza diferencias alteradas certificado inconsistente e informe distinto
+ok 4 - comparación rechaza diferencias alteradas certificado inconsistente e informe distinto
+  ---
+  duration_ms: 162.421215
+  type: 'test'
+  ...
+# Subtest: historial vacío y cadena de aportes liquidación y revisiones comprobados con una exportación
+ok 5 - historial vacío y cadena de aportes liquidación y revisiones comprobados con una exportación
+  ---
+  duration_ms: 136.365502
+  type: 'test'
+  ...
+# Subtest: historial rechaza archivo alterado y cabeza de otra instantánea
+ok 6 - historial rechaza archivo alterado y cabeza de otra instantánea
+  ---
+  duration_ms: 40.000437
+  type: 'test'
+  ...
+# Subtest: cierre anticipado exige consentimiento explícito y no cambia estado al preparar
+ok 7 - cierre anticipado exige consentimiento explícito y no cambia estado al preparar
+  ---
+  duration_ms: 34.526169
+  type: 'test'
+  ...
+# Subtest: vencimiento permite retiro independiente y cierre sin veto con titular de devolución propio
+ok 8 - vencimiento permite retiro independiente y cierre sin veto con titular de devolución propio
+  ---
+  duration_ms: 24.602546
+  type: 'test'
+  ...
+# Subtest: ciclo adaptativo O1 O2 recuperación y cierre conserva capital y déficit histórico
+ok 9 - ciclo adaptativo O1 O2 recuperación y cierre conserva capital y déficit histórico
+  ---
+  duration_ms: 495.190413
+  type: 'test'
+  ...
+# Subtest: cabeza obsoleta impide cierre y no dispara reintentos
+ok 10 - cabeza obsoleta impide cierre y no dispara reintentos
+  ---
+  duration_ms: 27.563613
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2272.725733
+
+=== MICROBENCHMARK | sha256 5d0786ba5ebbb904b97d0a9fdbfd5a17079c696d8ef19dccdece7db0f9484b96 ===
+(node:2956) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"scope":"local-http-client-and-reference-no-browser","node":"v22.16.0","concurrency":1,"commitments":4,"needs":3,"agreements":3,"branches":2,"operationCount":4,"capital":{"$bigint":"1200000000"}}
+{"name":"inspect","samples":100,"warmup":10,"httpRequests":100,"p50_ms":5.714,"p95_ms":11.867,"p99_ms":25.701,"max_ms":27.979}
+{"name":"plan","samples":100,"warmup":10,"httpRequests":100,"p50_ms":6.214,"p95_ms":29.054,"p99_ms":81.513,"max_ms":150.109}
+{"name":"compare","samples":100,"warmup":10,"httpRequests":100,"p50_ms":7.728,"p95_ms":15.577,"p99_ms":21.393,"max_ms":25.269}
+{"name":"history","samples":100,"warmup":10,"httpRequests":100,"p50_ms":8.542,"p95_ms":14.652,"p99_ms":18.698,"max_ms":22.357}
+PASS benchmark sin escrituras durante muestras

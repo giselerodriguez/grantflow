@@ -60,8 +60,11 @@ export function createLab() {
     applyOperation: (source: ScenarioInfo, operation: Obj) => run(async()=>{
       requireActive(source);
       active.value=null; // nunca mantener una cabeza posiblemente obsoleta tras un intento de escritura
-      await client.applyOperation(source,operation);
-      await selectInternal(source.id);
+      const applied = await client.applyOperation(source,operation);
+      // El acuse de escritura y la lectura posterior son dos resultados distintos.
+      catalog.value = catalog.value.map(i => i.id === applied.id ? applied : i);
+      try { await selectInternal(source.id); }
+      catch { throw Error('Operación hipotética confirmada, pero no se pudo actualizar la vista. Actualizá el catálogo; no repitas la operación.'); }
       notice.value='Operación hipotética aplicada. Estado y registro actualizados.';
     }),
     refresh: () => run(() => refreshInternal()),

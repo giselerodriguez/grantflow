@@ -14,6 +14,12 @@ const messages: Record<string, string> = {
   stale_head: 'El escenario cambió. Actualizá su estado.',
   invalid_json: 'El documento no contiene JSON válido.',
 };
+class ExplicitRejection extends Error {}
+export class UnconfirmedWrite extends Error {
+  constructor(cause: unknown) {
+    super('Resultado indeterminado: respuesta ausente o incompatible; no se confirmó la escritura. Actualizá el catálogo y comprobá el historial antes de volver a intentar.', {cause});
+  }
+}
 export function createClient(transport: typeof fetch = fetch) {
   async function call(action: string, fields: Obj, expected: string | string[]): Promise<Obj> {
     const response = await transport('/api', {
@@ -23,7 +29,9 @@ export function createClient(transport: typeof fetch = fetch) {
     const data = object(await response.json());
     if (!response.ok || !(typeof expected === 'string' ? data.status === expected : typeof data.status === 'string' && expected.includes(data.status))) {
       const reason = typeof data.reason === 'string' ? data.reason : `HTTP ${response.status}`;
-      throw Error(Object.hasOwn(messages, reason) ? messages[reason] : `Operación no confirmada (${reason})`);
+      const message = Object.hasOwn(messages, reason) ? messages[reason] : `Operación no confirmada (${reason})`;
+      if (data.status === 'Rejected' && data.effectiveAuthorization === false && typeof data.reason === 'string') throw new ExplicitRejection(message);
+      throw Error(message);
     }
     return data;
   }
@@ -55,7 +63,9 @@ export function createClient(transport: typeof fetch = fetch) {
     async fork(source: ScenarioInfo, id: string, label: string): Promise<ScenarioInfo> {
       const meta = metadata(id, label);
       if (!isId(source.id) || !isDigest(source.head) || source.id === id) throw Error('Origen o identificador de rama inválido');
-      const r = info((await call('fork', { id: source.id, head: source.head, metadata: meta }, 'Forked')).info);
+      const response = await call('fork', { id: source.id, head: source.head, metadata: meta }, 'Forked');
+      let r: ScenarioInfo;
+      try { r = info(response.info); } catch { throw Error('Bifurcación incompatible'); }
       if (r.id !== id || r.root !== source.root || r.head !== source.head || r.operationCount !== source.operationCount || r.parent?.id !== source.id || r.parent.head !== source.head || r.parent.operationCount !== source.operationCount) throw Error('Bifurcación incompatible');
       return r;
     },
@@ -85,10 +95,15 @@ export function createClient(transport: typeof fetch = fetch) {
     },
     async applyOperation(source: ScenarioInfo, operation: Obj): Promise<ScenarioInfo> {
       if (!isId(source.id) || !isDigest(source.head)) throw Error('Origen inválido');
-      const result = await call('apply', {id:source.id, head:source.head, operation}, 'Applied');
-      const next = info(result.info);
-      if (result.effectiveAuthorization!==false || next.id!==source.id || next.root!==source.root || next.head===source.head || next.operationCount!==source.operationCount+1) throw Error('Respuesta de operación incompatible. Actualizá el catálogo antes de continuar.');
-      return next;
+      try {
+        const result = await call('apply', {id:source.id, head:source.head, operation}, 'Applied');
+        const next = info(result.info);
+        if (result.effectiveAuthorization!==false || next.id!==source.id || next.root!==source.root || next.head===source.head || next.operationCount!==source.operationCount+1) throw Error('Respuesta de operación incompatible.');
+        return next;
+      } catch (e) {
+        if (e instanceof ExplicitRejection) throw e;
+        throw new UnconfirmedWrite(e);
+      }
     },
     async importArchive(archive: string, expectedDigest: string | null): Promise<ScenarioInfo> {
       if (new TextEncoder().encode(archive).byteLength > 16 * 1024 * 1024) throw Error('Archivo superior a 16 MiB');

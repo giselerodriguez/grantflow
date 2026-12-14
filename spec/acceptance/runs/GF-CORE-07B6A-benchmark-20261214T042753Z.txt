@@ -1,0 +1,7 @@
+{"scope":"local-http-client-and-reference-no-browser","node":"v24.16.0","concurrency":1,"commitments":4,"needs":3,"agreements":3,"branches":2,"operationCount":4,"capital":{"$bigint":"1200000000"}}
+{"name":"inspect","samples":100,"warmup":10,"httpRequests":100,"p50_ms":0.806,"p95_ms":1.315,"p99_ms":1.663,"max_ms":3.061}
+{"name":"plan","samples":100,"warmup":10,"httpRequests":100,"p50_ms":1.006,"p95_ms":1.655,"p99_ms":2.106,"max_ms":2.143}
+{"name":"compare","samples":100,"warmup":10,"httpRequests":100,"p50_ms":1.487,"p95_ms":2.279,"p99_ms":2.813,"max_ms":2.95}
+{"name":"history","samples":100,"warmup":10,"httpRequests":100,"p50_ms":1.874,"p95_ms":2.505,"p99_ms":2.88,"max_ms":3.117}
+PASS benchmark sin escrituras durante muestras
+EXIT_CODE=0

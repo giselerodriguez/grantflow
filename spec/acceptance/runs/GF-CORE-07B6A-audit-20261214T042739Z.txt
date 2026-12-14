@@ -1,0 +1,59 @@
+TAP version 13
+# Subtest: rechaza saldo individual incoherente aunque los totales globales cierren
+ok 1 - rechaza saldo individual incoherente aunque los totales globales cierren
+  ---
+  duration_ms: 51.55724
+  type: 'test'
+  ...
+# Subtest: rechaza compromisos huérfanos y titular de financiación incoherente
+ok 2 - rechaza compromisos huérfanos y titular de financiación incoherente
+  ---
+  duration_ms: 23.831036
+  type: 'test'
+  ...
+# Subtest: rechaza suma de compromisos distinta de los totales registrados
+ok 3 - rechaza suma de compromisos distinta de los totales registrados
+  ---
+  duration_ms: 18.195039
+  type: 'test'
+  ...
+# Subtest: rechaza consumo de acuerdo o ámbito alterado y huellas inválidas
+ok 4 - rechaza consumo de acuerdo o ámbito alterado y huellas inválidas
+  ---
+  duration_ms: 14.110414
+  type: 'test'
+  ...
+# Subtest: respuesta perdida tras escritura real informa resultado indeterminado sin reintentar
+ok 5 - respuesta perdida tras escritura real informa resultado indeterminado sin reintentar
+  ---
+  duration_ms: 10.154383
+  type: 'test'
+  ...
+# Subtest: respuesta de escritura ilegible o incompatible exige reconciliación
+ok 6 - respuesta de escritura ilegible o incompatible exige reconciliación
+  ---
+  duration_ms: 12.714514
+  type: 'test'
+  ...
+# Subtest: dos escrituras simultáneas con misma cabeza solo aplican una
+ok 7 - dos escrituras simultáneas con misma cabeza solo aplican una
+  ---
+  duration_ms: 13.966525
+  type: 'test'
+  ...
+# Subtest: lectura posterior a escritura conserva una sola consulta y no hace reintentos
+ok 8 - lectura posterior a escritura conserva una sola consulta y no hace reintentos
+  ---
+  duration_ms: 13.486802
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 279.544099
+EXIT_CODE=0
