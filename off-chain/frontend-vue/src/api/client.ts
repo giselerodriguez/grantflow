@@ -1,3 +1,5 @@
+import {readComparison,readHistory,readClosing} from './lifecycle.ts';
+import type {Comparison,History,ClosingCommand,PreparedClosing} from './lifecycle.ts';
 import { readSimulation } from './simulation.ts';
 import type { PlanRequest, SimulationResult } from './simulation.ts';
 import { readPrepared } from './financial.ts';
@@ -64,6 +66,18 @@ export function createClient(transport: typeof fetch = fetch) {
     async plan(source: ScenarioView, request: PlanRequest): Promise<SimulationResult> {
       if (!isId(source.info.id) || !isDigest(source.info.head)) throw Error('Origen inválido');
       return readSimulation(await call('plan', {id:source.info.id,request}, ['PreparedAllocation','NoAllocation','SettlementRejected','SelectionInfeasible']),source,request);
+    },
+    async compare(source:ScenarioView,other:ScenarioInfo,request:PlanRequest):Promise<Comparison>{
+      if(!isId(source.info.id)||!isId(other.id)||source.info.root!==other.root||source.info.id===other.id)throw Error('Ramas incompatibles');
+      return readComparison(await call('compare',{id:source.info.id,other:other.id,request},'Compared'),source,other,request);
+    },
+    async history(source:ScenarioView):Promise<History>{
+      const r=await call('export',{id:source.info.id},'Exported');
+      if(typeof r.archive!=='string'||!isDigest(r.archiveDigest)||r.effectiveAuthorization!==false)throw Error('Archivo inválido');
+      return readHistory(r.archive,r.archiveDigest,source);
+    },
+    async prepareClosing(source:ScenarioView,command:ClosingCommand):Promise<PreparedClosing>{
+      return readClosing(await call('closing',{id:source.info.id,command},'Prepared'),source,command);
     },
     async prepareRevision(source: ScenarioInfo, command: RevisionCommand): Promise<PreparedRevision> {
       if (!isId(source.id) || !isDigest(source.head)) throw Error('Origen inválido');

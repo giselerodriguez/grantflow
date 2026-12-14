@@ -1,3 +1,4 @@
+import type {Comparison,History,ClosingCommand,PreparedClosing} from '../api/lifecycle.ts';
 import type { PlanRequest, SimulationResult } from '../api/simulation.ts';
 import { inject, ref, shallowRef } from 'vue';
 import type { InjectionKey } from 'vue';
@@ -41,6 +42,15 @@ export function createLab() {
       let result: SimulationResult|null = null;
       await run(async()=>{requireActive(source.info); result=await client.plan(source,request); notice.value='Consulta matemática finalizada. No se registró ningún desembolso.';});
       return result;
+    },
+    async compare(source:ScenarioView,other:ScenarioInfo,request:PlanRequest):Promise<Comparison|null>{
+      let result:Comparison|null=null;await run(async()=>{requireActive(source.info);result=await client.compare(source,other,request);notice.value='Comparación de instantáneas finalizada. Sin operaciones financieras.';});return result;
+    },
+    async history(source:ScenarioView):Promise<History|null>{
+      let result:History|null=null;await run(async()=>{requireActive(source.info);result=await client.history(source);notice.value='Archivo e historial comprobados.';});return result;
+    },
+    async prepareClosing(source:ScenarioView,command:ClosingCommand):Promise<PreparedClosing|null>{
+      let result:PreparedClosing|null=null;await run(async()=>{requireActive(source.info);result=await client.prepareClosing(source,command);notice.value='Cierre preparado. Todavía no aplicado.';});return result;
     },
     async prepareRevision(source: ScenarioInfo, command: RevisionCommand): Promise<PreparedRevision|null> {
       let result: PreparedRevision|null = null;

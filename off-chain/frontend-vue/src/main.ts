@@ -1,3 +1,6 @@
+import ComparisonView from './views/ComparisonView.vue';
+import HistoryView from './views/HistoryView.vue';
+import ClosingView from './views/ClosingView.vue';
 import { createApp } from 'vue';
 import { createRouter, createWebHashHistory } from 'vue-router';
 import App from './App.vue';
@@ -20,6 +23,9 @@ const router = createRouter({ history: createWebHashHistory(), routes: [
   { path: '/acuerdos', component: AgreementsView },
   { path: '/compromisos', component: CommitmentsView },
   { path: '/simulacion', component: SimulationView },
+  { path: '/comparacion', component: ComparisonView },
+  { path: '/historial', component: HistoryView },
+  { path: '/cierre', component: ClosingView },
   { path: '/:pathMatch(.*)*', redirect: '/' },
 ] });
 createApp(App).provide(labKey, createLab()).use(router).mount('#app');

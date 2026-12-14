@@ -1,0 +1,71 @@
+TAP version 13
+# Subtest: comparación adaptativa con prefijo común y diferencias exactas sin escritura
+ok 1 - comparación adaptativa con prefijo común y diferencias exactas sin escritura
+  ---
+  duration_ms: 109.561676
+  type: 'test'
+  ...
+# Subtest: comparación rechaza rama obsoleta y temporalidad incompatible
+ok 2 - comparación rechaza rama obsoleta y temporalidad incompatible
+  ---
+  duration_ms: 46.791624
+  type: 'test'
+  ...
+# Subtest: proyecciones no comparables se mantienen nulas y no equivalen a cero
+ok 3 - proyecciones no comparables se mantienen nulas y no equivalen a cero
+  ---
+  duration_ms: 20.81434
+  type: 'test'
+  ...
+# Subtest: comparación rechaza diferencias alteradas certificado inconsistente e informe distinto
+ok 4 - comparación rechaza diferencias alteradas certificado inconsistente e informe distinto
+  ---
+  duration_ms: 39.78365
+  type: 'test'
+  ...
+# Subtest: historial vacío y cadena de aportes liquidación y revisiones comprobados con una exportación
+ok 5 - historial vacío y cadena de aportes liquidación y revisiones comprobados con una exportación
+  ---
+  duration_ms: 41.758324
+  type: 'test'
+  ...
+# Subtest: historial rechaza archivo alterado y cabeza de otra instantánea
+ok 6 - historial rechaza archivo alterado y cabeza de otra instantánea
+  ---
+  duration_ms: 15.502845
+  type: 'test'
+  ...
+# Subtest: cierre anticipado exige consentimiento explícito y no cambia estado al preparar
+ok 7 - cierre anticipado exige consentimiento explícito y no cambia estado al preparar
+  ---
+  duration_ms: 10.404498
+  type: 'test'
+  ...
+# Subtest: vencimiento permite retiro independiente y cierre sin veto con titular de devolución propio
+ok 8 - vencimiento permite retiro independiente y cierre sin veto con titular de devolución propio
+  ---
+  duration_ms: 15.676208
+  type: 'test'
+  ...
+# Subtest: ciclo adaptativo O1 O2 recuperación y cierre conserva capital y déficit histórico
+ok 9 - ciclo adaptativo O1 O2 recuperación y cierre conserva capital y déficit histórico
+  ---
+  duration_ms: 57.012961
+  type: 'test'
+  ...
+# Subtest: cabeza obsoleta impide cierre y no dispara reintentos
+ok 10 - cabeza obsoleta impide cierre y no dispara reintentos
+  ---
+  duration_ms: 9.744274
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 492.832257
+EXIT_CODE=0
