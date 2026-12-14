@@ -1,0 +1,19 @@
+              List of relations
+ Schema |       Name       | Type  |  Owner   
+--------+------------------+-------+----------
+ gf_lab | event_node       | table | gf_admin
+ gf_lab | origin           | table | gf_admin
+ gf_lab | request_receipt  | table | gf_admin
+ gf_lab | scenario         | table | gf_admin
+ gf_lab | scenario_step    | table | gf_admin
+ gf_lab | scenario_view    | table | gf_admin
+ gf_lab | schema_migration | table | gf_admin
+ gf_lab | workspace        | table | gf_admin
+(8 rows)
+
+ version |                              sha256                              
+---------+------------------------------------------------------------------
+       1 | 2721602d00628a95c9a68784e89002efd39e03c79a0765bffa505cd4539bf7fc
+(1 row)
+
+EXIT_CODE=0

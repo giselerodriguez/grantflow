@@ -1,0 +1,33 @@
+BEGIN
+SET
+SET
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+SET CONSTRAINTS
+PASS 01 genesis y vista coherentes
+DO
+PASS 02 eventos inmutables y cabeza vinculada a vista
+SET CONSTRAINTS
+INSERT 0 1
+INSERT 0 1
+UPDATE 1
+UPDATE 1
+INSERT 0 1
+SET CONSTRAINTS
+DO
+PASS 03 sucesor y acuse coherentes; bytes exactos y unicidad
+SET CONSTRAINTS
+INSERT 0 1
+INSERT 0 1
+INSERT 0 2
+SET CONSTRAINTS
+DO
+PASS 04 origen acotado y reserva de identidad retirada
+ROLLBACK
+RESET
+PASS 05 rollback sin datos de prueba
+EXIT_CODE=0

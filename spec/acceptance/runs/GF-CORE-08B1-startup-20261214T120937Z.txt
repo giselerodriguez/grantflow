@@ -1,0 +1,15 @@
+ Network grantflow_default Creating 
+ Network grantflow_default Creating 
+ Volume grantflow_pgdata Creating 
+ Volume grantflow_pgdata Creating 
+ Volume grantflow_pgdata Created 
+ Volume grantflow_pgdata Created 
+ Network grantflow_default Created 
+ Network grantflow_default Created 
+ Container grantflow-postgres Creating 
+ Container grantflow-postgres Created 
+ Container grantflow-postgres Starting 
+ Container grantflow-postgres Started 
+ Container grantflow-postgres Waiting 
+ Container grantflow-postgres Healthy 
+EXIT_CODE=0

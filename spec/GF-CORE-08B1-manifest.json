@@ -1,0 +1,29 @@
+{
+  "increment": "GF-CORE-08B1",
+  "status": "INFRASTRUCTURE_AND_SCHEMA_LOCAL_VALIDATION_PENDING",
+  "base_commit": "27264cec7dd1bad1e74ba9b1a9b9f19f4092c991",
+  "base_summary_sha256": "29b71cf8a9e01c9a80ea0798de71dde56e44c03ef67cfa0d962b27dcf9f7ba36",
+  "base_design_manifest_sha256": "d147324ab9ba3d34b3bc179923694098244883058d5b4fbf1f150a9a8d43ef03",
+  "new_files_sha256": {
+    "infra/postgres/README.md": "31eab964889379237e8fc4c288ee65dde8506bc1bd2aeac23e27ecef2f4910ff",
+    "infra/postgres/compose.yaml": "f1dbfde707a43f90caa60e297979f3c5cef65baf1fb96fb0a26d0a309c696a00",
+    "infra/postgres/migrate.sh": "31573f725b3c0bdfc35cd3d1554b8afb5e2a260beda9cdba363cfadafa4a0e67",
+    "infra/postgres/migrations/001_lab.sql": "2721602d00628a95c9a68784e89002efd39e03c79a0765bffa505cd4539bf7fc",
+    "infra/postgres/tests/001_schema.sql": "b141c220cf21fffe5258a076afaf0b9e5bada6bb24631a8b7c1c855890e16caa"
+  },
+  "postgres_image": "postgres@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9",
+  "postgres_version": "17.12",
+  "expected_sql_control_groups": 5,
+  "sql_executed_in_container": false,
+  "existing_files_modified": false,
+  "validation": [
+    "178 inherited hashes and 2 design files verified against assembled snapshot",
+    "new paths do not collide with assembled snapshot",
+    "YAML parsed",
+    "bash syntax checked"
+  ],
+  "limitations": [
+    "local git identity and actual migration/SQL controls require WSL",
+    "no driver or repository in this increment"
+  ]
+}

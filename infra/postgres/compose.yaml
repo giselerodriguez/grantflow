@@ -1,0 +1,29 @@
+name: grantflow
+services:
+  postgres:
+    image: postgres@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9
+    pull_policy: never
+    container_name: grantflow-postgres
+    environment:
+      POSTGRES_USER: gf_admin
+      POSTGRES_DB: grantflow_lab
+      POSTGRES_PASSWORD_FILE: /run/secrets/gf_pg_password
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256
+    secrets:
+      - gf_pg_password
+    ports:
+      - '127.0.0.1:55440:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    cpus: 2.0
+    mem_limit: 2g
+    healthcheck:
+      test: [CMD, pg_isready, -h, 127.0.0.1, -U, gf_admin, -d, grantflow_lab]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+secrets:
+  gf_pg_password:
+    file: ${GF_POSTGRES_PASSWORD_FILE:?indicar archivo de clave fuera del repositorio}
+volumes:
+  pgdata:

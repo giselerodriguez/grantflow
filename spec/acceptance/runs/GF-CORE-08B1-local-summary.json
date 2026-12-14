@@ -1,0 +1,102 @@
+{
+  "increment": "GF-CORE-08B1",
+  "status": "POSTGRES_INFRASTRUCTURE_AND_SCHEMA_LOCAL_VALIDATED",
+  "base_commit": "27264cec7dd1bad1e74ba9b1a9b9f19f4092c991",
+  "manifest_sha256": "4a27ac6ce8ebd57abf48e4a4e072f14fde2b8406e038806517ba791832f7641b",
+  "base_design_manifest_sha256": "d147324ab9ba3d34b3bc179923694098244883058d5b4fbf1f150a9a8d43ef03",
+  "base_summary_sha256": "29b71cf8a9e01c9a80ea0798de71dde56e44c03ef67cfa0d962b27dcf9f7ba36",
+  "new_files_sha256": {
+    "infra/postgres/README.md": "31eab964889379237e8fc4c288ee65dde8506bc1bd2aeac23e27ecef2f4910ff",
+    "infra/postgres/compose.yaml": "f1dbfde707a43f90caa60e297979f3c5cef65baf1fb96fb0a26d0a309c696a00",
+    "infra/postgres/migrate.sh": "31573f725b3c0bdfc35cd3d1554b8afb5e2a260beda9cdba363cfadafa4a0e67",
+    "infra/postgres/migrations/001_lab.sql": "2721602d00628a95c9a68784e89002efd39e03c79a0765bffa505cd4539bf7fc",
+    "infra/postgres/tests/001_schema.sql": "b141c220cf21fffe5258a076afaf0b9e5bada6bb24631a8b7c1c855890e16caa"
+  },
+  "postgres": {
+    "version": "17.12",
+    "image": "postgres@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9",
+    "database": "grantflow_lab",
+    "schema": "gf_lab",
+    "container": "grantflow-postgres",
+    "host_binding": "127.0.0.1:55440",
+    "cpu_limit": 2,
+    "memory_limit_gib": 2
+  },
+  "migration": {
+    "version": 1,
+    "sha256": "2721602d00628a95c9a68784e89002efd39e03c79a0765bffa505cd4539bf7fc",
+    "committed": true
+  },
+  "tables": [
+    "event_node",
+    "origin",
+    "request_receipt",
+    "scenario",
+    "scenario_step",
+    "scenario_view",
+    "schema_migration",
+    "workspace"
+  ],
+  "sql_controls": {
+    "total": 5,
+    "passed": 5,
+    "failed": 0,
+    "groups": [
+      "PASS 01 genesis y vista coherentes",
+      "PASS 02 eventos inmutables y cabeza vinculada a vista",
+      "PASS 03 sucesor y acuse coherentes; bytes exactos y unicidad",
+      "PASS 04 origen acotado y reserva de identidad retirada",
+      "PASS 05 rollback sin datos de prueba"
+    ],
+    "fixture_rollback": true
+  },
+  "historical_distinct_tests_accredited": 302,
+  "historical_tests_reexecuted": false,
+  "mandatory_repository_gates": [
+    "A: continuidad de ramas, posiciones y cardinalidad",
+    "B: retiro irreversible y revision monotona",
+    "C: idempotencia durable y conflictos concurrentes",
+    "D: limites acumulados del codec y exportabilidad",
+    "E: autenticidad de vistas, hashes y ambito de workspace"
+  ],
+  "runtime_login_implemented": false,
+  "repository_implemented": false,
+  "application_writes_exposed": false,
+  "effective_authorization": false,
+  "financial_execution": false,
+  "cores_modified": false,
+  "production_ready": false,
+  "next_increment": "GF-CORE-08B2",
+  "logs": {
+    "compose-config": {
+      "path": "spec/acceptance/runs/GF-CORE-08B1-compose-config-20261214T120931Z.txt",
+      "sha256": "1ca4a13146b2891c0e462123ac0cb848f92e6221f18b870a1b78c232d1956c35",
+      "exit_code": 0
+    },
+    "startup": {
+      "path": "spec/acceptance/runs/GF-CORE-08B1-startup-20261214T120937Z.txt",
+      "sha256": "f5604c5e621db995bc83181b5969f46f77b5fb4bde14ae4b419f9dd283bb5aa8",
+      "exit_code": 0
+    },
+    "server": {
+      "path": "spec/acceptance/runs/GF-CORE-08B1-server-20261214T120947Z.txt",
+      "sha256": "4fbd96bf5c6968d54beb38f821f7e26478cf5c38a7b8cb9417569ad1f86f6c88",
+      "exit_code": 0
+    },
+    "migration": {
+      "path": "spec/acceptance/runs/GF-CORE-08B1-migration-20261214T120956Z.txt",
+      "sha256": "4af1aa4f62500f0e8369bbd90c586f99d71626478906b5c635270d5565854a70",
+      "exit_code": 0
+    },
+    "schema": {
+      "path": "spec/acceptance/runs/GF-CORE-08B1-schema-20261214T121009Z.txt",
+      "sha256": "6cd5561d27d11fe786719725f7830d457f8ee9da7fed1b2d0dfc5faa58879b5e",
+      "exit_code": 0
+    },
+    "constraints": {
+      "path": "spec/acceptance/runs/GF-CORE-08B1-constraints-20261214T121014Z.txt",
+      "sha256": "46a75ccc59747a6c35f4e24e89b02dc78061e47dec682264f4e2af10ab5d8045",
+      "exit_code": 0
+    }
+  }
+}
