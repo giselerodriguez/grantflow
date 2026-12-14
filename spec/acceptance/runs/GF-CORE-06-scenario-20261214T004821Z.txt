@@ -1,0 +1,125 @@
+TAP version 13
+# Subtest: creación hipotética registra origen, versión y huella sin capital
+ok 1 - creación hipotética registra origen, versión y huella sin capital
+  ---
+  duration_ms: 6.763918
+  type: 'test'
+  ...
+# Subtest: ramas de origen común reproducen los cuatro máximos y el cierre financiero
+ok 2 - ramas de origen común reproducen los cuatro máximos y el cierre financiero
+  ---
+  duration_ms: 55.388905
+  type: 'test'
+  ...
+# Subtest: persistencia guarda operaciones y no copias financieras importables
+ok 3 - persistencia guarda operaciones y no copias financieras importables
+  ---
+  duration_ms: 5.165874
+  type: 'test'
+  ...
+# Subtest: reproducción en otro proceso y bytes canónicos idénticos
+ok 4 - reproducción en otro proceso y bytes canónicos idénticos
+  ---
+  duration_ms: 63.384039
+  type: 'test'
+  ...
+# Subtest: replay, cabeza obsoleta y evidencia ausente no agregan operaciones
+ok 5 - replay, cabeza obsoleta y evidencia ausente no agregan operaciones
+  ---
+  duration_ms: 4.687646
+  type: 'test'
+  ...
+# Subtest: entradas y vistas no exponen estado mutable ni permiten estado plano
+ok 6 - entradas y vistas no exponen estado mutable ni permiten estado plano
+  ---
+  duration_ms: 1.439505
+  type: 'test'
+  ...
+# Subtest: identidad de rama no cambia identificadores económicos ni consentimiento previo
+ok 7 - identidad de rama no cambia identificadores económicos ni consentimiento previo
+  ---
+  duration_ms: 3.155764
+  type: 'test'
+  ...
+# Subtest: comparación exige mismo origen y tiempo común no anterior
+ok 8 - comparación exige mismo origen y tiempo común no anterior
+  ---
+  duration_ms: 4.65905
+  type: 'test'
+  ...
+# Subtest: selección íntegra inviable no se traduce en asignación cero
+ok 9 - selección íntegra inviable no se traduce en asignación cero
+  ---
+  duration_ms: 2.991664
+  type: 'test'
+  ...
+# Subtest: manipulación sin recalcular huella y huella externa distinta se rechazan
+ok 10 - manipulación sin recalcular huella y huella externa distinta se rechazan
+  ---
+  duration_ms: 3.363992
+  type: 'test'
+  ...
+# Subtest: huella recalculada no permite inventar saldos ni cabezas
+ok 11 - huella recalculada no permite inventar saldos ni cabezas
+  ---
+  duration_ms: 9.421041
+  type: 'test'
+  ...
+# Subtest: cambio de versión o huella de implementación impide reproducción
+ok 12 - cambio de versión o huella de implementación impide reproducción
+  ---
+  duration_ms: 4.221546
+  type: 'test'
+  ...
+# Subtest: procedencia de bifurcación exige prefijo reproducido
+ok 13 - procedencia de bifurcación exige prefijo reproducido
+  ---
+  duration_ms: 4.849616
+  type: 'test'
+  ...
+# Subtest: modo efectivo y estados arbitrarios no se importan ni ejecutan
+ok 14 - modo efectivo y estados arbitrarios no se importan ni ejecutan
+  ---
+  duration_ms: 3.390502
+  type: 'test'
+  ...
+# Subtest: codec rechaza duplicados, enteros no canónicos y claves reservadas
+ok 15 - codec rechaza duplicados, enteros no canónicos y claves reservadas
+  ---
+  duration_ms: 3.348659
+  type: 'test'
+  ...
+# Subtest: getters, arrays dispersos, ciclos y archivo excesivo se rechazan
+ok 16 - getters, arrays dispersos, ciclos y archivo excesivo se rechazan
+  ---
+  duration_ms: 16.099007
+  type: 'test'
+  ...
+# Subtest: cantidades superiores al entero seguro se preservan sin ambigüedad
+ok 17 - cantidades superiores al entero seguro se preservan sin ambigüedad
+  ---
+  duration_ms: 5.994266
+  type: 'test'
+  ...
+# Subtest: informe comparativo conserva parámetros y se verifica tras restaurar ambas ramas
+ok 18 - informe comparativo conserva parámetros y se verifica tras restaurar ambas ramas
+  ---
+  duration_ms: 14.256842
+  type: 'test'
+  ...
+# Subtest: archivo con fuente instalada distinta se rechaza en un proceso independiente
+ok 19 - archivo con fuente instalada distinta se rechaza en un proceso independiente
+  ---
+  duration_ms: 57.566487
+  type: 'test'
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 387.128677
+EXIT_CODE=0
