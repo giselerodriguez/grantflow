@@ -1,0 +1,15 @@
+GF-CORE-10A authoring audit (not local acceptance)
+Base user-declared commit: 7176a3a22d67611d2b69174daa926b2455a0f734
+Base user-declared summary SHA-256: 938296ee1e18c457c2378d4f4613aee94429a133b7abbca40e8db503c0efaf97
+Base source hashes checked against 09A/09B/09C manifest chain: 1936/1936; exact local summaries and 09C run not available in authoring environment.
+Node 22.16.0: directed test files individually:
+- gf-core10a-boundary.test.mjs: 5/5 PASS
+- gf-core09a-conformance.test.mjs: 8/8 PASS (regression)
+- gf-core09b-conformance.test.mjs: 16/16 PASS (regression)
+- gf-core09c-dual.test.mjs: 14/14 PASS (regression)
+- gf-core06-scenario.test.mjs: 19/19 PASS (regression)
+Python syntax: accept-10a.py and test-capital.py compile PASS.
+Legacy SCENARIO_IDENTITY.codeDigest unchanged.
+PostgreSQL server, psql, Docker absent; SQL migration and integration tests NOT executed here. No SQL acceptance claimed. Local run must use real isolated PostgreSQL image, no operational data.
+No new dependency, no Cardano or nominal-lab migration, no production deployment.
+Runner isolated fixture: reconstructed 1933 tracked / 9 ignored paths, synthetic summary and HEAD values only in temporary test repository (not in delivered manifest). verify + boundary run PASS; acceptance with missing SQL evidence rejected, no summary or staged changes. Initial temporary fixture contained two untracked Python bytecode files from prior authoring; strict verifier rejected them; removed only those temporary cache files and reran. No SQL log fabricated; full accept pending real SQL evidence.

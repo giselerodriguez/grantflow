@@ -1,7 +1,7 @@
 // Coordinación del perfil dual. No se expone en el laboratorio nominal v1.
 import * as sp from '../settlement-reference/v2.mjs';
 import {planAllocation} from './allocation-projection-v2.mjs';
-import {DUAL_LIMITS} from '../governance-model/dual-profile.mjs';
+import {DUAL_LIMITS} from '../economic-contracts/dual-profile.mjs';
 const reject=reason=>({status:'Rejected',reason,effectiveAuthorization:false});
 const shape=(o,ks)=>o!==null&&typeof o==='object'&&Object.getPrototypeOf(o)===Object.prototype&&Reflect.ownKeys(o).length===ks.length&&ks.every(k=>{const d=Object.getOwnPropertyDescriptor(o,k);return d?.enumerable&&'value'in d;});
 export function prepareDualAllocation(state,request){

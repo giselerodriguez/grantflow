@@ -1,0 +1,14 @@
+✔ 10A frontera económica: primitivas comunes no importan AE, GM ni SP (1.291536ms)
+✔ 10A reglas puras compartidas conservan resultado y no confieren autorización (2.686262ms)
+✔ 10A puerto de capital: una llamada parametrizada, BigInt exacto y roles separados (0.780682ms)
+✔ 10A puerto rechaza coerciones, propiedades accesoras y campos extra antes de SQL (0.610978ms)
+✔ 10A pérdida de respuesta: no retry ni inferencia de rollback; consulta explícita (0.417602ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 112.025046
+EXIT_CODE=0

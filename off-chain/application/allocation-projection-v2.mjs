@@ -1,6 +1,6 @@
 // GF-CORE-03D: proyección nominal hipotética. No autoriza ni ejecuta efectos.
 import { evaluateAgreement } from '../governance-model/index.mjs';
-import {DUAL_PROFILE,rateFactor,evaluateProfileRules,profileMaximum} from '../governance-model/dual-profile.mjs';
+import {DUAL_PROFILE,rateFactor,evaluateProfileRules,profileMaximum} from '../economic-contracts/dual-profile.mjs';
 import {MAX_U64} from '../coordination/dual-arithmetic.mjs';
 import { evaluateNeed } from '../governance-model/valuation.mjs';
 import { OPERATING_LIMITS as limits, solveBounded, verifyOptimality } from '../allocation-engine/index.mjs';

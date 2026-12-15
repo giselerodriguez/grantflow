@@ -1,7 +1,7 @@
 // GF-CORE-09C. Sucesor versionado del modelo hipotético; v1 permanece intacto para replay nominal.
 import { createHash } from 'node:crypto';
 import {deriveRate,recognize,MAX_U64} from '../coordination/dual-arithmetic.mjs';
-import {DUAL_PROFILE,DUAL_LIMITS,rateFactor,contains,evaluateProfileRules,profileMaximum} from '../governance-model/dual-profile.mjs';
+import {DUAL_PROFILE,DUAL_LIMITS,rateFactor,contains,evaluateProfileRules,profileMaximum} from '../economic-contracts/dual-profile.mjs';
 
 export const SP_REFERENCE_API_VERSION = 'hypothetical-settlement-reference/v2';
 export const OPERATING_LIMITS = Object.freeze({ agreements:512, commitments:512, needs:512, categories:8192, relations:8192, quantityBits:256, idLength:128 });

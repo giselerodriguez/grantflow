@@ -1,0 +1,64 @@
+{
+  "increment": "GF-CORE-10A",
+  "status": "POSTGRES_CAPITAL_ACCOUNTING_LAB_CUT_VALIDATED",
+  "accepted_at_utc": "2026-12-15T04:30:43.957519+00:00",
+  "base_commit": "7176a3a22d67611d2b69174daa926b2455a0f734",
+  "base_summary_sha256": "938296ee1e18c457c2378d4f4613aee94429a133b7abbca40e8db503c0efaf97",
+  "manifest_sha256": "b1c23885724771ea761addc45b2a3732b433a8e4e507932e19eac2e5480adabf",
+  "delta_sha256": "d0ea29cdb48fb41eee1633ac18fa213a0ebc361781110f61515e58e3f5461a17",
+  "new_files_sha256": {
+    "infra/conformance/accept-10a.py": "9db7434ec4fab473f6c724040abcc753907e732ec277552f6402902193bdb4a0",
+    "infra/financial-postgres/001_capital.sql": "c8b0441b45ac41bb222ae01dffaa503ebcd001cd5bde1d5f0e7ef5bb347ed569",
+    "infra/financial-postgres/test-capital.py": "76eab481d44b4c064ee2fa95f3c9b2b5fa3d573cc2e85b2c39d9f7485f2bdc5f",
+    "off-chain/economic-contracts/dual-profile.mjs": "e94a38f3403db6eebbf5828d6f0a47a9e95cefda217766709fbefb4bc44b152e",
+    "off-chain/economic-contracts/financial-rule.mjs": "126d4501b66e75a4a4cbd32b06a5f2efb30fec647ebb1d984e51caf57f1cae1b",
+    "off-chain/settlement-postgres/capital-port.mjs": "a92dcd2493be956c5bae92c5a2aba53eae36043561b0172c7df34a61c3029e44",
+    "off-chain/tests/gf-core10a-boundary.test.mjs": "f49dae2c9b43c82b3cdbcb81745416f0fb6d5d50e56e59c0b5dcf7c32996545b",
+    "spec/GF-CORE-10A-financial-capital.md": "e87fb396d2a8a3218e45e385b73f10407e4a4961e9a01c50e9ccad4390bd6cbf",
+    "spec/acceptance/audit/GF-CORE-10A-container.txt": "ce4301efaeb26e471fc9698d1e85a8eb3e4f798ef2150b8d99301910d4ee5bd8"
+  },
+  "replaced_files_before_sha256": {
+    "off-chain/application/allocation-projection-v2.mjs": "4f02336aadda77cf70cddf4089075a1104b51f1daf5692ba965e84863ad8d36a",
+    "off-chain/application/dual-workflow.mjs": "289421bc4e44edb60a950d73855791f625fc10eb02b03e704dda4e74119cdcff",
+    "off-chain/governance-model/dual-profile.mjs": "e94a38f3403db6eebbf5828d6f0a47a9e95cefda217766709fbefb4bc44b152e",
+    "off-chain/settlement-reference/v2.mjs": "f9a3c12011d0684d39d6639c3814a742515acf49b1df2e6916594bfdb2007d09"
+  },
+  "replaced_files_after_sha256": {
+    "off-chain/application/allocation-projection-v2.mjs": "035744d05b4577a7726baba1a95f144b9b0f19e68c6e3923f2be257e3fed2620",
+    "off-chain/application/dual-workflow.mjs": "0cd92d6bed9e0795d35530a1dac8931193db9f350c88c48fbecfd32b93fd6ded",
+    "off-chain/governance-model/dual-profile.mjs": "b83721892d6e2574587470c1d2c0ac3172f39ba5db9d2f8a9546fc327173119a",
+    "off-chain/settlement-reference/v2.mjs": "f158e17c9f4d5371442d9c5db01e6afc7346aa9db843e8a850b0f8db61ea4505"
+  },
+  "logs": {
+    "boundary": {
+      "path": "spec/acceptance/runs/GF-CORE-10A-boundary-20261215T042825Z.txt",
+      "sha256": "4dca53ac0cd3b32b2495675208fbac0c968cf2fa646f7219c5adfe571148e26d",
+      "exit_code": 0
+    },
+    "sql": {
+      "path": "spec/acceptance/runs/GF-CORE-10A-sql-20261215T042831Z.txt",
+      "sha256": "35e5fe582e429a7804ecb44bb94dab86477f3573f82a903f2759d8f8f9511226",
+      "exit_code": 0
+    }
+  },
+  "previous_distinct_tests_accredited": 589,
+  "new_node_tests": 5,
+  "cumulative_distinct_tests_accredited": 594,
+  "new_sql_control_groups": 6,
+  "cumulative_sql_control_groups_accredited": 31,
+  "capital_prefix_checkpoints": 3,
+  "capital_accounting_cut_validated": true,
+  "sp_postgresql_financial_validated": false,
+  "rf_arq_001_validated": false,
+  "effective_financial_authorization": false,
+  "external_transfer_validated": false,
+  "production_ready": false,
+  "pending": [
+    "full_genesis_and_economic_model",
+    "authenticated_external_facts_and_principal_integration",
+    "settlement_and_consent",
+    "adaptation_and_closing",
+    "full_conformance_and_performance"
+  ],
+  "next_increment": "GF-CORE-10B"
+}

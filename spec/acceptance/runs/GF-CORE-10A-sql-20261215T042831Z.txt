@@ -1,0 +1,10 @@
+PG_VERSION=17.12 (Debian 17.12-1.pgdg13+1)
+PASS 10A SQL 1 apertura restringida, roles y checkpoint de capital cero
+PASS 10A SQL 2 acreditación separada, identidad de ingreso y ausencia de capital por promesa
+PASS 10A SQL 3 P-DUAL-09C capital 0/10/20, ingresos y acuse idempotente
+PASS 10A SQL 4 adversariales de vigencia, versiones, titular, replay y atomicidad
+PASS 10A SQL 5 uint64 exacto, overflow y aislamiento de ámbitos
+PASS 10A SQL 6 dos sesiones, acuse único y CAS de proyecto
+PASS 10A SQL 6/6 grupos; prefijo de capital 3/3
+PASS 10A contenedor aislado eliminado
+EXIT_CODE=0
