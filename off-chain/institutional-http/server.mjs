@@ -1,4 +1,5 @@
 import {createServer} from 'node:http';
+import {createServer as createTLSServer} from 'node:https';
 import {decodeCanonical,encodeCanonical} from '../persistence-postgres/codec.mjs';
 import {AuthorityDenied} from '../persistence-postgres/authority-transaction.mjs';
 import {ComputeUnavailable} from '../persistence-postgres/compute-executor.mjs';
@@ -36,8 +37,6 @@ function validArgs(action,a){
  return action==='remove'||(action==='fork'?meta(q.metadata):q.operation!==null&&typeof q.operation==='object'&&!Array.isArray(q.operation));
 }
 function cookie(req,name){const vals=(req.headers.cookie??'').split(';').map(x=>x.trim()).filter(x=>x.startsWith(name+'=')).map(x=>x.slice(name.length+1));return vals.length===1?vals[0]:null;}
-const cookieValue=(name,value,maxAge)=>`${name}=${value}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${maxAge}`;
-const sessionName='gf_institutional_session',pendingName='gf_institutional_login';
 function boundedBody(req,limit,type){
  if(req.headers['content-type']!==type||req.headers['content-encoding']||req.headers['transfer-encoding'])fail(415,'unsupported_body');
  const l=req.headers['content-length'];if(typeof l!=='string'||!/^(0|[1-9][0-9]{0,8})$/.test(l))fail(411,'length_required');
@@ -53,10 +52,14 @@ function boundedBody(req,limit,type){
 }
 const security={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','X-Frame-Options':'DENY','Referrer-Policy':'no-referrer','Content-Security-Policy':"default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"};
 const landing=Buffer.from('<!doctype html><html lang="es"><meta charset="utf-8"><title>GrantFlow institucional</title><h1>GrantFlow — laboratorio institucional</h1><p>Sin liquidación financiera efectiva.</p><p><a href="/auth/login">Iniciar sesión</a> · <a href="/api/institutional/v1/session">Consultar sesión</a></p></html>');
-// Perfil exclusivamente loopback HTTP. TLS/edge externo se integra y acredita antes de publicar.
-export function createInstitutionalServer({origin,oidc,execute,staticFiles=new Map([['/',{bytes:landing,type:'text/html; charset=utf-8'}]]),limits={light:8,page:2,heavy:1},clock}){
- const url=new URL(origin);if(url.origin!==origin||url.protocol!=='http:'||url.hostname!=='127.0.0.1'||!url.port)throw Error('institutional_loopback_required');
- for(const k of ['light','page','heavy'])if(!Number.isInteger(limits[k])||limits[k]<1||limits[k]>{light:8,page:2,heavy:1}[k])throw Error('admission_configuration');
+// Perfil exclusivamente loopback. TLS directo opcional; no confianza en cabeceras de proxy.
+export const INSTITUTIONAL_ADMISSION_LIMITS=Object.freeze({light:8,page:4,heavy:1});
+export function createInstitutionalServer({origin,oidc,execute,staticFiles=new Map([['/',{bytes:landing,type:'text/html; charset=utf-8'}]]),limits=INSTITUTIONAL_ADMISSION_LIMITS,clock,tls}){
+ const url=new URL(origin),secure=url.protocol==='https:';if(url.origin!==origin||url.hostname!=='127.0.0.1'||!url.port||(!secure&&url.protocol!=='http:')||secure!==!!tls)throw Error('institutional_loopback_required');
+ if(secure&&(!shape(tls,['key','cert'])||!Buffer.isBuffer(tls.key)||!Buffer.isBuffer(tls.cert)))throw Error('institutional_tls_configuration');
+ const prefix=secure?'__Host-':'',sessionName=prefix+'gf_institutional_session',pendingName=prefix+'gf_institutional_login';
+ const cookieValue=(name,value,maxAge)=>`${name}=${value}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${maxAge}${secure?'; Secure':''}`;
+ for(const k of ['light','page','heavy'])if(!Number.isInteger(limits[k])||limits[k]<1||limits[k]>INSTITUTIONAL_ADMISSION_LIMITS[k])throw Error('admission_configuration');
  const session=createSessions({oidc,...(clock?{clock}:{})}),active={light:0,page:0,heavy:0},jobs=new Set();let closing=false;
  function send(res,status,bytes,headers={}){if(res.destroyed)return Promise.resolve();return new Promise(resolve=>{res.once('finish',resolve);res.once('close',resolve);res.writeHead(status,{...security,'Content-Length':bytes.length,...headers});res.end(bytes);});}
  const json=(res,status,value,headers={})=>send(res,status,encodeCanonical(value),{'Content-Type':'application/json; charset=utf-8',...headers});
@@ -112,7 +115,8 @@ export function createInstitutionalServer({origin,oidc,execute,staticFiles=new M
   }catch(e){if(!res.headersSent&&!res.destroyed)await error(res,e);else if(!res.destroyed)res.destroy();}
   finally{if(kind!==null)active[kind]--;}
  }
- const server=createServer({maxHeaderSize:16384,headersTimeout:10000,requestTimeout:15000,keepAliveTimeout:3000,connectionsCheckingInterval:1000},(req,res)=>{
+ const makeServer=secure?createTLSServer:createServer;
+ const server=makeServer({...(secure?{...tls,minVersion:'TLSv1.2'}:{}),maxHeaderSize:16384,headersTimeout:10000,requestTimeout:15000,keepAliveTimeout:3000,connectionsCheckingInterval:1000},(req,res)=>{
    const job=handle(req,res);jobs.add(job);job.catch(()=>{res.destroy();}).finally(()=>jobs.delete(job));
  });
  server.maxConnections=64;server.maxRequestsPerSocket=100;server.setTimeout(75000,s=>s.destroy());

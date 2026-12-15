@@ -1,0 +1,79 @@
+GF-CORE-08F3 — validación independiente de contenedor
+Base F2: 0e8c011bbbc12e4533d8a7c78fd677511e696c1e
+Resumen F2 esperado en WSL: c87336fb446f353d03a786cc41a0c3057ee148719bd0178692f05b77b77e74b1
+Node v22.16.0; no Docker/pg operativo, no pnpm, Chromium local bloqueado en campaña anterior. No se ejecuta integración real de navegador/PostgreSQL ni carga HTTP real aquí. No se cuenta prueba simulada como integración. SHA de resumen F2 recibido de consola; no bytes del resumen F2 en contenedor. Verificación de históricos completa en WSL.
+PASS fuentes F2 reconstruidas y cotejadas contra su manifiesto: 367/367
+PASS 12/12 regresiones HTTP F1 después de incorporar TLS opcional
+PASS sintaxis Node, Python y Bash de archivos nuevos y modificados
+PASS generador de fixtures: 16663927 bytes/107 operaciones; rama 16664049 bytes/107; previo append 1576724 bytes/2047; cabeza final verificada
+PASS analizador Python de muestras sintéticas y rechazo de muestra HTTP 503 alterada
+PASS F3 TLS confianza explícita y cookies Secure
+✔ F3 TLS direct loopback validates certificate, requires secure Host cookies, and rejects origin spoofing (145.474294ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 235.293086
+✔ F3 independent load driver records scheduled arrivals, full HTTP body and exact archive bytes (2039.443248ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2113.751822
+
+GF-CORE-08F3 FIX01 — verificación independiente
+Revisión de 600 muestras originales: 599 HTTP 200, 1 HTTP 503 (26 bytes), 99 inspecciones registradas en inspect_import, import 21 SQL. 6/6 distribuciones de llegada recalculadas y cotejadas. No se observó el cuerpo del error, hipótesis admission_busy consistente con la evidencia.
+Se preserva manifiesto original y todos los logs y JSONL originales. Sin Docker/PostgreSQL ni Chromium integrado ejecutado aquí.
+PASS F3 FIX01 admisión page=4, light=8, heavy=1, cola=0
+✔ F3 FIX01 four page slots, fifth rejected before gateway, light and heavy admissions independent (250.760712ms)
+✔ F3 FIX01 load driver retains known 503 error code, does not log unknown response body or retry (2026.116835ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2370.438292
+✔ F1 discovery rejects issuer mismatch, unsafe endpoints and missing S256 (262.039991ms)
+✔ F1 OIDC code PKCE, signed claims, stable principal, no tokens and session rotation (869.476269ms)
+✔ F1 rejects forged signature, nonce, issuer, audience, azp, expiration and alg (187.519669ms)
+✔ F1 one-use browser-bound state and callback issuer are required (220.093069ms)
+✔ F1 session expires, logout needs exact Origin and cannot use bearer identity (100.211831ms)
+✔ F1 strict route, scope, canonical arguments, content type and Origin before gateway (179.521339ms)
+✔ F1 mapping distinguishes authorization, saturation and uncertain commit; no implicit retry (95.120748ms)
+✔ F1 heavy admission has no queue and preserves light requests (94.240206ms)
+✔ F1 raw archive input/output preserves full byte boundary and digest (493.672283ms)
+✔ F1 disconnect does not release mutation admission early or abandon in-flight work (1145.314699ms)
+✔ F1 login/session capacities and cancellation are bounded without eviction (1.431256ms)
+✔ F1 HTTP signed session bridge preserves stable issuer/subject, fixed capability and five SQL trips (263.705994ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4125.63613
+✔ F3 independent load driver records scheduled arrivals, full HTTP body and exact archive bytes (2038.885522ms)
+PASS F3 TLS confianza explícita y cookies Secure
+✔ F3 TLS direct loopback validates certificate, requires secure Host cookies, and rejects origin spoofing (201.400982ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2394.238257
+
+GF-CORE-08F3 FIX02 — revisión independiente de evidencia y harness
+PASS SHA-256 de los tres archivos FIX01 adjuntos; 800/800 HTTP 200; ocho distribuciones exactas; fan-out 5/6/21/19. RSS máximo 841261056 bytes. Fuente writer.mjs: SELECT adicional solo si INSERT no retorna nodo.
+PASS parser corregido sobre fixture temporal derivado de los datos reales con marcador final sintético EXCLUSIVAMENTE para probar el parser (no acredita campaña); rechaza archivo real incompleto, fan-out 20 para evento nuevo, HTTP 503 y percentil alterado. PASS sintaxis Node y Python.
+Se verifica la ausencia del nodo final antes de append fuera de la medición. Se preservan y refuerzan controles finales de efectos. Corregida referencia de SHA de muestras en resumen. Sin cambios operativos, sin reejecución Docker/PG en este entorno. La carga completa exitosa aún es obligatoria; ninguna evidencia fallida se convierte en PASS.

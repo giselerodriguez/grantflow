@@ -1,0 +1,22 @@
+F3_PLAYWRIGHT=1.65.2
+F3_KEYCLOAK_IMAGE=quay.io/keycloak/keycloak:26.5.7 sha256:45ae20191531eb608ddb0b775d012b40d3e4f942697f3214694887dd7c108d13
+F3_KEYCLOAK_CONTAINER=grantflow-f3-oidc-51ae3f6a552145a8b91f5253807b4ec1
+F3_BROWSER=159.0.8154.6
+PASS F3 OIDC navegador real e aislamiento
+PASS F3 IndexedDB real entre pestañas y respuesta perdida tras COMMIT
+PASS F3 arranque reproducible, reinicio de proceso y reconciliación sin segunda escritura
+PASS F3 frontera HTTP loopback y sesión
+PASS F3 revocación vigente y logout real
+PASS F3 fixtures SQL eliminados y ausencia verificada
+✔ F3 Chromium real: OIDC, IndexedDB dos pestañas, pérdida posterior a COMMIT, reinicio de proceso y acuse (6532.717286ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6931.783823
+PASS F3 integración real + PostgreSQL
+PASS F3 contenedor OIDC descartado
+EXIT_CODE=0

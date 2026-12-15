@@ -1,0 +1,34 @@
+F3_PLAYWRIGHT=1.65.2
+F3_KEYCLOAK_IMAGE=quay.io/keycloak/keycloak:26.5.7 sha256:45ae20191531eb608ddb0b775d012b40d3e4f942697f3214694887dd7c108d13
+F3_KEYCLOAK_CONTAINER=grantflow-f3-oidc-5326503d53c648759fe7d4d9ceb7af83
+F3_BROWSER=159.0.8154.6
+PASS F3 saturación HTTP real sin bloquear head
+F3_CASE {"name":"head_control","arrival":{"n":100,"min":3.4837639999998373,"p50":6.166325999999799,"p95":9.387843999999973,"p99":33.918563,"max":44.440716},"heavy":null,"rss_sampled_max":621981696,"queries":[5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5]}
+F3_CASE {"name":"head_restore","arrival":{"n":100,"min":4.449337,"p50":6.633221000000049,"p95":34.59655599999999,"p99":70.742625,"max":79.91411},"heavy":{"status":200,"bytes":16663927,"digest":"338b9b7e3081cd79f3950a00e534eb23e6e4dba463aee0cb2a0e5484c4c32227","totalMs":4162.593246,"arrivalMs":4169.294023,"delayMs":6.700776999999995,"digestMatches":true,"bytesShaMatches":true},"rss_sampled_max":730398720,"queries":[5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5]}
+F3_CASE {"name":"list_control","arrival":{"n":100,"min":3.7101659999999583,"p50":5.652689000000009,"p95":9.342576000000008,"p99":23.565788000000005,"max":41.504274},"heavy":null,"rss_sampled_max":728150016,"queries":[5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5]}
+F3_CASE {"name":"list_restore","arrival":{"n":100,"min":4.853188999999929,"p50":7.9084569999999985,"p95":26.567272000000003,"p99":61.259254,"max":71.48655300000001},"heavy":{"status":200,"bytes":16663927,"digest":"338b9b7e3081cd79f3950a00e534eb23e6e4dba463aee0cb2a0e5484c4c32227","totalMs":4191.538471,"arrivalMs":4200.081446,"delayMs":8.542974999999991,"digestMatches":true,"bytesShaMatches":true},"rss_sampled_max":752730112,"queries":[5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5]}
+F3_CASE {"name":"inspect_control","arrival":{"n":100,"min":3.778997000000004,"p50":6.330846000000065,"p95":13.066915999999992,"p99":24.341097999999988,"max":42.425947},"heavy":null,"rss_sampled_max":733077504,"queries":[5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5]}
+F3_CASE {"name":"inspect_import","arrival":{"n":100,"min":4.7923379999999725,"p50":6.856108999999833,"p95":28.883143000000018,"p99":52.41844400000002,"max":62.03509300000002},"heavy":{"status":200,"bytes":231,"digest":null,"totalMs":4642.037383999999,"arrivalMs":4647.0483509999995,"delayMs":5.010967000000022,"applied":true},"rss_sampled_max":824520704,"queries":[5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5]}
+PASS F3 fixtures SQL eliminados y ausencia verificada
+✖ F3 HTTP real: saturación, carga mixta, efectos durables y fan-out (46199.935723ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 46566.81775
+
+✖ failing tests:
+
+test at tests/f3-institutional.test.mjs:50:1
+✖ F3 HTTP real: saturación, carga mixta, efectos durables y fan-out (46199.935723ms)
+  Error: F3 etapa HTTP load inspect_import / AssertionError: assertion_failed
+      at TestContext.<anonymous> (file:///home/gisele/proyectos/grantflow/off-chain/institutional-http/tests/f3-institutional.test.mjs:90:18)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+PASS F3 contenedor OIDC descartado
+FAIL F3 Keycloak/PostgreSQL tests failed
+EXIT_CODE=1

@@ -1,0 +1,506 @@
+{
+  "increment": "GF-CORE-08F3",
+  "status": "INSTITUTIONAL_LAB_INTEGRATION_VALIDATED",
+  "base_commit": "0e8c011bbbc12e4533d8a7c78fd677511e696c1e",
+  "base_summary_sha256": "c87336fb446f353d03a786cc41a0c3057ee148719bd0178692f05b77b77e74b1",
+  "manifest_sha256": "bf775e8c9e23c03cee7bd2bd9cbf0244b1ce5558215bf84a5d371fe93561b3b2",
+  "delta_sha256": "63fd5423995c0092bb13689fc2b94b14efdf2d8e317c902dae6333350a0bbeac",
+  "accepted_at_utc": "2026-12-15T03:11:41.555019+00:00",
+  "new_files_sha256": {
+    "infra/identity/run-keycloak-f3.py": "6f064c0b40d4b0d763d19aff22883011215b2cdab2ee0f36522478453bed28f4",
+    "infra/institutional/start-lab.sh": "df6d3809c26d863f82f8e28fc4f9f20bfdaaa7b319fe777300a5f92bba6df437",
+    "infra/postgres/tests/015_institutional_final_acceptance.py": "2e7fefb3f6616640aa10e7ee2f99c210c596023cb8991d9a59cd5c714bdbf1fd",
+    "off-chain/institutional-http/tests/f3-admission.test.mjs": "3c67011e13000052ec3369a42ffd5d9c404f2d7fd94ad8b0897843a34ba99465",
+    "off-chain/institutional-http/tests/f3-fixtures.mjs": "cc279d68bb4f6d800b80f6eca07e2a18d9c92c62f5678d9fc03bc74925aac394",
+    "off-chain/institutional-http/tests/f3-institutional.test.mjs": "e8ed26218947ed554c042a24f75dc80ba3fc35dee1deaabe7152ffa614d10d65",
+    "off-chain/institutional-http/tests/f3-load-client.mjs": "2b6aa35e4865d46cd702449c1b0ead2f788e1ead5d1188b9a6cc39cdd8d2a0c4",
+    "off-chain/institutional-http/tests/f3-load-client.test.mjs": "371fb720cee1d475d18476f6e1fc791d0394f397685de01279114110af85d781",
+    "off-chain/institutional-http/tests/f3-tls.test.mjs": "deb8c426d725600524b8e20bd97d4ab8c491922605aa525280ebada3f63ee936",
+    "spec/GF-CORE-08F3-institutional-final.md": "2489ba5fc1b859d51eeade1154319547494ba1a4f78eb662ddaa57de574e8a4b",
+    "spec/acceptance/audit/GF-CORE-08F3-container.txt": "cc9119a001e7257b94a04170f73e4dbf5db4c22161796049e7271dd75b03d7fa",
+    "spec/acceptance/audit/GF-CORE-08F3-manifest-fix01.json": "49fe96f50f5a3553c917cf2f2de745f10945ad9844a26626b9a57a6b6dd50b85",
+    "spec/acceptance/audit/GF-CORE-08F3-manifest-fix02.json": "4559e8cb9df2c4fe56913660261d1d4d45aba7ca99fba43816cdc1a4dcd80feb",
+    "spec/acceptance/audit/GF-CORE-08F3-manifest-original.json": "c96d108ff823794d24d3de70391368cf316c209fcd95e2db9678c7d2a8cde6ed"
+  },
+  "replaced_files_after_sha256": {
+    "off-chain/institutional-http/server.mjs": "d5cdefe898d30eb8e56a48a1fcc900249ba29265a8ef57ad1b6e9e70a8c22fe9",
+    "off-chain/institutional-http/start.mjs": "a1c23f2f906130ffb2bfa1b3df0101ad4a6ff73ac04545ef5f2b1857e87fb0fe"
+  },
+  "logs": {
+    "transport": {
+      "path": "spec/acceptance/runs/GF-CORE-08F3-transport-20261215T024331Z.txt",
+      "sha256": "b954c44d64aae105a12fbbf302c18dc4e86c990c6edbf003d7a6777b181446b6",
+      "exit_code": 0
+    },
+    "browser": {
+      "path": "spec/acceptance/runs/GF-CORE-08F3-browser-20261215T025047Z.txt",
+      "sha256": "d47f5d792137e24448995b5ac8b3e3a054e910e77c34b4f6aeb560e65c3c620c",
+      "exit_code": 0
+    },
+    "admission": {
+      "path": "spec/acceptance/runs/GF-CORE-08F3-admission-20261215T030032Z.txt",
+      "sha256": "dfc7a72832a60f2581cbb9704cd586286da6e4d2c36ceb5393c9388f057509f1",
+      "exit_code": 0
+    },
+    "load": {
+      "path": "spec/acceptance/runs/GF-CORE-08F3-load-20261215T030611Z.txt",
+      "sha256": "82f6311be82d3ada7a54b51fd1fcad8d08056a23d6c85f0dd8f96e86464cf2c4",
+      "exit_code": 0
+    },
+    "samples": {
+      "path": "spec/acceptance/runs/GF-CORE-08F3-load-20261215T030611Z-samples.jsonl",
+      "sha256": "88ffa05d50f56fdd798376008f90ea54e12b5b0be1fdb5b1ba2c76adad05dc97",
+      "kind": "raw_measurements"
+    },
+    "attempt:GF-CORE-08F3-browser-20261215T024430Z.txt": {
+      "path": "spec/acceptance/runs/GF-CORE-08F3-browser-20261215T024430Z.txt",
+      "sha256": "404012c61e07e1d60dea471d709fe59db47c8d621687d1c202d019a1be3ec168",
+      "exit_code": 1
+    },
+    "attempt:GF-CORE-08F3-load-20261215T024511Z-samples.jsonl": {
+      "path": "spec/acceptance/runs/GF-CORE-08F3-load-20261215T024511Z-samples.jsonl",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "raw_measurements_attempt"
+    },
+    "attempt:GF-CORE-08F3-load-20261215T024511Z.txt": {
+      "path": "spec/acceptance/runs/GF-CORE-08F3-load-20261215T024511Z.txt",
+      "sha256": "b792c4503b112d27b2910d8ee832a78a23104bc8f910863144df1b70896a3ba0",
+      "exit_code": 1
+    },
+    "attempt:GF-CORE-08F3-load-20261215T025133Z-samples.jsonl": {
+      "path": "spec/acceptance/runs/GF-CORE-08F3-load-20261215T025133Z-samples.jsonl",
+      "sha256": "167f0db706b74c9f8f8e1d8ed7f137e0e7c3140e5534ce5b179a76644b2b0f12",
+      "kind": "raw_measurements_attempt"
+    },
+    "attempt:GF-CORE-08F3-load-20261215T025133Z.txt": {
+      "path": "spec/acceptance/runs/GF-CORE-08F3-load-20261215T025133Z.txt",
+      "sha256": "3b2ea6d4aac620142b11c8ea53ac6ee89c8028cbc1495c75e802f13ed5325a7c",
+      "exit_code": 1
+    },
+    "attempt:GF-CORE-08F3-load-20261215T030039Z-samples.jsonl": {
+      "path": "spec/acceptance/runs/GF-CORE-08F3-load-20261215T030039Z-samples.jsonl",
+      "sha256": "616f6bf35870d08be32a21ce24a923f117cd846c859bd31a4257ff96cca958ad",
+      "kind": "raw_measurements_attempt"
+    },
+    "attempt:GF-CORE-08F3-load-20261215T030039Z.txt": {
+      "path": "spec/acceptance/runs/GF-CORE-08F3-load-20261215T030039Z.txt",
+      "sha256": "3afa1da56a803497803b9deca08c22bd53447f05fe3861568b95dbc29385f377",
+      "exit_code": 1
+    }
+  },
+  "test_results": {
+    "transport": {
+      "pass": 2,
+      "fail": 0,
+      "validated": true
+    },
+    "browser": {
+      "pass": 1,
+      "fail": 0,
+      "validated": true
+    },
+    "admission": {
+      "pass": 2,
+      "fail": 0,
+      "validated": true
+    },
+    "load": {
+      "pass": 1,
+      "fail": 0,
+      "validated": true
+    }
+  },
+  "previous_distinct_tests_accredited": 545,
+  "new_node_tests": 6,
+  "new_unit_tests": 4,
+  "new_postgres_integration_tests": 2,
+  "regression_tests_reexecuted": 0,
+  "total_local_tests_executed": 6,
+  "cumulative_distinct_tests_accredited": 551,
+  "cumulative_sql_control_groups_accredited": 25,
+  "full_08d_completed": true,
+  "full_08e_completed": true,
+  "full_08f_completed": true,
+  "performance_http_lab": {
+    "environment": {
+      "kind": "environment",
+      "node": "v24.16.0",
+      "browser": "159.0.8154.6",
+      "pool_max": 8,
+      "worker_slots": 1,
+      "admission_limits": {
+        "light": 8,
+        "page": 4,
+        "heavy": 1
+      },
+      "postgres": "PostgreSQL 17.12 (Debian 17.12-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+      "archive_bytes": 16663927,
+      "offered_per_second": 50
+    },
+    "cases": {
+      "head_control": {
+        "arrival_ms": {
+          "n": 100,
+          "min": 3.5694280000000163,
+          "p50": 5.715446999999983,
+          "p95": 8.524547999999996,
+          "p99": 29.774285000000006,
+          "max": 42.600706
+        },
+        "rss_sampled_max_bytes": 690561024,
+        "light_queries": 5,
+        "heavy": null,
+        "heavy_queries": null,
+        "heavy_http": null,
+        "event_loop_ms": {
+          "p95": 10.838015,
+          "p99": 10.960895
+        }
+      },
+      "head_restore": {
+        "arrival_ms": {
+          "n": 100,
+          "min": 3.7829329999999572,
+          "p50": 6.308080000000018,
+          "p95": 23.258774000000003,
+          "p99": 57.031698999999975,
+          "max": 57.25967
+        },
+        "rss_sampled_max_bytes": 713224192,
+        "light_queries": 5,
+        "heavy": "restoreArchive",
+        "heavy_queries": 6,
+        "heavy_http": {
+          "status": 200,
+          "bytes": 16663927,
+          "digest": "338b9b7e3081cd79f3950a00e534eb23e6e4dba463aee0cb2a0e5484c4c32227",
+          "totalMs": 3857.664965,
+          "arrivalMs": 3864.6286360000004,
+          "delayMs": 6.963671000000005,
+          "digestMatches": true,
+          "bytesShaMatches": true
+        },
+        "event_loop_ms": {
+          "p95": 10.870783,
+          "p99": 12.492799
+        }
+      },
+      "list_control": {
+        "arrival_ms": {
+          "n": 100,
+          "min": 3.5078279999997903,
+          "p50": 5.720171999999991,
+          "p95": 12.443474999999808,
+          "p99": 37.073358,
+          "max": 55.25834900000001
+        },
+        "rss_sampled_max_bytes": 700813312,
+        "light_queries": 5,
+        "heavy": null,
+        "heavy_queries": null,
+        "heavy_http": null,
+        "event_loop_ms": {
+          "p95": 10.829823,
+          "p99": 11.214847
+        }
+      },
+      "list_restore": {
+        "arrival_ms": {
+          "n": 100,
+          "min": 3.9332050000000436,
+          "p50": 6.594368999999915,
+          "p95": 14.304282,
+          "p99": 50.048992,
+          "max": 58.217236000000014
+        },
+        "rss_sampled_max_bytes": 725241856,
+        "light_queries": 5,
+        "heavy": "restoreArchive",
+        "heavy_queries": 6,
+        "heavy_http": {
+          "status": 200,
+          "bytes": 16663927,
+          "digest": "338b9b7e3081cd79f3950a00e534eb23e6e4dba463aee0cb2a0e5484c4c32227",
+          "totalMs": 3907.2644,
+          "arrivalMs": 3909.701703,
+          "delayMs": 2.437303,
+          "digestMatches": true,
+          "bytesShaMatches": true
+        },
+        "event_loop_ms": {
+          "p95": 10.895359,
+          "p99": 13.033471
+        }
+      },
+      "inspect_control": {
+        "arrival_ms": {
+          "n": 100,
+          "min": 4.515508000000182,
+          "p50": 6.925419000000147,
+          "p95": 14.510140999999976,
+          "p99": 23.325699,
+          "max": 41.455698
+        },
+        "rss_sampled_max_bytes": 707162112,
+        "light_queries": 5,
+        "heavy": null,
+        "heavy_queries": null,
+        "heavy_http": null,
+        "event_loop_ms": {
+          "p95": 10.813439,
+          "p99": 11.247615
+        }
+      },
+      "inspect_import": {
+        "arrival_ms": {
+          "n": 100,
+          "min": 4.561607000000038,
+          "p50": 7.745562000000007,
+          "p95": 25.484084999999993,
+          "p99": 60.20017999999999,
+          "max": 62.05853299999998
+        },
+        "rss_sampled_max_bytes": 830304256,
+        "light_queries": 5,
+        "heavy": "import",
+        "heavy_queries": 21,
+        "heavy_http": {
+          "status": 200,
+          "bytes": 231,
+          "digest": null,
+          "totalMs": 4346.566178,
+          "arrivalMs": 4352.745159,
+          "delayMs": 6.178980999999993,
+          "applied": true
+        },
+        "event_loop_ms": {
+          "p95": 10.625023,
+          "p99": 20.545535
+        }
+      },
+      "receipt_control": {
+        "arrival_ms": {
+          "n": 100,
+          "min": 3.423375999999962,
+          "p50": 5.370181999999886,
+          "p95": 9.80328499999996,
+          "p99": 20.892519000000007,
+          "max": 38.674357
+        },
+        "rss_sampled_max_bytes": 818061312,
+        "light_queries": 5,
+        "heavy": null,
+        "heavy_queries": null,
+        "heavy_http": null,
+        "event_loop_ms": {
+          "p95": 10.854399,
+          "p99": 11.124735
+        }
+      },
+      "receipt_append": {
+        "arrival_ms": {
+          "n": 100,
+          "min": 3.228946000000178,
+          "p50": 4.949680999999941,
+          "p95": 9.139880999999946,
+          "p99": 13.47143700000015,
+          "max": 31.594184
+        },
+        "rss_sampled_max_bytes": 827772928,
+        "light_queries": 5,
+        "heavy": "apply",
+        "heavy_queries": 19,
+        "heavy_http": {
+          "status": 200,
+          "bytes": 231,
+          "digest": null,
+          "totalMs": 1557.383709,
+          "arrivalMs": 1559.2693590000001,
+          "delayMs": 1.8856499999999983,
+          "applied": true
+        },
+        "event_loop_ms": {
+          "p95": 10.715135,
+          "p99": 11.010047
+        }
+      }
+    },
+    "samples": 800,
+    "heavy_samples": 4,
+    "percentiles_recomputed": true,
+    "p95_limit_ms": 250,
+    "p99_limit_ms": 500,
+    "rss_budget_bytes": 1610612736,
+    "public_http_measured": false,
+    "production_sla_validated": false
+  },
+  "fix01": {
+    "after_limits": {
+      "heavy": 1,
+      "light": 8,
+      "page": 4
+    },
+    "before_limits": {
+      "heavy": 1,
+      "light": 8,
+      "page": 2
+    },
+    "before_sha256": {
+      "infra/postgres/tests/015_institutional_final_acceptance.py": "721874ba8479f6b28f458282f94d786939e8d7c26424aea01028c30d59bd97f7",
+      "off-chain/institutional-http/server.mjs": "5e0363a83033410e2f764d2572db4418f6fbd9a340724ff41e68c20aa94d5f78",
+      "off-chain/institutional-http/tests/f3-institutional.test.mjs": "aca9e18d8ebddc09245d905671d329d54b48eeaddf5c2c5cb11932557014fd29",
+      "off-chain/institutional-http/tests/f3-load-client.mjs": "e3584ee241544bb8838098d9c58703eac8d255e59efe29b0d8195932ed649ee7",
+      "spec/GF-CORE-08F3-institutional-final.md": "5cfe17c9bbd69cd918a307220848eaf34718e09d9f278453c91cba1b167b1134",
+      "spec/acceptance/audit/GF-CORE-08F3-container.txt": "5c0204205c5fa90d6b49edf144c730c0d0478dd443324ffcf36032f6c333367c"
+    },
+    "diagnosis": "consistent with admission_busy; original body not recorded",
+    "evidence_scope": {
+      "admission": "FIX01",
+      "browser": "original F3; unchanged session/TLS/recovery contracts, no repeat",
+      "load": "FIX01; complete campaign required",
+      "transport": "original F3; 2/2 independent regressions on FIX01"
+    },
+    "original_delta_sha256": "ef75cb5fb691c95514c1dd6ad29e1414ae32a68e36c32ba364db442619d44a73",
+    "original_manifest_path": "spec/acceptance/audit/GF-CORE-08F3-manifest-original.json",
+    "original_manifest_sha256": "c96d108ff823794d24d3de70391368cf316c209fcd95e2db9678c7d2a8cde6ed",
+    "original_partial": {
+      "cases": 6,
+      "inspect_import_gateway_reads": 99,
+      "inspect_import_heavy_queries": 21,
+      "light_http_200": 599,
+      "light_http_503": 1
+    },
+    "preserved_evidence": {
+      "GF-CORE-08F3-browser-20261215T024430Z.txt": {
+        "path": "spec/acceptance/runs/GF-CORE-08F3-browser-20261215T024430Z.txt",
+        "sha256": "404012c61e07e1d60dea471d709fe59db47c8d621687d1c202d019a1be3ec168"
+      },
+      "GF-CORE-08F3-browser-20261215T025047Z.txt": {
+        "path": "spec/acceptance/runs/GF-CORE-08F3-browser-20261215T025047Z.txt",
+        "sha256": "d47f5d792137e24448995b5ac8b3e3a054e910e77c34b4f6aeb560e65c3c620c"
+      },
+      "GF-CORE-08F3-load-20261215T024511Z-samples.jsonl": {
+        "path": "spec/acceptance/runs/GF-CORE-08F3-load-20261215T024511Z-samples.jsonl",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "GF-CORE-08F3-load-20261215T024511Z.txt": {
+        "path": "spec/acceptance/runs/GF-CORE-08F3-load-20261215T024511Z.txt",
+        "sha256": "b792c4503b112d27b2910d8ee832a78a23104bc8f910863144df1b70896a3ba0"
+      },
+      "GF-CORE-08F3-load-20261215T025133Z-samples.jsonl": {
+        "path": "spec/acceptance/runs/GF-CORE-08F3-load-20261215T025133Z-samples.jsonl",
+        "sha256": "167f0db706b74c9f8f8e1d8ed7f137e0e7c3140e5534ce5b179a76644b2b0f12"
+      },
+      "GF-CORE-08F3-load-20261215T025133Z.txt": {
+        "path": "spec/acceptance/runs/GF-CORE-08F3-load-20261215T025133Z.txt",
+        "sha256": "3b2ea6d4aac620142b11c8ea53ac6ee89c8028cbc1495c75e802f13ed5325a7c"
+      },
+      "GF-CORE-08F3-transport-20261215T024331Z.txt": {
+        "path": "spec/acceptance/runs/GF-CORE-08F3-transport-20261215T024331Z.txt",
+        "sha256": "b954c44d64aae105a12fbbf302c18dc4e86c990c6edbf003d7a6777b181446b6"
+      }
+    },
+    "preserved_successful_evidence": {
+      "browser": {
+        "path": "spec/acceptance/runs/GF-CORE-08F3-browser-20261215T025047Z.txt",
+        "sha256": "d47f5d792137e24448995b5ac8b3e3a054e910e77c34b4f6aeb560e65c3c620c"
+      },
+      "transport": {
+        "path": "spec/acceptance/runs/GF-CORE-08F3-transport-20261215T024331Z.txt",
+        "sha256": "b954c44d64aae105a12fbbf302c18dc4e86c990c6edbf003d7a6777b181446b6"
+      }
+    },
+    "queue": 0,
+    "retry": false,
+    "targets_unchanged": true
+  },
+  "fix02": {
+    "acceptance_runner_correction": {
+      "applied_delta_sha256": "63fd5423995c0092bb13689fc2b94b14efdf2d8e317c902dae6333350a0bbeac",
+      "manifest_before_path": "spec/acceptance/audit/GF-CORE-08F3-manifest-fix02.json",
+      "manifest_before_sha256": "4559e8cb9df2c4fe56913660261d1d4d45aba7ca99fba43816cdc1a4dcd80feb",
+      "operational_files_changed": false,
+      "reason": "compare hashes slice as list; CLI variadic arguments are a tuple",
+      "runner_after_sha256": "2e7fefb3f6616640aa10e7ee2f99c210c596023cb8991d9a59cd5c714bdbf1fd",
+      "runner_before_sha256": "df02db3a8baf6c8bc84e135f6912f77d6b593cf18ec5faa15224fd9e8134267e",
+      "tests_reexecuted": false
+    },
+    "before_sha256": {
+      "infra/postgres/tests/015_institutional_final_acceptance.py": "acaabe607b734ac33e03b641fdba3ee995755d73239cfa922b6c104b59381de4",
+      "off-chain/institutional-http/tests/f3-institutional.test.mjs": "c088ceb772eaee3348751310cd7d4a21657c2b6dbf21d2930661b54f6cdcbbd7",
+      "spec/GF-CORE-08F3-institutional-final.md": "e9540a6997744424e62d7ea06dc41890fc96bb8c3c033a8a14678c62b58a6af0",
+      "spec/acceptance/audit/GF-CORE-08F3-container.txt": "543fa9a74c7b91e96abe3195304952ecc1b6f3edcec49a45d37d0c56a3c1cf44"
+    },
+    "evidence_scope": {
+      "admission": "FIX01",
+      "browser": "original F3",
+      "load": "FIX02 corrected test, same operational code as FIX01",
+      "transport": "original F3"
+    },
+    "expected_fresh_append_queries": 19,
+    "operational_files_changed": false,
+    "partial_campaign": {
+      "append_queries": 19,
+      "cases": 8,
+      "exit_code": 1,
+      "final_durable_assertions_executed": false,
+      "heavy_http_200": 4,
+      "light_http_200": 800,
+      "max_p95_ms": 80.43712200000002,
+      "max_p99_ms": 128.14654,
+      "rss_sampled_max_bytes": 841261056
+    },
+    "preserved_evidence": {
+      "GF-CORE-08F3-admission-20261215T030032Z.txt": {
+        "path": "spec/acceptance/runs/GF-CORE-08F3-admission-20261215T030032Z.txt",
+        "sha256": "dfc7a72832a60f2581cbb9704cd586286da6e4d2c36ceb5393c9388f057509f1"
+      },
+      "GF-CORE-08F3-load-20261215T030039Z-samples.jsonl": {
+        "path": "spec/acceptance/runs/GF-CORE-08F3-load-20261215T030039Z-samples.jsonl",
+        "sha256": "616f6bf35870d08be32a21ce24a923f117cd846c859bd31a4257ff96cca958ad"
+      },
+      "GF-CORE-08F3-load-20261215T030039Z.txt": {
+        "path": "spec/acceptance/runs/GF-CORE-08F3-load-20261215T030039Z.txt",
+        "sha256": "3afa1da56a803497803b9deca08c22bd53447f05fe3861568b95dbc29385f377"
+      }
+    },
+    "preserved_successful_admission": {
+      "path": "spec/acceptance/runs/GF-CORE-08F3-admission-20261215T030032Z.txt",
+      "sha256": "dfc7a72832a60f2581cbb9704cd586286da6e4d2c36ceb5393c9388f057509f1"
+    },
+    "previous_delta_sha256": "6d4d46d9f17848eab008360e177474e4839043e66a9cbd839a1011f546154214",
+    "previous_manifest_path": "spec/acceptance/audit/GF-CORE-08F3-manifest-fix01.json",
+    "previous_manifest_sha256": "49fe96f50f5a3553c917cf2f2de745f10945ad9844a26626b9a57a6b6dd50b85",
+    "reason": "fresh append inserts event; dedup verification SELECT only on conflict",
+    "sample_summary_hash_corrected": true,
+    "shared_event_append_queries": 20,
+    "unchanged_availability_latency_rss_targets": true
+  },
+  "current_state": {
+    "real_oidc_local_lab": true,
+    "http_authorization_local_lab": true,
+    "vue_both_profiles_built": true,
+    "institutional_adapter_real_http_sql_validated": true,
+    "browser_indexeddb_real_validated": true,
+    "browser_recovery_after_restart_validated": true,
+    "tls_loopback_transport_validated": true,
+    "real_oidc_over_https_integrated_validated": false,
+    "http_mixed_load_lab_measured": true,
+    "hypothetical_only": true,
+    "effective_financial_authorization": false,
+    "financial_execution": false,
+    "public_http_measured": false,
+    "production_ready": false,
+    "pending": [
+      "external TLS and identity deployment, host isolation and session policy",
+      "public latency and memory budget under representative load",
+      "larger multiworkspace SQL cardinality",
+      "storage loss and failover",
+      "common semantic conformance",
+      "SP-PostgreSQL financial",
+      "SP-Cardano",
+      "multitechnology integration and comparison"
+    ]
+  },
+  "next_increment": "GF-CORE-09"
+}

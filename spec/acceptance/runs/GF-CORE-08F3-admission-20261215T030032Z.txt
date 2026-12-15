@@ -1,0 +1,12 @@
+PASS F3 FIX01 admisión page=4, light=8, heavy=1, cola=0
+✔ F3 FIX01 four page slots, fifth rejected before gateway, light and heavy admissions independent (92.733894ms)
+✔ F3 FIX01 load driver retains known 503 error code, does not log unknown response body or retry (2027.018091ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2223.288935
+EXIT_CODE=0

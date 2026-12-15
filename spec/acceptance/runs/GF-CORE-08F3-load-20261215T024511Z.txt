@@ -1,0 +1,24 @@
+F3_PLAYWRIGHT=1.65.2
+F3_KEYCLOAK_IMAGE=quay.io/keycloak/keycloak:26.5.7 sha256:45ae20191531eb608ddb0b775d012b40d3e4f942697f3214694887dd7c108d13
+F3_KEYCLOAK_CONTAINER=grantflow-f3-oidc-e9829ee567f74c20b49fd2c4eaad5423
+✖ F3 HTTP real: saturación, carga mixta, efectos durables y fan-out (168.853876ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 527.003341
+
+✖ failing tests:
+
+test at tests/f3-institutional.test.mjs:50:1
+✖ F3 HTTP real: saturación, carga mixta, efectos durables y fan-out (168.853876ms)
+  Error: F3 etapa start / Error: operation_failed
+      at TestContext.<anonymous> (file:///home/gisele/proyectos/grantflow/off-chain/institutional-http/tests/f3-institutional.test.mjs:90:18)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+PASS F3 contenedor OIDC descartado
+FAIL F3 Keycloak/PostgreSQL tests failed
+EXIT_CODE=1

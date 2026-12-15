@@ -1,0 +1,12 @@
+✔ F3 independent load driver records scheduled arrivals, full HTTP body and exact archive bytes (2026.483487ms)
+PASS F3 TLS confianza explícita y cookies Secure
+✔ F3 TLS direct loopback validates certificate, requires secure Host cookies, and rejects origin spoofing (95.168901ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2299.451233
+EXIT_CODE=0

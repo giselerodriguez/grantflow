@@ -1,0 +1,24 @@
+F3_PLAYWRIGHT=1.65.2
+F3_KEYCLOAK_IMAGE=quay.io/keycloak/keycloak:26.5.7 sha256:45ae20191531eb608ddb0b775d012b40d3e4f942697f3214694887dd7c108d13
+F3_KEYCLOAK_CONTAINER=grantflow-f3-oidc-8e0de960df9f472a8d79c4aa5ed40340
+✖ F3 Chromium real: OIDC, IndexedDB dos pestañas, pérdida posterior a COMMIT, reinicio de proceso y acuse (169.057ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 503.293734
+
+✖ failing tests:
+
+test at tests/f3-institutional.test.mjs:50:1
+✖ F3 Chromium real: OIDC, IndexedDB dos pestañas, pérdida posterior a COMMIT, reinicio de proceso y acuse (169.057ms)
+  Error: F3 etapa start / Error: operation_failed
+      at TestContext.<anonymous> (file:///home/gisele/proyectos/grantflow/off-chain/institutional-http/tests/f3-institutional.test.mjs:90:18)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+PASS F3 contenedor OIDC descartado
+FAIL F3 Keycloak/PostgreSQL tests failed
+EXIT_CODE=1
