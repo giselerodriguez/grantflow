@@ -1,12 +1,14 @@
 // Verificador de ensayo, no autoridad financiera ni dependencia de los núcleos.
 import assert from 'node:assert/strict';
-const fields=['validFrom','validUntil','at','version','valuationVersion','capital','disbursed','returned','remaining','amount','limit','totalLimit','spent','paid','total','beforeVersion','afterVersion','Q','p','q'];
+const fields=['validFrom','validUntil','at','version','valuationVersion','agreementVersion','capital','disbursed','returned','remaining','amount','limit','totalLimit','spent','paid','total','beforeVersion','afterVersion','Q','p','q'];
 const quantities=new Set(fields);
+export const isQuantityField=key=>quantities.has(key);
+export function canonicalQuantity(value,key='quantity'){
+  assert(typeof value==='string' && value.length>0 && value.length<=78 && !/[^0-9]/.test(value) && (value.length===1 || value[0]!=='0') && BigInt(value)<(1n<<256n),`cantidad no canónica: ${key}`);
+  return value;
+}
 export function canonicalObservation(value,key='') {
-  if(quantities.has(key)) {
-    assert(typeof value==='string' && /^(0|[1-9][0-9]*)$/.test(value) && value.length<=78 && BigInt(value)<(1n<<256n),`cantidad no canónica: ${key}`);
-    return value;
-  }
+  if(isQuantityField(key)) return canonicalQuantity(value,key);
   if(Array.isArray(value)) {
     const a=value.map(v=>canonicalObservation(v));
     const keys={agreements:['agreementId'],needs:['needId'],commitments:['commitmentId'],categories:['categoryId'],grants:['grantId'],agreementRevisionPolicies:['agreementId'],payments:['recipientId'],consents:['evidenceId'],lines:['commitmentId','needId']};

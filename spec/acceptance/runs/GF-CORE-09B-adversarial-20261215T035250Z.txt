@@ -1,0 +1,27 @@
+PASS 09B ingresos y admisibilidad histórica: 16 checkpoints
+PASS 09B aritmética dual: 1728 combinaciones de tasas y residuos
+✔ 09B Reference: ingresos observados y admisibilidad histórica de 16 checkpoints (55.204605ms)
+✔ 09B conservación sin procedencia, duplicación, omisión y titular adulterado (4.362864ms)
+✔ 09B vigencias al ejecutar, no las vigencias de una revisión posterior (16.391567ms)
+✔ 09B agreementVersion y decoder comparten representación entera estricta (2.133954ms)
+✔ 09B oráculo dual: representabilidad, división euclidiana y FULL_REQUIRED (1.112531ms)
+✔ 09B comparación exhaustiva acotada con aritmética dual existente (57.013593ms)
+✔ 09B reconocimiento histórico exacto y resistencia al fraccionamiento (2.013046ms)
+✔ 09B intervalo de liquidación debe quedar íntegro dentro de todas las vigencias (2.045391ms)
+✔ 09B SP real rechaza límite agregado aun con líneas individuales válidas y conserva estado (3.896165ms)
+✔ 09B SP real FULL_REQUIRED, atomicidad, identidad y replay (4.04035ms)
+✔ 09B SP real vencimiento exclusivo y devolución independiente del cierre (4.732575ms)
+✔ 09B SP real no acepta perfil dual mediante etiqueta o denominación nominal (2.253848ms)
+✔ 09B revisión histórica: autoridad, facultad, evidencia y conservación del consumo (4.756192ms)
+✔ 09B SP real revisión conserva pago, invalida autorización y bloquea gasto tras reducir límite (4.134604ms)
+✔ 09B proyección dual y AE reales: 100/7 no se redondea a cobertura íntegra (11.591316ms)
+✔ 09B plan dual real, dos tasas históricas y conservación de ambas unidades (2.557808ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 259.946793
+EXIT_CODE=0
