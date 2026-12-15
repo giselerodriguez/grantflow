@@ -51,17 +51,24 @@ async function loadRestoreSnapshot(c,workspace,s,p){
   require(Buffer.isBuffer(r.genesis),'stored_genesis');
   const remaining=SCENARIO_LIMITS.bytes-8192-r.genesis.length;
   require(remaining>=0,'stored_archive_budget');
-  const project=projection(r),genesis=decodeCanonical(r.genesis);
-  require(snap(r.genesis_snapshot_id)&&domainDigest('grantflow/scenario-genesis/v1',{identity:SCENARIO_IDENTITY,genesis,snapshotId:r.genesis_snapshot_id})===h.root,'stored_root');
   const {rows}=await c.query(`SELECT z.position,z.head,z.previous_head,z.snapshot_id,CASE WHEN sum(coalesce(octet_length(z.operation)::bigint+512,0)) OVER () <= $3::bigint THEN z.operation END AS operation,sum(coalesce(octet_length(z.operation)::bigint+512,0)) OVER () AS total_bytes FROM (SELECT ${stepColumns} ${steps} ORDER BY t.position LIMIT 2050) z ORDER BY z.position`,[workspace,s,remaining]);
   require(rows.length===h.operationCount+1,'stored_count');
   require(rows.every(x=>x.total_bytes!=null&&BigInt(x.total_bytes)>=0n&&BigInt(x.total_bytes)<=BigInt(remaining)),'stored_archive_budget');
+  // Filas y buffers de pg son datos propios de esta consulta, no un cursor.
+  // No se devuelve el cliente ni se vuelve a consultar tras liberar el snapshot.
+  return {r,h,rows};
+}
+function assembleRestoreSnapshot(captured){
+  if(!captured)return null;
+  const {r,h,rows}=captured;
+  const project=projection(r),genesis=decodeCanonical(r.genesis);
+  require(snap(r.genesis_snapshot_id)&&domainDigest('grantflow/scenario-genesis/v1',{identity:SCENARIO_IDENTITY,genesis,snapshotId:r.genesis_snapshot_id})===h.root,'stored_root');
   const nodes=rows.map((x,i)=>{require(x.position===i,'stored_position');return step(x);});
   require(nodes[0].head===h.root&&nodes[0].snapshotId===r.genesis_snapshot_id&&nodes.at(-1).head===h.head&&nodes.at(-1).snapshotId===r.snapshot_id,'stored_chain');
   for(let i=1;i<nodes.length;i++)require(nodes[i].previousHead===nodes[i-1].head,'stored_chain');
   const body={identity:SCENARIO_IDENTITY,metadata:{id:h.id,label:h.label},parent:h.parent,genesis,root:h.root,entries:nodes.slice(1).map(x=>({operation:x.operation,snapshotId:x.snapshotId,head:x.head})),head:h.head,snapshotId:r.snapshot_id,viewDigest:r.view_digest};
   const archiveDigest=domainDigest('grantflow/scenario-archive/v1',body);const archive=encodeCanonical({body,archiveDigest}).toString('utf8');
-  // Replay integral después de liberar el cliente SQL (ver abajo).
+  // Ensamblado y replay íntegros después de COMMIT y release.
   return {header:h,project,archive,archiveDigest};
 }
 export function replayRestoreSnapshot(result){
@@ -85,7 +92,7 @@ export function prepareWriterRead(pool,scope,key,target=null){
     if(!pinnedTarget)return {};
     try{return {snapshot:await loadRestoreSnapshot(c,workspace,pinnedTarget.scenarioId,pinnedTarget.expected)};}
     catch(e){if(e.message==='stale_scenario')return {stale:true};throw e;}
-  });
+  }).then(result=>Object.hasOwn(result,'snapshot')?{snapshot:assembleRestoreSnapshot(result.snapshot)}:result);
 }
 // Capa privada de consultas. Los ejecutores determinan la frontera transaccional.
 function buildReader(workspace,run,runRestore,runReceipt){
@@ -98,7 +105,7 @@ function buildReader(workspace,run,runRestore,runReceipt){
       const {rows}=await c.query(`SELECT ${columns} ${from} WHERE s.workspace_id=$1 AND s.catalog_state='Active' AND ${after===null?'TRUE':'s.visible_id>$2 COLLATE "C"'} ORDER BY s.visible_id LIMIT ${after===null?'$2':'$3'}`,after===null?[workspace,pageSize+1]:[workspace,after,pageSize+1]);
       const items=rows.slice(0,pageSize).map(header);return {items,next:rows.length>pageSize?items.at(-1).id:null};});},
     head(s){target(s);return run(async c=>{const r=await one(c,`SELECT ${columns} ${from} WHERE ${active}`,[workspace,s]);return r?header(r):null;});},
-    inspect(s,p){target(s);p=pin(p);return run(async c=>{const r=await one(c,`SELECT ${viewColumns} ${viewFrom} WHERE ${active}`,[workspace,s]);if(!r)return null;const h=header(r);pinned(h,p);return {header:h,project:projection(r),verified:'DigestOnly'};});},
+    inspect(s,p){target(s);p=pin(p);return run(async c=>{const r=await one(c,`SELECT ${viewColumns} ${viewFrom} WHERE ${active}`,[workspace,s]);if(!r)return null;const h=header(r);pinned(h,p);return {r,h};}).then(captured=>captured?{header:captured.h,project:projection(captured.r),verified:'DigestOnly'}:null);},
     history(s,p,{after=0,pageSize=50}={}){target(s);p=pin(p);limit(pageSize);require(Number.isInteger(after)&&after>=0&&after<=max,'history_cursor');return run(async c=>{
       // Lateral page + preceding node: one round trip, no replay. Bound payload before transferring.
       const {rows}=await c.query(`SELECT ${columns},q.position,q.step_head,q.previous_head,q.snapshot_id,q.operation,q.total_bytes ${from}
@@ -109,7 +116,10 @@ function buildReader(workspace,run,runRestore,runReceipt){
         WHERE ${active} ORDER BY q.position`,[workspace,s,after,pageSize+2]);
       if(!rows.length)return null;const h=header(rows[0]);pinned(h,p);require(after<=h.operationCount,'history_cursor');
       require(rows.length===Math.min(h.operationCount-after+1,pageSize+2),'stored_page_count');
-      const nodes=rows.map((r,i)=>{require(r.position===after+i&&BigInt(r.total_bytes)<=BigInt(SCENARIO_LIMITS.bytes),'stored_page');return step({...r,head:r.step_head});});
+      require(rows.every((r,i)=>r.position===after+i&&BigInt(r.total_bytes)<=BigInt(SCENARIO_LIMITS.bytes)),'stored_page');
+      return {h,rows};
+      }).then(captured=>{if(!captured)return null;const {h,rows}=captured;
+      const nodes=rows.map(r=>step({...r,head:r.step_head}));
       require(after!==0||nodes[0].head===h.root,'stored_genesis');
       for(let i=1;i<nodes.length;i++)require(nodes[i].previousHead===nodes[i-1].head,'stored_chain');
       if(nodes.at(-1).position===h.operationCount)require(nodes.at(-1).head===h.head,'stored_head');
@@ -121,7 +131,7 @@ function buildReader(workspace,run,runRestore,runReceipt){
       require(r.outcome!=='Applied'||r.result_head!==null,'stored_receipt');return {...r,response:decodeCanonical(r.response)};});},
     restore(s,p){target(s);p=pin(p);return runRestore(async c=>{
       return loadRestoreSnapshot(c,workspace,s,p);
-    }).then(replayRestoreSnapshot);},
+    }).then(assembleRestoreSnapshot).then(replayRestoreSnapshot);},
   });
 }
 

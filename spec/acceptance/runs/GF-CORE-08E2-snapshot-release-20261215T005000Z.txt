@@ -1,0 +1,14 @@
+✔ E2 inspect and history verify captured payload only after successful release (3.473945ms)
+✔ E2 restore and writer preparation assemble exact archive after release (10.727651ms)
+✔ E2 corrupt captured view fails closed after release and no write (1.023146ms)
+✔ E2 failed COMMIT cannot process or expose captured payload (0.560951ms)
+✔ E2 stale version and withheld payload rejected inside snapshot without decoding (0.642065ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 125.606703
+EXIT_CODE=0

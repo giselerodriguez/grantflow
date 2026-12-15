@@ -1,0 +1,142 @@
+GF-CORE-08E2 — validación independiente sin PostgreSQL ni Docker
+Node 22.16.0. Cada archivo ejecutado individualmente.
+
+=== snapshot-release ===
+✔ E2 inspect and history verify captured payload only after successful release (3.413543ms)
+✔ E2 restore and writer preparation assemble exact archive after release (9.371053ms)
+✔ E2 corrupt captured view fails closed after release and no write (0.832151ms)
+✔ E2 failed COMMIT cannot process or expose captured payload (0.403567ms)
+✔ E2 stale version and withheld payload rejected inside snapshot without decoding (0.880704ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 102.817163
+
+=== reader ===
+✔ codec reproduce archivo y huellas originales, conserva bigint y rechaza ambiguedad (2.332708ms)
+✔ catalogo y cabeza usan consultas agrupadas y ambito explicito (1.351362ms)
+✔ vista verifica digest e identidad, sin replay y con version exacta (1.727988ms)
+✔ historial paginado valida continuidad local y no usa N mas uno (1.26389ms)
+✔ restauracion reproduce bytes y rechaza discontinuidad y vista no derivada (13.058167ms)
+✔ parametros invalidos se rechazan antes de SQL y acuse conserva revision exacta (0.741204ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 106.403956
+
+=== authorized-reader ===
+✔ C3A all simple reader paths authorize once and preserve query shape (6.278763ms)
+✔ C3A restore authorizes one snapshot and reproduces exact archive (5.623986ms)
+✔ C3A own receipt binds principal and preserves exact response (0.56587ms)
+✔ C3A every operation denies without domain queries (1.419495ms)
+✔ C3A missing identity and principal override reject before SQL (0.949357ms)
+✔ C3A stale projection rejects and rolls back without retry (0.235835ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 99.962466
+
+=== writer ===
+✔ transaccion escritora confirma antes de retornar y libera cliente (1.201697ms)
+✔ fallo de escritura hace rollback y fallo de commit queda indeterminado (0.590217ms)
+✔ creacion deriva genesis y vista; acuse atomico y repeticion no ejecuta SQL de escritura (9.829932ms)
+✔ conflicto de clave y colision concurrente devuelven acuse sin mutacion (4.463252ms)
+✔ identidad reservada y genesis rechazada producen solo acuse definitivo (4.72808ms)
+✔ append verifica replay y cabeza bloqueada antes de insertar un sucesor (51.342497ms)
+✔ solicitud ambigua o version no canonica se rechaza antes de SQL (0.847314ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 146.136201
+
+=== authorized-writer ===
+✔ C3B every writer action denies before domain SQL with fixed capability (5.070822ms)
+✔ C3B create authorizes two transactions and persists atomic receipt with unchanged digest (4.595968ms)
+✔ C3B duplicate is authorized snapshot only and revoked duplicate denies before receipt (2.571751ms)
+✔ C3B preparation combines receipt and snapshot and definitive denial does not lock or persist domain (8.992776ms)
+✔ C3B retire uses retire capability at both boundaries and no replay snapshot (0.616859ms)
+✔ C3B definitive commit uncertainty is not retried and discards connection (2.96302ms)
+✔ C3B preparation is read only with writer role and rejects other capability or role (0.382555ms)
+✔ C3B invalid identity rejects before acquiring SQL connection (0.174573ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 113.226031
+
+=== catalogue-write ===
+✔ fork copia prefijo agrupado y deriva procedencia sin nuevos eventos (10.015255ms)
+✔ fork obsoleto o prefijo divergente no publica rama (11.012064ms)
+✔ import valida archivo y usa dos lotes de nodos y referencias (4.574395ms)
+✔ import rechaza digest falso y limite de operaciones antes de mutar (233.956548ms)
+✔ import conflicto de nodo existente revierte sin publicar (4.529408ms)
+✔ retiro incrementa revision sin alterar cabeza ni historial y repeticion conserva acuse (1.502772ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 353.111451
+
+=== institutional-gateway ===
+✔ C4 identity: stable principal derives from verified issuer and subject (2.039369ms)
+✔ C4 identity: rejects wrong key signature algorithm and malformed encoding (1.063451ms)
+✔ C4 identity: issuer audience validity and lifetime fail closed (1.877766ms)
+✔ C4 identity: signed extra or duplicate claims cannot select authority (1.188899ms)
+✔ C4 gateway: forged identity and invalid routes never acquire SQL (2.207162ms)
+✔ C4 gateway: reader and receipt use only verified principal and fixed capability (1.758897ms)
+✔ C4 gateway: valid signature never replaces membership or mutation capability (2.740494ms)
+✔ C4 gateway: masks internal errors but preserves unknown commit without retry (18.763882ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 108.121274
+
+=== limits ===
+D3_COUNT_BOUNDARY operations=2048 bytes=1577493
+D3_BYTE_BOUNDARY operations=107 archive_bytes=16663927 budget=16699030 next_budget=16848318
+✔ D3 core actual 2047 and 2048 operations export exactly and next is rejected (2927.722888ms)
+✔ D3 core actual near 16 MiB archive roundtrips and next exceeds cumulative budget (7521.245852ms)
+✔ D3 restore budgets genesis and operations before decoding a withheld payload (9.914804ms)
+✔ D3 oversize transport is rejected before SQL and does not create a receipt (9.853843ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10573.270408
+
+=== Perfil local (tres muestras por tamaño; etapas no aditivas) ===
+E2_PROFILE {"label":"2048","summary":{"decodeMs":{"n":3,"min":38.20791000000008,"p50":41.500066000000515,"p95":null,"p99":null,"max":49.70143300000018},"hashMs":{"n":3,"min":21.506192999999257,"p50":22.250060000000303,"p95":null,"p99":null,"max":23.628609000001234},"importMs":{"n":3,"min":631.7692430000006,"p50":705.0187729999998,"p95":null,"p99":null,"max":708.6480809999994},"exportMs":{"n":3,"min":45.34877999999935,"p50":46.873256999999285,"p95":null,"p99":null,"max":59.48572100000001}}}
+E2_PROFILE {"label":"near16m","summary":{"decodeMs":{"n":3,"min":259.43509900000026,"p50":283.19895200000065,"p95":null,"p99":null,"max":305.13948100000016},"hashMs":{"n":3,"min":139.88490699999966,"p50":143.0200679999998,"p95":null,"p99":null,"max":171.09070900000006},"importMs":{"n":3,"min":2466.9096980000013,"p50":2589.7108289999996,"p95":null,"p99":null,"max":2869.766824999999},"exportMs":{"n":3,"min":344.1602149999999,"p50":378.30380200000036,"p95":null,"p99":null,"max":401.98011999999835}}}
+PASS E2 perfil local
+PASS sintaxis JS/Python de archivos nuevos y reader.mjs
+PASS fixture fork y append 2047 exactos
+LIMIT PostgreSQL y Docker no disponibles en el contenedor independiente.
