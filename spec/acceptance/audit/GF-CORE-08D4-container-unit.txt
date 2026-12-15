@@ -1,0 +1,40 @@
+v22.16.0
+=== recovery-wire ===
+✔ D4 wire splits frontend COMMIT and disconnects before forwarding (59.130956ms)
+✔ D4 wire withholds fragmented real protocol completion and closes TCP (46.746474ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 176.137217
+=== authority-transaction ===
+✔ authority read pins connection and binds parameters (2.500586ms)
+✔ authority write revalidates before work and confirms once (0.393575ms)
+✔ authority invalid scope never acquires connection (0.505836ms)
+✔ authority denial rolls back without entering callback (0.562061ms)
+✔ authority dirty session and wrong role are discarded (0.539137ms)
+✔ authority callback failure preserves original after confirmed rollback (0.42945ms)
+✔ authority failed rollback destroys connection and preserves error (1.822019ms)
+✔ authority failed begin destroys connection without executing callback (0.281076ms)
+✔ authority uncertain write commit discards without retry or rollback (0.977961ms)
+✔ authority explicit rollback command never reports success (0.562512ms)
+✔ authority active client error destroys connection (0.532917ms)
+✔ authority snapshots scope before acquiring connection (0.212472ms)
+✔ authority failed read commit discards without claiming financial uncertainty (0.180704ms)
+✔ authority invalid installed context aborts before work and discards (0.180454ms)
+✔ authority unexpected commit response is unknown for writing (0.304511ms)
+✔ authority connection acquisition failure never runs work (0.200453ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 87.841634
+PASS sintaxis prueba PostgreSQL; no ejecutada
+PASS sintaxis runner Python
+EXIT_CODE=0

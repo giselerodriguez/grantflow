@@ -1,0 +1,22 @@
+FIXTURE workspace=72eb0924-8084-412d-8fc8-5ba45bfe01c8 principal=d4:046a2e95-5f4c-4037-b4c0-70aa7374a6b2
+D4_WIRE COMMIT_NOT_FORWARDED backend=151705 discarded=true attempts=1
+✔ D4 SQL real TCP loss before COMMIT leaves no effects and explicit same-key retry applies once (647.398331ms)
+D4_WIRE COMMIT_CONFIRMED_RESPONSE_WITHHELD backend=151743 discarded=true attempts=1
+D4_NEW_PROCESS exact_archive=true original_receipt=true later_head_preserved=true
+✔ D4 SQL server COMMIT response lost on TCP recovers exact append in a new process (753.576795ms)
+D4_WIRE COMMIT_CONFIRMED_RESPONSE_WITHHELD backend=151780 discarded=true attempts=1
+✔ D4 SQL lost committed rejection reconciles without publishing domain or bypassing revocation (1198.556211ms)
+D4_INFLIGHT missing_receipt=true waiter=151845 holder=151721 effects=1
+✔ D4 SQL receipt absence during in-flight write is not rollback and same-key retry waits for original (555.665183ms)
+D4_LOCK_TIMEOUT sqlstate=55P03 receipt_absent=true explicit_retry=true
+PASS D4 fixtures eliminados y ausencia verificada
+✔ D4 SQL real scenario lock timeout leaves no receipt and explicit retry succeeds (2292.766468ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6592.455863
+EXIT_CODE=0

@@ -1,0 +1,11 @@
+✔ D4 wire splits frontend COMMIT and disconnects before forwarding (56.059655ms)
+✔ D4 wire withholds fragmented real protocol completion and closes TCP (46.169798ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 151.197788
+EXIT_CODE=0
