@@ -1,0 +1,62 @@
+{
+  "increment": "GF-CORE-09A",
+  "status": "NOMINAL_CONFORMANCE_VECTOR_REFERENCE_VALIDATED",
+  "accepted_at_utc": "2026-12-15T03:40:40.639254+00:00",
+  "base_commit": "329da7d0e7e026f4e26976e3188ad79bbef7ffbb",
+  "base_summary_sha256": "ee98b6643dfdca02f3fe6859468d6277458ccfb91e96602bac1249efab377504",
+  "base_tracked_files_count": 1898,
+  "base_ignored_files_sha256": {
+    "blueprint/plutus.json": "4ff960134803a44b34a06a702aac74cbfd1d561998d4b7f7a2f1b610c9a746bc",
+    "on-chain/plutus.json": "0fa5f9796ad8613d51ab2d7de637e0b54b8e03329ce88fda6696af99397d8f35",
+    "spec/experiments/allocation/runs/GF-AE-002-benchmark.jsonl:Zone.Identifier": "b952d24cf701bc4e7a7d21e1ae85c611824e80579a89836c0cb49b193446ccfe",
+    "spec/experiments/allocation/runs/GF-FIX-003F3C2-local.txt:Zone.Identifier": "b952d24cf701bc4e7a7d21e1ae85c611824e80579a89836c0cb49b193446ccfe",
+    "spec/experiments/allocation/runs/GF-FIX-003F3C3A-aiken-local.txt:Zone.Identifier": "b952d24cf701bc4e7a7d21e1ae85c611824e80579a89836c0cb49b193446ccfe",
+    "spec/experiments/allocation/runs/GF-FIX-003F3C3A-sizes-local.json:Zone.Identifier": "b952d24cf701bc4e7a7d21e1ae85c611824e80579a89836c0cb49b193446ccfe",
+    "spec/experiments/allocation/runs/GF-FIX-003F3C3B-local-summary.json:Zone.Identifier": "b952d24cf701bc4e7a7d21e1ae85c611824e80579a89836c0cb49b193446ccfe",
+    "spec/experiments/allocation/runs/GF-FIX-003F3C3C-local-summary.json:Zone.Identifier": "b952d24cf701bc4e7a7d21e1ae85c611824e80579a89836c0cb49b193446ccfe",
+    "spec/experiments/allocation/runs/GF-FIX-004A-source-inventory.json:Zone.Identifier": "b952d24cf701bc4e7a7d21e1ae85c611824e80579a89836c0cb49b193446ccfe"
+  },
+  "inventory_correction": {
+    "economic_files_changed": false,
+    "original_delta_sha256": "794a309ca944dcc3c2174b35f82aa537d00802c604ef6d4fc8b85a92f0d6f358",
+    "original_manifest_path": "spec/acceptance/audit/GF-CORE-09A-manifest-original.json",
+    "original_manifest_sha256": "cd2d310c01e40b0bbcecc95b00f417f839a4607a5f935351166ec85286ce0193",
+    "reason": "ZIP incluye nueve auxiliares ignorados no versionados, confirmados por inventario Git local; hashes originales de los 1907 archivos conservados",
+    "runner_after_sha256": "dabbb4ed0b3c9f4f61e712e98c25296089cf458a295da0d9b9c14fe4cbd0fede",
+    "runner_before_sha256": "bbc4789b0b449ef159a99c4c1bc094c235b092ae821f5c47e44b9f4651ee3f8e"
+  },
+  "manifest_sha256": "4423cbe887155a754d9f09280d198aeb6126f308d389a196754de7cbb071e9ad",
+  "delta_sha256": "2e25110a7e889cfcc31e2beeddc285fa51cfe6751103f5df5c5fa90c027404a5",
+  "new_files_sha256": {
+    "infra/conformance/accept-09a.py": "dabbb4ed0b3c9f4f61e712e98c25296089cf458a295da0d9b9c14fe4cbd0fede",
+    "off-chain/conformance/check.mjs": "a26e8f27653e400e2dca26c0ea8f36087be44efb363295171f18790020f2b84f",
+    "off-chain/conformance/nominal-vector.mjs": "7d4cf8257e50d9b7efba3c1699adafa8f160084b3a3deaa4a8b2be1805a0d1a2",
+    "off-chain/conformance/reference-adapter.mjs": "15f3a6e13e1115bfa6663c50c178f4e73ce20fe724fb220b98f6a1269d7af9e4",
+    "off-chain/tests/gf-core09a-conformance.test.mjs": "73ad07ff4d71d240863c6c64e4326f2c0e6ee22947c3daa0f9b0afb001103f95",
+    "spec/GF-CORE-09A-conformance.md": "a8cb51bef0d2b6c70fdc19d472e1d3ee7011b06118668cc83f28520c5cdeafde",
+    "spec/acceptance/audit/GF-CORE-09A-container.txt": "ba7edfb0c1d25e163c97c3ceebbe6b673ae747e4732aace16b574797d545989f",
+    "spec/acceptance/audit/GF-CORE-09A-fix01-container.txt": "c3a5e920551f3918489fa83e1f1afbb0a53a34eb9a741b531696f1fa6a15f432",
+    "spec/acceptance/audit/GF-CORE-09A-manifest-original.json": "cd2d310c01e40b0bbcecc95b00f417f839a4607a5f935351166ec85286ce0193"
+  },
+  "logs": {
+    "nominal": {
+      "path": "spec/acceptance/runs/GF-CORE-09A-nominal-20261215T033905Z.txt",
+      "sha256": "a712aac6749b4fcc62e9b099574dc6468b3f6ab8d57c6f2f6258200ea12d30b7",
+      "exit_code": 0
+    }
+  },
+  "previous_distinct_tests_accredited": 551,
+  "new_node_tests": 8,
+  "cumulative_distinct_tests_accredited": 559,
+  "cumulative_sql_control_groups_accredited": 25,
+  "nominal_checkpoints": 16,
+  "reference_nominal_vector_validated": true,
+  "reference_dual_validated": false,
+  "sp_postgresql_financial_validated": false,
+  "sp_cardano_common_validated": false,
+  "full_09_completed": false,
+  "effective_financial_authorization": false,
+  "financial_execution": false,
+  "production_ready": false,
+  "next_increment": "GF-CORE-09B"
+}

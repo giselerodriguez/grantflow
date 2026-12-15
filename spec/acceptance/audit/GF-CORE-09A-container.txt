@@ -1,0 +1,30 @@
+GF-CORE-09A validation
+Snapshot CRC PASS; all base files preserved.
+PASS 09A 16 checkpoints; C=12M D=10M R=2M S=0
+✔ 09A Reference: 16 checkpoints económicos independientes, históricos y cierre (49.189579ms)
+✔ 09A igualdad de totales no oculta destinatario, autoridad ni vigencia alterados (16.033644ms)
+✔ 09A el verificador independiente rechaza conservación y consumos adulterados (12.526266ms)
+✔ 09A históricos y orden de transiciones no se ocultan por normalización (26.279952ms)
+✔ 09A orden físico de colecciones identificadas no exige igualdad (2.328948ms)
+✔ 09A cantidades canónicas y duplicados: falla cerrado (1.643149ms)
+✔ 09A no se acepta etiqueta efectiva, perfil desconocido ni omisión de actores (5.310335ms)
+✔ 09A fixture reproducible e independiente de mutación de entradas (5.422935ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 186.533748
+
+Acceptance CLI run/accept PASS in synthetic Git repository reconstructed from full snapshot; only test manifest base commit substituted (not real HEAD), dummy delta hash.
+PASS base_files_sha256: 1907
+PASS new_files_sha256: 7
+PASS integridad GF-CORE-09A
+PASS nominal: 8/8
+PASS staging exacto: 10
+SHA-256 resumen: 7ff86732d2d0a0db626b38a5229fc9e8b9eafe7a07512e2b98923be98f4b1a79
+Pruebas distintas acreditadas: 559
+NEXT_INCREMENT=GF-CORE-09B
+EXIT_CODE=0

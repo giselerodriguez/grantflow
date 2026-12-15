@@ -1,0 +1,18 @@
+PASS 09A 16 checkpoints; C=12M D=10M R=2M S=0
+✔ 09A Reference: 16 checkpoints económicos independientes, históricos y cierre (39.129971ms)
+✔ 09A igualdad de totales no oculta destinatario, autoridad ni vigencia alterados (16.213734ms)
+✔ 09A el verificador independiente rechaza conservación y consumos adulterados (17.732311ms)
+✔ 09A históricos y orden de transiciones no se ocultan por normalización (26.757507ms)
+✔ 09A orden físico de colecciones identificadas no exige igualdad (2.042464ms)
+✔ 09A cantidades canónicas y duplicados: falla cerrado (1.805748ms)
+✔ 09A no se acepta etiqueta efectiva, perfil desconocido ni omisión de actores (5.341608ms)
+✔ 09A fixture reproducible e independiente de mutación de entradas (5.514176ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 176.508054
+EXIT_CODE=0
