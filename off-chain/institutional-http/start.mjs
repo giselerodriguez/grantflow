@@ -1,0 +1,19 @@
+import {constants,openSync,fstatSync,readFileSync,closeSync} from 'node:fs';
+import {isAbsolute} from 'node:path';
+import {openReaderPool} from '../persistence-postgres/connection.mjs';
+import {openWriterPool} from '../persistence-postgres/writer-connection.mjs';
+import {createComputeExecutor} from '../persistence-postgres/compute-executor.mjs';
+import {createOIDC} from './oidc.mjs';
+import {createSessionGateway} from './session.mjs';
+import {createInstitutionalServer} from './server.mjs';
+function secret(path){if(typeof path!=='string'||!isAbsolute(path))throw Error('secret_path');const fd=openSync(path,constants.O_RDONLY|constants.O_NOFOLLOW|constants.O_NONBLOCK);try{const s=fstatSync(fd);if(!s.isFile()||s.uid!==process.getuid()||(s.mode&0o777)!==0o600||s.size<32||s.size>512)throw Error('secret_permissions');return readFileSync(fd,'utf8');}finally{closeSync(fd);}}
+let reader,writer,compute,app,closing;
+async function close(){if(closing)return closing;closing=(async()=>{await app?.close();await Promise.allSettled([reader?.end(),writer?.end(),compute?.close()]);})();return closing;}
+try{
+ const origin=process.env.GF_INSTITUTIONAL_ORIGIN??'http://127.0.0.1:8787',issuer=process.env.GF_OIDC_ISSUER;
+ const oidc=await createOIDC({issuer,clientId:process.env.GF_OIDC_CLIENT_ID??'grantflow-institutional',clientSecret:secret(process.env.GF_OIDC_CLIENT_SECRET_FILE),redirectURI:origin+'/auth/callback',local:true});
+ reader=await openReaderPool();writer=await openWriterPool();compute=createComputeExecutor({size:1});
+ app=createInstitutionalServer({origin,oidc,execute:createSessionGateway({issuer,readerPool:reader,writerPool:writer,compute})});
+ await app.listen();console.log('GrantFlow institucional (laboratorio loopback): '+origin);
+ for(const signal of ['SIGINT','SIGTERM'])process.once(signal,()=>{void close().catch(()=>{process.exitCode=1;});});
+}catch{console.error('GF institutional: startup_failed');await close();process.exitCode=1;}

@@ -1,0 +1,115 @@
+import {createServer} from 'node:http';
+import {decodeCanonical,encodeCanonical} from '../persistence-postgres/codec.mjs';
+import {AuthorityDenied} from '../persistence-postgres/authority-transaction.mjs';
+import {ComputeUnavailable} from '../persistence-postgres/compute-executor.mjs';
+import {CommitOutcomeUnknown} from '../persistence-postgres/writer-connection.mjs';
+import {HTTPError,createSessions} from './session.mjs';
+const MAX=16*1024*1024;
+const uuid=s=>typeof s==='string'&&/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/.test(s);
+const hash=s=>typeof s==='string'&&/^[a-f0-9]{64}$/.test(s);
+const shape=(o,keys)=>o!==null&&typeof o==='object'&&!Array.isArray(o)&&Object.keys(o).length===keys.length&&keys.every(k=>Object.hasOwn(o,k));
+const text=(s,n)=>typeof s==='string'&&s.length>0&&s.length<=n;
+const pin=p=>shape(p,['head','revision'])&&hash(p.head)&&typeof p.revision==='string'&&/^(0|[1-9][0-9]{0,18})$/.test(p.revision)&&BigInt(p.revision)<=9223372036854775807n;
+const page=n=>Number.isInteger(n)&&n>=1&&n<=50;
+const id=s=>typeof s==='string'&&/^[A-Za-z0-9._:-]{1,128}$/.test(s);
+const meta=m=>shape(m,['id','label'])&&id(m.id)&&text(m.label,256);
+const fail=(status,code)=>{throw new HTTPError(status,code);};
+const routes=Object.freeze({list:'light',head:'light',receipt:'light',inspect:'page',history:'page',restoreArchive:'heavy',create:'heavy',apply:'heavy',fork:'heavy',import:'heavy',remove:'heavy'});
+const writes=new Set(['create','apply','fork','import','remove']);
+const fields={create:['key','genesis','metadata'],apply:['key','scenarioId','expected','operation'],fork:['key','scenarioId','expected','metadata'],remove:['key','scenarioId','expected']};
+function validArgs(action,a){
+ if(!Array.isArray(a))return false;
+ if(action==='list')return a.length===1&&shape(a[0],['after','pageSize'])&&(a[0].after===null||id(a[0].after))&&page(a[0].pageSize);
+ if(['head','receipt'].includes(action))return a.length===1&&uuid(a[0]);
+ if(['inspect','restoreArchive'].includes(action))return a.length===2&&uuid(a[0])&&pin(a[1]);
+ if(action==='history')return a.length===3&&uuid(a[0])&&pin(a[1])&&shape(a[2],['after','pageSize'])&&Number.isInteger(a[2].after)&&a[2].after>=0&&a[2].after<=2048&&page(a[2].pageSize);
+ if(!Object.hasOwn(fields,action)||a.length!==1)return false;const q=a[0];
+ if(!shape(q,fields[action])||!uuid(q.key))return false;
+ if(action==='create')return meta(q.metadata)&&q.genesis!==null&&typeof q.genesis==='object'&&!Array.isArray(q.genesis);
+ if(!uuid(q.scenarioId)||!pin(q.expected))return false;
+ return action==='remove'||(action==='fork'?meta(q.metadata):q.operation!==null&&typeof q.operation==='object'&&!Array.isArray(q.operation));
+}
+function cookie(req,name){const vals=(req.headers.cookie??'').split(';').map(x=>x.trim()).filter(x=>x.startsWith(name+'=')).map(x=>x.slice(name.length+1));return vals.length===1?vals[0]:null;}
+const cookieValue=(name,value,maxAge)=>`${name}=${value}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${maxAge}`;
+const sessionName='gf_institutional_session',pendingName='gf_institutional_login';
+function boundedBody(req,limit,type){
+ if(req.headers['content-type']!==type||req.headers['content-encoding']||req.headers['transfer-encoding'])fail(415,'unsupported_body');
+ const l=req.headers['content-length'];if(typeof l!=='string'||!/^(0|[1-9][0-9]{0,8})$/.test(l))fail(411,'length_required');
+ const n=Number(l);if(n===0)fail(400,'invalid_body');if(n>limit)fail(413,'body_limit');
+ return new Promise((resolve,reject)=>{let count=0;const chunks=[];const timer=setTimeout(()=>finish(new HTTPError(408,'body_timeout')),10000);
+   const cleanup=()=>{clearTimeout(timer);req.off('data',data);req.off('end',end);req.off('aborted',aborted);req.off('error',aborted);};
+   function finish(error){cleanup();if(error){req.pause();reject(error);}else resolve(Buffer.concat(chunks,count));}
+   function data(b){count+=b.length;if(count>n||count>limit)finish(new HTTPError(413,'body_limit'));else chunks.push(b);}
+   function end(){finish(count===n?null:new HTTPError(400,'invalid_body'));}
+   function aborted(){finish(new HTTPError(400,'invalid_body'));}
+   req.on('data',data);req.once('end',end);req.once('aborted',aborted);req.once('error',aborted);
+ });
+}
+const security={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','X-Frame-Options':'DENY','Referrer-Policy':'no-referrer','Content-Security-Policy':"default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"};
+const landing=Buffer.from('<!doctype html><html lang="es"><meta charset="utf-8"><title>GrantFlow institucional</title><h1>GrantFlow — laboratorio institucional</h1><p>Sin liquidación financiera efectiva.</p><p><a href="/auth/login">Iniciar sesión</a> · <a href="/api/institutional/v1/session">Consultar sesión</a></p></html>');
+// Perfil exclusivamente loopback HTTP. TLS/edge externo se integra y acredita antes de publicar.
+export function createInstitutionalServer({origin,oidc,execute,staticFiles=new Map([['/',{bytes:landing,type:'text/html; charset=utf-8'}]]),limits={light:8,page:2,heavy:1},clock}){
+ const url=new URL(origin);if(url.origin!==origin||url.protocol!=='http:'||url.hostname!=='127.0.0.1'||!url.port)throw Error('institutional_loopback_required');
+ for(const k of ['light','page','heavy'])if(!Number.isInteger(limits[k])||limits[k]<1||limits[k]>{light:8,page:2,heavy:1}[k])throw Error('admission_configuration');
+ const session=createSessions({oidc,...(clock?{clock}:{})}),active={light:0,page:0,heavy:0},jobs=new Set();let closing=false;
+ function send(res,status,bytes,headers={}){if(res.destroyed)return Promise.resolve();return new Promise(resolve=>{res.once('finish',resolve);res.once('close',resolve);res.writeHead(status,{...security,'Content-Length':bytes.length,...headers});res.end(bytes);});}
+ const json=(res,status,value,headers={})=>send(res,status,encodeCanonical(value),{'Content-Type':'application/json; charset=utf-8',...headers});
+ const redirect=(res,target,cookies)=>send(res,303,Buffer.alloc(0),{Location:target,'Set-Cookie':cookies});
+ function error(res,e){const [status,code]=e instanceof HTTPError?[e.status,e.code]:e instanceof AuthorityDenied?[403,'authority_denied']:e instanceof ComputeUnavailable?[503,'compute_unavailable']:e instanceof CommitOutcomeUnknown?[503,'commit_outcome_unknown']:[500,'institutional_request_failed'];return json(res,status,{error:code},{Connection:'close'});}
+ async function handle(req,res){let kind=null;
+  try{
+   if(closing)fail(503,'server_draining');
+   if(req.headers.host!==url.host||typeof req.url!=='string'||req.url.length>8192||!req.url.startsWith('/')||req.url.startsWith('//')||req.url.includes('\\'))fail(400,'invalid_target');
+   const target=new URL(req.url,origin);if(target.origin!==origin||target.hash)fail(400,'invalid_target');
+   const method=req.method,path=target.pathname;if(req.url.split('?')[0]!==path)fail(400,'invalid_target');
+   if(method==='POST'&&req.headers.origin!==origin)fail(403,'origin_denied');
+   if(method==='GET'&&(req.headers['transfer-encoding']||Number(req.headers['content-length']??0)!==0))fail(400,'unexpected_body');
+   const sid=cookie(req,sessionName),pid=cookie(req,pendingName);
+   if(method==='GET'&&path==='/auth/login'&&!target.search){const p=session.begin(pid);return await redirect(res,p.url,[cookieValue(pendingName,p.id,180)]);}
+   if(method==='GET'&&path==='/auth/callback'){
+     const one=k=>{const values=target.searchParams.getAll(k);if(values.length>1)fail(401,'login_invalid');return values[0]??null;};
+     const state=one('state'),code=one('code'),iss=one('iss');if(!state||!code||target.searchParams.has('error'))fail(401,'login_invalid');
+     let fresh;try{fresh=await session.finish(pid,state,code,iss,sid);}catch(e){if(e instanceof HTTPError)throw e;fail(401,'login_invalid');}
+     return await redirect(res,'/',[cookieValue(pendingName,'',0),cookieValue(sessionName,fresh,900)]);
+   }
+   if(target.search)fail(400,'unexpected_query');
+   if(method==='POST'&&path==='/auth/logout'){if(req.headers['transfer-encoding']||Number(req.headers['content-length']??0)!==0)fail(400,'unexpected_body');session.logout(sid,pid);return await json(res,200,{status:'logged_out'},{'Set-Cookie':[cookieValue(sessionName,'',0),cookieValue(pendingName,'',0)]});}
+   if(method==='GET'&&staticFiles.has(path)){const file=staticFiles.get(path);return await send(res,200,file.bytes,{'Content-Type':file.type});}
+   if(method==='GET'&&path==='/api/institutional/v1/session'){const who=session.get(sid);if(!who)fail(401,'authentication_required');return await json(res,200,{principal:who.principal,expires:who.expires,mode:'Hypothetical',effectiveAuthorization:false});}
+   const match=/^\/api\/institutional\/v1\/workspaces\/([a-f0-9-]{36})\/([A-Za-z]+)$/.exec(path);
+   if(!match||!uuid(match[1])||!Object.hasOwn(routes,match[2]))fail(404,'route_not_found');
+   if(method!=='POST')fail(405,'method_not_allowed');
+   const who=session.get(sid);if(!who)fail(401,'authentication_required');
+   const [,workspace,action]=match,k=routes[action];if(active[k]>=limits[k])fail(503,'admission_busy');active[k]++;kind=k;
+   let args;
+   if(action==='import'){
+     const key=req.headers['idempotency-key'],expectedDigest=req.headers['x-gf-archive-digest'];if(!uuid(key)||!hash(expectedDigest))fail(400,'invalid_request');
+     const bytes=await boundedBody(req,MAX,'application/vnd.grantflow.archive+json');let archive;try{archive=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(bytes);}catch{fail(400,'invalid_body');}
+     args=[{key,expectedDigest,archive}];
+   }else{
+     const bytes=await boundedBody(req,['create','apply'].includes(action)?MAX:4096,'application/json');try{args=decodeCanonical(bytes);}catch{fail(400,'invalid_body');}
+     if(!validArgs(action,args))fail(400,'invalid_request');
+   }
+   // Revalidación de sesión después de recibir el body y antes de gateway/SQL.
+   if(session.get(sid)!==who)fail(401,'authentication_required');
+   // No abandonar admisión si el navegador se desconecta durante una escritura.
+   if(req.aborted||res.destroyed)fail(400,'request_aborted');
+   const result=await execute(who,workspace,action,args);
+   if(result===null)return await json(res,404,{error:'not_found'});
+   if(action==='restoreArchive'){
+     if(result.verified!=='Replay'||!hash(result.archiveDigest)||typeof result.archive!=='string'||Buffer.byteLength(result.archive)>MAX)fail(500,'archive_response_invalid');
+     return await send(res,200,Buffer.from(result.archive),{'Content-Type':'application/vnd.grantflow.archive+json','X-GF-Archive-Digest':result.archiveDigest,'X-GF-Verified':'Replay'});
+   }
+   if(writes.has(action)&&(!['Applied','Rejected'].includes(result.status)||result.effectiveAuthorization!==false))fail(500,'mutation_response_invalid');
+   return await json(res,200,result);
+  }catch(e){if(!res.headersSent&&!res.destroyed)await error(res,e);else if(!res.destroyed)res.destroy();}
+  finally{if(kind!==null)active[kind]--;}
+ }
+ const server=createServer({maxHeaderSize:16384,headersTimeout:10000,requestTimeout:15000,keepAliveTimeout:3000,connectionsCheckingInterval:1000},(req,res)=>{
+   const job=handle(req,res);jobs.add(job);job.catch(()=>{res.destroy();}).finally(()=>jobs.delete(job));
+ });
+ server.maxConnections=64;server.maxRequestsPerSocket=100;server.setTimeout(75000,s=>s.destroy());
+ server.on('checkContinue',(_req,res)=>{void json(res,417,{error:'expectation_failed'},{Connection:'close'});});
+ let stopping;
+ return Object.freeze({server,listen:()=>new Promise((resolve,reject)=>{server.once('error',reject);server.listen(Number(url.port),'127.0.0.1',()=>{server.off('error',reject);resolve();});}),close(){if(stopping)return stopping;closing=true;stopping=(async()=>{await new Promise((resolve,reject)=>server.close(e=>e&&e.code!=='ERR_SERVER_NOT_RUNNING'?reject(e):resolve()));await Promise.allSettled([...jobs]);})();return stopping;}});
+}

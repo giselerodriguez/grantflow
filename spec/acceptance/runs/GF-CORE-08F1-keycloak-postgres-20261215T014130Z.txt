@@ -1,0 +1,18 @@
+F1_KEYCLOAK_IMAGE=quay.io/keycloak/keycloak:26.5.7 sha256:45ae20191531eb608ddb0b775d012b40d3e4f942697f3214694887dd7c108d13
+F1_KEYCLOAK_CONTAINER=grantflow-f1-oidc-f10bc531f21a4ce68ea34dcc9f2b1730
+PASS F1 dos identidades OIDC reales y concesiones explicitas
+✔ F1 Keycloak authorization code + PKCE maps stable principal; workspace isolation (1324.594002ms)
+✔ F1 HTTP real durable creation, exact archive, idempotent receipt and cross principal denial (364.608043ms)
+PASS F1 fixtures SQL eliminados y ausencia verificada
+✔ F1 HTTP real current grants, no unauthorized receipt, logout revokes application session (412.95174ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2527.724293
+PASS F1 OIDC real + PostgreSQL
+PASS F1 contenedor OIDC descartado
+EXIT_CODE=0

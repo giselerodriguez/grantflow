@@ -1,0 +1,2 @@
+FAIL F1 docker image failed
+EXIT_CODE=1

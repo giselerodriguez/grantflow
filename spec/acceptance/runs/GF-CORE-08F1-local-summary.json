@@ -1,0 +1,74 @@
+{
+  "increment": "GF-CORE-08F1",
+  "status": "INSTITUTIONAL_HTTP_LAB_VALIDATED",
+  "base_commit": "a00fcbf995a6c98afe58cf0bc72b7be0d9edee44",
+  "base_summary_sha256": "5611443ea15f4328bd8d70f4879a2fa66b32dfb5430ba6c56525a56b379eefd1",
+  "manifest_sha256": "8e21da195913453b9b21dab91a6db418df0ee13251ed11c5650765a4f3f37462",
+  "delta_sha256": "be96493573a1940f13dbea7f18b8d3b0d6fe8e2afdda64d86ef3c7236a3baffe",
+  "accepted_at_utc": "2026-12-15T01:43:32.734098+00:00",
+  "new_files_sha256": {
+    "infra/identity/run-keycloak-lab.py": "bc439ceb6c4abc90ae404f6b8af891444ccd818bcec11b51e7284c996f1a24d0",
+    "infra/postgres/tests/013_institutional_acceptance.py": "49b92ea241b755ed2aaa60c1379fcf445cf12ea18c4af440313615510a898eca",
+    "off-chain/institutional-http/oidc.mjs": "c4b406b49af1de7ca607b7685a9932bd49999f3e7d7e6a673b73cd11bcdd9cfb",
+    "off-chain/institutional-http/server.mjs": "a082bd75e3f4d3c0a0ebf458b6e3ce6e26e36b082fce4a192b0bafcca0e4262f",
+    "off-chain/institutional-http/session.mjs": "a6403a484fb94e3f134efb96b0b2f35b26b6e329f67f379a03a16bf460638027",
+    "off-chain/institutional-http/start.mjs": "3973dcf3787b03f6589b91a030317b8c04d3e9ebb2482480d51e2448a3a4752d",
+    "off-chain/institutional-http/tests/http.test.mjs": "4585e978c8dd847f1ab34d6397844c96731489bfad934644d055f81bfbe9cae1",
+    "off-chain/institutional-http/tests/keycloak-postgres.test.mjs": "04cd341bdab0f70f5fc447dbbfe4338e304073f99859bc780a74c24eef805a00",
+    "off-chain/institutional-http/tests/provider-fixture.mjs": "ab80cff3c455d05711d84ee600e88500e5a5e26cde466d234e217d5bf32add59",
+    "spec/GF-CORE-08F1-institutional-http.md": "bf9dfd68b75646d71002134fa727bae1d5082ff253f1f8091a8bc3f770e295eb",
+    "spec/acceptance/audit/GF-CORE-08F1-container.txt": "5fdb65197eb3f4745ea2c4b1c5ca88b15295d05ac075291a7a50b2486a5e1989"
+  },
+  "logs": {
+    "http": {
+      "path": "spec/acceptance/runs/GF-CORE-08F1-http-20261215T013850Z.txt",
+      "sha256": "60f556bf7af1854c0267868125810e7362ec6a1f4f05084e0a9d5c0977599eae",
+      "exit_code": 0
+    },
+    "keycloak-postgres": {
+      "path": "spec/acceptance/runs/GF-CORE-08F1-keycloak-postgres-20261215T014130Z.txt",
+      "sha256": "4c2863eb67038960312da707d657123c73066b3ae9ea1b3dcc344abad289586a",
+      "exit_code": 0
+    },
+    "attempt:GF-CORE-08F1-keycloak-postgres-20261215T013900Z.txt": {
+      "path": "spec/acceptance/runs/GF-CORE-08F1-keycloak-postgres-20261215T013900Z.txt",
+      "sha256": "12b473fbbfb2887fdbd9361a6b00114f2891f6f78f744644f9fb4a11ef311705",
+      "exit_code": 1
+    }
+  },
+  "test_results": {
+    "http": {
+      "pass": 12,
+      "fail": 0
+    },
+    "keycloak-postgres": {
+      "pass": 3,
+      "fail": 0
+    }
+  },
+  "previous_distinct_tests_accredited": 518,
+  "new_node_tests": 15,
+  "new_unit_tests": 12,
+  "new_postgres_integration_tests": 3,
+  "cumulative_distinct_tests_accredited": 533,
+  "cumulative_sql_control_groups_accredited": 25,
+  "full_08d_completed": true,
+  "full_08e_completed": true,
+  "full_08f_completed": false,
+  "current_state": {
+    "real_oidc_local_lab": true,
+    "http_authorization_local_lab": true,
+    "hypothetical_only": true,
+    "effective_financial_authorization": false,
+    "public_http_measured": false,
+    "production_ready": false,
+    "pending": [
+      "Vue durable",
+      "HTTP mixed load AUTH-12",
+      "TLS and production security",
+      "public latency and RSS budget",
+      "SP financial environments and common conformance"
+    ]
+  },
+  "next_increment": "GF-CORE-08F2"
+}
