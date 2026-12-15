@@ -1,0 +1,5133 @@
+{
+  "increment": "GF-CORE-08E1",
+  "status": "PERFORMANCE_BASELINE_VALIDATED",
+  "accepted_at_utc": "2026-12-15T00:33:37.321311+00:00",
+  "base_commit": "44de0a263ec7e77ad28be96836c2bceacafbcbb5",
+  "base_summary_sha256": "62e803698539f2810fe1f4d3179656aaae99527455360948d97854c6343243d1",
+  "manifest_sha256": "308bd730cc42ac67cdb5a98f11cad471f8d0218dec4e6f09f7775b371efd2d19",
+  "delta_sha256": "bf8732476ab7f0013ab88874c52ab0dc964403b5742702de62873a4c8958e549",
+  "previous_distinct_tests_accredited": 501,
+  "new_node_tests": 0,
+  "new_unit_tests": 0,
+  "new_postgres_integration_tests": 0,
+  "regression_tests_reexecuted": 0,
+  "total_local_tests_executed": 0,
+  "cumulative_distinct_tests_accredited": 501,
+  "cumulative_sql_control_groups_accredited": 25,
+  "historical_sql_control_groups": 5,
+  "new_sql_control_groups_accredited": 0,
+  "full_historical_regression_reexecuted": false,
+  "fresh_installation_validated": false,
+  "fresh_migration_hashes": {
+    "001": "2721602d00628a95c9a68784e89002efd39e03c79a0765bffa505cd4539bf7fc",
+    "002": "8cd3c16383f3fb4eb7ac982f42c0c6c2b0e33d02541ec149a65500953e1e87c4",
+    "003": "6efb7f61d794ff43c11dd391a3c65aebc9ece8e8b8be52472793081671200714",
+    "004": "3419eb31ced3a20e5530119e533e2a3b1543086bc3695edc937ba39c95de7e03",
+    "005": "1bc51c18b1cc4682efdd25475974c0a564b7b12a7c89037395d4246e75cd008c"
+  },
+  "fresh_container_removed": true,
+  "fresh_bootstrap_equivalent_not_original_scripts": true,
+  "fresh_historical_sql_regressions": 5,
+  "migration": {
+    "version": 6,
+    "path": "infra/postgres/migrations/006_lab_structural_integrity.sql",
+    "sha256": "6402e0b232cc2f16ef459514bbcd88e5d3a72542d4cf4cd31d0eece1fcd17034",
+    "status": "COMMITTED",
+    "previous_migrations_modified": false,
+    "fresh_installation_retested": false,
+    "new_migration_added": false
+  },
+  "authorization": {
+    "authority_store_implemented": true,
+    "authority_store_sql_validated": true,
+    "principal_active_required": true,
+    "workspace_grant_active_required": true,
+    "capabilities": [
+      "read",
+      "simulate",
+      "retire",
+      "own-receipt"
+    ],
+    "default_deny_validated": true,
+    "direct_authority_access_denied": true,
+    "self_grant_denied": true,
+    "guard_write_denied": true,
+    "guard_lock_sequential_validated": true,
+    "sequential_revocation_validated": true,
+    "private_authority_rls_forced": true,
+    "concurrent_revocation_validated": true,
+    "authentication_implemented": false,
+    "repository_authorization_integrated": true,
+    "transactional_context_integrated": true,
+    "domain_rls_implemented": true,
+    "receipt_authorization_integrated": true,
+    "organization_membership_integration": false,
+    "workspace_isolation_validated": true,
+    "concurrent_revocation_scope": "Guard SQL y concesiones efectivas",
+    "transactional_context_helper_validated": true,
+    "institutional_reader_integrated": true,
+    "institutional_reader_validated": true,
+    "reader_principal_binding_validated": true,
+    "reader_fixed_capabilities_validated": true,
+    "denial_without_domain_queries_validated": true,
+    "own_receipt_principal_binding_validated": true,
+    "receipt_reconciliation_independent_from_read": false,
+    "reader_revocation_validated": true,
+    "reader_application_scope_isolation_validated": true,
+    "receipt_read_authorization_integrated": true,
+    "legacy_lab_reader_present": false,
+    "legacy_reader_removal_pending": false,
+    "writer_authorization_integrated": true,
+    "writer_authorization_validated": true,
+    "initial_authorization_validated": true,
+    "definitive_authorization_validated": true,
+    "revoked_mutation_replay_denied": true,
+    "own_receipt_after_write_revocation_validated": true,
+    "retire_capability_validated": true,
+    "legacy_lab_reader_used_by_writer": false,
+    "domain_rls_validated": true,
+    "workspace_isolation_scope": "Operational SQL roles under trusted model A",
+    "receipt_response_disclosure_contract_review_pending": false,
+    "identity_verification_adapter_validated": true,
+    "signed_assertion_validation": true,
+    "institutional_gateway_validated": true,
+    "own_receipt_requires_read": true,
+    "temp_privilege_removed": true,
+    "writer_runtime_set_role_removed": true,
+    "writer_runtime_inheritance_preserved": true,
+    "principal_deactivation_validated": true,
+    "real_identity_provider_integrated": false,
+    "shared_credential_compromise_protected": false
+  },
+  "domain_rls": {
+    "implemented": true,
+    "validated": true,
+    "protected_tables": [
+      "workspace",
+      "origin",
+      "event_node",
+      "scenario",
+      "scenario_step",
+      "scenario_view",
+      "request_receipt"
+    ],
+    "protected_table_count": 7,
+    "policy_count": 15,
+    "enable_and_force_validated": true,
+    "missing_context_fail_closed": true,
+    "malformed_context_fail_closed": true,
+    "unauthorized_context_fail_closed": true,
+    "omitted_workspace_filter_validated": true,
+    "foreign_workspace_insert_denied": true,
+    "foreign_workspace_update_no_effect": true,
+    "receipt_principal_isolation_validated": true,
+    "reader_mutation_denied": true,
+    "retire_economic_insert_denied": true,
+    "runtime_role_switch_no_bypass_validated": true,
+    "admin_role_adoption_denied": true,
+    "guard_role_adoption_denied": true,
+    "row_security_off_rejected": true,
+    "pool_reuse_validated": true,
+    "legacy_lab_reader_removed": true,
+    "initplan_observed": [
+      {
+        "name": "InitPlan 1",
+        "loops": 1,
+        "rows": 1
+      }
+    ],
+    "initplan_scope": "Representative scenario_step count query",
+    "all_query_plans_validated": false,
+    "fixtures_cleanup_controls_passed": true,
+    "arbitrary_sql_semantic_integrity_validated": false,
+    "shared_credential_compromise_protected": false
+  },
+  "concurrency": {
+    "lock_observations": [
+      [
+        118768,
+        118761
+      ],
+      [
+        118761,
+        118768
+      ],
+      [
+        118761,
+        118768
+      ],
+      [
+        118761,
+        118768
+      ],
+      [
+        118761,
+        118768
+      ],
+      [
+        118768,
+        118761
+      ],
+      [
+        118761,
+        118768
+      ],
+      [
+        118768,
+        118761
+      ],
+      [
+        118761,
+        118768
+      ]
+    ],
+    "lock_observations_count": 9,
+    "observations_by_control": {
+      "PASS C2A-01 escritor primero y revocacion posterior": [
+        [
+          118768,
+          118761
+        ]
+      ],
+      "PASS C2A-02 revocacion primero deniega escritura": [
+        [
+          118761,
+          118768
+        ],
+        [
+          118761,
+          118768
+        ],
+        [
+          118761,
+          118768
+        ],
+        [
+          118761,
+          118768
+        ]
+      ],
+      "PASS C2A-03 locks compartidos compatibles": [],
+      "PASS C2A-04 desactivacion global serializada en ambos ordenes": [
+        [
+          118768,
+          118761
+        ],
+        [
+          118761,
+          118768
+        ]
+      ],
+      "PASS C2A-05 concesiones independientes sin bloqueo global": [],
+      "PASS C2A-06 rollback escritor libera autoridad": [
+        [
+          118768,
+          118761
+        ]
+      ],
+      "PASS C2A-07 rollback de revocacion conserva autoridad": [
+        [
+          118761,
+          118768
+        ]
+      ],
+      "PASS C2A-08 comprobacion inicial no sustituye revalidacion": [],
+      "PASS C2A-09 limpieza sin residuos": []
+    },
+    "blocking_evidence": "pg_blocking_pids",
+    "writer_first_validated": true,
+    "revocation_first_validated": true,
+    "revocation_variants": [
+      "can_simulate",
+      "can_read",
+      "active",
+      "can_retire"
+    ],
+    "global_principal_revocation_validated": true,
+    "shared_lock_compatibility_validated": true,
+    "independent_grants_validated": true,
+    "writer_rollback_validated": true,
+    "revocation_rollback_validated": true,
+    "definitive_revalidation_validated": true,
+    "repository_write_integration_validated": true,
+    "pool_context_validated": true,
+    "load_benchmark_executed": false,
+    "revocation_after_preparation_validated": true,
+    "revocation_waits_for_atomic_commit_validated": true,
+    "writer_lock_observation": {
+      "waiter": 145024,
+      "holder": 144905
+    },
+    "revocation_with_domain_rls_validated": true
+  },
+  "transaction_context": {
+    "helper_implemented": true,
+    "unit_validated": true,
+    "real_postgres_validated": true,
+    "authenticated_sql_reader_login_validated": true,
+    "authenticated_sql_writer_login_validated": true,
+    "connection_affinity_validated": true,
+    "parameterized_context_validated": true,
+    "transaction_local_context_validated": true,
+    "same_backend_scope_alternation_validated": true,
+    "parallel_context_independence_validated": true,
+    "rollback_context_cleanup_validated": true,
+    "aborted_commit_rejected": true,
+    "contaminated_connection_physically_discarded": true,
+    "definitive_authority_revalidation_validated": true,
+    "uncertain_commit_simulated": true,
+    "rollback_failure_simulated": true,
+    "actual_connection_loss_validated": true,
+    "automatic_write_retry": false,
+    "durable_receipt_reconciliation_validated": true,
+    "fixtures_removed": true,
+    "repository_integration_completed": true,
+    "reader_integration_completed": true,
+    "writer_integration_completed": true
+  },
+  "reader": {
+    "authorized_operations": [
+      "list",
+      "head",
+      "inspect",
+      "history",
+      "restore",
+      "receipt"
+    ],
+    "fixed_read_capability": "read",
+    "fixed_receipt_capability": "own-receipt",
+    "same_key_distinct_principals_validated": true,
+    "exact_archive_replay_validated": true,
+    "pagination_validated": true,
+    "stale_projection_rollback_validated": true,
+    "replay_outside_transaction": true,
+    "domain_sql_rls_validated": true,
+    "fixtures_removed": true
+  },
+  "writer": {
+    "authorized_operations": [
+      "create",
+      "apply",
+      "fork",
+      "import",
+      "remove"
+    ],
+    "mutation_capability": "simulate",
+    "retirement_capability": "retire",
+    "initial_receipt_lookup_authorized": true,
+    "receipt_principal_binding_validated": true,
+    "preparation_single_snapshot": true,
+    "replay_outside_transaction": true,
+    "definitive_guard_before_domain_locks": true,
+    "atomic_receipt_validated": true,
+    "idempotency_validated": true,
+    "rollback_validated": true,
+    "fork_import_retirement_regressions_passed": true,
+    "uncertain_commit_simulated": true,
+    "automatic_write_retry": false,
+    "fixtures_cleanup_controls_passed": true,
+    "domain_rls_validated": true
+  },
+  "technical_audit": {
+    "authorized_simple_read_roundtrips": 5,
+    "previous_simple_read_roundtrips": 1,
+    "additional_simple_read_roundtrips": 4,
+    "authorized_restore_roundtrips": 6,
+    "previous_restore_roundtrips": 4,
+    "additional_restore_roundtrips": 2,
+    "denial_roundtrips": 3,
+    "authorization_per_economic_entity": false,
+    "replay_holds_database_connection": false,
+    "new_tables": 0,
+    "new_indexes": 0,
+    "new_dependencies": 0,
+    "latency_p95_measured": true,
+    "latency_p99_measured": true,
+    "query_plans_measured": false,
+    "pool_occupancy_measured": false,
+    "legacy_lab_path_requires_removal": true,
+    "writer_authorization_fixed_roundtrips": 8,
+    "writer_denial_roundtrips": 3,
+    "writer_duplicate_roundtrips": 5,
+    "writer_preparation_without_restore_roundtrips": 5,
+    "writer_preparation_with_restore_roundtrips": 7,
+    "previous_nominal_create_roundtrips": 13,
+    "authorized_nominal_create_roundtrips": 19,
+    "additional_nominal_create_roundtrips": 6,
+    "additional_client_roundtrips_from_rls": 0,
+    "new_pools": 0,
+    "representative_rls_initplan_validated": true,
+    "all_query_plans_measured": false,
+    "performance_finding": {
+      "id": "GF-PERF-08D1C3C-01",
+      "status": "PENDING_CONTROLLED_BENCHMARK",
+      "target_increment": "GF-CORE-08E",
+      "comparisons": {
+        "writer-postgres": {
+          "before_rls_campaign_ms": 882.607863,
+          "after_rls_campaign_ms": 2785.206379,
+          "duration_ratio": 3.155656
+        },
+        "authorized-writer-postgres": {
+          "before_rls_campaign_ms": 2826.973103,
+          "after_rls_campaign_ms": 2944.740191,
+          "duration_ratio": 1.041658
+        },
+        "catalogue-write-postgres": {
+          "before_rls_campaign_ms": 1148.675669,
+          "after_rls_campaign_ms": 4716.878241,
+          "duration_ratio": 4.106362
+        }
+      },
+      "causal_attribution_to_rls": false,
+      "controlled_benchmark": false,
+      "p95_measured": false,
+      "p99_measured": false
+    },
+    "identity_additional_sql_roundtrips": 0,
+    "identity_crypto_verifications_per_request": 1,
+    "d2_client_roundtrips_added": 0,
+    "d2_functions": 4,
+    "d2_triggers": 4,
+    "d2_foreign_keys": 1,
+    "d2_new_tables": 0,
+    "d2_new_indexes": 0,
+    "d2_statement_batch_checks": true,
+    "d2_full_query_plans_measured": false,
+    "d3_additional_client_roundtrips": 0,
+    "d3_new_tables": 0,
+    "d3_new_indexes": 0,
+    "d3_new_dependencies": 0,
+    "d3_restore_aggregate_bound_validated": true,
+    "d3_timeout_changed": false,
+    "d4_additional_client_roundtrips": 0,
+    "d4_operational_code_changed": false,
+    "d4_new_tables": 0,
+    "d4_new_indexes": 0,
+    "d4_new_dependencies": 0,
+    "d4_new_operational_locks": 0,
+    "d5_operational_code_changed": false,
+    "d5_additional_client_roundtrips": 0,
+    "percentiles_descriptive_not_sla": true,
+    "public_latency_measured": false
+  },
+  "test_results": {},
+  "independent_validation": {
+    "docker_executed": false,
+    "fixture_self_check": true,
+    "instrumentation_unit_tests_passed": 3,
+    "postgres_executed": false,
+    "sources_and_manifests_verified": 347
+  },
+  "local_evidence_sha256": {
+    "spec/acceptance/runs/GF-CORE-08D1-security-baseline-20261214T210445Z.txt": "fe693f8392a9a66e3dc58cac760a2f1851a973ada1df1094fcb50ca3026a053a",
+    "spec/acceptance/runs/GF-CORE-08D1A-local-summary.json": "b0d5a6df5e8425cdb83188471055f25acab01d61127ed05ef1e9ba8244bc3118",
+    "spec/acceptance/runs/GF-CORE-08D1A-migration-20261214T211045Z.txt": "41b82a5b6a655dd152bc2d867006a979053f518b832f4f1619ed12bea451b25b",
+    "spec/acceptance/runs/GF-CORE-08D1A-privileges-20261214T211053Z.txt": "20753c21c26ea5a115cfb1a613212405113aaa61940debee398c8e062a4fbe71",
+    "spec/acceptance/runs/GF-CORE-08D1C1-authority-20261214T213018Z.txt": "eba3f735aa0f2cf36906ab5346543b0a2314e9534fa617ccd6854b27ef85ef61",
+    "spec/acceptance/runs/GF-CORE-08D1C1-local-summary.json": "39c87c4fba480611008b1c4cea6b0f8c9cf3d06a76874ba267b4579680fecc1e",
+    "spec/acceptance/runs/GF-CORE-08D1C1-migration-20261214T213012Z.txt": "2bc5efe12fb7e232d6ac3459dd2452dcdac66418050baf78085c30a1e9105b3b",
+    "spec/acceptance/runs/GF-CORE-08D1C2A-local-summary.json": "df7e57d64aaa8d02c2488c47100c2580066436cc3bacbfbcf989f53a661cbe51",
+    "spec/acceptance/runs/GF-CORE-08D1C2B-local-summary.json": "6c451d1cc762271564b9b3abb55ab5de44b4e23ad3ee639af4ccbec0e4d36b65",
+    "spec/acceptance/runs/GF-CORE-08D1C2B-postgres-20261214T214903Z.txt": "bec29295174569e53312207ef13a74cd9bcd744e4c66e515c18cb6637a8c3893",
+    "spec/acceptance/runs/GF-CORE-08D1C2B-unit-20261214T214850Z.txt": "881b5c04361719f40e80a061b9fc253b7dc70f9c20a824418b904388b464072d",
+    "spec/acceptance/runs/GF-CORE-08D1C3A-catalogue-regression-20261214T220606Z.txt": "4916ca963acac4ff7d2794c8beb5470ba63b8ff8eb4aa1a705e6c5f69397d9e0",
+    "spec/acceptance/runs/GF-CORE-08D1C3A-local-summary.json": "d46bede33014979bcb0e6b0a096b0dcfebc456819ae7bb096c67e3cc593771dd",
+    "spec/acceptance/runs/GF-CORE-08D1C3A-postgres-20261214T220546Z.txt": "67cb1956d2ccfbeb841c7656f1e26faa5c0747beba22395cdc5d1b722944689e",
+    "spec/acceptance/runs/GF-CORE-08D1C3A-reader-regression-20261214T220553Z.txt": "f17f0b1028779da92e901a4292bebbb8f18da1e93e6ca5099d2c367092c87d18",
+    "spec/acceptance/runs/GF-CORE-08D1C3A-unit-20261214T220540Z.txt": "823ca1204c16fbb90b95b96b5656d5dab721ef4db29369fe683c369359427335",
+    "spec/acceptance/runs/GF-CORE-08D1C3A-writer-regression-20261214T220600Z.txt": "1552db2731a8e217484484d0356eac6ee728db724422264639cb197c931bd5d4",
+    "spec/acceptance/runs/GF-CORE-08D1C3B-local-summary.json": "d6074233cb4c95ffb9ac583d8365fcc0f30da9fe76191cb9de48eb465869d4d5",
+    "spec/acceptance/runs/GF-CORE-08D1C3C-authorized-reader-postgres-20261214T225347Z.txt": "fa95b4fbb95f0901c191c9e5d8d64319165a5346fff7af397e84078cc65ac5e2",
+    "spec/acceptance/runs/GF-CORE-08D1C3C-authorized-writer-postgres-20261214T225400Z.txt": "0ca0bf27ae1affade9ca3b5203d6ee43cb53a1b01b6ed9e83507bb16d77d40b8",
+    "spec/acceptance/runs/GF-CORE-08D1C3C-catalogue-write-postgres-20261214T225406Z.txt": "239e5de6639923c394e9096bbdc4c1edd48d75e409a63ca86823fc01cc272643",
+    "spec/acceptance/runs/GF-CORE-08D1C3C-domain-rls-postgres-20261214T225334Z.txt": "b0a258ab4fe1ff479a87b55fa31f74ee5bc8124b10fd92d8f7b25289380b09d3",
+    "spec/acceptance/runs/GF-CORE-08D1C3C-local-summary.json": "d62bcc825e1b298cb968520b8b376aa93ed6e857fcd682329c278c9a2e8974cd",
+    "spec/acceptance/runs/GF-CORE-08D1C3C-postgres-20261214T225412Z.txt": "c4a8a586e3036b4a38860360b2b656f14c0f5ff2ca12b72d27db00dd47446332",
+    "spec/acceptance/runs/GF-CORE-08D1C3C-reader-20261214T225323Z.txt": "245bbf5a42abe3a578361e5d154e8de5082a556c5580406e0d4d59182b9bf144",
+    "spec/acceptance/runs/GF-CORE-08D1C3C-reader-postgres-20261214T225340Z.txt": "ad277c06a1d48831e44dd0574e7497989cc1f4a1b52ee07724a9f354d8378ab4",
+    "spec/acceptance/runs/GF-CORE-08D1C3C-writer-postgres-20261214T225354Z.txt": "7752940b9c3a8360dd9a812a4312111db9dc63abb84b1d7f76b73afed2dcaf62",
+    "spec/acceptance/runs/GF-CORE-08D1C4-local-summary.json": "c93adc8ec4a5e757f34925d09ba5e836f1886b78a8ee89d52d7b50bf82996c76",
+    "spec/acceptance/runs/GF-CORE-08D2-authorized-writer-postgres-20261214T233636Z.txt": "b5e5eac4db14101d09cb141bdddc84f5e9f33649e6a744a046d490f8a71dc8f1",
+    "spec/acceptance/runs/GF-CORE-08D2-catalogue-write-postgres-20261214T233630Z.txt": "09255c9dc78e00596b1a5f5d9cc8590f6741908e1db5f1de70860f0657b5f564",
+    "spec/acceptance/runs/GF-CORE-08D2-domain-rls-postgres-20261214T233640Z.txt": "3d91cd4f5fea2ec9a83355c884989607d238253ce5fda07bb663972ad7f9caa5",
+    "spec/acceptance/runs/GF-CORE-08D2-local-summary.json": "c3dfcc83f8ed7a8354d34830e94fbd5f28f0874efb98108713bb9dd22c513098",
+    "spec/acceptance/runs/GF-CORE-08D2-migration-20261214T233604Z.txt": "6ee9a609e1c1034db98e7a59d4c1e2f8eb76b572c58099cdd12bae545e240e35",
+    "spec/acceptance/runs/GF-CORE-08D2-structural-integrity-postgres-20261214T233620Z.txt": "dadc24cd1b40831a4c208b223eb70c88a5f5377120c3b505bfe5e4572513787f",
+    "spec/acceptance/runs/GF-CORE-08D2-writer-postgres-20261214T233625Z.txt": "48dfb2b32715913c65adc815fd33f737d84eecaecd1eade75af05fc52239bfb4",
+    "spec/acceptance/runs/GF-CORE-08D3-limits-postgres-20261214T235516Z.txt": "f620c661e21dac19b81b66c86a3666f589f57e669f606ef857146dba4f6d7c9f",
+    "spec/acceptance/runs/GF-CORE-08D3-local-summary.json": "c7001e267e4db1957ab49190e781d6206137e4185cebcc32afd3c1d304b35fa5",
+    "spec/acceptance/runs/GF-CORE-08D3-reader-postgres-20261214T235555Z.txt": "c9b6941388f658787f91e899039740cfd363d6e755b1d82df0c7e64b4ca137f6",
+    "spec/acceptance/runs/GF-CORE-08D3-writer-postgres-20261214T235502Z.txt": "32d2913be87d3fbf808c283a43764b6c6dc2787175237b6cff6d5e1397dfa804",
+    "spec/acceptance/runs/GF-CORE-08D4-durable-recovery-postgres-20261215T000301Z.txt": "e7336b4e771472847997bd536905f280be0bda27c776e1974cde27c2df9d95a2",
+    "spec/acceptance/runs/GF-CORE-08D4-local-summary.json": "4ec6bb43d48e02b3f1768e1500b9c1659471a0ad2713cca39de40108dda6081e",
+    "spec/acceptance/runs/GF-CORE-08D4-recovery-wire-20261215T000257Z.txt": "fd63b5ca2e3add23e340e313bc5993a5c99cfcc0056bb065cc500a48b048874f",
+    "spec/acceptance/runs/GF-CORE-08D5-local-summary.json": "62e803698539f2810fe1f4d3179656aaae99527455360948d97854c6343243d1",
+    "spec/acceptance/runs/GF-CORE-08D5-restart-20261215T001518Z.txt": "cc8aa28995c2eb4f1d78309bb3ea3bb854d227bda4a2328af4a5689bb7d8967a",
+    "spec/acceptance/runs/GF-CORE-08D5-restart-20261215T001831Z.txt": "c4f5b7e1fc36a3eecb26abe1e0c1793ddb9bf2f8af897044443e24eacd309aae"
+  },
+  "architecture_decision": {
+    "model": "A",
+    "approved": true,
+    "approval_source_sha256": "5cb78496dd358be88edb43e9195c96d9d734e9c2ec34e5f9ea5509b248b4b9d9",
+    "design_commit": "9d787bfabdfbd15191b3cc2fecf24f6fd271332d",
+    "trusted_institutional_operator": true,
+    "shared_least_privilege_pools": true,
+    "rls_required": true,
+    "model_b_future_alternative": true,
+    "cardano_required": true,
+    "residual_risk": [
+      "Compromiso de backend",
+      "Compromiso de credencial SQL compartida",
+      "Administrador malicioso"
+    ]
+  },
+  "mandatory_repository_gates": [
+    "A: continuidad de ramas, posiciones y cardinalidad",
+    "B: retiro irreversible y revision monotona",
+    "C: idempotencia durable y conflictos concurrentes",
+    "D: limites acumulados del codec y exportabilidad",
+    "E: autenticidad de vistas, hashes y ambito de workspace"
+  ],
+  "repository_remaining_validation": [
+    "frontera acumulada de append",
+    "archivo valido cercano al limite del codec",
+    "autorizacion efectiva por workspace",
+    "recuperacion tras reinicio completo del servidor",
+    "perdida real de conexion",
+    "planes SQL y benchmark de escala"
+  ],
+  "architectural_pending": [
+    {
+      "id": "GF-ARQ-PENDING-001",
+      "description": "Ubicacion y responsabilidades de frontend/API",
+      "status": "PENDING_REVIEW",
+      "migration_authorized": false
+    },
+    {
+      "description": "Separacion de identidad estable y nombre descriptivo",
+      "status": "PENDING_REVIEW"
+    }
+  ],
+  "usability_findings": [
+    {
+      "id": "GF-UX-08C4A-01",
+      "priority": "high",
+      "finding": "Confusion recurrente entre pesos y centavos",
+      "proposed_action": "Evaluar pesos por defecto para ARS"
+    },
+    {
+      "id": "GF-UX-08C4A-02",
+      "priority": "medium",
+      "finding": "Alertas de error duplicadas o triplicadas"
+    },
+    {
+      "id": "GF-UX-08C4A-03",
+      "priority": "medium",
+      "finding": "Mensajes y limites demasiado tecnicos"
+    },
+    {
+      "id": "GF-UX-08C4A-04",
+      "priority": "medium",
+      "finding": "Anidamiento y desplazamiento vertical excesivos"
+    },
+    {
+      "id": "GF-UX-08C4A-05",
+      "priority": "low",
+      "finding": "Concordancia singular y plural"
+    },
+    {
+      "id": "GF-UX-08C4B-01",
+      "priority": "medium",
+      "finding": "Importes monetarios partidos en tablas estrechas",
+      "status": "PENDING"
+    }
+  ],
+  "external_work": {
+    "excluded_from_increment": true,
+    "observed_modified_tracked": [
+      "README.md"
+    ],
+    "observed_untracked_count": 15,
+    "allowed_external_paths": [
+      ".github/workflows/ci.yml",
+      "experiments/",
+      "infra/scripts/"
+    ],
+    "external_content_audited": false
+  },
+  "base_files_sha256": {
+    "infra/postgres/README.md": "df5d8ff2f2095deeca7d69be7f6b98704af949791451f1c993d624a19b9e9c7f",
+    "infra/postgres/compose.yaml": "f1dbfde707a43f90caa60e297979f3c5cef65baf1fb96fb0a26d0a309c696a00",
+    "infra/postgres/migrate.sh": "31573f725b3c0bdfc35cd3d1554b8afb5e2a260beda9cdba363cfadafa4a0e67",
+    "infra/postgres/migrations/001_lab.sql": "2721602d00628a95c9a68784e89002efd39e03c79a0765bffa505cd4539bf7fc",
+    "infra/postgres/migrations/002_lab_workspace_privilege.sql": "8cd3c16383f3fb4eb7ac982f42c0c6c2b0e33d02541ec149a65500953e1e87c4",
+    "infra/postgres/migrations/003_lab_authority.sql": "6efb7f61d794ff43c11dd391a3c65aebc9ece8e8b8be52472793081671200714",
+    "infra/postgres/migrations/004_lab_domain_rls.sql": "3419eb31ced3a20e5530119e533e2a3b1543086bc3695edc937ba39c95de7e03",
+    "infra/postgres/migrations/005_lab_identity_privilege.sql": "1bc51c18b1cc4682efdd25475974c0a564b7b12a7c89037395d4246e75cd008c",
+    "infra/postgres/migrations/006_lab_structural_integrity.sql": "6402e0b232cc2f16ef459514bbcd88e5d3a72542d4cf4cd31d0eece1fcd17034",
+    "infra/postgres/provision-reader.py": "ef358a00428e3e5ca181f7baefff45016baacce9f59faafdf2a482206ad399ae",
+    "infra/postgres/provision-writer.py": "defa8e8c055cfd3c3b30c4b79ef4c2c8de26aa661948343f3cb9257d5a8f8b14",
+    "infra/postgres/tests/001_schema.sql": "b141c220cf21fffe5258a076afaf0b9e5bada6bb24631a8b7c1c855890e16caa",
+    "infra/postgres/tests/002_lab_workspace_privilege.sql": "3ef4c08fc184c0330bc2cd1d739531f2b5533498075dcde84a922e5baa7a12ed",
+    "infra/postgres/tests/003_lab_authority.sql": "1f6af73b36170855793ee7184d7f8d0e5304a72bfb965e9f45ed61b9fe0e77fe",
+    "infra/postgres/tests/004_auth_concurrency.py": "4bbd54621859dcd474571e79e3d79aaa9869fb86d7a1577f8b3538b314f87e51",
+    "infra/postgres/tests/005_clean_install.py": "96a15ddb683890bf55f6e58a5f18fef4a88c3d48a6845511b0f66513fd2d4181",
+    "infra/postgres/tests/006_structural_acceptance.py": "c87be94df3bcd1dee9a7459e4fa6f26142daba8f3f3b3e0fe79b007ba78b904e",
+    "infra/postgres/tests/007_limits_acceptance.py": "cd560a87f0645f84793948ecf4346015a92fd1bf06b4b47c13d0cecdd159b3ec",
+    "infra/postgres/tests/008_recovery_acceptance.py": "e830b63394ada493af93e4f2599d7523473ff6d104dddb3735ee3af67f84cf72",
+    "infra/postgres/tests/009_integral_acceptance.py": "dd3540a420a13fe1c857a544f5e811697e4a894cd4b0aa2751bb08f149f4ed1e",
+    "infra/postgres/tests/009_restart_lab.py": "a05d04136065dc1cf7fd5a5d78ea59c1c806343b53093f4bfc7df0211be94766",
+    "off-chain/allocation-engine/exchange-codec.mjs": "6ec273023652788ee3101efbe743e7ba533aa4c7f1034cb37cb6c04712bb5e68",
+    "off-chain/allocation-engine/exchange.mjs": "2c8b0f271d5ea40775c599a391f5bc1cc73aa523a6a82d46d429dbb17a6c0152",
+    "off-chain/allocation-engine/flow.mjs": "5adb4c35fb6af31d86f59121f4df4c42175203241c8696c5509f0d10010eaf64",
+    "off-chain/allocation-engine/index.mjs": "34abc06d308f3c9426885bcddccdad06ea5afa9f1f541b0ce0a6f74e79b85f42",
+    "off-chain/allocation-engine/model.mjs": "48b6bf31abaa66867584916bd691b69e1ac1c829835b5c747d364a5ec15a285e",
+    "off-chain/allocation-engine/shared-exchange.mjs": "b26f58afbe443092f4f45249a1d8f9c25e9ecb2b26142371294e65793d22e8d1",
+    "off-chain/allocation-engine/shared-model.mjs": "08cd3ef71f51da1fbca94eed6db60784a7c3133e54293ca58949932552d6ac7b",
+    "off-chain/allocation-engine/shared-solve.mjs": "5fb056baf9357d8ef942e8549467f86090ca7f061b1d65aeaf65650ce72b09ce",
+    "off-chain/allocation-engine/shared-verify.mjs": "357f6b55fa2531f3ed8b7ce43bf8df2b14dfae160a64d62024d3336b7aac75cc",
+    "off-chain/allocation-engine/solve.mjs": "d75edd2aa3fe2d79cb92c189f89ffa75bc3caaadbb02ef6e084832552f4287a6",
+    "off-chain/allocation-engine/verify.mjs": "135cb2387338a48d1ff41c7a453ceaedad79b8799e420b1fe5b6b85a6d9d0939",
+    "off-chain/application/allocation-projection.mjs": "e77359c1dc771482df7285df90843436ebe913e0d4267dec4356219187f9bb07",
+    "off-chain/application/project-draft.mjs": "3a134537f7c2cdb06b10e7a06bdf2b392158992a469bf1d5f2331e3f4647a907",
+    "off-chain/application/project-workflow.mjs": "9b4396aa0f29ffc275aee29859227d90010115f1a8d801c53886a5549bbc680a",
+    "off-chain/application/scenario-lab.mjs": "b2641e8a4d5c67d9c6f52e21dc16e518452c93799a50a57cf1f179e22e4b4c40",
+    "off-chain/coordination/dual-agreement.mjs": "8528e7e76ff681737e88b28b39c2aa584ab613df4372ee98d1d9bad1ab4b222e",
+    "off-chain/coordination/dual-arithmetic.mjs": "3fe14e82533a73e86a0cfe5eb04f9d324fd98acdf80c14adc71ba10c0225515e",
+    "off-chain/coordination/dual-authorization.mjs": "ee89eaa16d080d11da5f3ac94df758ae87435ef0b546ee0c0668655edf8373be",
+    "off-chain/coordination/dual-valuation.mjs": "f9b3577c93833a25312e721078507ebea36a4ae03ffde55e7b552fce167ebc6a",
+    "off-chain/frontend-vue/.npmrc": "b6d0f23f4c7f0336f6ae25a5258297c989d9d6cda6b8ee3edf1a5e953fdf0dd9",
+    "off-chain/frontend-vue/DESIGN.md": "e1ae146c45716a2a8f8ddc3c65f1b1830a1c9725f4325f7edcb0b35e6b45d169",
+    "off-chain/frontend-vue/README.md": "7a63eca12ee88fbcde4eb11763af4ae5abb75a7388887ce70fd0adf19a0e9395",
+    "off-chain/frontend-vue/assets.mjs": "4a2bf424aec2af71f7644d6d91675a064c7bf5f58e35ed435ce90abdebf2bc9a",
+    "off-chain/frontend-vue/benchmark-archive.mjs": "b94dc9975ebd2ef0c3f59c081640b749c016915dc76e06e7bf4c5222ed8ded19",
+    "off-chain/frontend-vue/benchmark-scale.mjs": "d16ae8dd5a505c0888e181f3245ee3af18ff5b35fd1a5e33bff54209ff402522",
+    "off-chain/frontend-vue/benchmark.mjs": "0e42fe7ca9bd94074bd6e5e07612c2920046564657668200cb3a0040b3822144",
+    "off-chain/frontend-vue/index.html": "b5aa3ba3ad5cdb659974872b3743d346437352ebd09ce293e9cb5b463dfeb3dc",
+    "off-chain/frontend-vue/package.json": "fa2ecab2d6703b5dc08463076ca9e7ef4948a2de5b8a2e205570c97733ad3db7",
+    "off-chain/frontend-vue/pnpm-lock.yaml": "30df652dd07c2b918f3067090dac01e9a7838061ec0f72609eb85eb9a2e441c6",
+    "off-chain/frontend-vue/server.mjs": "032d799b44bf13b47c175752b3aaea03c4523391b915917b5b81f5300b1dcaf1",
+    "off-chain/frontend-vue/src/App.vue": "77efb3ff3fdccb34a9f649bc6bdc14cb49a80ee9f0366fa5e1df3e0ee5c89f66",
+    "off-chain/frontend-vue/src/api/client.ts": "752b5f54ad2222ca6af3076aa71b7292025890ec9d7e3b0ea7016cf7914c4492",
+    "off-chain/frontend-vue/src/api/contracts.ts": "55516061df9199ee9dcb5c070f32d7499f86f880babc6f6eb515f4b5bac7d00a",
+    "off-chain/frontend-vue/src/api/draft-form.ts": "039d50c2d48431e7493ecb035804e6ec2486fb45a571eb63e667084f4b2d359d",
+    "off-chain/frontend-vue/src/api/draft-presentation.ts": "b71f5c3a6ebc4f95194f7fda524fc6fd0221cd3e42d73aeab41aa13196e8b47c",
+    "off-chain/frontend-vue/src/api/financial.ts": "bbe19f8aa62373d7c49b9d0841012b2c27df574e6029f696b18a4d8c824e06d9",
+    "off-chain/frontend-vue/src/api/lifecycle.ts": "e1e484f70d59b8af531a837208fea2325bac4a2ce43114df00ba03e41c171d47",
+    "off-chain/frontend-vue/src/api/observed-archive.ts": "fbc17ee0c07f2462343d99c242e87919793f2bf6266148a47aa833f2bc2bcf51",
+    "off-chain/frontend-vue/src/api/simulation.ts": "dc463b5e522f5891923d497184c8052ab57207cc0b57ff36aa194bc72246337f",
+    "off-chain/frontend-vue/src/components/DraftEconomicReview.vue": "daff4132c603decb7962f08d961e03c1b176e58353f317a5b41e9c717d8ad24b",
+    "off-chain/frontend-vue/src/components/DraftFields.vue": "131dc69ab3ba2007f698ac41701a14f3d71d53de18da77f585bc183bcf6e47e8",
+    "off-chain/frontend-vue/src/components/DraftMoneyField.vue": "d92bb1a1e4bb0144e6a2fd2a9cd49e4c0cf69546bb7ba03735a77b922194c562",
+    "off-chain/frontend-vue/src/components/MetricCard.vue": "fb84e6d89c9b5951d280ff7002aec4ae0cf93a69328a424981c36dc63847f854",
+    "off-chain/frontend-vue/src/components/RevisionConsent.vue": "321fbfbdc61f1ff66d701960f66b9017ab8a789f9c1ef09dcfd1cafe139b4f68",
+    "off-chain/frontend-vue/src/composables/lab.ts": "d954d9e12a8564d244cc56b74abf96dbe364d5b3ae4cc25fcf9d6c689ee2e0df",
+    "off-chain/frontend-vue/src/main.ts": "0745d512be5cc7839ca8e4c505062e1d76c9302f4fc40c5c73259653ffafb04e",
+    "off-chain/frontend-vue/src/style.css": "a3aafe35c3b9433186f01f17c865fd5b0a148ce7353a4ff50596a17192d360e0",
+    "off-chain/frontend-vue/src/views/AgreementsView.vue": "1b426961dfb79421f96f5fd222992525de4dba88ce0cca7106d027902721176e",
+    "off-chain/frontend-vue/src/views/ClosingView.vue": "965184ee6a8fef5dbfc1e7ca5bf09e08e5a894a66dc3c18bda374b6cbeaddda0",
+    "off-chain/frontend-vue/src/views/CommitmentsView.vue": "e99408198090d93a99c0588c08ef0b1088a3ffaabceb3953c5b14638ce5f4505",
+    "off-chain/frontend-vue/src/views/ComparisonView.vue": "43a811c1b32d80bbc5e3fd2d6c897b1d0c0b79ab6678d06881a8a9b734682362",
+    "off-chain/frontend-vue/src/views/HistoryView.vue": "83385fb634b94766155836c9fb385df4fc1bc5625c81169499d2cb6c36095f8b",
+    "off-chain/frontend-vue/src/views/NeedsView.vue": "69aaf6c6bb7148cfbae0eded093ab2f93f70ac27b60be5c2b99de752a5fd5333",
+    "off-chain/frontend-vue/src/views/OverviewView.vue": "455f966eaffc5ff130ee643d37d0589900f7d31102f46ec3f3fbe81b3320dc60",
+    "off-chain/frontend-vue/src/views/ParticipantsView.vue": "65f666ff5138941a043cbd4f0ee942eb55eeb992dcd57b8945a324198a77a4a0",
+    "off-chain/frontend-vue/src/views/ProjectDraftView.vue": "f6975cde8e1ea8d33cfc35571b46e52c3aab0ccff4b838f9830fd6028103a881",
+    "off-chain/frontend-vue/src/views/ProjectsView.vue": "ef22ab851b4173a4291141923cefaefbd5fd5aaec08b30c84348adaef4a3276a",
+    "off-chain/frontend-vue/src/views/SimulationView.vue": "9254014a9fd6cfad8f52ab4e83b469c546ef98d32f663bbbb2120295e56fb6ff",
+    "off-chain/frontend-vue/tsconfig.json": "b850e9115f0b32137ed12a447bde32cb1eb08cb6d154b2b5339321b938f0b3e4",
+    "off-chain/frontend-vue/verify-acceptance.mjs": "d6dbfc1a4275090111390284b2dc3fd540b66d4f54ba87b1fa914bae6f524f0b",
+    "off-chain/frontend-vue/verify-build.mjs": "baa91b938552e63a9c0f8dac40076884df5077172b81fae2456b56d11ebaec5e",
+    "off-chain/frontend-vue/vite.config.ts": "e83c7a6d3b6dcac75cab62fd9a022ec5112dbfc6b7b5bb3e550cd5c2208603da",
+    "off-chain/frontend/app.js": "91bcf8e26e871b599d8e1b9c3cf744b882fc8d62c6635abcd7a4d25d97534903",
+    "off-chain/frontend/archive-verification.d.mts": "46e5aaa0dda793ff75b1d735539a04e4db69709b58dd3a65ba05289a178e6c58",
+    "off-chain/frontend/archive-verification.mjs": "b5e3129b530ad258b70655fc7e6a33eddc94d0b75760062f9376c92722575b14",
+    "off-chain/frontend/example.mjs": "64cf3da49c94e075fc6a57cc455117c88f42f918acfd2bf649c80262a7c5631c",
+    "off-chain/frontend/index.html": "ac1c7ae28fe14f7a9a4d21d6420833201a0449301a45e0293c04b9f8332513d5",
+    "off-chain/frontend/package.json": "fe098e90a8fec1ca9220bd7df1bc018acc7b1ae0b642240b2493b057ff1549e3",
+    "off-chain/frontend/server.mjs": "60ac26e347607b9c1632b26a6b70176e5f7193e314fe422fe2de70e91860d2c5",
+    "off-chain/frontend/style.css": "a0a78026037aa043f39941a7702fe45e57a57026695ea26ecc7492998f971cb1",
+    "off-chain/governance-model/financial-rule.mjs": "126d4501b66e75a4a4cbd32b06a5f2efb30fec647ebb1d984e51caf57f1cae1b",
+    "off-chain/governance-model/index.mjs": "0b7b08eedea5f9320eb58ea39bb24fb7332f12befa0f049c12cf167d9fa50c8b",
+    "off-chain/governance-model/revision-consent.mjs": "6d5af04f747f8bdcfda8306ac76125d33ce1fb35bec396f194add8a2e88f560a",
+    "off-chain/governance-model/valuation.mjs": "d3de11fef90313e5545b13c20e362b911bd0ca6afc39ed803bcd8278a1e262c4",
+    "off-chain/package.json": "6ad2a770fa65c7e2ba8375054aba6211455633d180c472d1e3745c4ace314abf",
+    "off-chain/persistence-postgres/CATALOGUE-WRITING.md": "1a45c62fab422fb8b8b835fa9ceb8fc264667c1eeb2b42be42f3eebad304f9a6",
+    "off-chain/persistence-postgres/READING.md": "df7063cd2855dc20206988493da17b21589881f6e26c7eb299f511da350a2430",
+    "off-chain/persistence-postgres/README.md": "30ccf75d2f5d4271993c3b68303588d3c8dae2cebfb1b3a083a6e961cbc6d4d2",
+    "off-chain/persistence-postgres/WRITING.md": "2a761d96453c5e7def877dd2efd6add19a8ba2a5cd71283a3ea9a3daaf14635a",
+    "off-chain/persistence-postgres/authority-transaction.mjs": "b6d97ae22bb3e9551183a46c5ab1f7fb946b5325ffd8b49b23e4fea8391cba4d",
+    "off-chain/persistence-postgres/codec.mjs": "78ed5860881193d35a5fde68badb7a9ca8e8af035d0a7238016ebcf3d8e5699e",
+    "off-chain/persistence-postgres/connection.mjs": "9ddb1cca35b8fba26b04a18709856a8f7b587e451317f40b63bc77a3ccc3062a",
+    "off-chain/persistence-postgres/institutional-gateway.mjs": "2e1d8c14ae52cce0b9522ea3a51592f6aa673b239575e0211ac43060c05c5b5d",
+    "off-chain/persistence-postgres/package.json": "c4541a1a64e2a407727ef142320af2396cc1ced28fb7bf0706e1b1ac356908c9",
+    "off-chain/persistence-postgres/reader.mjs": "478c9ef11d8f064179c13b71df8b7120620bb94f451a33cbfd70a6aeea8a5897",
+    "off-chain/persistence-postgres/tests/authority-transaction-postgres.test.mjs": "1d74b74bbfb2c23a8d3d17f6d774400e27b04e719f40ff0dc3906bd74e7e64bb",
+    "off-chain/persistence-postgres/tests/authority-transaction.test.mjs": "24cd60de347eb2ee3416b82456eadf77a67d7d36660e2213da85b2f571e7db0a",
+    "off-chain/persistence-postgres/tests/authorized-reader-postgres.test.mjs": "ba069192602cadb48497a0b2a2095b7c9d1864f88fa1982f82d22ba2b03f38fd",
+    "off-chain/persistence-postgres/tests/authorized-reader.test.mjs": "8a5e09e8dc4f3350a9c7142e43ba523f60f2d1ac01fcccdaaa4e1ae3a645bf54",
+    "off-chain/persistence-postgres/tests/authorized-writer-postgres.test.mjs": "6bae36527e4bac14e7f195a7bdf253c9fe828573175a8402bd88bf9825ddb05d",
+    "off-chain/persistence-postgres/tests/authorized-writer.test.mjs": "baa8a9f3dbd2acae38659db00b5c9cd3087fe78de3e0a9de43a538dcec74f25b",
+    "off-chain/persistence-postgres/tests/catalogue-write-postgres.test.mjs": "8200fb4e2a4c8c48e77c74cbf2f1affed9666f97597b86f90f873eb3c54fabfa",
+    "off-chain/persistence-postgres/tests/catalogue-write.test.mjs": "555039a55ae9e1a8a5143ab8ebcfd7600581fecd6203647dc14a7dcc24c98169",
+    "off-chain/persistence-postgres/tests/connection.test.mjs": "548175584f7c7ec5f89c04b25080888e16bed13edb99892af66e26958c6e3d9c",
+    "off-chain/persistence-postgres/tests/domain-rls-postgres.test.mjs": "6bafefe5dbd06142233bf20eda72de0ce77ded046f7ae79cf2b1cd5d4ded1274",
+    "off-chain/persistence-postgres/tests/durable-recovery-postgres.test.mjs": "5949021ae96eed57e22b73135b409c3cb976cab2d3de420c649f7994a5a79a5c",
+    "off-chain/persistence-postgres/tests/institutional-gateway-postgres.test.mjs": "0b3d55de9c994f45d12a3ea89159ca8361cbc84380b575968a0c20dba4fa3998",
+    "off-chain/persistence-postgres/tests/institutional-gateway.test.mjs": "ff802ae4b6872ee6dfcb69df21c6684d1665be158d72dd7aa9cecc2118ee4b50",
+    "off-chain/persistence-postgres/tests/limits-fixture.mjs": "4ccb645659493e61e546c024b757be7a87f56f8d94e8ca1a7765132c2099775f",
+    "off-chain/persistence-postgres/tests/limits-postgres.test.mjs": "ad2e700ccba3b98e573a72c2f8637a649ad87e219d1e9a78fa84b0127ddad3ff",
+    "off-chain/persistence-postgres/tests/limits.test.mjs": "6050e826669e3a190827f69a1353841665d80c7fff8e10908d427a72b6dc151f",
+    "off-chain/persistence-postgres/tests/postgres.test.mjs": "70ed5096fd573948d5d3e305c3b196cf28fac298b7b4e562ee77ecbd6bd7a3b9",
+    "off-chain/persistence-postgres/tests/reader-fixture.mjs": "896b4516220fccec48dededdd749180bfdc1afa606c5e2a697ca6e5b68fb61b8",
+    "off-chain/persistence-postgres/tests/reader-postgres.test.mjs": "f96a3ce1b1a84b0bef7ba7d9624a7dd3dcf7212503df03f24354d0fba499bc36",
+    "off-chain/persistence-postgres/tests/reader.test.mjs": "443cbe5b096046edcc359cecaecbefe75a3e82b267021499d8c61d138d926ea7",
+    "off-chain/persistence-postgres/tests/recovery-wire-fixture.mjs": "9d87b892103c7e115f27111f9027a01a1bcce312b36761b16bd880916a126a25",
+    "off-chain/persistence-postgres/tests/recovery-wire.test.mjs": "608f973f0b7dc4dce491a82128e24f1d24de22c68cdef99a6b59be7d4e463a1f",
+    "off-chain/persistence-postgres/tests/restart-lab-fixture.mjs": "6ca50ed0dcf2bfc953f2f599b0a0aaa6144ef85b08e46ea39234ce7193d7df4d",
+    "off-chain/persistence-postgres/tests/structural-integrity-postgres.test.mjs": "4dc631eccc2110cb3a5c8986acabdaeedd39b112355fa2a3f00b5127a2770a59",
+    "off-chain/persistence-postgres/tests/writer-postgres.test.mjs": "ec9cfe4f13ac9079ed84a3e15dae52618b97a96268d3d01ca7ea99f63a005975",
+    "off-chain/persistence-postgres/tests/writer.test.mjs": "a6cfea72dfdbefd3fd648eadc14822fe48b4d50bdc2a448c0af5a9f6f71bb0aa",
+    "off-chain/persistence-postgres/writer-connection.mjs": "55578ee9f00128ac886de875bba0035283d5a83913e6927dedebc2b6a004c2af",
+    "off-chain/persistence-postgres/writer.mjs": "0978be5147fa23f482f06fc9acb1956cbf1865dde968c0a7e88247d6ae05b58b",
+    "off-chain/settlement-reference/index.mjs": "2b2d138163aff35b9949bc9bd50c70dbd9f888c2b9b4a830875e6a3b75230d4a",
+    "off-chain/tests/fixtures/GF-CORE-08C4A-ux-propio.json": "581e679512580dd7e8e4d74ceeb489964d528386e52929f3d268a7ba17d3a54f",
+    "off-chain/tests/gf-core01-ae.test.mjs": "42acbf53af5cc6cc931e17914610a2657d4915a3422bad9f9456ce7255e92ffe",
+    "off-chain/tests/gf-core02-ae-public.test.mjs": "0af82341e39931bf8131554a50ed990183998ca3f9064dee26407b95af72e6a2",
+    "off-chain/tests/gf-core03a-gm.test.mjs": "f8115f9a5378f4c65c3b6376f0eb9ac8fa9b827c72db39903674bb96826e68e8",
+    "off-chain/tests/gf-core03b-consent.test.mjs": "9af4678a59c397c8fb69da0b0271f8fea9f0d04a58281ab7d3378ff247dd2ab6",
+    "off-chain/tests/gf-core03c-valuation.test.mjs": "72b87839209ee728e09690cf1c66ab75e6b89013e55a7ba794a3e257bd49405e",
+    "off-chain/tests/gf-core03d-projection.test.mjs": "b12fd11e5093e39c6b6a19241b0cd661bb0e68d71598daa85973c6d2aa8e8da7",
+    "off-chain/tests/gf-core04a-reference.test.mjs": "d59d661f55ba35076acdfdb109e4ae454438b7e5cf110c88f141dd41495b599d",
+    "off-chain/tests/gf-core04b-settlement.test.mjs": "01e4d81588600b9901f05381a6739df13073d265b0449e9bd08057a09dabb0d2",
+    "off-chain/tests/gf-core04c-revision.test.mjs": "84330fe4e42b31195e2fef3dc249f9121f4d4045287b35a0a205b7892ba52503",
+    "off-chain/tests/gf-core04d-recovery.test.mjs": "954dbf3a6ac0f12dcdb2177085deae0b82ce509880e606440c4cda7685a44330",
+    "off-chain/tests/gf-core05-workflow.test.mjs": "ce85b3fe743843281dc73a88ed00cd2c1848e5911154c9fbbc64d67568f880a3",
+    "off-chain/tests/gf-core06-scenario.test.mjs": "b798544215047dd2e5850d31324b44f2c77d8a339e89c170510f5bc622ac4cc8",
+    "off-chain/tests/gf-core07a-frontend.test.mjs": "5abe9aaad7e3f9dcd7d91c1a07b9f3dc81fbd7a405a7b7ce0ba40112c740a313",
+    "off-chain/tests/gf-core07b1-vue.test.mjs": "15071ff9c710ce4683dcbc72e49f6e285f85d6e6058c9bdcba62108b749486ae",
+    "off-chain/tests/gf-core07b2-projects.test.mjs": "e66da55808f4f593c2c6630bdaeff4e82def41118c3f76e969ff20fcd357b5af",
+    "off-chain/tests/gf-core07b3-financial.test.mjs": "363ac3382b124bdea10a9cb137e20769c267ef8bd916bb4cd413a2612ecf1a65",
+    "off-chain/tests/gf-core07b4-simulation.test.mjs": "3e3520901c29e3ccc85f1e287a75c02b9ce030c74c3a9dc35779520d8243bffd",
+    "off-chain/tests/gf-core07b5-lifecycle.test.mjs": "9a5c34a4a7ddf8d2c7d16cde66a0f9432b153b42092f98120b2fdcea430af5f9",
+    "off-chain/tests/gf-core07b6a-audit.test.mjs": "8cb9ced4f8a2559ed3cb2909345c09925e0614bf23b418594304a087c323aae3",
+    "off-chain/tests/gf-core07b6b-catalogue.test.mjs": "b2c83276654824e7522ae446cd74ea08d1354bdf21770c54fe04685012059672",
+    "off-chain/tests/gf-core07b6b-composable.test.mjs": "285553ba928bcf85817c1c2da24d6ec9f4543b482c74a2b64570b1351600e672",
+    "off-chain/tests/gf-core07b6b-evidence.test.mjs": "4f827c2f1f3953aeb5b6dfb0e1c43e4f76759bcdf03f546a7af890709eb64319",
+    "off-chain/tests/gf-core08c1-draft.test.mjs": "bed0821f884ef7195daac3d61070755a8b6100d830ce499e7db7bc1161177b9e",
+    "off-chain/tests/gf-core08c3a-draft-http.test.mjs": "570dc3478335456edde523c288f540b47e069e290f401ae046ae67b60c7d97ce",
+    "off-chain/tests/gf-core08c3b-draft-composable.test.mjs": "d09899f4d69b80169f6dd7092f77f06da47ff09736f49c0586d863b670f6f31b",
+    "off-chain/tests/gf-core08c3b-draft-form.test.mjs": "21f036ff747cebb275f470c10416ea54bf0a5c91db664a10ab9ea9179bbeb927",
+    "off-chain/tests/gf-core08c4a-draft-ux.test.mjs": "dad6a919924c7f556e07c385bb0a80a7a554855e943f5eea126c220952431a87",
+    "off-chain/tests/gf-core08c4b-custom-project.test.mjs": "8c1e9cb0d5b3384bd8e8855457b600d6f2c36acf3b230e641b1a74dc8369c259",
+    "off-chain/tests/gf-core08c4b-export-composable.test.mjs": "7db85cbed44b90ed76a436adbff1c75885ed5db77b7d594efedecbe99c91eb8e",
+    "off-chain/tests/gf-core08c4b-export.test.mjs": "12255c10947ef7bc44a69d14c1581286d09fa9f18ffa6cb8fac8b5c0b59f40f5",
+    "spec/GF-ARQ-001.md": "339acbc8a10752e9a9a9d2f56853b396a811e58274d9640ba377e9d82ba33764",
+    "spec/GF-CORE-01-manifest.json": "86934362bfe5c9e1914d21d203565a7e0d40c7e8434556b986a1a3c1d24004ea",
+    "spec/GF-CORE-02-AE.md": "30a2e9ab6958a3e4b91c7345430d469f7651ac56c4c8df50f0f26320203d976e",
+    "spec/GF-CORE-02-manifest.json": "2154dee62d407a834c3c1540f0f02765700d488c00eea67491b411b4a3deace8",
+    "spec/GF-CORE-03A-GM.md": "5af0520b73c6a771d7d5055a8f4041aaf1a10dc773528b07e1af3c43403a3087",
+    "spec/GF-CORE-03A-manifest.json": "811d6c092930ce4286ea2edac3562cda1040110c8c8ccbb423aa9686f0b540f4",
+    "spec/GF-CORE-03B-GM.md": "cb6e1b1682482d4b5b37178ea851ca5f13ebf1b826815eca4389fc8952af93fb",
+    "spec/GF-CORE-03B-manifest.json": "d5efdda46a490ad791e9fc3155f7031f0dd55a19b41470b8742a3e2fe6b87f42",
+    "spec/GF-CORE-03C-GM.md": "28fca704a6b37ef9c62d085c921634daa8cf5145b6140c6c182a25c9ad6c1b7c",
+    "spec/GF-CORE-03C-manifest.json": "6bbaf367781c449bb010aa6a51c8d89a8838f2287a365b285f504c6808e8ae5c",
+    "spec/GF-CORE-03D-manifest.json": "4ec83df58ff2e5b99f967a18065b53a0b7346af78dbedfb2d723525023eadb41",
+    "spec/GF-CORE-03D-projection.md": "fe5591ea8a8cfc017af5b84d6d9a975cfd8a7f37acd727ead19d59385e6cd5ed",
+    "spec/GF-CORE-04A-SP.md": "58066f2b6196e985aa3c49645d53e6383b46587cc6a71815fc07c06484d67352",
+    "spec/GF-CORE-04A-manifest.json": "ff3b47933f1baf439a282cb821d29ab75502989ac234e7970404f174079b7af7",
+    "spec/GF-CORE-04B-SP.md": "1e1fd0940f12ed7e6842bc5351aec4576a64f29eb0655e595635fc61673bf293",
+    "spec/GF-CORE-04B-manifest.json": "9a4b5a2f3851eec0cf123c4c6321e450a4ece82ef3c4e89608f9c0fe5675446e",
+    "spec/GF-CORE-04C-SP.md": "c9dc65aaf79dd6d9c5349ddff63fffeef653203cc019eba1c79e17c0d4e574b2",
+    "spec/GF-CORE-04C-manifest.json": "e7cf767c06bd27daa1db2020a4b6ee466e45c7d9e253cc47a17cb6e6c4428e03",
+    "spec/GF-CORE-04D-SP.md": "df109583db945b1f97d67b63c337ab0d5c9f569319547dd525da83a2cdd85cc6",
+    "spec/GF-CORE-04D-manifest.json": "6e9f478b3a095be72268f7cc909d3c6a8593221b19ebbd460cfd83d7fee386e3",
+    "spec/GF-CORE-05-manifest.json": "560200689bad8674c37168fc6da38435e3e474db5e86d484ca2f457b5063d21f",
+    "spec/GF-CORE-05-workflow.md": "cf4ad19cc8abb39e95379525b5db9122dbf475f3cc792c969ae7c47b28b57aa2",
+    "spec/GF-CORE-06-manifest.json": "7eb4c36853525cc0d1f2b0ba625d53fe7bc31d320aee970ef67f12904632887f",
+    "spec/GF-CORE-06-scenario.md": "ed2e59e2c664e9a0a005bd81b53d2f4f299f9041b46bbd4ddadc028ce8823dab",
+    "spec/GF-CORE-07A-frontend.md": "7299f7a8fe690e73d7f3251671564f9c78bf6da1461b5554be781a16d4b946bc",
+    "spec/GF-CORE-07A-manifest.json": "ac0c784eac8b1046a36a9f6b6fb426d86d77a9c6e7821bfda275bdcefacde7f6",
+    "spec/GF-CORE-07B1-manifest.json": "1a92c0e49d442b73b202a1233ac24ce04a5db23f573a2f0d41b8f05d2f62793b",
+    "spec/GF-CORE-07B1-vue.md": "265881bbefc3e3a3c02cbe9f3c05c6dd389cd3afa22035b28dfdf59df273d930",
+    "spec/GF-CORE-07B2-manifest.json": "36d9ed1b55df186adde3b47d1c7fc2f5d00bb2184aeb2f57add47822b381eb74",
+    "spec/GF-CORE-07B2-projects.md": "159cc928be2f71555adbcac7bcc75dc6f949734a7fe116c40e8003e120a801b5",
+    "spec/GF-CORE-07B3-financial.md": "77db89e46261c922f15cf1be431b68cfe4699fe750bf02728be91e7d8b934c07",
+    "spec/GF-CORE-07B3-manifest.json": "0408c44ff41600e3195822f83866480b275544023eba71a26d0409881eb172b0",
+    "spec/GF-CORE-07B4-manifest.json": "fadb8e80cbd66eecf05f09c17866ac5052e05c303a20e70726eceb6945947d09",
+    "spec/GF-CORE-07B4-simulation.md": "da2a80c6e3ba80e87c85bf00dcdaa044729595046d40399986e34ac98b824596",
+    "spec/GF-CORE-07B5-lifecycle.md": "bde054592d328ec594dac36be77984230f57d305b83f21a70f06266ebf51f092",
+    "spec/GF-CORE-07B5-manifest.json": "7879d9d1be11b2f80fd709ccc8fa13e5601d6f1af7103759d4711732eb68fcdd",
+    "spec/GF-CORE-07B6A-audit.md": "fe3d227bf4f0fe197513ec1b2d9a2266cdab0795326b470e62afd148891e962f",
+    "spec/GF-CORE-07B6A-manifest.json": "727e3072eb7f89b609f6b7873a0e940bb2241691c2ba3bafa9e845ba638d6f4a",
+    "spec/GF-CORE-07B6B-acceptance.md": "249d9a1fbf59cc2fa90c26438a64c244a2418a8d287379e71f5144adbef0c863",
+    "spec/GF-CORE-08A-persistence-design.md": "19648c32d358dc90b0ea44e11704492fdbfa0a98137792e34d2c9933697de5e3",
+    "spec/GF-CORE-08C1-project-draft.md": "5d19a65787c51102e95628706005ab432fd5d564a3aedc433ebacb64c24c8d43",
+    "spec/GF-CORE-08C3A-draft-http.md": "c7597791ac1ce9ab6a71c68aca6b4e2c6523fdd15c49e82294ac60c6a3f2de3d",
+    "spec/GF-CORE-08C3B-draft-wizard.md": "75b520acadcacd5638e3e9fc081d813e22d17117a8684dc54e8847700f8dfd81",
+    "spec/GF-CORE-08C4A-draft-ux.md": "56ab973d8241624232027257c31f0811d67b84bb04e9e21d142b55f2c539cde9",
+    "spec/GF-CORE-08C4B-export-replay.md": "419d730661f0af2645121867bf4234a5aae4f56f267b3ce2c0a7a95d958d3a3c",
+    "spec/GF-CORE-08D1A-workspace-privilege.md": "70bd9b1d1992598465d76e37b417fbb0f47538f98818370745a7f5a262a1617d",
+    "spec/GF-CORE-08D1B-authorization-design.md": "dc2cecc76170e8989d3203b68d1dd4a97d993121788865ce953d5a7a3c78093b",
+    "spec/GF-CORE-08D1C1-authority-store.md": "8b827a41d69f2072ca7b28edd40cc1ff92812e7657c733c9e366d7fcae4efd68",
+    "spec/GF-CORE-08D1C2A-authority-concurrency.md": "b9c489cbf18c1f620c85eda9d6f916b64457a5f4c7358d08c1a7b148c7a0398e",
+    "spec/GF-CORE-08D1C2B-authority-transaction.md": "d30662de7c5cd25a80aaf89ab162cd1912508f536c39eb9d4be4baeec07e07eb",
+    "spec/GF-CORE-08D1C3A-authorized-reader.md": "b8c2be0460353e31e9ecca3884e00946eca63a6edd0474d8acb89ef79a19fcb0",
+    "spec/GF-CORE-08D1C3B-authorized-writer.md": "ed0568b9c17a5e48adc41b6b18c269bba7d99aaf33525c8f2a0cb993eee54099",
+    "spec/GF-CORE-08D1C3C-domain-rls.md": "a7288bbb69a471681f050e50664923e36a97a35793ae6f30a575cc0a29c7f366",
+    "spec/GF-CORE-08D1C4-institutional-identity.md": "f275a2800ebd109f23cc0ddca3e6bc2e91e3488c4a2644895241fb406f8fec85",
+    "spec/GF-CORE-08D2-structural-integrity.md": "2c1cd9266ae873635e106e163511278bdd1735a2c20bf514a3d0ca1656077c2e",
+    "spec/GF-CORE-08D3-accumulated-limits.md": "c304d751563737cd30aa3dad831a405a237a8b84a4300a94739687800644df1a",
+    "spec/GF-CORE-08D4-durable-recovery.md": "51e05118a6def4cdc33ae777eb2748d5f7f83be8d59df4da9f6f4e0a29c0376c",
+    "spec/GF-CORE-08D5-integral-acceptance.md": "a610d47897e603d0c66fcd950c90202b5519701c06dfb790600bd6300d0b530f",
+    "spec/GF-ECON-001.md": "b56c860e2c4f0aeec0fd4e5738233e9a785f601875610fe6cfcbb9293ac89c23",
+    "spec/GF-ECON-002.md": "85fc778548e769fe71837e6ce649c4e6654db8020fc8bd468ad0cbde6ec74396",
+    "spec/README.md": "6933ee16835ccfdee55667ea99cb746cd9cd8acfbf2dbe94530c448c4a915683",
+    "spec/acceptance/.gitattributes": "d3d91ada95dbc3640c4afcca7afbc5a1b61f20dc860c08e068a5f4f52ed84196",
+    "spec/acceptance/GF-CORE-01-acceptance.md": "6bb90e71ec6a8616946539ee7585af1f17dcf64ccb1cacf8841f977c008f6d90",
+    "spec/acceptance/audit/GF-CORE-07B6A-container-evidence.txt": "60b023bb7aec7d2f538d96213c9eb87dd828fecd22a1f140e9e828795f64b16d",
+    "spec/acceptance/audit/GF-CORE-07B6B-container-evidence.txt": "057fefef8097e61ce897982075212b87aecce3f1de5c316ecf0289e276975f44",
+    "spec/acceptance/audit/GF-CORE-07B6B-container-scale.txt": "843cb9e3870c5016808ca52f6a8f59cbc43ed6f5dc2c386da38fff809627e58c",
+    "spec/acceptance/audit/GF-CORE-08B2B-container-unit.txt": "f8faac4a2a710feeb4f1a00c435454e38051dba74ad839b2491d55291769627e",
+    "spec/acceptance/audit/GF-CORE-08B3A-container-unit.txt": "2810b82b8418c0332cec4e4a8fced2b7e8439ed3c1d5b99a29bbd75537fa5b6d",
+    "spec/acceptance/audit/GF-CORE-08B3B-container-unit.txt": "96cc35b8ee5c66bd2a0c442f5ce57561de092b74503c3bdf40a63cf4f2758a6f",
+    "spec/acceptance/audit/GF-CORE-08C1-container-fixture-correction.txt": "a6c72d65a5a9e768f1f227a45b606b55638037fa4622f59f04fff05b376ad94b",
+    "spec/acceptance/audit/GF-CORE-08C1-container-unit.txt": "8450cc6120854707eea25840c4d7f89aa28843a0807d12640ae39448e5d2618e",
+    "spec/acceptance/audit/GF-CORE-08C3A-container-gf-core07a-frontend.txt": "24001e8960849de5c61697769b47358be41c005477639d23c32f12365d25f0b0",
+    "spec/acceptance/audit/GF-CORE-08C3A-container-gf-core07b1-vue.txt": "a7b440b5c57c21ea5a0fe91e0d58c80190b3ad7e024bc17177fd777e5bd78474",
+    "spec/acceptance/audit/GF-CORE-08C3A-container-gf-core07b6a-audit.txt": "d699e8bb3253895289695f7799e06a55b47a6f4dea303c74ab6e2342d1f3b9ef",
+    "spec/acceptance/audit/GF-CORE-08C3A-container-gf-core07b6b-catalogue.txt": "0a2f56aa88dbee5d9451c4266eb416014971af70d883f47431c392b10472b85c",
+    "spec/acceptance/audit/GF-CORE-08C3A-container-unit.txt": "cecab96785bbf96d9181484fc1de42d62d8b78706d296e66484ba249ae6321cd",
+    "spec/acceptance/audit/GF-CORE-08C3B-container-form.txt": "98e85e13acd07e0aeaaab21b0d8644671dfbf987986a92cedf9bb4de88c74605",
+    "spec/acceptance/audit/GF-CORE-08C3B-container-regression-catalogue.txt": "4adc1f351823ea0986343c53ce68487cab5ed0ab01956f0ebb0b74af1f20e8ae",
+    "spec/acceptance/audit/GF-CORE-08C3B-container-typecheck-pure.txt": "68c7fddff348a351573768eddf31aa3dd8a91b8f2f95958ca4643e7603512297",
+    "spec/acceptance/audit/GF-CORE-08C4A-container-new-20261214T185150Z.txt": "3e59c1e92b3a1ba43b51ea2e2303968e2bf9d0027002371d317b01984b025464",
+    "spec/acceptance/audit/GF-CORE-08C4A-container-reg-form-20261214T185157Z.txt": "77f012f85ef2d90055629bd4c18650649288856181a869ab5f85a15e2ffd8555",
+    "spec/acceptance/audit/GF-CORE-08C4A-container-reg-http-20261214T185201Z.txt": "101f4655427c15ab7b5de9cfcc70bf23433ae1a4465d1c122f0eaa8e8ecbf9ff",
+    "spec/acceptance/audit/GF-CORE-08C4A-container-tsc-20261214T185220Z.txt": "1ca4a13146b2891c0e462123ac0cb848f92e6221f18b870a1b78c232d1956c35",
+    "spec/acceptance/audit/GF-CORE-08C4B-container-benchmark-20261214T201433Z.txt": "d851ac0c6074e0848e0c90c78f13454c0e309ba8775b824d93d956293aec2a9c",
+    "spec/acceptance/audit/GF-CORE-08C4B-container-benchmark-accepted-20261214T201602Z.txt": "8c34a881cc65517c8a4368836e907e659cb965b810c9ddf0fbb17923131d45e7",
+    "spec/acceptance/audit/GF-CORE-08C4B-container-custom-20261214T201050Z.txt": "e4fe4f4fdef740313b689df8a51d25c19ad551d82a202c33695be4b4f82102ab",
+    "spec/acceptance/audit/GF-CORE-08C4B-container-custom-accepted-20261214T201540Z.txt": "506544a59624c36462d524ce25ed4319f8f49556d45e2342ce300d5469600236",
+    "spec/acceptance/audit/GF-CORE-08C4B-container-custom-final-20261214T201229Z.txt": "22084ae93c1f9e565efb69858179acb4e8fa8759356b960965034bdfd1af269f",
+    "spec/acceptance/audit/GF-CORE-08C4B-container-export-20261214T201045Z.txt": "20529ed6b82eb3e7b11adc7fe104962863d8a0a9e76eaa3c66be07349d40804c",
+    "spec/acceptance/audit/GF-CORE-08C4B-container-export-accepted-20261214T201535Z.txt": "52c3c804da17649e873e6e2fc256f689e605495da33f74661a5c6550434cdba5",
+    "spec/acceptance/audit/GF-CORE-08C4B-container-export-final-20261214T201224Z.txt": "b1e4dbb5edf2e2a947567b896147bc180fd8b91517bc9ee95f3cb7b905c3c4c4",
+    "spec/acceptance/audit/GF-CORE-08C4B-container-reg-catalogue-20261214T201324Z.txt": "8f072b3bce78a05f3965da06ae89b4da7bd399774d414c47494573f9679d13fd",
+    "spec/acceptance/audit/GF-CORE-08C4B-container-reg-catalogue-accepted-20261214T201557Z.txt": "10600fdf5ae5e88426e0c827194ebcc3d49e0461d8dec65d02ee1267818b216d",
+    "spec/acceptance/audit/GF-CORE-08C4B-container-reg-http-20261214T201308Z.txt": "8bdb2888469acd7192959fcdd9347550db42070c49d79cdc31e6f38133a711ae",
+    "spec/acceptance/audit/GF-CORE-08C4B-container-reg-lifecycle-20261214T201314Z.txt": "69b41a8d9c85fb7aa93ea33a57f4e181efb365716829ae26aa690ca5404593b2",
+    "spec/acceptance/audit/GF-CORE-08C4B-container-reg-lifecycle-accepted-20261214T201547Z.txt": "195dcdc15784cfc669d8f0a05d5e52b981644cdb55b928a49c4cf95446bd4c3d",
+    "spec/acceptance/audit/GF-CORE-08C4B-container-reg-vue-client-20261214T201319Z.txt": "01fed03a396f6be79dd1087bf6b9e061a9326fed4732abec256700cd399cb574",
+    "spec/acceptance/audit/GF-CORE-08C4B-container-reg-vue-client-accepted-20261214T201552Z.txt": "5649ab9433900f0ac67b7827f3e82a2ead153053666bfc6fa68ddf6f05403a31",
+    "spec/acceptance/audit/GF-CORE-08C4B-container-tsc-20261214T201411Z.txt": "1ca4a13146b2891c0e462123ac0cb848f92e6221f18b870a1b78c232d1956c35",
+    "spec/acceptance/audit/GF-CORE-08C4B-container-tsc-accepted-20261214T201633Z.txt": "1ca4a13146b2891c0e462123ac0cb848f92e6221f18b870a1b78c232d1956c35",
+    "spec/acceptance/audit/GF-CORE-08D1C2A-container-transport.txt": "aa7840cfa51c3524291d40587d0cd1ecd40a6795af8dc818a0dbb5cbaf2ae232",
+    "spec/acceptance/audit/GF-CORE-08D1C2B-container-unit.txt": "768c982c430247459725e5b18d394a9edb85fd37965ce7eaec9b399044b0a412",
+    "spec/acceptance/audit/GF-CORE-08D1C3A-container-unit.txt": "d953fd2cb070935b13f3ab26a2d139a32af5f254ecf027a85ba04ef31cd1b3b8",
+    "spec/acceptance/audit/GF-CORE-08D1C3B-container-unit.txt": "bdee8da2147d859baf535636c6a92f5b6db5e0985cea4695d4b837962b330c59",
+    "spec/acceptance/audit/GF-CORE-08D1C3C-container-unit.txt": "9026db6cd5b9bb78bd534d23e6c1a9c412d7acb0282c980552a4cdc4c6b4aa04",
+    "spec/acceptance/audit/GF-CORE-08D1C4-container-unit.txt": "7e86a5e234d0ef8e619f26220c5b52100a8bdc008cc64aa64bfab612ad73175a",
+    "spec/acceptance/audit/GF-CORE-08D2-container-unit.txt": "fced6ee28675c63a315ce9187dcac6cdbf83df9f4c67f88143362adbbe4b5b19",
+    "spec/acceptance/audit/GF-CORE-08D3-container-unit.txt": "12f23b0ee22fc875bf23f474a142f7cba25a0da981ed7b363e8043c0dee076a5",
+    "spec/acceptance/audit/GF-CORE-08D3-fix01-container-unit.txt": "33c32089c5e046e68b6bada2c275804e9517be8cc33798f7ca85c9c63b36ac35",
+    "spec/acceptance/audit/GF-CORE-08D3-original-manifest.json": "18942f1df627ce2dcd5b248e326281317b6ca2c0e387a219c1047d5745484fdc",
+    "spec/acceptance/audit/GF-CORE-08D4-container-unit.txt": "1e51e38b9c8d7c1f61df3592ce1fc5e88e223ed2b8a33470cffd6a30814f8207",
+    "spec/acceptance/audit/GF-CORE-08D5-container.txt": "51a1d4b3935d38d5b504751fcbe191cbc8f06e04d7858c1520aad7e265dc7239",
+    "spec/acceptance/runs/GF-CORE-01-ae-20261213T225445Z.txt": "dea81afacfa2e92414e17ecf00e938759544927433e3d6cf392ac9937caa7a5d",
+    "spec/acceptance/runs/GF-CORE-01-local-summary.json": "2db417aa3ad92e18b2eac2a57b43948dfb7fac0198dcdca8d6aea91ecfdfb209",
+    "spec/acceptance/runs/GF-CORE-02-ae-public-20261213T230846Z.txt": "24a74f15baa066ada4379024fe2fb78034a6545d65f054e406291df9ca74750e",
+    "spec/acceptance/runs/GF-CORE-02-local-summary.json": "cc6d155998db5df9dd4c9415ebd7272c0a95fbb4fecd8a771e2a492b2d050f55",
+    "spec/acceptance/runs/GF-CORE-03A-gm-20261213T231517Z.txt": "4a859eb00a26318acfeedf6ecbd82d39172bfadfb041654ad5b4e4d8187e3ea8",
+    "spec/acceptance/runs/GF-CORE-03A-local-summary.json": "84f56c542e2c9b83854671ff03fafa2954e978a72a61396dc97cd1983f9521e9",
+    "spec/acceptance/runs/GF-CORE-03B-consent-20261213T232109Z.txt": "ba10ba38d4c1ed035946f6a189913dc0fa15fdca05d635127fa4481b4cb0850a",
+    "spec/acceptance/runs/GF-CORE-03B-local-summary.json": "611dd74c1c78112ac67823125484d0d49d09c913f40c2be7bcf9cff21142bfb3",
+    "spec/acceptance/runs/GF-CORE-03C-local-summary.json": "169898207bb2a11a93757b14b11e775874eb02e98a7872950fdffd01d863b42e",
+    "spec/acceptance/runs/GF-CORE-03C-valuation-20261213T233137Z.txt": "2b49e0dcea3ae0cd2bdf4f0d051723d4c778bc96f2499bd7f4496181f81295a6",
+    "spec/acceptance/runs/GF-CORE-03D-local-summary.json": "3717c6eb3dc165f8ef37f337886dcbd89ab9ace7b336243343793ccd4c833804",
+    "spec/acceptance/runs/GF-CORE-03D-projection-20261213T233746Z.txt": "6152cec38580b7b76989739a8f0190d4928a7fe0981dfb097f679b66575be30c",
+    "spec/acceptance/runs/GF-CORE-04A-local-summary.json": "1b80439cf1b8d65c1014b5eee4138f4863146500816e06e83f8b0b08e8ee3d9b",
+    "spec/acceptance/runs/GF-CORE-04A-reference-20261213T235126Z.txt": "b51eef47ada1d6e4908ef311135e02cc4f4994774329b54f8741de4b1600a98f",
+    "spec/acceptance/runs/GF-CORE-04B-local-summary.json": "1ae25582752877283442a412c9e8c0e60f3f1cb6797270d35a4131e2ae5bb194",
+    "spec/acceptance/runs/GF-CORE-04B-settlement-20261214T000308Z.txt": "dec89caaf7ebac16feef075b79f00b073cd147b009ad7dba115e9ea6c084462e",
+    "spec/acceptance/runs/GF-CORE-04C-local-summary.json": "a9ad4ba91d2adacf1ff8be4a3db34ae4adb839a5bd7517e327078094e93e7318",
+    "spec/acceptance/runs/GF-CORE-04C-revision-20261214T000843Z.txt": "0575b6f8ed5ebe239ae02a43e14e4359aa78bf2bc59829aa10773b7093ca0cc7",
+    "spec/acceptance/runs/GF-CORE-04D-local-summary.json": "f1a7683a08342e8c5944fea1c39ef24e78c93c6d76ad732ddd06713e6111d9ca",
+    "spec/acceptance/runs/GF-CORE-04D-recovery-20261214T001643Z.txt": "80aee357fbbbc56416d2f2b814ebeb9c15c748236edb5d5cfca50b031181f939",
+    "spec/acceptance/runs/GF-CORE-05-local-summary.json": "652535c05a69cf71b7c727313496a637b96ec6f8c612ea5a575403ce96db6ae6",
+    "spec/acceptance/runs/GF-CORE-05-workflow-20261214T003956Z.txt": "2b251988386c4544567a2db4de3c314ccf56c872cf620e666d44bb9f7094d774",
+    "spec/acceptance/runs/GF-CORE-06-local-summary.json": "1a7c9ad24fd7bab61d4a71ed167a068d71c76a4621c365f5bba80e04813cf4fb",
+    "spec/acceptance/runs/GF-CORE-06-scenario-20261214T004821Z.txt": "02e5ce4c47efa837b076d373c8cd2cbaa28e4243c22c9d1be1297587b15a4f49",
+    "spec/acceptance/runs/GF-CORE-07A-frontend-20261214T005742Z.txt": "b1b6631abfe7c14834b05bfb49e04e4555d676fd5e113f98538773bbc0ffc1fa",
+    "spec/acceptance/runs/GF-CORE-07A-local-summary.json": "e6f99f88be0ee566ad6b39ca8d173661ab6eb86ebaf672890405b8027d042a4b",
+    "spec/acceptance/runs/GF-CORE-07B1-local-summary.json": "89fbdefff908e85af4d51ac8e0658ef8208cf39dcdde4737421e20471f9b19df",
+    "spec/acceptance/runs/GF-CORE-07B1-vue-20261214T020335Z.txt": "4010f86027a9469c6d80de2e900e9e055285128e73282e78010a3badd60d269d",
+    "spec/acceptance/runs/GF-CORE-07B2-local-summary.json": "83c3419c160be26033811b1265592b07a183b0a09bc90719bf2abeeacb440819",
+    "spec/acceptance/runs/GF-CORE-07B2-projects-20261214T024015Z.txt": "5fc104073c007d6fd7550a2885c246f306b568069679040c0e72cf6345fd20a0",
+    "spec/acceptance/runs/GF-CORE-07B3-financial-20261214T032756Z.txt": "1ed7e7012b52d00c21e8f762ab84f65fd3547b055c8276bcf0d3d637ee440ee4",
+    "spec/acceptance/runs/GF-CORE-07B3-local-summary.json": "d42939c0cd6e1e8f7ec4a56da22278dce1ced1bd59a4d723c9a245dbcf0dbf4b",
+    "spec/acceptance/runs/GF-CORE-07B4-local-summary.json": "df0bb8a2873444c95bf62bf59029e8f22cf1550b7f692d192083db2ea4f8a8bd",
+    "spec/acceptance/runs/GF-CORE-07B4-simulation-20261214T034318Z.txt": "16444cf7df685a91de962e73326791a8a4a82ad2386c573b9f65ea33db3b6e0b",
+    "spec/acceptance/runs/GF-CORE-07B5-lifecycle-20261214T040045Z.txt": "4b1e5af647b5434ce3141ff4d024367a306d862571fccd4cea795dd4045b4a9a",
+    "spec/acceptance/runs/GF-CORE-07B5-local-summary.json": "9efffbeb4d9abb0ce7f1ccc8ca33fb1a10417488f8bb7890152a7f9ec914d469",
+    "spec/allocation-engine.md": "1ec6be759557a0c1c4c68d3978cb9056ad6c1f23d979ce1e6bb6a9b83b58f850",
+    "spec/allocation-exchange.md": "75e30250dd950e1974c822343d0d753746f0d8733a29bae67389b9c91c80a050",
+    "spec/cardano-architecture.md": "a40269b1b4bb01257133faca6c2ae0d9c5299c0b267b36f247e78abf91f12516",
+    "spec/experiments/allocation/GF-FIX-003A.md": "66e47fdbecd807b5774dcd0c566a0af84928925266547b383c0106002005d01b",
+    "spec/experiments/allocation/runs/GF-AUTH-PROVENANCE-local-summary.json": "db3a8a8bb1b8e2f95ab6ffdedd50da0669588ceb002cf5257210950ca745da0a",
+    "spec/governance-model.md": "7524d3e117c0c5d5351337c578260bde1f1a1cf464aaa91e1280c38872ff5d1c",
+    "spec/integration-contracts.md": "d535f905848395cc1f8e129f5a6a041c21fe8ea0e8bcefb1bc531c8a666b1656",
+    "spec/need-identity.md": "c633fc26c91ecb7d166d4b6f7dc34fad1e6bcfca1723a30ffdb14f2219035ec6",
+    "spec/settlement-protocol.md": "df3652e0db31922dffd68a6a6f4b18522ce878583a7f9cff52f1876c64dfa9f9"
+  },
+  "base_manifests_sha256": {
+    "spec/GF-CORE-08A-design-manifest.json": "d147324ab9ba3d34b3bc179923694098244883058d5b4fbf1f150a9a8d43ef03",
+    "spec/GF-CORE-08B1-manifest.json": "4a27ac6ce8ebd57abf48e4a4e072f14fde2b8406e038806517ba791832f7641b",
+    "spec/GF-CORE-08B2A-manifest.json": "3127c437a1d9d916bb338c79cf74febce465f5112b6f4354d6f1346dfce4ebfc",
+    "spec/GF-CORE-08B2B-manifest.json": "2c953004321e41f7ebcf42a70fd2a0f390340af05ea30c7fe89ce926d62174e4",
+    "spec/GF-CORE-08B3A-manifest.json": "d8e3946531d1914c6a1a6edabe06d89e2c2dc8e896242375934b111339820e8b",
+    "spec/GF-CORE-08B3B-manifest.json": "56e9d5c0fe08680c84ec46522e67621f6e332723c017ba7931ea10cb92b05d24",
+    "spec/GF-CORE-08C1-manifest.json": "719ad7dc3a5e19dda24e344051a2c3ebfe9a8da7747ea52070f6511d289d301c",
+    "spec/GF-CORE-08C3A-manifest.json": "099f9a211088f0ccf34b2ddef9358f5454c8e023fc30677b45e5e36fdf6e3691",
+    "spec/GF-CORE-08C3B-manifest.json": "746958cdcc5ccbcd25510fc5ea280cae9868b940030b511eb8d5d1a7965302f7",
+    "spec/GF-CORE-08C4A-manifest.json": "b4d5085e9f4a7d98dbfa06c33d04499e857766c707e1e08e08044f650e6696b8",
+    "spec/GF-CORE-08C4B-manifest.json": "5d4643d9cda6e0863c0ee148d98006b8da821895410effcb1fe6fa3a2a42d5dc",
+    "spec/GF-CORE-08D1A-manifest.json": "c2fb2019489c8d4503179d555d686b7f47e7796511091e29b3bcd065560d1a3c",
+    "spec/GF-CORE-08D1B-manifest.json": "1c9a91143f0e33e786d28b64f4b1c1fa034dd714d180d3d02215d2ee547915b0",
+    "spec/GF-CORE-08D1C1-manifest.json": "fab0a1dcd21895d31d6243e873d39a77349e700e3d81ca5e0f85bfb4695f949f",
+    "spec/GF-CORE-08D1C2A-manifest.json": "129b9445c23d97c0b479ee1b73cae44b9fae1563ddc7f53122c7f8f7a0a9a4c4",
+    "spec/GF-CORE-08D1C2B-manifest.json": "8df0c1832c354030561f253ba749c03d58cc8daffc785dfa3fde0cde73144c17",
+    "spec/GF-CORE-08D1C3A-manifest.json": "3fa9cb9d644bf18665fd49c27a52ff2d5c2a8bbf54e4817018383c3513443e52",
+    "spec/GF-CORE-08D1C3B-manifest.json": "a6bcb946b55de94ab5140394d8b9b3d975d59e224556391b66855469e3ebee3a",
+    "spec/GF-CORE-08D1C3C-manifest.json": "bc6fc5f968a77ef40a65759d6a4095a3ab13f53a981365052d3d36cc2fe2a788",
+    "spec/GF-CORE-08D1C4-manifest.json": "4b1769651f30011dd505fd086b5ae4d6f1d65e07b493e382504bf3cf2a2a02da",
+    "spec/GF-CORE-08D2-manifest.json": "3038fe92ee3acc548f135730fc49806c45a0aed37457fef5508164718a2bd3f7",
+    "spec/GF-CORE-08D3-manifest.json": "67533a107c0001e87ab6cd98a1cc3dacf6951b55719c7bd00989e3b5a5c5c87a",
+    "spec/GF-CORE-08D4-manifest.json": "78ff4cc3268703107f655761b2e7b41e1d69ef42a76bc52f360d8801ff31ca0f",
+    "spec/GF-CORE-08D5-manifest.json": "abd7eaf6cc2d4e6ea89f5bc8a1cdf60dd4ef10a255ec1d9672fbfb82f6442c8a"
+  },
+  "base_lockfile_sha256": "65c233dc50b95a65ddf24667cc27457f37a12907018e898a4318e16706d703f9",
+  "base_vue_lockfile_sha256": "30df652dd07c2b918f3067090dac01e9a7838061ec0f72609eb85eb9a2e441c6",
+  "new_files_sha256": {
+    "infra/postgres/tests/010_performance_acceptance.py": "e4356a6d707fec2dc073ca11760e149131ca42ed09bbcc0dbbac2b69113d4eb2",
+    "infra/postgres/tests/010_performance_lab.py": "4ac930f966f1437d002d25758c186e265fb83d9e505b7463d0b2434c293736f8",
+    "off-chain/persistence-postgres/tests/performance-lab.mjs": "14f2e4acbfa90e6f0e25d900143ccb0ff9beea118286fbc966e29269f584bc15",
+    "off-chain/persistence-postgres/tests/performance-metrics.mjs": "337f4fede7c9aa5c152b5a72a7b0116da99a851cea773b4d06d1cab1e9a2d9ab",
+    "off-chain/persistence-postgres/tests/performance-metrics.test.mjs": "438a73e5521b160c3b2e6a08058f3f746c68bfa6f801817e1c6e76be412885e5",
+    "spec/GF-CORE-08E1-performance-baseline.md": "697a36b159d89366fdfffa8893b25541f00c4631d5777715fdbf8528077f4385",
+    "spec/acceptance/audit/GF-CORE-08E1-container.txt": "c4394b46b4f992a81057166b359669e48fc1ca7e8862b9de9eee3bb2626d2e32"
+  },
+  "replaced_files_before_sha256": {},
+  "replaced_files_after_sha256": {},
+  "deleted_files": [],
+  "cores_modified": false,
+  "cardano_modified": false,
+  "frontend_modified": false,
+  "effective_authorization": false,
+  "lab_institutional_authorization_validated": true,
+  "application_writes_exposed": false,
+  "financial_execution": false,
+  "production_ready": false,
+  "gate_e_completed": false,
+  "full_08d1_completed": true,
+  "completion_scope": "Laboratorio institucional hipotético; no habilita HTTP ni finanzas",
+  "next_increment": "GF-CORE-08E2",
+  "logs": {
+    "baseline": {
+      "path": "spec/acceptance/runs/GF-CORE-08E1-baseline-20261215T002822Z.txt",
+      "sha256": "bfd59e52d77a61f7539113132435e088f0bb14a43cc3835e68e7869dbbfea974",
+      "exit_code": 0
+    },
+    "samples": {
+      "path": "spec/acceptance/runs/GF-CORE-08E1-baseline-20261215T002822Z-samples.jsonl",
+      "sha256": "b8681525099e1008cf6809a67793a9a4950cd5bd04b901bafac8e86fb2f903d7",
+      "kind": "raw_measurements"
+    }
+  },
+  "fresh_installation_validated_through_version": 5,
+  "structural_integrity": {
+    "validated": true,
+    "selected_chain_continuity": true,
+    "genesis_snapshot_identity": true,
+    "parent_selected_prefix_fk": true,
+    "no_unpublished_steps": true,
+    "revision_monotonic": true,
+    "retirement_irreversible": true,
+    "retirement_view_immutable": true,
+    "capabilities_separated": true,
+    "atomic_step_view_publication": true,
+    "trusted_admin_excluded": true,
+    "arbitrary_sql_economic_semantics_validated": false,
+    "all_prior_histories_replayed": false,
+    "receipt_authenticity_against_raw_writer_validated": false
+  },
+  "external_work_preserved_at_close": [
+    ".github/workflows/ci.yml",
+    "README.md",
+    "infra/scripts/concurrencia-postgres-lib.sh",
+    "infra/scripts/test-reorganizaciones-concurrencia.sh",
+    "infra/scripts/test-territorio-postgres.sh"
+  ],
+  "full_08d2_completed": true,
+  "deduplication_fix": {
+    "additional_deliverables": [
+      "off-chain/persistence-postgres/writer.mjs",
+      "off-chain/persistence-postgres/tests/writer.test.mjs",
+      "off-chain/persistence-postgres/tests/catalogue-write.test.mjs",
+      "off-chain/persistence-postgres/tests/writer-postgres.test.mjs",
+      "spec/acceptance/audit/GF-CORE-08D3-original-manifest.json",
+      "spec/acceptance/audit/GF-CORE-08D3-fix01-container-unit.txt"
+    ],
+    "no_migration": true,
+    "no_new_distinct_tests": true,
+    "original_delta_sha256": "014de815a1b481f3b538bf7360576313478279924d80c9ef02568159eeccd460",
+    "original_manifest_path": "spec/acceptance/audit/GF-CORE-08D3-original-manifest.json",
+    "original_manifest_sha256": "18942f1df627ce2dcd5b248e326281317b6ca2c0e387a219c1047d5745484fdc",
+    "original_runs": {
+      "catalogue-write-postgres": "spec/acceptance/runs/GF-CORE-08D3-catalogue-write-postgres-20261214T235102Z.txt",
+      "limits": "spec/acceptance/runs/GF-CORE-08D3-limits-20261214T234957Z.txt",
+      "limits-postgres": "spec/acceptance/runs/GF-CORE-08D3-limits-postgres-20261214T235019Z.txt",
+      "writer-postgres": "spec/acceptance/runs/GF-CORE-08D3-writer-postgres-20261214T235057Z.txt"
+    },
+    "previous_sources_sha256": {
+      "infra/postgres/tests/007_limits_acceptance.py": "8ae457bf721899279c69c0c871ddc5e8648ab9ae7b5022e1250a9886615049ce",
+      "off-chain/persistence-postgres/tests/catalogue-write.test.mjs": "dce4a810777e549a3402eaec4d13e1896f1e88999b5c095370256c0c383d1499",
+      "off-chain/persistence-postgres/tests/writer-postgres.test.mjs": "5a0bd643b6921030d6dbad0b9f878f92db010e8bdfd0ac95afe2f410fc7b9c43",
+      "off-chain/persistence-postgres/tests/writer.test.mjs": "5e2fd059d5d8295b44ed86c6228bdf6c3c26f5da16f21075c3bb7adbb74eae83",
+      "off-chain/persistence-postgres/writer.mjs": "8b5e263d39b37704fc2284d57416c96f84815e8e24ddca25f933ca5cfd74fb78",
+      "spec/GF-CORE-08D3-accumulated-limits.md": "6d258aaf391b52067871dee27869f25acbb0963d0144a094fc73bacd25a314db"
+    },
+    "reason": "23505 on non-arbiter event_node unique index during concurrent identical successor insertion",
+    "rerun": [
+      "limits-postgres",
+      "writer-postgres",
+      "catalogue-write-postgres"
+    ],
+    "original_runs_evidence": {
+      "catalogue-write-postgres": {
+        "path": "spec/acceptance/runs/GF-CORE-08D3-catalogue-write-postgres-20261214T235102Z.txt",
+        "sha256": "71db8155129f2354742b6b20af9e3e1b134c489775efb929d90fdacef01770a0",
+        "exit_code": 0,
+        "superseded": true
+      },
+      "limits": {
+        "path": "spec/acceptance/runs/GF-CORE-08D3-limits-20261214T234957Z.txt",
+        "sha256": "3c4d1b9fb613862ce908141e918b47724ba1efc509a8a14c34a77a0e51ed76d8",
+        "exit_code": 0,
+        "superseded": false
+      },
+      "limits-postgres": {
+        "path": "spec/acceptance/runs/GF-CORE-08D3-limits-postgres-20261214T235019Z.txt",
+        "sha256": "fe88a112fd0efa11e7edd2ca1b69ece3cf698c32a03d00024d52b56544de142e",
+        "exit_code": 0,
+        "superseded": true
+      },
+      "writer-postgres": {
+        "path": "spec/acceptance/runs/GF-CORE-08D3-writer-postgres-20261214T235057Z.txt",
+        "sha256": "6022f09f94f96ee4f6fd2ad95885aa35ca66636479be4e95d3417a998b0e0dde",
+        "exit_code": 1,
+        "superseded": true
+      }
+    },
+    "concurrent_successor_validated": true,
+    "exact_node_reuse_required": true,
+    "global_lock_added": false
+  },
+  "limits": {
+    "validated": true,
+    "scope": "Authorized laboratory repository, CORE-06 v1",
+    "limits_unchanged": true,
+    "boundaries": {
+      "limits": {
+        "operation_count": 2048,
+        "operation_archive_bytes": 1577493,
+        "byte_boundary_operations": 107,
+        "archive_bytes": 16663927,
+        "budget": 16699030,
+        "next_budget": 16848318
+      },
+      "limits-postgres": {
+        "operation_count": 2048,
+        "operation_archive_bytes": 1577493,
+        "byte_boundary_operations": 107,
+        "archive_bytes": 16663927,
+        "budget": 16699030,
+        "next_budget": 16848318
+      }
+    },
+    "operation_limit_append_validated": true,
+    "byte_boundary_import_and_fork_validated": true,
+    "deterministic_rejected_receipt_atomic": true,
+    "oversize_transport_no_receipt": true,
+    "stored_payload_withheld_by_sql": true,
+    "full_archive_and_view_replay_validated": true,
+    "raw_sql_write_semantic_limit_enforced": false,
+    "workspace_storage_quota_implemented": false
+  },
+  "full_08d3_completed": true,
+  "gate_d_repository_validated": true,
+  "recovery": {
+    "wire_observations": [
+      {
+        "observation": "COMMIT_NOT_FORWARDED",
+        "backend": 151705,
+        "discarded": true,
+        "attempts": 1
+      },
+      {
+        "observation": "COMMIT_CONFIRMED_RESPONSE_WITHHELD",
+        "backend": 151743,
+        "discarded": true,
+        "attempts": 1
+      },
+      {
+        "observation": "COMMIT_CONFIRMED_RESPONSE_WITHHELD",
+        "backend": 151780,
+        "discarded": true,
+        "attempts": 1
+      }
+    ],
+    "commit_not_sent_no_effect_validated": true,
+    "commit_confirmed_response_lost_validated": true,
+    "actual_tcp_disconnect_validated": true,
+    "new_process_exact_archive_validated": true,
+    "rejected_receipt_reconciled": true,
+    "absence_during_inflight_not_rollback": true,
+    "same_key_lock_observed": {
+      "waiter": 151845,
+      "holder": 151721
+    },
+    "lock_timeout_no_receipt_validated": true,
+    "explicit_same_key_retry_validated": true,
+    "revocation_preserved": true,
+    "automatic_retry": false,
+    "server_crash_recovery_validated": false,
+    "storage_failure_validated": false,
+    "external_financial_exactly_once": false,
+    "controlled_server_restart_validated": true
+  },
+  "full_08d4_completed": true,
+  "gate_c_repository_validated": true,
+  "integration_campaigns": {
+    "restart": {
+      "passed": true,
+      "clean_migrations": {
+        "001": "2721602d00628a95c9a68784e89002efd39e03c79a0765bffa505cd4539bf7fc",
+        "002": "8cd3c16383f3fb4eb7ac982f42c0c6c2b0e33d02541ec149a65500953e1e87c4",
+        "003": "6efb7f61d794ff43c11dd391a3c65aebc9ece8e8b8be52472793081671200714",
+        "004": "3419eb31ced3a20e5530119e533e2a3b1543086bc3695edc937ba39c95de7e03",
+        "005": "1bc51c18b1cc4682efdd25475974c0a564b7b12a7c89037395d4246e75cd008c",
+        "006": "6402e0b232cc2f16ef459514bbcd88e5d3a72542d4cf4cd31d0eece1fcd17034"
+      },
+      "new_process": true,
+      "same_volume": true,
+      "exact_domain_and_receipts": true,
+      "retired_identity_reserved": true,
+      "explicit_replay_no_duplicate": true,
+      "cleanup_verified": true,
+      "not_node_test": true,
+      "port_before": 62056,
+      "port_after": 62069,
+      "port_changed": true
+    }
+  },
+  "historical_evidence_files_verified": 55,
+  "repository_gate_matrix": {
+    "A": {
+      "evidence": [
+        "GF-CORE-08D2",
+        "GF-CORE-08D3",
+        "GF-CORE-08D5"
+      ],
+      "limit": "No certificación económica de SQL arbitrario",
+      "scope": "Continuidad y publicación"
+    },
+    "B": {
+      "evidence": [
+        "GF-CORE-08D2",
+        "GF-CORE-08D3",
+        "GF-CORE-08D5"
+      ],
+      "limit": "Sin política de purga o retención final",
+      "scope": "Irreversibilidad y monotonicidad"
+    },
+    "C": {
+      "evidence": [
+        "GF-CORE-08D4",
+        "GF-CORE-08D5"
+      ],
+      "limit": "Sin recuperación ante desastre o exactamente una vez externo",
+      "scope": "Idempotencia y recuperación"
+    },
+    "D": {
+      "evidence": [
+        "GF-CORE-08D3"
+      ],
+      "limit": "Sin cuota global o protección semántica ante SQL arbitrario",
+      "scope": "Límites y atomicidad"
+    },
+    "E": {
+      "evidence": [
+        "GF-CORE-08D1C4",
+        "GF-CORE-08D2",
+        "GF-CORE-08D3",
+        "GF-CORE-08D4",
+        "GF-CORE-08D5"
+      ],
+      "limit": "Proveedor real, HTTP, comparación y AUTH-12 pendientes; no cierre de exposición",
+      "scope": "Autorización institucional de laboratorio"
+    }
+  },
+  "gate_a_repository_validated": true,
+  "gate_b_repository_validated": true,
+  "gate_e_repository_validated": true,
+  "full_08d5_completed": true,
+  "full_08d_completed": true,
+  "fresh_final_schema_001_006_validated": true,
+  "retention_policy_finalized": false,
+  "performance_baseline": {
+    "cases": 34,
+    "samples": 2912,
+    "plans": 25,
+    "percentiles_recomputed": true,
+    "design": {
+      "catalogue_cardinalities": [
+        1,
+        261
+      ],
+      "container_cpus": 2,
+      "container_memory_bytes": 2147483648,
+      "history_operations": [
+        2,
+        32,
+        256,
+        2048,
+        107
+      ],
+      "near_boundary_bytes": 16663927,
+      "p95_min_samples": 20,
+      "p99_min_samples": 100,
+      "pool_max_per_role": 8,
+      "production_sla": false,
+      "public_latency_measured": false
+    },
+    "final": {
+      "kind": "final",
+      "scenarios": 611,
+      "steps": 3372,
+      "nodes": 2157,
+      "receipts": 943,
+      "dbstats": {
+        "blks_read": 629,
+        "blks_hit": 1322139,
+        "temp_files": 4,
+        "temp_bytes": 63785369,
+        "deadlocks": 0
+      },
+      "cases": 34,
+      "event_loop_delay_ms": {
+        "p95": 53.575679,
+        "p99": 822.083583
+      },
+      "memory": {
+        "rss": 620642304,
+        "heapTotal": 249241600,
+        "heapUsed": 148987264,
+        "external": 33956494,
+        "arrayBuffers": 14844862
+      }
+    },
+    "case_summaries": {
+      "list_catalog_1": {
+        "totalMs": {
+          "n": 100,
+          "min": 1.352696999999921,
+          "p50": 1.9513449999999466,
+          "p95": 2.593778000000043,
+          "p99": 2.912439999999947,
+          "max": 3.3527430000000322
+        },
+        "acquireMs": {
+          "n": 100,
+          "min": 0.010686000000077911,
+          "p50": 0.015967000000046028,
+          "p95": 0.04289200000005167,
+          "p99": 0.074053000000049,
+          "max": 0.08093099999996411
+        },
+        "sqlMs": {
+          "n": 100,
+          "min": 1.3093950000002224,
+          "p50": 1.8946269999999004,
+          "p95": 2.508532999999943,
+          "p99": 2.7775300000000698,
+          "max": 3.284974000000034
+        },
+        "holdMs": {
+          "n": 100,
+          "min": 1.3338919999999916,
+          "p50": 1.9250769999999875,
+          "p95": 2.5632209999999986,
+          "p99": 2.8638140000000476,
+          "max": 3.325437999999963
+        },
+        "outsideConnectionMs": {
+          "n": 100,
+          "min": 0.00551800000005187,
+          "p50": 0.008836000000087552,
+          "p95": 0.01785399999994297,
+          "p99": 0.0633700000000772,
+          "max": 0.06929599999989478
+        },
+        "holdNonSqlMs": {
+          "n": 100,
+          "min": 0.02383499999984906,
+          "p50": 0.03260600000021441,
+          "p95": 0.07899099999997361,
+          "p99": 0.11810600000012528,
+          "max": 0.1245400000001382
+        },
+        "queries": {
+          "n": 100,
+          "min": 5,
+          "p50": 5,
+          "p95": 5,
+          "p99": 5,
+          "max": 5
+        },
+        "controlQueries": {
+          "n": 100,
+          "min": 4,
+          "p50": 4,
+          "p95": 4,
+          "p99": 4,
+          "max": 4
+        },
+        "advisoryMs": {
+          "n": 100,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "rowLockMs": {
+          "n": 100,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "authorityLockMs": {
+          "n": 100,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "acquisitions": {
+          "n": 100,
+          "min": 1,
+          "p50": 1,
+          "p95": 1,
+          "p99": 1,
+          "max": 1
+        },
+        "rows": {
+          "n": 100,
+          "min": 3,
+          "p50": 3,
+          "p95": 3,
+          "p99": 3,
+          "max": 3
+        },
+        "bytea": {
+          "n": 100,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        }
+      },
+      "list_catalog_261": {
+        "totalMs": {
+          "n": 100,
+          "min": 1.4794289999990724,
+          "p50": 1.8269559999989724,
+          "p95": 2.415393999999651,
+          "p99": 2.7186899999996967,
+          "max": 2.83914200000072
+        },
+        "acquireMs": {
+          "n": 100,
+          "min": 0.00821199999882083,
+          "p50": 0.011062000001402339,
+          "p95": 0.02556899999945017,
+          "p99": 0.03473400000075344,
+          "max": 0.042278999999325606
+        },
+        "sqlMs": {
+          "n": 100,
+          "min": 1.4119279999995342,
+          "p50": 1.7440730000016629,
+          "p95": 2.331958000002487,
+          "p99": 2.62362199999734,
+          "max": 2.6618689999995695
+        },
+        "holdMs": {
+          "n": 100,
+          "min": 1.462219000000914,
+          "p50": 1.8068860000003042,
+          "p95": 2.3951639999995677,
+          "p99": 2.69304000000011,
+          "max": 2.804030999999668
+        },
+        "outsideConnectionMs": {
+          "n": 100,
+          "min": 0.006719999997585546,
+          "p50": 0.00836400000116555,
+          "p95": 0.020551999999952386,
+          "p99": 0.047543999997287756,
+          "max": 0.06947099999888451
+        },
+        "holdNonSqlMs": {
+          "n": 100,
+          "min": 0.05029100000137987,
+          "p50": 0.0587840000007418,
+          "p95": 0.09591900000123132,
+          "p99": 0.1421620000000985,
+          "max": 0.14591499999914959
+        },
+        "queries": {
+          "n": 100,
+          "min": 5,
+          "p50": 5,
+          "p95": 5,
+          "p99": 5,
+          "max": 5
+        },
+        "controlQueries": {
+          "n": 100,
+          "min": 4,
+          "p50": 4,
+          "p95": 4,
+          "p99": 4,
+          "max": 4
+        },
+        "advisoryMs": {
+          "n": 100,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "rowLockMs": {
+          "n": 100,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "authorityLockMs": {
+          "n": 100,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "acquisitions": {
+          "n": 100,
+          "min": 1,
+          "p50": 1,
+          "p95": 1,
+          "p99": 1,
+          "max": 1
+        },
+        "rows": {
+          "n": 100,
+          "min": 53,
+          "p50": 53,
+          "p95": 53,
+          "p99": 53,
+          "max": 53
+        },
+        "bytea": {
+          "n": 100,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        }
+      },
+      "list_keyset_261": {
+        "totalMs": {
+          "n": 100,
+          "min": 1.498862000000372,
+          "p50": 1.798360999999204,
+          "p95": 2.1938759999993636,
+          "p99": 2.3407619999998133,
+          "max": 2.390380999999252
+        },
+        "acquireMs": {
+          "n": 100,
+          "min": 0.007443999998940853,
+          "p50": 0.010449000001244713,
+          "p95": 0.014073000000280445,
+          "p99": 0.02987600000051316,
+          "max": 0.06048699999882956
+        },
+        "sqlMs": {
+          "n": 100,
+          "min": 1.42783899999813,
+          "p50": 1.7183359999980894,
+          "p95": 2.0951999999997497,
+          "p99": 2.2568000000010215,
+          "max": 2.304039999999077
+        },
+        "holdMs": {
+          "n": 100,
+          "min": 1.4839949999986857,
+          "p50": 1.7780370000000403,
+          "p95": 2.1547109999992244,
+          "p99": 2.3210029999991093,
+          "max": 2.3701160000000527
+        },
+        "outsideConnectionMs": {
+          "n": 100,
+          "min": 0.006006999999954132,
+          "p50": 0.008303999999043299,
+          "p95": 0.02041299999837065,
+          "p99": 0.03799500000059197,
+          "max": 0.06433600000127626
+        },
+        "holdNonSqlMs": {
+          "n": 100,
+          "min": 0.05069799999910174,
+          "p50": 0.058139000000664964,
+          "p95": 0.0751140000011219,
+          "p99": 0.09327899999880174,
+          "max": 0.1382270000030985
+        },
+        "queries": {
+          "n": 100,
+          "min": 5,
+          "p50": 5,
+          "p95": 5,
+          "p99": 5,
+          "max": 5
+        },
+        "controlQueries": {
+          "n": 100,
+          "min": 4,
+          "p50": 4,
+          "p95": 4,
+          "p99": 4,
+          "max": 4
+        },
+        "advisoryMs": {
+          "n": 100,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "rowLockMs": {
+          "n": 100,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "authorityLockMs": {
+          "n": 100,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "acquisitions": {
+          "n": 100,
+          "min": 1,
+          "p50": 1,
+          "p95": 1,
+          "p99": 1,
+          "max": 1
+        },
+        "rows": {
+          "n": 100,
+          "min": 53,
+          "p50": 53,
+          "p95": 53,
+          "p99": 53,
+          "max": 53
+        },
+        "bytea": {
+          "n": 100,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        }
+      },
+      "head_new_connection": {
+        "totalMs": {
+          "n": 20,
+          "min": 7.390781000000061,
+          "p50": 8.238638999999239,
+          "p95": 12.36905200000001,
+          "p99": null,
+          "max": 13.244720000000598
+        },
+        "acquireMs": {
+          "n": 20,
+          "min": 3.550984999999855,
+          "p50": 4.099108000000342,
+          "p95": 6.236660000000484,
+          "p99": null,
+          "max": 6.828360999999859
+        },
+        "sqlMs": {
+          "n": 20,
+          "min": 3.576168999998117,
+          "p50": 4.043973999998343,
+          "p95": 5.65808399999878,
+          "p99": null,
+          "max": 6.1270280000007915
+        },
+        "holdMs": {
+          "n": 20,
+          "min": 3.6058069999999134,
+          "p50": 4.085218999998688,
+          "p95": 5.797190999999657,
+          "p99": null,
+          "max": 6.220456999999442
+        },
+        "outsideConnectionMs": {
+          "n": 20,
+          "min": 0.09530300000005809,
+          "p50": 0.13218199999937497,
+          "p95": 0.33520099999986996,
+          "p99": null,
+          "max": 0.5775139999987005
+        },
+        "holdNonSqlMs": {
+          "n": 20,
+          "min": 0.029638000001796172,
+          "p50": 0.042342000000644475,
+          "p95": 0.1330260000013368,
+          "p99": null,
+          "max": 0.13910700000087672
+        },
+        "queries": {
+          "n": 20,
+          "min": 5,
+          "p50": 5,
+          "p95": 5,
+          "p99": null,
+          "max": 5
+        },
+        "controlQueries": {
+          "n": 20,
+          "min": 4,
+          "p50": 4,
+          "p95": 4,
+          "p99": null,
+          "max": 4
+        },
+        "advisoryMs": {
+          "n": 20,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": null,
+          "max": 0
+        },
+        "rowLockMs": {
+          "n": 20,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": null,
+          "max": 0
+        },
+        "authorityLockMs": {
+          "n": 20,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": null,
+          "max": 0
+        },
+        "acquisitions": {
+          "n": 20,
+          "min": 1,
+          "p50": 1,
+          "p95": 1,
+          "p99": null,
+          "max": 1
+        },
+        "rows": {
+          "n": 20,
+          "min": 3,
+          "p50": 3,
+          "p95": 3,
+          "p99": null,
+          "max": 3
+        },
+        "bytea": {
+          "n": 20,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": null,
+          "max": 0
+        }
+      },
+      "head_c1": {
+        "totalMs": {
+          "n": 100,
+          "min": 1.3643770000016957,
+          "p50": 1.6174620000001596,
+          "p95": 2.1867160000001604,
+          "p99": 2.428298000000723,
+          "max": 2.4910889999991923
+        },
+        "acquireMs": {
+          "n": 100,
+          "min": 0.007813000000169268,
+          "p50": 0.01076900000043679,
+          "p95": 0.01647400000001653,
+          "p99": 0.019088000000920147,
+          "max": 0.046619999999165884
+        },
+        "sqlMs": {
+          "n": 100,
+          "min": 1.328945000002932,
+          "p50": 1.573207999999795,
+          "p95": 2.10575400000198,
+          "p99": 2.3529919999964477,
+          "max": 2.4235719999996945
+        },
+        "holdMs": {
+          "n": 100,
+          "min": 1.3483190000006289,
+          "p50": 1.5983870000000024,
+          "p95": 2.163171999998667,
+          "p99": 2.40108599999985,
+          "max": 2.4624129999992874
+        },
+        "outsideConnectionMs": {
+          "n": 100,
+          "min": 0.006053999999494408,
+          "p50": 0.007905000000391738,
+          "p95": 0.017109000000345986,
+          "p99": 0.03619500000058906,
+          "max": 0.04543099999864353
+        },
+        "holdNonSqlMs": {
+          "n": 100,
+          "min": 0.017859000001408276,
+          "p50": 0.025392999999894528,
+          "p95": 0.05247099999724014,
+          "p99": 0.05815899999834073,
+          "max": 0.10225099999843223
+        },
+        "queries": {
+          "n": 100,
+          "min": 5,
+          "p50": 5,
+          "p95": 5,
+          "p99": 5,
+          "max": 5
+        },
+        "controlQueries": {
+          "n": 100,
+          "min": 4,
+          "p50": 4,
+          "p95": 4,
+          "p99": 4,
+          "max": 4
+        },
+        "advisoryMs": {
+          "n": 100,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "rowLockMs": {
+          "n": 100,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "authorityLockMs": {
+          "n": 100,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "acquisitions": {
+          "n": 100,
+          "min": 1,
+          "p50": 1,
+          "p95": 1,
+          "p99": 1,
+          "max": 1
+        },
+        "rows": {
+          "n": 100,
+          "min": 3,
+          "p50": 3,
+          "p95": 3,
+          "p99": 3,
+          "max": 3
+        },
+        "bytea": {
+          "n": 100,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        }
+      },
+      "head_c4": {
+        "totalMs": {
+          "n": 100,
+          "min": 1.403147999999419,
+          "p50": 1.7132430000001477,
+          "p95": 2.445275000000038,
+          "p99": 12.032623000000967,
+          "max": 12.171664999999848
+        },
+        "acquireMs": {
+          "n": 100,
+          "min": 0.0050379999993310776,
+          "p50": 0.008311999999932596,
+          "p95": 0.017655999999988126,
+          "p99": 6.633325999999215,
+          "max": 6.692568999998912
+        },
+        "sqlMs": {
+          "n": 100,
+          "min": 1.3709640000015497,
+          "p50": 1.6789480000024923,
+          "p95": 2.385354999998526,
+          "p99": 5.319033000001582,
+          "max": 5.618100999998205
+        },
+        "holdMs": {
+          "n": 100,
+          "min": 1.3930270000000746,
+          "p50": 1.7002250000005006,
+          "p95": 2.418760000000475,
+          "p99": 5.33776300000136,
+          "max": 5.643562999999631
+        },
+        "outsideConnectionMs": {
+          "n": 100,
+          "min": 0.002291000000695931,
+          "p50": 0.005638999999064254,
+          "p95": 0.013452999999572057,
+          "p99": 0.05993500000113272,
+          "max": 0.06328900000153226
+        },
+        "holdNonSqlMs": {
+          "n": 100,
+          "min": 0.008688999996593338,
+          "p50": 0.017382999998517334,
+          "p95": 0.02983199999835051,
+          "p99": 0.04158399999869289,
+          "max": 0.058202000001983833
+        },
+        "queries": {
+          "n": 100,
+          "min": 5,
+          "p50": 5,
+          "p95": 5,
+          "p99": 5,
+          "max": 5
+        },
+        "controlQueries": {
+          "n": 100,
+          "min": 4,
+          "p50": 4,
+          "p95": 4,
+          "p99": 4,
+          "max": 4
+        },
+        "advisoryMs": {
+          "n": 100,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "rowLockMs": {
+          "n": 100,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "authorityLockMs": {
+          "n": 100,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "acquisitions": {
+          "n": 100,
+          "min": 1,
+          "p50": 1,
+          "p95": 1,
+          "p99": 1,
+          "max": 1
+        },
+        "rows": {
+          "n": 100,
+          "min": 3,
+          "p50": 3,
+          "p95": 3,
+          "p99": 3,
+          "max": 3
+        },
+        "bytea": {
+          "n": 100,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        }
+      },
+      "head_c8": {
+        "totalMs": {
+          "n": 100,
+          "min": 1.970880999999281,
+          "p50": 2.8543270000009215,
+          "p95": 4.128843999998935,
+          "p99": 26.522091000000728,
+          "max": 26.650237999998353
+        },
+        "acquireMs": {
+          "n": 100,
+          "min": 0.005687999999281601,
+          "p50": 0.011551999999937834,
+          "p95": 0.6448619999991934,
+          "p99": 19.376452000000427,
+          "max": 19.46825599999829
+        },
+        "sqlMs": {
+          "n": 100,
+          "min": 1.8976389999988896,
+          "p50": 2.7735149999971327,
+          "p95": 4.0828440000004775,
+          "p99": 7.004343000000517,
+          "max": 7.2399290000012115
+        },
+        "holdMs": {
+          "n": 100,
+          "min": 1.9515470000005735,
+          "p50": 2.804776999999376,
+          "p95": 4.111531999998988,
+          "p99": 7.049387000000934,
+          "max": 7.271113999999216
+        },
+        "outsideConnectionMs": {
+          "n": 100,
+          "min": 0.0021500000002561137,
+          "p50": 0.007005999999819323,
+          "p95": 0.011529000001246459,
+          "p99": 0.0155960000010964,
+          "max": 0.025343000001157634
+        },
+        "holdNonSqlMs": {
+          "n": 100,
+          "min": 0.011813000000984175,
+          "p50": 0.023207000002003042,
+          "p95": 0.05390800000168383,
+          "p99": 0.0849400000024616,
+          "max": 0.12067299999762326
+        },
+        "queries": {
+          "n": 100,
+          "min": 5,
+          "p50": 5,
+          "p95": 5,
+          "p99": 5,
+          "max": 5
+        },
+        "controlQueries": {
+          "n": 100,
+          "min": 4,
+          "p50": 4,
+          "p95": 4,
+          "p99": 4,
+          "max": 4
+        },
+        "advisoryMs": {
+          "n": 100,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "rowLockMs": {
+          "n": 100,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "authorityLockMs": {
+          "n": 100,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "acquisitions": {
+          "n": 100,
+          "min": 1,
+          "p50": 1,
+          "p95": 1,
+          "p99": 1,
+          "max": 1
+        },
+        "rows": {
+          "n": 100,
+          "min": 3,
+          "p50": 3,
+          "p95": 3,
+          "p99": 3,
+          "max": 3
+        },
+        "bytea": {
+          "n": 100,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        }
+      },
+      "head_c16": {
+        "totalMs": {
+          "n": 100,
+          "min": 3.184143000000404,
+          "p50": 6.30650500000047,
+          "p95": 17.485114999999496,
+          "p99": 17.604777000000468,
+          "max": 17.820110999999088
+        },
+        "acquireMs": {
+          "n": 100,
+          "min": 0.0847330000015063,
+          "p50": 3.020403999998962,
+          "p95": 14.108469999999215,
+          "p99": 14.67217299999902,
+          "max": 14.690698000000339
+        },
+        "sqlMs": {
+          "n": 100,
+          "min": 2.486477999998897,
+          "p50": 3.0706440000012662,
+          "p95": 14.202307000003202,
+          "p99": 14.66659200000322,
+          "max": 14.716292000000976
+        },
+        "holdMs": {
+          "n": 100,
+          "min": 2.527994000000035,
+          "p50": 3.1191650000000664,
+          "p95": 14.254809999998542,
+          "p99": 14.731979999998657,
+          "max": 14.773122999999032
+        },
+        "outsideConnectionMs": {
+          "n": 100,
+          "min": 0.0019649999994726386,
+          "p50": 0.006942999998500454,
+          "p95": 0.013725999999223859,
+          "p99": 0.027184000000488595,
+          "max": 0.15737199999966833
+        },
+        "holdNonSqlMs": {
+          "n": 100,
+          "min": 0.02677199999925506,
+          "p50": 0.0437290000008943,
+          "p95": 0.12274199999956181,
+          "p99": 0.15865900000062538,
+          "max": 0.1595160000033502
+        },
+        "queries": {
+          "n": 100,
+          "min": 5,
+          "p50": 5,
+          "p95": 5,
+          "p99": 5,
+          "max": 5
+        },
+        "controlQueries": {
+          "n": 100,
+          "min": 4,
+          "p50": 4,
+          "p95": 4,
+          "p99": 4,
+          "max": 4
+        },
+        "advisoryMs": {
+          "n": 100,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "rowLockMs": {
+          "n": 100,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "authorityLockMs": {
+          "n": 100,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "acquisitions": {
+          "n": 100,
+          "min": 1,
+          "p50": 1,
+          "p95": 1,
+          "p99": 1,
+          "max": 1
+        },
+        "rows": {
+          "n": 100,
+          "min": 3,
+          "p50": 3,
+          "p95": 3,
+          "p99": 3,
+          "max": 3
+        },
+        "bytea": {
+          "n": 100,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        }
+      },
+      "gateway_head_c1": {
+        "totalMs": {
+          "n": 100,
+          "min": 1.6321259999986069,
+          "p50": 2.0233189999999013,
+          "p95": 2.8088540000007924,
+          "p99": 3.0537549999990006,
+          "max": 3.2495900000012625
+        },
+        "acquireMs": {
+          "n": 100,
+          "min": 0.01031900000089081,
+          "p50": 0.01461100000051374,
+          "p95": 0.02593899999919813,
+          "p99": 0.03656300000147894,
+          "max": 0.0543679999991582
+        },
+        "sqlMs": {
+          "n": 100,
+          "min": 1.452041000000463,
+          "p50": 1.8143340000005992,
+          "p95": 2.4754699999994045,
+          "p99": 2.7400270000016462,
+          "max": 2.8434940000006463
+        },
+        "holdMs": {
+          "n": 100,
+          "min": 1.4708190000001196,
+          "p50": 1.8396099999990838,
+          "p95": 2.5319059999983438,
+          "p99": 2.825134999999136,
+          "max": 2.8675860000003013
+        },
+        "outsideConnectionMs": {
+          "n": 100,
+          "min": 0.14321100000051956,
+          "p50": 0.17139900000074704,
+          "p95": 0.2453300000015588,
+          "p99": 0.33244100000047183,
+          "max": 0.3878920000006474
+        },
+        "holdNonSqlMs": {
+          "n": 100,
+          "min": 0.018130000002201996,
+          "p50": 0.027414000000135275,
+          "p95": 0.04794199999923876,
+          "p99": 0.07947099999546481,
+          "max": 0.09240699999827484
+        },
+        "queries": {
+          "n": 100,
+          "min": 5,
+          "p50": 5,
+          "p95": 5,
+          "p99": 5,
+          "max": 5
+        },
+        "controlQueries": {
+          "n": 100,
+          "min": 4,
+          "p50": 4,
+          "p95": 4,
+          "p99": 4,
+          "max": 4
+        },
+        "advisoryMs": {
+          "n": 100,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "rowLockMs": {
+          "n": 100,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "authorityLockMs": {
+          "n": 100,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "acquisitions": {
+          "n": 100,
+          "min": 1,
+          "p50": 1,
+          "p95": 1,
+          "p99": 1,
+          "max": 1
+        },
+        "rows": {
+          "n": 100,
+          "min": 3,
+          "p50": 3,
+          "p95": 3,
+          "p99": 3,
+          "max": 3
+        },
+        "bytea": {
+          "n": 100,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        }
+      },
+      "denied_head_c1": {
+        "totalMs": {
+          "n": 100,
+          "min": 0.8601030000008905,
+          "p50": 1.316367999999784,
+          "p95": 1.7305529999994178,
+          "p99": 2.4480709999988903,
+          "max": 2.6253749999996217
+        },
+        "acquireMs": {
+          "n": 100,
+          "min": 0.010229999999864958,
+          "p50": 0.015115000000150758,
+          "p95": 0.026396999999633408,
+          "p99": 0.045335000000704895,
+          "max": 0.2843859999993583
+        },
+        "sqlMs": {
+          "n": 100,
+          "min": 0.7896500000006199,
+          "p50": 1.2234740000003512,
+          "p95": 1.5495240000018384,
+          "p99": 2.312120999999024,
+          "max": 2.4792359999992186
+        },
+        "holdMs": {
+          "n": 100,
+          "min": 0.8291600000011385,
+          "p50": 1.2821940000012546,
+          "p95": 1.6738460000015039,
+          "p99": 2.389859000000797,
+          "max": 2.5567009999995207
+        },
+        "outsideConnectionMs": {
+          "n": 100,
+          "min": 0.0176499999997759,
+          "p50": 0.02591500000016822,
+          "p95": 0.038432000001193956,
+          "p99": 0.0420029999986582,
+          "max": 0.043662999998559826
+        },
+        "holdNonSqlMs": {
+          "n": 100,
+          "min": 0.03797899999881338,
+          "p50": 0.05507899999975052,
+          "p95": 0.07773800000177289,
+          "p99": 0.11421799999880022,
+          "max": 0.15231500000118103
+        },
+        "queries": {
+          "n": 100,
+          "min": 3,
+          "p50": 3,
+          "p95": 3,
+          "p99": 3,
+          "max": 3
+        },
+        "controlQueries": {
+          "n": 100,
+          "min": 3,
+          "p50": 3,
+          "p95": 3,
+          "p99": 3,
+          "max": 3
+        },
+        "advisoryMs": {
+          "n": 100,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "rowLockMs": {
+          "n": 100,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "authorityLockMs": {
+          "n": 100,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "acquisitions": {
+          "n": 100,
+          "min": 1,
+          "p50": 1,
+          "p95": 1,
+          "p99": 1,
+          "max": 1
+        },
+        "rows": {
+          "n": 100,
+          "min": 1,
+          "p50": 1,
+          "p95": 1,
+          "p99": 1,
+          "max": 1
+        },
+        "bytea": {
+          "n": 100,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        }
+      },
+      "receipt_c1": {
+        "totalMs": {
+          "n": 100,
+          "min": 1.260338000000047,
+          "p50": 1.5400279999994382,
+          "p95": 1.8335839999999735,
+          "p99": 1.8855849999999919,
+          "max": 1.8958760000004986
+        },
+        "acquireMs": {
+          "n": 100,
+          "min": 0.008384000000660308,
+          "p50": 0.010489999998753774,
+          "p95": 0.015287000000171247,
+          "p99": 0.02772499999991851,
+          "max": 0.02823999999964144
+        },
+        "sqlMs": {
+          "n": 100,
+          "min": 1.2023349999981292,
+          "p50": 1.4711889999998675,
+          "p95": 1.7498709999999846,
+          "p99": 1.7763409999988653,
+          "max": 1.7884720000001835
+        },
+        "holdMs": {
+          "n": 100,
+          "min": 1.2424920000012207,
+          "p50": 1.5226419999999052,
+          "p95": 1.808694999999716,
+          "p99": 1.8613529999984166,
+          "max": 1.8781730000009702
+        },
+        "outsideConnectionMs": {
+          "n": 100,
+          "min": 0.005953999998382642,
+          "p50": 0.007670999999390915,
+          "p95": 0.01560300000164716,
+          "p99": 0.020403000000442262,
+          "max": 0.0233379999990575
+        },
+        "holdNonSqlMs": {
+          "n": 100,
+          "min": 0.034471999997549574,
+          "p50": 0.04732300000250689,
+          "p95": 0.07238900000083959,
+          "p99": 0.09583599999859871,
+          "max": 0.1018320000021049
+        },
+        "queries": {
+          "n": 100,
+          "min": 5,
+          "p50": 5,
+          "p95": 5,
+          "p99": 5,
+          "max": 5
+        },
+        "controlQueries": {
+          "n": 100,
+          "min": 4,
+          "p50": 4,
+          "p95": 4,
+          "p99": 4,
+          "max": 4
+        },
+        "advisoryMs": {
+          "n": 100,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "rowLockMs": {
+          "n": 100,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "authorityLockMs": {
+          "n": 100,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "acquisitions": {
+          "n": 100,
+          "min": 1,
+          "p50": 1,
+          "p95": 1,
+          "p99": 1,
+          "max": 1
+        },
+        "rows": {
+          "n": 100,
+          "min": 3,
+          "p50": 3,
+          "p95": 3,
+          "p99": 3,
+          "max": 3
+        },
+        "bytea": {
+          "n": 100,
+          "min": 229,
+          "p50": 229,
+          "p95": 229,
+          "p99": 229,
+          "max": 229
+        }
+      },
+      "inspect_2": {
+        "totalMs": {
+          "n": 100,
+          "min": 2.016169999998965,
+          "p50": 2.290327000000616,
+          "p95": 2.77487900000051,
+          "p99": 3.7124839999996766,
+          "max": 3.858928999999989
+        },
+        "acquireMs": {
+          "n": 100,
+          "min": 0.008592000000135158,
+          "p50": 0.010508999999728985,
+          "p95": 0.01845799999864539,
+          "p99": 0.057974000001195236,
+          "max": 0.06748000000152388
+        },
+        "sqlMs": {
+          "n": 100,
+          "min": 1.7516859999977896,
+          "p50": 1.9816369999989547,
+          "p95": 2.40293599999859,
+          "p99": 3.14654100000007,
+          "max": 3.3909759999987727
+        },
+        "holdMs": {
+          "n": 100,
+          "min": 1.9977060000001075,
+          "p50": 2.271053000000393,
+          "p95": 2.7565969999996014,
+          "p99": 3.690351000001101,
+          "max": 3.8345830000016576
+        },
+        "outsideConnectionMs": {
+          "n": 100,
+          "min": 0.007761999999274849,
+          "p50": 0.009553999998388463,
+          "p95": 0.021145999997315812,
+          "p99": 0.029875000000174623,
+          "max": 0.04769999999916763
+        },
+        "holdNonSqlMs": {
+          "n": 100,
+          "min": 0.23104400000011083,
+          "p50": 0.26523699999961536,
+          "p95": 0.35909000000174274,
+          "p99": 0.4180160000014439,
+          "max": 0.6880420000015874
+        },
+        "queries": {
+          "n": 100,
+          "min": 5,
+          "p50": 5,
+          "p95": 5,
+          "p99": 5,
+          "max": 5
+        },
+        "controlQueries": {
+          "n": 100,
+          "min": 4,
+          "p50": 4,
+          "p95": 4,
+          "p99": 4,
+          "max": 4
+        },
+        "advisoryMs": {
+          "n": 100,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "rowLockMs": {
+          "n": 100,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "authorityLockMs": {
+          "n": 100,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "acquisitions": {
+          "n": 100,
+          "min": 1,
+          "p50": 1,
+          "p95": 1,
+          "p99": 1,
+          "max": 1
+        },
+        "rows": {
+          "n": 100,
+          "min": 3,
+          "p50": 3,
+          "p95": 3,
+          "p99": 3,
+          "max": 3
+        },
+        "bytea": {
+          "n": 100,
+          "min": 5304,
+          "p50": 5304,
+          "p95": 5304,
+          "p99": 5304,
+          "max": 5304
+        }
+      },
+      "history_2": {
+        "totalMs": {
+          "n": 100,
+          "min": 1.7368200000000797,
+          "p50": 2.1926649999986694,
+          "p95": 3.3536700000004203,
+          "p99": 4.202377999999953,
+          "max": 5.813546999999744
+        },
+        "acquireMs": {
+          "n": 100,
+          "min": 0.007797000000209664,
+          "p50": 0.010825999999724445,
+          "p95": 0.030412000000069384,
+          "p99": 0.04982999999992899,
+          "max": 0.05065400000057707
+        },
+        "sqlMs": {
+          "n": 100,
+          "min": 1.621026000000711,
+          "p50": 2.0252220000020316,
+          "p95": 3.0056559999957244,
+          "p99": 3.741056999997454,
+          "max": 5.4288980000001175
+        },
+        "holdMs": {
+          "n": 100,
+          "min": 1.7198550000011892,
+          "p50": 2.1688840000006167,
+          "p95": 3.315259999999398,
+          "p99": 4.120779000000766,
+          "max": 5.721880999999485
+        },
+        "outsideConnectionMs": {
+          "n": 100,
+          "min": 0.008667999998579035,
+          "p50": 0.01185799999984738,
+          "p95": 0.040552000000388944,
+          "p99": 0.047550999999657506,
+          "max": 0.05408299999908195
+        },
+        "holdNonSqlMs": {
+          "n": 100,
+          "min": 0.09787100000175997,
+          "p50": 0.12736899999981688,
+          "p95": 0.29298299999936717,
+          "p99": 0.37380599999960396,
+          "max": 0.47043700000176614
+        },
+        "queries": {
+          "n": 100,
+          "min": 5,
+          "p50": 5,
+          "p95": 5,
+          "p99": 5,
+          "max": 5
+        },
+        "controlQueries": {
+          "n": 100,
+          "min": 4,
+          "p50": 4,
+          "p95": 4,
+          "p99": 4,
+          "max": 4
+        },
+        "advisoryMs": {
+          "n": 100,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "rowLockMs": {
+          "n": 100,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "authorityLockMs": {
+          "n": 100,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "acquisitions": {
+          "n": 100,
+          "min": 1,
+          "p50": 1,
+          "p95": 1,
+          "p99": 1,
+          "max": 1
+        },
+        "rows": {
+          "n": 100,
+          "min": 5,
+          "p50": 5,
+          "p95": 5,
+          "p99": 5,
+          "max": 5
+        },
+        "bytea": {
+          "n": 100,
+          "min": 1170,
+          "p50": 1170,
+          "p95": 1170,
+          "p99": 1170,
+          "max": 1170
+        }
+      },
+      "restore_2": {
+        "totalMs": {
+          "n": 100,
+          "min": 4.877501999999367,
+          "p50": 5.413473000000522,
+          "p95": 6.888204999999289,
+          "p99": 8.609441000000515,
+          "max": 8.72465100000045
+        },
+        "acquireMs": {
+          "n": 100,
+          "min": 0.013849999999365536,
+          "p50": 0.016560000000026776,
+          "p95": 0.0343719999982568,
+          "p99": 0.04375599999912083,
+          "max": 0.08062799999970593
+        },
+        "sqlMs": {
+          "n": 100,
+          "min": 2.330705999997008,
+          "p50": 2.78748700000142,
+          "p95": 4.135222000000795,
+          "p99": 4.527055000002292,
+          "max": 5.81782199999725
+        },
+        "holdMs": {
+          "n": 100,
+          "min": 3.085006000001158,
+          "p50": 3.6222520000010263,
+          "p95": 5.096926999998686,
+          "p99": 5.928115999999136,
+          "max": 6.619696999998268
+        },
+        "outsideConnectionMs": {
+          "n": 100,
+          "min": 1.6203129999958037,
+          "p50": 1.780743999999686,
+          "p95": 2.2667530000035185,
+          "p99": 2.5752269999975397,
+          "max": 3.116401000002952
+        },
+        "holdNonSqlMs": {
+          "n": 100,
+          "min": 0.695118999999977,
+          "p50": 0.805421999993996,
+          "p95": 1.104377999999997,
+          "p99": 1.4729160000060801,
+          "max": 1.9839239999964775
+        },
+        "queries": {
+          "n": 100,
+          "min": 6,
+          "p50": 6,
+          "p95": 6,
+          "p99": 6,
+          "max": 6
+        },
+        "controlQueries": {
+          "n": 100,
+          "min": 4,
+          "p50": 4,
+          "p95": 4,
+          "p99": 4,
+          "max": 4
+        },
+        "advisoryMs": {
+          "n": 100,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "rowLockMs": {
+          "n": 100,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "authorityLockMs": {
+          "n": 100,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "acquisitions": {
+          "n": 100,
+          "min": 1,
+          "p50": 1,
+          "p95": 1,
+          "p99": 1,
+          "max": 1
+        },
+        "rows": {
+          "n": 100,
+          "min": 6,
+          "p50": 6,
+          "p95": 6,
+          "p99": 6,
+          "max": 6
+        },
+        "bytea": {
+          "n": 100,
+          "min": 11417,
+          "p50": 11417,
+          "p95": 11417,
+          "p99": 11417,
+          "max": 11417
+        }
+      },
+      "inspect_32": {
+        "totalMs": {
+          "n": 100,
+          "min": 2.0033670000011625,
+          "p50": 2.3567039999979897,
+          "p95": 3.2921389999974053,
+          "p99": 4.09293500000058,
+          "max": 4.771177999999054
+        },
+        "acquireMs": {
+          "n": 100,
+          "min": 0.007559000001492677,
+          "p50": 0.010948999999527587,
+          "p95": 0.019130000000586733,
+          "p99": 0.039061000003130175,
+          "max": 0.058813999999983935
+        },
+        "sqlMs": {
+          "n": 100,
+          "min": 1.7595979999969131,
+          "p50": 2.071285000005446,
+          "p95": 2.931977000000188,
+          "p99": 3.293986999997287,
+          "max": 4.365754999995261
+        },
+        "holdMs": {
+          "n": 100,
+          "min": 1.984125999999378,
+          "p50": 2.341997999999876,
+          "p95": 3.26247499999954,
+          "p99": 4.056276999999682,
+          "max": 4.737375000000611
+        },
+        "outsideConnectionMs": {
+          "n": 100,
+          "min": 0.007146999996621162,
+          "p50": 0.009968999998818617,
+          "p95": 0.020483999996940838,
+          "p99": 0.023799999999027932,
+          "max": 0.047009000001708046
+        },
+        "holdNonSqlMs": {
+          "n": 100,
+          "min": 0.22452800000246498,
+          "p50": 0.27528800000072806,
+          "p95": 0.40414599999712664,
+          "p99": 0.7839840000051481,
+          "max": 1.2361550000023271
+        },
+        "queries": {
+          "n": 100,
+          "min": 5,
+          "p50": 5,
+          "p95": 5,
+          "p99": 5,
+          "max": 5
+        },
+        "controlQueries": {
+          "n": 100,
+          "min": 4,
+          "p50": 4,
+          "p95": 4,
+          "p99": 4,
+          "max": 4
+        },
+        "advisoryMs": {
+          "n": 100,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "rowLockMs": {
+          "n": 100,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "authorityLockMs": {
+          "n": 100,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "acquisitions": {
+          "n": 100,
+          "min": 1,
+          "p50": 1,
+          "p95": 1,
+          "p99": 1,
+          "max": 1
+        },
+        "rows": {
+          "n": 100,
+          "min": 3,
+          "p50": 3,
+          "p95": 3,
+          "p99": 3,
+          "max": 3
+        },
+        "bytea": {
+          "n": 100,
+          "min": 5306,
+          "p50": 5306,
+          "p95": 5306,
+          "p99": 5306,
+          "max": 5306
+        }
+      },
+      "history_32": {
+        "totalMs": {
+          "n": 100,
+          "min": 2.7478510000000824,
+          "p50": 3.086449000002176,
+          "p95": 4.346799999999348,
+          "p99": 5.810255000000325,
+          "max": 5.902552999999898
+        },
+        "acquireMs": {
+          "n": 100,
+          "min": 0.0063200000004144385,
+          "p50": 0.009777999999641906,
+          "p95": 0.022999000000709202,
+          "p99": 0.03779199999917182,
+          "max": 0.04897300000084215
+        },
+        "sqlMs": {
+          "n": 100,
+          "min": 1.8956929999985732,
+          "p50": 2.1566059999968274,
+          "p95": 3.176052000002528,
+          "p99": 4.925033999999869,
+          "max": 5.013551000000007
+        },
+        "holdMs": {
+          "n": 100,
+          "min": 2.716057000001456,
+          "p50": 3.050515999999334,
+          "p95": 4.32784200000242,
+          "p99": 5.789754000001267,
+          "max": 5.881467999999586
+        },
+        "outsideConnectionMs": {
+          "n": 100,
+          "min": 0.007599000000482192,
+          "p50": 0.00984999999855063,
+          "p95": 0.02365300000019488,
+          "p99": 0.05866000000241911,
+          "max": 0.08052999999927124
+        },
+        "holdNonSqlMs": {
+          "n": 100,
+          "min": 0.7848909999993339,
+          "p50": 0.8595010000026377,
+          "p95": 1.034084000002622,
+          "p99": 1.6914210000031744,
+          "max": 1.9239460000026156
+        },
+        "queries": {
+          "n": 100,
+          "min": 5,
+          "p50": 5,
+          "p95": 5,
+          "p99": 5,
+          "max": 5
+        },
+        "controlQueries": {
+          "n": 100,
+          "min": 4,
+          "p50": 4,
+          "p95": 4,
+          "p99": 4,
+          "max": 4
+        },
+        "advisoryMs": {
+          "n": 100,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "rowLockMs": {
+          "n": 100,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "authorityLockMs": {
+          "n": 100,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "acquisitions": {
+          "n": 100,
+          "min": 1,
+          "p50": 1,
+          "p95": 1,
+          "p99": 1,
+          "max": 1
+        },
+        "rows": {
+          "n": 100,
+          "min": 35,
+          "p50": 35,
+          "p95": 35,
+          "p99": 35,
+          "max": 35
+        },
+        "bytea": {
+          "n": 100,
+          "min": 18790,
+          "p50": 18790,
+          "p95": 18790,
+          "p99": 18790,
+          "max": 18790
+        }
+      },
+      "restore_32": {
+        "totalMs": {
+          "n": 100,
+          "min": 11.512891000002128,
+          "p50": 12.912907000001724,
+          "p95": 15.536725999998453,
+          "p99": 16.327949999998964,
+          "max": 18.383230999999796
+        },
+        "acquireMs": {
+          "n": 100,
+          "min": 0.015409999999974389,
+          "p50": 0.02053199999863864,
+          "p95": 0.034582999996928265,
+          "p99": 0.1292539999994915,
+          "max": 0.22366200000033132
+        },
+        "sqlMs": {
+          "n": 100,
+          "min": 2.8988270000045304,
+          "p50": 3.7337009999973816,
+          "p95": 5.912368000001152,
+          "p99": 6.9371840000058,
+          "max": 7.006262999999308
+        },
+        "holdMs": {
+          "n": 100,
+          "min": 4.967949999998382,
+          "p50": 5.825424999999086,
+          "p95": 8.404685999998037,
+          "p99": 9.26923700000043,
+          "max": 9.796958999999333
+        },
+        "outsideConnectionMs": {
+          "n": 100,
+          "min": 6.44981800000096,
+          "p50": 6.879444999998668,
+          "p95": 8.002001000004384,
+          "p99": 8.55818999999974,
+          "max": 8.91479099999924
+        },
+        "holdNonSqlMs": {
+          "n": 100,
+          "min": 1.8604689999992843,
+          "p50": 2.08106300000145,
+          "p95": 2.6224479999982577,
+          "p99": 3.2700760000006994,
+          "max": 3.3791149999960908
+        },
+        "queries": {
+          "n": 100,
+          "min": 6,
+          "p50": 6,
+          "p95": 6,
+          "p99": 6,
+          "max": 6
+        },
+        "controlQueries": {
+          "n": 100,
+          "min": 4,
+          "p50": 4,
+          "p95": 4,
+          "p99": 4,
+          "max": 4
+        },
+        "advisoryMs": {
+          "n": 100,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "rowLockMs": {
+          "n": 100,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "authorityLockMs": {
+          "n": 100,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "acquisitions": {
+          "n": 100,
+          "min": 1,
+          "p50": 1,
+          "p95": 1,
+          "p99": 1,
+          "max": 1
+        },
+        "rows": {
+          "n": 100,
+          "min": 36,
+          "p50": 36,
+          "p95": 36,
+          "p99": 36,
+          "max": 36
+        },
+        "bytea": {
+          "n": 100,
+          "min": 29039,
+          "p50": 29039,
+          "p95": 29039,
+          "p99": 29039,
+          "max": 29039
+        }
+      },
+      "inspect_256": {
+        "totalMs": {
+          "n": 100,
+          "min": 1.979933999999048,
+          "p50": 2.2818090000000666,
+          "p95": 3.2502309999981662,
+          "p99": 3.813489000000118,
+          "max": 4.283137999998871
+        },
+        "acquireMs": {
+          "n": 100,
+          "min": 0.007187000002886634,
+          "p50": 0.010059000000183005,
+          "p95": 0.023618000002898043,
+          "p99": 0.040334000001166714,
+          "max": 0.07155700000294019
+        },
+        "sqlMs": {
+          "n": 100,
+          "min": 1.7219270000059623,
+          "p50": 1.988893999994616,
+          "p95": 2.7695980000062264,
+          "p99": 2.9343660000013188,
+          "max": 4.036718999999721
+        },
+        "holdMs": {
+          "n": 100,
+          "min": 1.9533009999977367,
+          "p50": 2.2654379999985395,
+          "p95": 3.2004420000012033,
+          "p99": 3.7764289999977336,
+          "max": 4.2683560000004945
+        },
+        "outsideConnectionMs": {
+          "n": 100,
+          "min": 0.0071559999996679835,
+          "p50": 0.009956999998394167,
+          "p95": 0.022329999999783468,
+          "p99": 0.054417999996076105,
+          "max": 0.09231699999872944
+        },
+        "holdNonSqlMs": {
+          "n": 100,
+          "min": 0.22304299999814248,
+          "p50": 0.26365000000441796,
+          "p95": 0.3962150000043039,
+          "p99": 0.8352899999990768,
+          "max": 1.0180489999984275
+        },
+        "queries": {
+          "n": 100,
+          "min": 5,
+          "p50": 5,
+          "p95": 5,
+          "p99": 5,
+          "max": 5
+        },
+        "controlQueries": {
+          "n": 100,
+          "min": 4,
+          "p50": 4,
+          "p95": 4,
+          "p99": 4,
+          "max": 4
+        },
+        "advisoryMs": {
+          "n": 100,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "rowLockMs": {
+          "n": 100,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "authorityLockMs": {
+          "n": 100,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "acquisitions": {
+          "n": 100,
+          "min": 1,
+          "p50": 1,
+          "p95": 1,
+          "p99": 1,
+          "max": 1
+        },
+        "rows": {
+          "n": 100,
+          "min": 3,
+          "p50": 3,
+          "p95": 3,
+          "p99": 3,
+          "max": 3
+        },
+        "bytea": {
+          "n": 100,
+          "min": 5308,
+          "p50": 5308,
+          "p95": 5308,
+          "p99": 5308,
+          "max": 5308
+        }
+      },
+      "history_256": {
+        "totalMs": {
+          "n": 100,
+          "min": 3.198076000000583,
+          "p50": 3.7555219999994733,
+          "p95": 4.76948899999843,
+          "p99": 6.643018999999185,
+          "max": 7.360849999997299
+        },
+        "acquireMs": {
+          "n": 100,
+          "min": 0.0057059999999182764,
+          "p50": 0.007859000001189997,
+          "p95": 0.01576300000306219,
+          "p99": 0.026105000000825385,
+          "max": 0.027892999998584855
+        },
+        "sqlMs": {
+          "n": 100,
+          "min": 1.932369000001927,
+          "p50": 2.3936719999946945,
+          "p95": 3.0616209999934654,
+          "p99": 5.30779099999927,
+          "max": 5.855588999998872
+        },
+        "holdMs": {
+          "n": 100,
+          "min": 3.1818939999975555,
+          "p50": 3.72984500000166,
+          "p95": 4.71693900000173,
+          "p99": 6.618934999998601,
+          "max": 7.344655999997485
+        },
+        "outsideConnectionMs": {
+          "n": 100,
+          "min": 0.0076289999997243285,
+          "p50": 0.009796999998798128,
+          "p95": 0.028035999999701744,
+          "p99": 0.038236000000324566,
+          "max": 0.048930000000837026
+        },
+        "holdNonSqlMs": {
+          "n": 100,
+          "min": 1.1900669999959064,
+          "p50": 1.3215460000028543,
+          "p95": 1.5654360000007728,
+          "p99": 2.031100999996852,
+          "max": 2.2607410000018717
+        },
+        "queries": {
+          "n": 100,
+          "min": 5,
+          "p50": 5,
+          "p95": 5,
+          "p99": 5,
+          "max": 5
+        },
+        "controlQueries": {
+          "n": 100,
+          "min": 4,
+          "p50": 4,
+          "p95": 4,
+          "p99": 4,
+          "max": 4
+        },
+        "advisoryMs": {
+          "n": 100,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "rowLockMs": {
+          "n": 100,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "authorityLockMs": {
+          "n": 100,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "acquisitions": {
+          "n": 100,
+          "min": 1,
+          "p50": 1,
+          "p95": 1,
+          "p99": 1,
+          "max": 1
+        },
+        "rows": {
+          "n": 100,
+          "min": 54,
+          "p50": 54,
+          "p95": 54,
+          "p99": 54,
+          "max": 54
+        },
+        "bytea": {
+          "n": 100,
+          "min": 29962,
+          "p50": 29962,
+          "p95": 29962,
+          "p99": 29962,
+          "max": 29962
+        }
+      },
+      "restore_256": {
+        "totalMs": {
+          "n": 30,
+          "min": 66.60791199999949,
+          "p50": 74.11613899999793,
+          "p95": 80.68526700000075,
+          "p99": null,
+          "max": 82.41829900000084
+        },
+        "acquireMs": {
+          "n": 30,
+          "min": 0.036576000002241926,
+          "p50": 0.04190599999856204,
+          "p95": 0.07166499999948428,
+          "p99": null,
+          "max": 0.0744139999987965
+        },
+        "sqlMs": {
+          "n": 30,
+          "min": 5.315038000004279,
+          "p50": 6.557417000003625,
+          "p95": 8.47778300000573,
+          "p99": null,
+          "max": 8.479645999996137
+        },
+        "holdMs": {
+          "n": 30,
+          "min": 16.731673999998748,
+          "p50": 19.21277199999895,
+          "p95": 22.43709100000342,
+          "p99": null,
+          "max": 22.494589999998425
+        },
+        "outsideConnectionMs": {
+          "n": 30,
+          "min": 47.81888500000059,
+          "p50": 55.30326399999831,
+          "p95": 59.937331999997696,
+          "p99": null,
+          "max": 60.89373699999851
+        },
+        "holdNonSqlMs": {
+          "n": 30,
+          "min": 11.268457000001945,
+          "p50": 12.312935000001744,
+          "p95": 14.050034000003507,
+          "p99": null,
+          "max": 15.409521999994467
+        },
+        "queries": {
+          "n": 30,
+          "min": 6,
+          "p50": 6,
+          "p95": 6,
+          "p99": null,
+          "max": 6
+        },
+        "controlQueries": {
+          "n": 30,
+          "min": 4,
+          "p50": 4,
+          "p95": 4,
+          "p99": null,
+          "max": 4
+        },
+        "advisoryMs": {
+          "n": 30,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": null,
+          "max": 0
+        },
+        "rowLockMs": {
+          "n": 30,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": null,
+          "max": 0
+        },
+        "authorityLockMs": {
+          "n": 30,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": null,
+          "max": 0
+        },
+        "acquisitions": {
+          "n": 30,
+          "min": 1,
+          "p50": 1,
+          "p95": 1,
+          "p99": null,
+          "max": 1
+        },
+        "rows": {
+          "n": 30,
+          "min": 260,
+          "p50": 260,
+          "p95": 260,
+          "p99": null,
+          "max": 260
+        },
+        "bytea": {
+          "n": 30,
+          "min": 161225,
+          "p50": 161225,
+          "p95": 161225,
+          "p99": null,
+          "max": 161225
+        }
+      },
+      "inspect_2048": {
+        "totalMs": {
+          "n": 100,
+          "min": 1.8732549999986077,
+          "p50": 2.218781999999919,
+          "p95": 2.9559169999993173,
+          "p99": 3.7581350000000384,
+          "max": 3.921591999998782
+        },
+        "acquireMs": {
+          "n": 100,
+          "min": 0.005689000001439126,
+          "p50": 0.008024000002478715,
+          "p95": 0.015355999999883352,
+          "p99": 0.02518899999995483,
+          "max": 0.027422999999544118
+        },
+        "sqlMs": {
+          "n": 100,
+          "min": 1.614971000002697,
+          "p50": 1.925796999992599,
+          "p95": 2.4802999999992608,
+          "p99": 3.2516340000001946,
+          "max": 3.441342000005534
+        },
+        "holdMs": {
+          "n": 100,
+          "min": 1.8529229999985546,
+          "p50": 2.200155000002269,
+          "p95": 2.901104000000487,
+          "p99": 3.7223180000000866,
+          "max": 3.8852910000023257
+        },
+        "outsideConnectionMs": {
+          "n": 100,
+          "min": 0.007013999998889631,
+          "p50": 0.009333000001788605,
+          "p95": 0.020944999996572733,
+          "p99": 0.02559100000144099,
+          "max": 0.04688899999746354
+        },
+        "holdNonSqlMs": {
+          "n": 100,
+          "min": 0.22001499999896623,
+          "p50": 0.2562619999953313,
+          "p95": 0.32861899999988964,
+          "p99": 0.47068399999989197,
+          "max": 0.5101850000028207
+        },
+        "queries": {
+          "n": 100,
+          "min": 5,
+          "p50": 5,
+          "p95": 5,
+          "p99": 5,
+          "max": 5
+        },
+        "controlQueries": {
+          "n": 100,
+          "min": 4,
+          "p50": 4,
+          "p95": 4,
+          "p99": 4,
+          "max": 4
+        },
+        "advisoryMs": {
+          "n": 100,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "rowLockMs": {
+          "n": 100,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "authorityLockMs": {
+          "n": 100,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "acquisitions": {
+          "n": 100,
+          "min": 1,
+          "p50": 1,
+          "p95": 1,
+          "p99": 1,
+          "max": 1
+        },
+        "rows": {
+          "n": 100,
+          "min": 3,
+          "p50": 3,
+          "p95": 3,
+          "p99": 3,
+          "max": 3
+        },
+        "bytea": {
+          "n": 100,
+          "min": 5310,
+          "p50": 5310,
+          "p95": 5310,
+          "p99": 5310,
+          "max": 5310
+        }
+      },
+      "history_2048": {
+        "totalMs": {
+          "n": 100,
+          "min": 3.2248949999993783,
+          "p50": 3.917975000000297,
+          "p95": 5.956587000000582,
+          "p99": 6.670516000001953,
+          "max": 7.551837999999407
+        },
+        "acquireMs": {
+          "n": 100,
+          "min": 0.006381999999575783,
+          "p50": 0.009007000000565313,
+          "p95": 0.019713000001502223,
+          "p99": 0.023153999998612562,
+          "max": 0.04398199999923236
+        },
+        "sqlMs": {
+          "n": 100,
+          "min": 1.9344539999947301,
+          "p50": 2.5001000000011118,
+          "p95": 3.924169999994774,
+          "p99": 5.273815000000468,
+          "max": 5.396097000000736
+        },
+        "holdMs": {
+          "n": 100,
+          "min": 3.2083130000028177,
+          "p50": 3.894311000000016,
+          "p95": 5.9366530000006605,
+          "p99": 6.641849000003276,
+          "max": 7.488539999998466
+        },
+        "outsideConnectionMs": {
+          "n": 100,
+          "min": 0.00816099999792641,
+          "p50": 0.010622000001603737,
+          "p95": 0.027614000002358807,
+          "p99": 0.04142199999841978,
+          "max": 0.04378599999836297
+        },
+        "holdNonSqlMs": {
+          "n": 100,
+          "min": 1.2245049999946787,
+          "p50": 1.3892919999925653,
+          "p95": 1.9374749999988126,
+          "p99": 2.3686430000016117,
+          "max": 2.490836999997555
+        },
+        "queries": {
+          "n": 100,
+          "min": 5,
+          "p50": 5,
+          "p95": 5,
+          "p99": 5,
+          "max": 5
+        },
+        "controlQueries": {
+          "n": 100,
+          "min": 4,
+          "p50": 4,
+          "p95": 4,
+          "p99": 4,
+          "max": 4
+        },
+        "advisoryMs": {
+          "n": 100,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "rowLockMs": {
+          "n": 100,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "authorityLockMs": {
+          "n": 100,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "acquisitions": {
+          "n": 100,
+          "min": 1,
+          "p50": 1,
+          "p95": 1,
+          "p99": 1,
+          "max": 1
+        },
+        "rows": {
+          "n": 100,
+          "min": 54,
+          "p50": 54,
+          "p95": 54,
+          "p99": 54,
+          "max": 54
+        },
+        "bytea": {
+          "n": 100,
+          "min": 29962,
+          "p50": 29962,
+          "p95": 29962,
+          "p99": 29962,
+          "max": 29962
+        }
+      },
+      "restore_2048": {
+        "totalMs": {
+          "n": 10,
+          "min": 826.4212750000006,
+          "p50": 907.0256179999997,
+          "p95": null,
+          "p99": null,
+          "max": 1310.8637340000023
+        },
+        "acquireMs": {
+          "n": 10,
+          "min": 0.04748000000108732,
+          "p50": 0.06128800000078627,
+          "p95": null,
+          "p99": null,
+          "max": 0.15190900000015972
+        },
+        "sqlMs": {
+          "n": 10,
+          "min": 12.658582000000024,
+          "p50": 14.231543000001693,
+          "p95": null,
+          "p99": null,
+          "max": 29.296340999997483
+        },
+        "holdMs": {
+          "n": 10,
+          "min": 106.50373799999943,
+          "p50": 114.85917300000074,
+          "p95": null,
+          "p99": null,
+          "max": 174.30832999999984
+        },
+        "outsideConnectionMs": {
+          "n": 10,
+          "min": 719.8425910000005,
+          "p50": 795.8830649999982,
+          "p95": null,
+          "p99": null,
+          "max": 1136.485087000001
+        },
+        "holdNonSqlMs": {
+          "n": 10,
+          "min": 91.89156199999707,
+          "p50": 100.21425800000361,
+          "p95": null,
+          "p99": null,
+          "max": 152.04998600000908
+        },
+        "queries": {
+          "n": 10,
+          "min": 6,
+          "p50": 6,
+          "p95": null,
+          "p99": null,
+          "max": 6
+        },
+        "controlQueries": {
+          "n": 10,
+          "min": 4,
+          "p50": 4,
+          "p95": null,
+          "p99": null,
+          "max": 4
+        },
+        "advisoryMs": {
+          "n": 10,
+          "min": 0,
+          "p50": 0,
+          "p95": null,
+          "p99": null,
+          "max": 0
+        },
+        "rowLockMs": {
+          "n": 10,
+          "min": 0,
+          "p50": 0,
+          "p95": null,
+          "p99": null,
+          "max": 0
+        },
+        "authorityLockMs": {
+          "n": 10,
+          "min": 0,
+          "p50": 0,
+          "p95": null,
+          "p99": null,
+          "max": 0
+        },
+        "acquisitions": {
+          "n": 10,
+          "min": 1,
+          "p50": 1,
+          "p95": null,
+          "p99": null,
+          "max": 1
+        },
+        "rows": {
+          "n": 10,
+          "min": 2052,
+          "p50": 2052,
+          "p95": null,
+          "p99": null,
+          "max": 2052
+        },
+        "bytea": {
+          "n": 10,
+          "min": 1223447,
+          "p50": 1223447,
+          "p95": null,
+          "p99": null,
+          "max": 1223447
+        }
+      },
+      "inspect_near16m": {
+        "totalMs": {
+          "n": 100,
+          "min": 23.382617000002938,
+          "p50": 30.038437000002887,
+          "p95": 39.192172000002756,
+          "p99": 42.86953699999867,
+          "max": 43.32232099999965
+        },
+        "acquireMs": {
+          "n": 100,
+          "min": 0.01575800000136951,
+          "p50": 0.02229799999622628,
+          "p95": 0.04438300000037998,
+          "p99": 0.08867900000041118,
+          "max": 0.1018809999950463
+        },
+        "sqlMs": {
+          "n": 100,
+          "min": 5.573069999998552,
+          "p50": 7.649295999995957,
+          "p95": 9.959364000009373,
+          "p99": 11.030280000006314,
+          "max": 12.47143500000675
+        },
+        "holdMs": {
+          "n": 100,
+          "min": 23.341656999997213,
+          "p50": 29.985432999994373,
+          "p95": 39.11993999999686,
+          "p99": 42.78359900000214,
+          "max": 43.13413199999923
+        },
+        "outsideConnectionMs": {
+          "n": 100,
+          "min": 0.02005500000086613,
+          "p50": 0.026191999997536186,
+          "p95": 0.04466099999990547,
+          "p99": 0.08122000000003027,
+          "max": 0.0863080000053742
+        },
+        "holdNonSqlMs": {
+          "n": 100,
+          "min": 15.644380999998248,
+          "p50": 22.14708800000517,
+          "p95": 30.09027700000297,
+          "p99": 32.332252999993216,
+          "max": 32.45095800000854
+        },
+        "queries": {
+          "n": 100,
+          "min": 5,
+          "p50": 5,
+          "p95": 5,
+          "p99": 5,
+          "max": 5
+        },
+        "controlQueries": {
+          "n": 100,
+          "min": 4,
+          "p50": 4,
+          "p95": 4,
+          "p99": 4,
+          "max": 4
+        },
+        "advisoryMs": {
+          "n": 100,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "rowLockMs": {
+          "n": 100,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "authorityLockMs": {
+          "n": 100,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "acquisitions": {
+          "n": 100,
+          "min": 1,
+          "p50": 1,
+          "p95": 1,
+          "p99": 1,
+          "max": 1
+        },
+        "rows": {
+          "n": 100,
+          "min": 3,
+          "p50": 3,
+          "p95": 3,
+          "p99": 3,
+          "max": 3
+        },
+        "bytea": {
+          "n": 100,
+          "min": 726298,
+          "p50": 726298,
+          "p95": 726298,
+          "p99": 726298,
+          "max": 726298
+        }
+      },
+      "history_near16m": {
+        "totalMs": {
+          "n": 10,
+          "min": 224.74391399999877,
+          "p50": 265.6631850000049,
+          "p95": null,
+          "p99": null,
+          "max": 310.5470109999951
+        },
+        "acquireMs": {
+          "n": 10,
+          "min": 0.019260000000940636,
+          "p50": 0.030913000002328772,
+          "p95": null,
+          "p99": null,
+          "max": 0.15158900000096764
+        },
+        "sqlMs": {
+          "n": 10,
+          "min": 24.505503999986104,
+          "p50": 29.85647799999424,
+          "p95": null,
+          "p99": null,
+          "max": 59.95564199999353
+        },
+        "holdMs": {
+          "n": 10,
+          "min": 224.66235099999903,
+          "p50": 265.61597900000197,
+          "p95": null,
+          "p99": null,
+          "max": 310.47941599999467
+        },
+        "outsideConnectionMs": {
+          "n": 10,
+          "min": 0.027946000001975335,
+          "p50": 0.03972499999508727,
+          "p95": null,
+          "p99": null,
+          "max": 0.1950989999968442
+        },
+        "holdNonSqlMs": {
+          "n": 10,
+          "min": 198.04043100000126,
+          "p50": 225.97845200000302,
+          "p95": null,
+          "p99": null,
+          "max": 272.89855899998656
+        },
+        "queries": {
+          "n": 10,
+          "min": 5,
+          "p50": 5,
+          "p95": null,
+          "p99": null,
+          "max": 5
+        },
+        "controlQueries": {
+          "n": 10,
+          "min": 4,
+          "p50": 4,
+          "p95": null,
+          "p99": null,
+          "max": 4
+        },
+        "advisoryMs": {
+          "n": 10,
+          "min": 0,
+          "p50": 0,
+          "p95": null,
+          "p99": null,
+          "max": 0
+        },
+        "rowLockMs": {
+          "n": 10,
+          "min": 0,
+          "p50": 0,
+          "p95": null,
+          "p99": null,
+          "max": 0
+        },
+        "authorityLockMs": {
+          "n": 10,
+          "min": 0,
+          "p50": 0,
+          "p95": null,
+          "p99": null,
+          "max": 0
+        },
+        "acquisitions": {
+          "n": 10,
+          "min": 1,
+          "p50": 1,
+          "p95": null,
+          "p99": null,
+          "max": 1
+        },
+        "rows": {
+          "n": 10,
+          "min": 54,
+          "p50": 54,
+          "p95": null,
+          "p99": null,
+          "max": 54
+        },
+        "bytea": {
+          "n": 10,
+          "min": 7587217,
+          "p50": 7587217,
+          "p95": null,
+          "p99": null,
+          "max": 7587217
+        }
+      },
+      "restore_near16m": {
+        "totalMs": {
+          "n": 10,
+          "min": 3575.378229000009,
+          "p50": 3818.5813419999977,
+          "p95": null,
+          "p99": null,
+          "max": 4050.0320070000016
+        },
+        "acquireMs": {
+          "n": 10,
+          "min": 0.06746199999906821,
+          "p50": 0.07756700000027195,
+          "p95": null,
+          "p99": null,
+          "max": 0.11343000000488246
+        },
+        "sqlMs": {
+          "n": 10,
+          "min": 47.26500300000771,
+          "p50": 58.429415999984485,
+          "p95": null,
+          "p99": null,
+          "max": 70.5307699999903
+        },
+        "holdMs": {
+          "n": 10,
+          "min": 796.8985919999977,
+          "p50": 819.9185970000035,
+          "p95": null,
+          "p99": null,
+          "max": 971.1633389999988
+        },
+        "outsideConnectionMs": {
+          "n": 10,
+          "min": 2709.443265000009,
+          "p50": 2973.749842999998,
+          "p95": null,
+          "p99": null,
+          "max": 3178.605115999999
+        },
+        "holdNonSqlMs": {
+          "n": 10,
+          "min": 726.3678220000074,
+          "p50": 754.8574420000004,
+          "p95": null,
+          "p99": null,
+          "max": 918.8579949999839
+        },
+        "queries": {
+          "n": 10,
+          "min": 6,
+          "p50": 6,
+          "p95": null,
+          "p99": null,
+          "max": 6
+        },
+        "controlQueries": {
+          "n": 10,
+          "min": 4,
+          "p50": 4,
+          "p95": null,
+          "p99": null,
+          "max": 4
+        },
+        "advisoryMs": {
+          "n": 10,
+          "min": 0,
+          "p50": 0,
+          "p95": null,
+          "p99": null,
+          "max": 0
+        },
+        "rowLockMs": {
+          "n": 10,
+          "min": 0,
+          "p50": 0,
+          "p95": null,
+          "p99": null,
+          "max": 0
+        },
+        "authorityLockMs": {
+          "n": 10,
+          "min": 0,
+          "p50": 0,
+          "p95": null,
+          "p99": null,
+          "max": 0
+        },
+        "acquisitions": {
+          "n": 10,
+          "min": 1,
+          "p50": 1,
+          "p95": null,
+          "p99": null,
+          "max": 1
+        },
+        "rows": {
+          "n": 10,
+          "min": 111,
+          "p50": 111,
+          "p95": null,
+          "p99": null,
+          "max": 111
+        },
+        "bytea": {
+          "n": 10,
+          "min": 17370544,
+          "p50": 17370544,
+          "p95": null,
+          "p99": null,
+          "max": 17370544
+        }
+      },
+      "create_c1": {
+        "totalMs": {
+          "n": 100,
+          "min": 7.893098000000464,
+          "p50": 10.418942999996943,
+          "p95": 16.426210000005085,
+          "p99": 17.686716999989585,
+          "max": 27.320324000000255
+        },
+        "acquireMs": {
+          "n": 100,
+          "min": 0.0207010000012815,
+          "p50": 0.035254000016720966,
+          "p95": 0.08928600000217557,
+          "p99": 0.39336099999491125,
+          "max": 6.537882000004174
+        },
+        "sqlMs": {
+          "n": 100,
+          "min": 5.962980999975116,
+          "p50": 8.046953000040958,
+          "p95": 12.828295999992406,
+          "p99": 13.704952000029152,
+          "max": 17.067593999949167
+        },
+        "holdMs": {
+          "n": 100,
+          "min": 6.098310999994283,
+          "p50": 8.232629999998608,
+          "p95": 13.126540000012028,
+          "p99": 14.037360999995144,
+          "max": 17.394001000007847
+        },
+        "outsideConnectionMs": {
+          "n": 100,
+          "min": 1.545289000016055,
+          "p50": 2.0972140000085346,
+          "p95": 3.17237000001478,
+          "p99": 3.3884409999882337,
+          "max": 3.96677099999215
+        },
+        "holdNonSqlMs": {
+          "n": 100,
+          "min": 0.11772400003974326,
+          "p50": 0.19160099994041957,
+          "p95": 0.3324089999659918,
+          "p99": 0.3850759999913862,
+          "max": 0.4819560000032652
+        },
+        "queries": {
+          "n": 100,
+          "min": 19,
+          "p50": 19,
+          "p95": 19,
+          "p99": 19,
+          "max": 19
+        },
+        "controlQueries": {
+          "n": 100,
+          "min": 8,
+          "p50": 8,
+          "p95": 8,
+          "p99": 8,
+          "max": 8
+        },
+        "advisoryMs": {
+          "n": 100,
+          "min": 0.34609100001398474,
+          "p50": 0.5318140000017593,
+          "p95": 0.8333560000028228,
+          "p99": 0.8950979999935953,
+          "max": 1.0490769999887561
+        },
+        "rowLockMs": {
+          "n": 100,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "authorityLockMs": {
+          "n": 100,
+          "min": 0.27721899999596644,
+          "p50": 0.39430499999434687,
+          "p95": 0.6730709999974351,
+          "p99": 0.9070119999960298,
+          "max": 1.4478589999926044
+        },
+        "acquisitions": {
+          "n": 100,
+          "min": 2,
+          "p50": 2,
+          "p95": 2,
+          "p99": 2,
+          "max": 2
+        },
+        "rows": {
+          "n": 100,
+          "min": 7,
+          "p50": 7,
+          "p95": 7,
+          "p99": 7,
+          "max": 7
+        },
+        "bytea": {
+          "n": 100,
+          "min": 5395,
+          "p50": 5395,
+          "p95": 5395,
+          "p99": 5395,
+          "max": 5395
+        }
+      },
+      "create_c4": {
+        "totalMs": {
+          "n": 100,
+          "min": 14.409029000002192,
+          "p50": 19.56871000000683,
+          "p95": 32.084396000005654,
+          "p99": 54.84507599999779,
+          "max": 57.174285000000964
+        },
+        "acquireMs": {
+          "n": 100,
+          "min": 0.02143300001625903,
+          "p50": 0.038362999985110946,
+          "p95": 0.1181429999996908,
+          "p99": 16.93954200000735,
+          "max": 17.94041299998935
+        },
+        "sqlMs": {
+          "n": 100,
+          "min": 12.668675999957486,
+          "p50": 17.113888999971095,
+          "p95": 28.636578000034206,
+          "p99": 34.3377870000113,
+          "max": 34.40793099999428
+        },
+        "holdMs": {
+          "n": 100,
+          "min": 12.782913000002736,
+          "p50": 17.252622999993037,
+          "p95": 28.94479500000307,
+          "p99": 34.58849700001883,
+          "max": 34.619026999993366
+        },
+        "outsideConnectionMs": {
+          "n": 100,
+          "min": 1.6018530000001192,
+          "p50": 2.16884400001436,
+          "p95": 3.96074999999837,
+          "p99": 6.242904999991879,
+          "max": 7.759914999987814
+        },
+        "holdNonSqlMs": {
+          "n": 100,
+          "min": 0.08747800000128336,
+          "p50": 0.1634889999841107,
+          "p95": 0.2846410000056494,
+          "p99": 0.3082169999688631,
+          "max": 0.5555440000316594
+        },
+        "queries": {
+          "n": 100,
+          "min": 19,
+          "p50": 19,
+          "p95": 19,
+          "p99": 19,
+          "max": 19
+        },
+        "controlQueries": {
+          "n": 100,
+          "min": 8,
+          "p50": 8,
+          "p95": 8,
+          "p99": 8,
+          "max": 8
+        },
+        "advisoryMs": {
+          "n": 100,
+          "min": 0.36929000000236556,
+          "p50": 0.6574680000048829,
+          "p95": 1.1294450000132201,
+          "p99": 7.1781300000002375,
+          "max": 8.435811999981524
+        },
+        "rowLockMs": {
+          "n": 100,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "authorityLockMs": {
+          "n": 100,
+          "min": 0.3559979999990901,
+          "p50": 0.6332079999992857,
+          "p95": 3.2199019999970915,
+          "p99": 5.673957999999402,
+          "max": 5.717025999998441
+        },
+        "acquisitions": {
+          "n": 100,
+          "min": 2,
+          "p50": 2,
+          "p95": 2,
+          "p99": 2,
+          "max": 2
+        },
+        "rows": {
+          "n": 100,
+          "min": 7,
+          "p50": 7,
+          "p95": 7,
+          "p99": 7,
+          "max": 7
+        },
+        "bytea": {
+          "n": 100,
+          "min": 5395,
+          "p50": 5395,
+          "p95": 5395,
+          "p99": 5395,
+          "max": 5395
+        }
+      },
+      "create_c8": {
+        "totalMs": {
+          "n": 100,
+          "min": 19.057627000001958,
+          "p50": 27.273675999997067,
+          "p95": 35.19015500000387,
+          "p99": 71.50872099999106,
+          "max": 73.35559399999329
+        },
+        "acquireMs": {
+          "n": 100,
+          "min": 0.02065999999467749,
+          "p50": 0.030724999989615753,
+          "p95": 4.23841099999845,
+          "p99": 16.720433000009507,
+          "max": 17.561215000008815
+        },
+        "sqlMs": {
+          "n": 100,
+          "min": 17.086202000034973,
+          "p50": 25.112739000003785,
+          "p95": 32.200536999996984,
+          "p99": 52.44908000002033,
+          "max": 53.75693599996157
+        },
+        "holdMs": {
+          "n": 100,
+          "min": 17.203375999990385,
+          "p50": 25.26793900001212,
+          "p95": 32.343447999999626,
+          "p99": 52.59769900000538,
+          "max": 53.92671800000244
+        },
+        "outsideConnectionMs": {
+          "n": 100,
+          "min": 1.671407999980147,
+          "p50": 1.9957440000289353,
+          "p95": 2.672403000004124,
+          "p99": 2.8672479999804636,
+          "max": 2.8942079999978887
+        },
+        "holdNonSqlMs": {
+          "n": 100,
+          "min": 0.08115899997937959,
+          "p50": 0.13688200000615325,
+          "p95": 0.1977780000306666,
+          "p99": 0.3304880000068806,
+          "max": 0.35694699999294244
+        },
+        "queries": {
+          "n": 100,
+          "min": 19,
+          "p50": 19,
+          "p95": 19,
+          "p99": 19,
+          "max": 19
+        },
+        "controlQueries": {
+          "n": 100,
+          "min": 8,
+          "p50": 8,
+          "p95": 8,
+          "p99": 8,
+          "max": 8
+        },
+        "advisoryMs": {
+          "n": 100,
+          "min": 0.4756400000042049,
+          "p50": 1.4536850000004051,
+          "p95": 5.602356000017608,
+          "p99": 6.734290999986115,
+          "max": 6.836267000006046
+        },
+        "rowLockMs": {
+          "n": 100,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "authorityLockMs": {
+          "n": 100,
+          "min": 0.3143350000027567,
+          "p50": 0.7027410000009695,
+          "p95": 5.249387999996543,
+          "p99": 6.518095999999787,
+          "max": 7.611336999994819
+        },
+        "acquisitions": {
+          "n": 100,
+          "min": 2,
+          "p50": 2,
+          "p95": 2,
+          "p99": 2,
+          "max": 2
+        },
+        "rows": {
+          "n": 100,
+          "min": 7,
+          "p50": 7,
+          "p95": 7,
+          "p99": 7,
+          "max": 7
+        },
+        "bytea": {
+          "n": 100,
+          "min": 5395,
+          "p50": 5395,
+          "p95": 5395,
+          "p99": 5395,
+          "max": 5395
+        }
+      },
+      "apply_shared_successor_c1": {
+        "totalMs": {
+          "n": 100,
+          "min": 11.116353000004892,
+          "p50": 13.4109790000075,
+          "p95": 28.403088999999454,
+          "p99": 39.18700800000806,
+          "max": 39.46084199998586
+        },
+        "acquireMs": {
+          "n": 100,
+          "min": 0.022444000001996756,
+          "p50": 0.035333999985596165,
+          "p95": 0.14172800001688302,
+          "p99": 0.21145000000251457,
+          "max": 0.29314500000327826
+        },
+        "sqlMs": {
+          "n": 100,
+          "min": 7.960992999927839,
+          "p50": 9.647519000034663,
+          "p95": 19.717797000019345,
+          "p99": 30.522891999964486,
+          "max": 33.481638000012026
+        },
+        "holdMs": {
+          "n": 100,
+          "min": 8.744657999981428,
+          "p50": 10.6687840000086,
+          "p95": 21.66705699999875,
+          "p99": 33.01896299999498,
+          "max": 35.44813599999179
+        },
+        "outsideConnectionMs": {
+          "n": 100,
+          "min": 2.2226400000072317,
+          "p50": 2.6853200000186916,
+          "p95": 5.9788510000216775,
+          "p99": 8.346181000000797,
+          "max": 12.665494000015315
+        },
+        "holdNonSqlMs": {
+          "n": 100,
+          "min": 0.7601410000352189,
+          "p50": 0.9566610000183573,
+          "p95": 2.1448489999747835,
+          "p99": 2.496071000030497,
+          "max": 3.6047990000079153
+        },
+        "queries": {
+          "n": 100,
+          "min": 20,
+          "p50": 20,
+          "p95": 20,
+          "p99": 20,
+          "max": 20
+        },
+        "controlQueries": {
+          "n": 100,
+          "min": 8,
+          "p50": 8,
+          "p95": 8,
+          "p99": 8,
+          "max": 8
+        },
+        "advisoryMs": {
+          "n": 100,
+          "min": 0.15958399999362882,
+          "p50": 0.24689299998863135,
+          "p95": 0.504203000004054,
+          "p99": 0.5458389999985229,
+          "max": 0.7558489999937592
+        },
+        "rowLockMs": {
+          "n": 100,
+          "min": 0.30716799999936484,
+          "p50": 0.44878700000117533,
+          "p95": 0.9229379999887897,
+          "p99": 1.100932000001194,
+          "max": 1.1229330000060145
+        },
+        "authorityLockMs": {
+          "n": 100,
+          "min": 0.2750010000017937,
+          "p50": 0.40540499999769963,
+          "p95": 1.190547999998671,
+          "p99": 3.682113999995636,
+          "max": 4.152908000003663
+        },
+        "acquisitions": {
+          "n": 100,
+          "min": 2,
+          "p50": 2,
+          "p95": 2,
+          "p99": 2,
+          "max": 2
+        },
+        "rows": {
+          "n": 100,
+          "min": 9,
+          "p50": 9,
+          "p95": 9,
+          "p99": 9,
+          "max": 9
+        },
+        "bytea": {
+          "n": 100,
+          "min": 10833,
+          "p50": 10833,
+          "p95": 10833,
+          "p99": 10833,
+          "max": 10833
+        }
+      },
+      "apply_shared_successor_c4": {
+        "totalMs": {
+          "n": 100,
+          "min": 23.960003000000142,
+          "p50": 28.601760999998078,
+          "p95": 47.652751000001444,
+          "p99": 70.65446299999894,
+          "max": 71.1049090000015
+        },
+        "acquireMs": {
+          "n": 100,
+          "min": 0.021140000011655502,
+          "p50": 0.04220599999825936,
+          "p95": 0.16421900001296308,
+          "p99": 0.23154999999678694,
+          "max": 0.3397149999946123
+        },
+        "sqlMs": {
+          "n": 100,
+          "min": 19.534433000022545,
+          "p50": 24.36613199999556,
+          "p95": 40.71051100001205,
+          "p99": 60.49157399999967,
+          "max": 64.3172620000114
+        },
+        "holdMs": {
+          "n": 100,
+          "min": 20.364184999998542,
+          "p50": 25.412696999992477,
+          "p95": 42.66536800000176,
+          "p99": 62.24509599999874,
+          "max": 65.81965100001253
+        },
+        "outsideConnectionMs": {
+          "n": 100,
+          "min": 2.2424579999933485,
+          "p50": 3.1015540000080364,
+          "p95": 5.337952999994741,
+          "p99": 7.305683999991743,
+          "max": 9.63573299998825
+        },
+        "holdNonSqlMs": {
+          "n": 100,
+          "min": 0.6892740000039339,
+          "p50": 1.0301070000423351,
+          "p95": 1.9548569999897154,
+          "p99": 2.562760000000708,
+          "max": 6.470281999951112
+        },
+        "queries": {
+          "n": 100,
+          "min": 20,
+          "p50": 20,
+          "p95": 20,
+          "p99": 20,
+          "max": 20
+        },
+        "controlQueries": {
+          "n": 100,
+          "min": 8,
+          "p50": 8,
+          "p95": 8,
+          "p99": 8,
+          "max": 8
+        },
+        "advisoryMs": {
+          "n": 100,
+          "min": 0.23128900000301655,
+          "p50": 0.3806789999944158,
+          "p95": 2.733068000001367,
+          "p99": 3.0209590000013122,
+          "max": 4.593703999998979
+        },
+        "rowLockMs": {
+          "n": 100,
+          "min": 0.43264800000179093,
+          "p50": 0.6253020000003744,
+          "p95": 1.0678730000072392,
+          "p99": 1.1826330000039889,
+          "max": 1.64348900000914
+        },
+        "authorityLockMs": {
+          "n": 100,
+          "min": 0.34055500000249594,
+          "p50": 0.9112480000039795,
+          "p95": 5.46552499999234,
+          "p99": 6.505338999995729,
+          "max": 6.60846400000446
+        },
+        "acquisitions": {
+          "n": 100,
+          "min": 2,
+          "p50": 2,
+          "p95": 2,
+          "p99": 2,
+          "max": 2
+        },
+        "rows": {
+          "n": 100,
+          "min": 9,
+          "p50": 9,
+          "p95": 9,
+          "p99": 9,
+          "max": 9
+        },
+        "bytea": {
+          "n": 100,
+          "min": 10833,
+          "p50": 10833,
+          "p95": 10833,
+          "p99": 10833,
+          "max": 10833
+        }
+      },
+      "apply_shared_successor_c8": {
+        "totalMs": {
+          "n": 100,
+          "min": 23.246440999995684,
+          "p50": 45.36400799998955,
+          "p95": 49.78709699999308,
+          "p99": 50.43819300000905,
+          "max": 51.39616800000658
+        },
+        "acquireMs": {
+          "n": 100,
+          "min": 0.020206000001053326,
+          "p50": 0.03361600000062026,
+          "p95": 0.21946400000888389,
+          "p99": 0.36258400000224356,
+          "max": 0.43527699999685865
+        },
+        "sqlMs": {
+          "n": 100,
+          "min": 19.37637499999255,
+          "p50": 41.481008000002475,
+          "p95": 45.60228700003063,
+          "p99": 46.696421999964514,
+          "max": 47.60147500000312
+        },
+        "holdMs": {
+          "n": 100,
+          "min": 20.222819000016898,
+          "p50": 42.373712999993586,
+          "p95": 46.48029399999359,
+          "p99": 47.92926299999817,
+          "max": 48.58937000000151
+        },
+        "outsideConnectionMs": {
+          "n": 100,
+          "min": 2.235214000000269,
+          "p50": 2.827074000000721,
+          "p95": 3.6765270000032615,
+          "p99": 4.668755000006058,
+          "max": 5.154022000002442
+        },
+        "holdNonSqlMs": {
+          "n": 100,
+          "min": 0.6966810000012629,
+          "p50": 0.9198179999657441,
+          "p95": 1.341902999964077,
+          "p99": 1.5446909999882337,
+          "max": 1.904324999981327
+        },
+        "queries": {
+          "n": 100,
+          "min": 20,
+          "p50": 20,
+          "p95": 20,
+          "p99": 20,
+          "max": 20
+        },
+        "controlQueries": {
+          "n": 100,
+          "min": 8,
+          "p50": 8,
+          "p95": 8,
+          "p99": 8,
+          "max": 8
+        },
+        "advisoryMs": {
+          "n": 100,
+          "min": 0.14471599999524187,
+          "p50": 0.4004760000098031,
+          "p95": 4.303524000002653,
+          "p99": 5.492203999994672,
+          "max": 5.540129999993951
+        },
+        "rowLockMs": {
+          "n": 100,
+          "min": 0.3997780000063358,
+          "p50": 0.6685430000070482,
+          "p95": 1.089445000005071,
+          "p99": 2.4418680000089807,
+          "max": 2.932725999999093
+        },
+        "authorityLockMs": {
+          "n": 100,
+          "min": 0.4062080000003334,
+          "p50": 4.099296000000322,
+          "p95": 9.736288000000059,
+          "p99": 10.438284000003478,
+          "max": 12.502580000000307
+        },
+        "acquisitions": {
+          "n": 100,
+          "min": 2,
+          "p50": 2,
+          "p95": 2,
+          "p99": 2,
+          "max": 2
+        },
+        "rows": {
+          "n": 100,
+          "min": 9,
+          "p50": 9,
+          "p95": 9,
+          "p99": 9,
+          "max": 9
+        },
+        "bytea": {
+          "n": 100,
+          "min": 10833,
+          "p50": 10833,
+          "p95": 10833,
+          "p99": 10833,
+          "max": 10833
+        }
+      },
+      "same_key_pairs_c8": {
+        "totalMs": {
+          "n": 100,
+          "min": 16.37348700000439,
+          "p50": 30.653671999985818,
+          "p95": 79.3096130000049,
+          "p99": 91.98641800000041,
+          "max": 92.7650539999886
+        },
+        "acquireMs": {
+          "n": 100,
+          "min": 0.024018000010983087,
+          "p50": 0.03894600000057835,
+          "p95": 1.1786029999930179,
+          "p99": 2.3517900000006193,
+          "max": 2.7780739999871003
+        },
+        "sqlMs": {
+          "n": 100,
+          "min": 13.826996000032523,
+          "p50": 27.925000000017462,
+          "p95": 71.15381700001308,
+          "p99": 82.5606060000282,
+          "max": 87.83257800001593
+        },
+        "holdMs": {
+          "n": 100,
+          "min": 14.035373999999138,
+          "p50": 28.065958999999566,
+          "p95": 71.91995399999723,
+          "p99": 82.88403499999549,
+          "max": 88.25662799998827
+        },
+        "outsideConnectionMs": {
+          "n": 100,
+          "min": 1.673836999994819,
+          "p50": 2.256968000001507,
+          "p95": 4.632619000010891,
+          "p99": 6.8626660000009,
+          "max": 9.737572000012733
+        },
+        "holdNonSqlMs": {
+          "n": 100,
+          "min": 0.06038500000431668,
+          "p50": 0.14459300000453368,
+          "p95": 0.4240499999723397,
+          "p99": 1.0205450000357814,
+          "max": 1.5663100000383565
+        },
+        "queries": {
+          "n": 100,
+          "min": 11,
+          "p50": 11,
+          "p95": 19,
+          "p99": 19,
+          "max": 19
+        },
+        "controlQueries": {
+          "n": 100,
+          "min": 8,
+          "p50": 8,
+          "p95": 8,
+          "p99": 8,
+          "max": 8
+        },
+        "advisoryMs": {
+          "n": 100,
+          "min": 0.4899709999881452,
+          "p50": 6.556582999997772,
+          "p95": 16.741552000006777,
+          "p99": 25.646653999996488,
+          "max": 30.104693999994197
+        },
+        "rowLockMs": {
+          "n": 100,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "authorityLockMs": {
+          "n": 100,
+          "min": 0.38282600000093225,
+          "p50": 0.7528800000000047,
+          "p95": 5.789378999994369,
+          "p99": 8.30598600000667,
+          "max": 34.48585500000627
+        },
+        "acquisitions": {
+          "n": 100,
+          "min": 2,
+          "p50": 2,
+          "p95": 2,
+          "p99": 2,
+          "max": 2
+        },
+        "rows": {
+          "n": 100,
+          "min": 6,
+          "p50": 6,
+          "p95": 7,
+          "p99": 7,
+          "max": 7
+        },
+        "bytea": {
+          "n": 100,
+          "min": 229,
+          "p50": 229,
+          "p95": 5395,
+          "p99": 5395,
+          "max": 5395
+        }
+      },
+      "same_row_pairs_c8": {
+        "totalMs": {
+          "n": 32,
+          "min": 38.32212199999776,
+          "p50": 53.16385699999228,
+          "p95": 57.291468999988865,
+          "p99": null,
+          "max": 57.56402900000103
+        },
+        "acquireMs": {
+          "n": 32,
+          "min": 0.024150999990524724,
+          "p50": 0.04538499999034684,
+          "p95": 0.39373099998920225,
+          "p99": null,
+          "max": 0.4934090000024298
+        },
+        "sqlMs": {
+          "n": 32,
+          "min": 34.56272999999055,
+          "p50": 48.20901900000172,
+          "p95": 52.23482299996249,
+          "p99": null,
+          "max": 52.72405799999251
+        },
+        "holdMs": {
+          "n": 32,
+          "min": 35.49263800001063,
+          "p50": 49.32944299999508,
+          "p95": 53.58170199999586,
+          "p99": null,
+          "max": 54.0545429999911
+        },
+        "outsideConnectionMs": {
+          "n": 32,
+          "min": 2.49067600001581,
+          "p50": 3.075815000003786,
+          "p95": 4.364364000008209,
+          "p99": null,
+          "max": 5.247516000003088
+        },
+        "holdNonSqlMs": {
+          "n": 32,
+          "min": 0.7799310000118567,
+          "p50": 1.0157039999903645,
+          "p95": 1.3741879999579396,
+          "p99": null,
+          "max": 1.5239749999745982
+        },
+        "queries": {
+          "n": 32,
+          "min": 15,
+          "p50": 15,
+          "p95": 20,
+          "p99": null,
+          "max": 20
+        },
+        "controlQueries": {
+          "n": 32,
+          "min": 8,
+          "p50": 8,
+          "p95": 8,
+          "p99": null,
+          "max": 8
+        },
+        "advisoryMs": {
+          "n": 32,
+          "min": 0.23751399999309797,
+          "p50": 0.4190050000033807,
+          "p95": 4.698350999999093,
+          "p99": null,
+          "max": 4.817051000005449
+        },
+        "rowLockMs": {
+          "n": 32,
+          "min": 0.5074530000129016,
+          "p50": 1.0162700000073528,
+          "p95": 8.193937999996706,
+          "p99": null,
+          "max": 8.283294000008027
+        },
+        "authorityLockMs": {
+          "n": 32,
+          "min": 0.45681199998944066,
+          "p50": 2.987102999992203,
+          "p95": 6.986487000001944,
+          "p99": null,
+          "max": 16.122132000004058
+        },
+        "acquisitions": {
+          "n": 32,
+          "min": 2,
+          "p50": 2,
+          "p95": 2,
+          "p99": null,
+          "max": 2
+        },
+        "rows": {
+          "n": 32,
+          "min": 8,
+          "p50": 8,
+          "p95": 9,
+          "p99": null,
+          "max": 9
+        },
+        "bytea": {
+          "n": 32,
+          "min": 10248,
+          "p50": 10248,
+          "p95": 10833,
+          "p99": null,
+          "max": 10833
+        }
+      }
+    },
+    "optimization_justified": true,
+    "public_latency_measured": false,
+    "production_sla_validated": false,
+    "findings": {
+      "GF-PERF-01": "connection_retention",
+      "GF-PERF-02": "replay_codec_profile",
+      "GF-PERF-03": "event_loop_interference",
+      "GF-PERF-04": "sql_cardinality",
+      "GF-PERF-05": "control_roundtrips",
+      "GF-PERF-06": "pool_sizing_deferred"
+    }
+  },
+  "operational_code_changed": false,
+  "full_08e_completed": false
+}
