@@ -20,7 +20,7 @@ const pesos=computed(()=>pesosEnabled(denomination.value));
 const references=computed(()=>referenceChoices(draft));
 const preparedDraft=computed(()=>review.snapshot ? JSON.parse(review.snapshot) as Obj : null);
 const locked=computed(()=>busy.value||working.value);
-const ready=computed(()=>!!review.preview&&!!preparedDraft.value&&!locked.value&&!reconciliation.value&&catalog.value.length<16&&(!empty.value||allowEmpty.value));
+const ready=computed(()=>!!review.preview&&!!preparedDraft.value&&!locked.value&&!reconciliation.value&&(lab.institutional||catalog.value.length<16)&&(!empty.value||allowEmpty.value));
 function changed(){dirty.value=true;issue.value=null;allowEmpty.value=false;invalidateReview(review);}
 async function go(index:number){if(locked.value)return;step.value=index;await nextTick();heading.value?.focus();}
 async function showIssue(value:DraftIssue){issue.value=value;const index=stepForPath(value.path);if(index>=0)step.value=index;await nextTick();const field=document.getElementById(fieldId(value.path));if(field instanceof HTMLElement)field.focus();else heading.value?.focus();}
@@ -46,7 +46,7 @@ async function confirm(){
 onBeforeRouteLeave(()=>!working.value&&(!dirty.value||window.confirm('El borrador no se guarda al salir. ¿Querés abandonar el formulario?')));
 </script>
 <template>
-  <div class="page-head"><div><p class="eyebrow">Laboratorio / Nuevo proyecto</p><h1>Crear proyecto propio</h1><p class="muted mt-2">Simulación nominal temporal. No constituye fondos ni autoriza operaciones efectivas.</p></div><RouterLink class="button-secondary" to="/">Volver al catálogo</RouterLink></div>
+  <div class="page-head"><div><p class="eyebrow">Laboratorio / Nuevo proyecto</p><h1>Crear proyecto propio</h1><p class="muted mt-2">Simulación nominal. No constituye fondos ni autoriza operaciones efectivas.</p></div><RouterLink class="button-secondary" to="/">Volver al catálogo</RouterLink></div>
   <section class="panel p-4 md:p-6 mb-5">
     <p class="muted text-sm mb-2">Paso {{ step+1 }} de {{ finalStep+1 }}</p>
     <nav aria-label="Pasos de creación" class="flex flex-wrap gap-2 mb-4"><button v-for="(s,index) in draftSteps" :key="s.title" :class="step===index?'button-primary':'button-secondary'" type="button" :disabled="locked" :aria-current="step===index?'step':undefined" @click="go(index)">{{ index+1 }}. {{ s.title }}</button><button :class="step===finalStep?'button-primary':'button-secondary'" type="button" :disabled="locked" :aria-current="step===finalStep?'step':undefined" @click="go(finalStep)">6. Revisión</button></nav>
@@ -63,9 +63,9 @@ onBeforeRouteLeave(()=>!working.value&&(!dirty.value||window.confirm('El borrado
       <button class="button-secondary justify-self-start" type="button" :disabled="locked||(empty&&!allowEmpty)" @click="prepare">Preparar borrador en el servidor</button>
       <DraftEconomicReview v-if="review.preview && preparedDraft" :snapshot="preparedDraft" :preview="review.preview" />
       <p v-if="reconciliation" class="notice notice-error">Reconciliá la escritura pendiente en el aviso general antes de confirmar. No reenvíes una solicitud indeterminada.</p>
-      <p v-if="catalog.length>=16" class="notice">El catálogo temporal está completo.</p>
-      <button class="button-primary justify-self-start" type="button" :disabled="!ready" @click="confirm">Confirmar creación temporal</button>
-      <p class="muted text-xs">Después de un intento de confirmación se exige una nueva preparación. El escenario constituido debe exportarse para conservarlo.</p>
+      <p v-if="!lab.institutional && catalog.length>=16" class="notice">El catálogo temporal está completo.</p>
+      <button class="button-primary justify-self-start" type="button" :disabled="!ready" @click="confirm">{{ lab.institutional ? 'Confirmar creación durable' : 'Confirmar creación temporal' }}</button>
+      <p class="muted text-xs">Después de un intento de confirmación se exige una nueva preparación. {{ lab.institutional ? 'El escenario se registra en el workspace autorizado.' : 'El escenario constituido debe exportarse para conservarlo.' }}</p>
     </div>
     <div class="flex flex-wrap justify-between gap-2 mt-5"><button class="button-secondary" type="button" :disabled="locked||step===0" @click="go(step-1)">Anterior</button><button class="button-primary" type="button" :disabled="locked||step===finalStep" @click="go(step+1)">Siguiente</button></div>
   </section>

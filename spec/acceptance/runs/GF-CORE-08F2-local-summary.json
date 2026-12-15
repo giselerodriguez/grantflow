@@ -1,0 +1,113 @@
+{
+  "increment": "GF-CORE-08F2",
+  "status": "INSTITUTIONAL_VUE_ADAPTER_VALIDATED",
+  "base_commit": "3bea940672cdd9a6d8712b5a7dfa7011755e009d",
+  "base_summary_sha256": "710b4138c2c751bca9ebeb0953eacd82e4b12526a804c4962654c8481527bf7a",
+  "manifest_sha256": "7ba3539bcb3a398d97c4a065453dd36eb8eab3eae6252d7236dff73651e212d9",
+  "delta_sha256": "51e7547fa1d44cfb0bd7a6302ef838aad22ce3fc1ddb4cad30636e24cf6ecfea",
+  "accepted_at_utc": "2026-12-15T02:05:19.960888+00:00",
+  "new_files_sha256": {
+    "infra/postgres/tests/014_institutional_vue_acceptance.py": "e9526884a1544298ddd888952ef7ca2250e95d0a8d03d17b86051168354c5e60",
+    "off-chain/frontend-vue/src/InstitutionalRoot.vue": "5eb3834e17f5acb880a51235e47d69d3875cc9bb6efc03e59b991641af036bd5",
+    "off-chain/frontend-vue/src/InstitutionalWorkspace.vue": "04708d3c682314fa990485f428d49d81a446d48627e5384ed8301d997cdf8513",
+    "off-chain/frontend-vue/src/api/institutional-journal.ts": "85095d75d4eca44e374ff121ecef050e4af908ab57a48a2d6cd884c051ac36ae",
+    "off-chain/frontend-vue/src/api/institutional.test.mjs": "669fcc759fa3cfdd15291afc7e3eae0f312c67bdd9e5fe70c556112daa10300a",
+    "off-chain/frontend-vue/src/api/institutional.ts": "dcbf867a8c998eebdbaf9f6895acbf05912db24b91abf2c989c29c10b45abce8",
+    "off-chain/institutional-http/tests/f2-queries.test.mjs": "ea36ac1caa6679c64c0470bd7e8038ed40e1b5e6c07f67c3eadb4dc5dc10ae59",
+    "spec/GF-CORE-08F2-institutional-vue.md": "a7ea047aa9de63bbe83fcf600df9f3c48f5485ec8948da50673f4067520d5a56",
+    "spec/acceptance/audit/GF-CORE-08F2-container.txt": "95834cf02ff105fc32d71c75ea1c5086a78165853f5f9335ed15f981cae94ac0"
+  },
+  "replaced_files_after_sha256": {
+    "infra/identity/run-keycloak-lab.py": "94b4caf60b6c312530cc95633e9d5e991d130e578a1e65bb3784a4fa5386e0ea",
+    "off-chain/frontend-vue/src/App.vue": "6130896dd0a2c45e3bc86a2428fcaf3f36d07599d139a554a800b92a2f169e0c",
+    "off-chain/frontend-vue/src/api/client.ts": "c150f85e93e5ce4f90609fc0492521a0f19417e790357546880083978170c1ca",
+    "off-chain/frontend-vue/src/components/DraftEconomicReview.vue": "fe9b6cfb840f57dc2237a6e526cffdf5328f4a77cb10a59f412b0f1ca7c6a290",
+    "off-chain/frontend-vue/src/composables/lab.ts": "58804700889b50e9e3a18f49e9480678fbdeffed2f3f63cccd78a6b79558ec56",
+    "off-chain/frontend-vue/src/main.ts": "72bab088ff44016b1debf72a2da021ba0b20df8e073d61c2ddff19e04574c168",
+    "off-chain/frontend-vue/src/views/HistoryView.vue": "cd8524db705f0dbfb13387d42ef5af1065c3eebc1b62e60e2be337c25d9361a9",
+    "off-chain/frontend-vue/src/views/ProjectDraftView.vue": "04f3a29bca6c0ef875fe52624fdc56e9ff4f68ea2af6038bfb7f4e9c345f6455",
+    "off-chain/frontend-vue/src/views/ProjectsView.vue": "525a6dfb37ae4b70a75fa1ffcbba653831e25fd7a033d274165d5513d8be9663",
+    "off-chain/frontend-vue/vite.config.ts": "2cbccd22ab69518466e5befe0d45e19312ec7aa01a0f1b0a6d29b6456744cbff",
+    "off-chain/institutional-http/server.mjs": "1308f8a8538568cfbdacb0bf52474b1322e6db9272fb22463affd1783057cc86",
+    "off-chain/institutional-http/start.mjs": "cf62f8a2c20d8ff88d3fbb2a1e34f2c03c70ce04f43fe647de33dfdcc4b781fa",
+    "off-chain/institutional-http/tests/keycloak-postgres.test.mjs": "a9dc543027e81bcd4ae45b47b9c2a34f0086dffe9faa8b656567c430e358984a",
+    "off-chain/persistence-postgres/compute-executor.mjs": "c351f7c5eed3711aac4d99db0660750bc6444128e0f059dab5f97a620f7afccf",
+    "off-chain/persistence-postgres/institutional-gateway.mjs": "4f5eee38099be810b2d99f1182cc6a6db45735db983b3f9c950b8e70b4191668",
+    "off-chain/persistence-postgres/reader.mjs": "9ac8ba9dcf4991a2fb12cd0c950db2a815587ebf3ae9384d7a47e5e4107fed4f",
+    "off-chain/persistence-postgres/scenario-compute.mjs": "495dbc2cbe1d6f79e7632a565df07a7515e5bc66eca2ba1b188c5fada9d9348e"
+  },
+  "logs": {
+    "client": {
+      "path": "spec/acceptance/runs/GF-CORE-08F2-client-20261215T020158Z.txt",
+      "sha256": "4c705e7f9daf266fdcb65be9655e030dd8cf2235a1d22cddec0949895bee6a8c",
+      "exit_code": 0
+    },
+    "queries": {
+      "path": "spec/acceptance/runs/GF-CORE-08F2-queries-20261215T020201Z.txt",
+      "sha256": "21e2cc5934ab19268aae2bfce99bced4180641e918e3038d1fa18b1617e81661",
+      "exit_code": 0
+    },
+    "vue-build": {
+      "path": "spec/acceptance/runs/GF-CORE-08F2-vue-build-20261215T020207Z.txt",
+      "sha256": "a643ac6fffa866c4a7c8a42175157a2a330b6233a7e8ed3ffa24fd4d8393744c",
+      "exit_code": 0
+    },
+    "keycloak-postgres": {
+      "path": "spec/acceptance/runs/GF-CORE-08F2-keycloak-postgres-20261215T020216Z.txt",
+      "sha256": "e5171c140dbf7cf9255135ecc9f89cd815225ce6ed2ddd4e4b9e955dca2333d1",
+      "exit_code": 0
+    }
+  },
+  "test_results": {
+    "client": {
+      "pass": 6,
+      "fail": 0,
+      "validated": true
+    },
+    "queries": {
+      "pass": 4,
+      "fail": 0,
+      "validated": true
+    },
+    "vue-build": {
+      "pass": 0,
+      "fail": 0,
+      "validated": true
+    },
+    "keycloak-postgres": {
+      "pass": 5,
+      "fail": 0,
+      "validated": true
+    }
+  },
+  "previous_distinct_tests_accredited": 533,
+  "new_node_tests": 12,
+  "new_unit_tests": 10,
+  "new_postgres_integration_tests": 2,
+  "regression_tests_reexecuted": 3,
+  "total_local_tests_executed": 15,
+  "cumulative_distinct_tests_accredited": 545,
+  "cumulative_sql_control_groups_accredited": 25,
+  "full_08d_completed": true,
+  "full_08e_completed": true,
+  "full_08f_completed": false,
+  "current_state": {
+    "real_oidc_local_lab": true,
+    "http_authorization_local_lab": true,
+    "vue_both_profiles_built": true,
+    "institutional_adapter_real_http_sql_validated": true,
+    "browser_indexeddb_real_validated": false,
+    "hypothetical_only": true,
+    "effective_financial_authorization": false,
+    "public_http_measured": false,
+    "production_ready": false,
+    "pending": [
+      "browser Vue IndexedDB reload and tabs",
+      "HTTP mixed load AUTH-12",
+      "TLS and production security",
+      "public latency and RSS budget",
+      "SP financial environments and common conformance"
+    ]
+  },
+  "next_increment": "GF-CORE-08F3"
+}

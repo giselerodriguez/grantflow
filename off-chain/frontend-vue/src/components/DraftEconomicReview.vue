@@ -19,7 +19,7 @@ function windowText(raw: unknown) {
   <section class="panel p-4 grid gap-4 min-w-0" aria-labelledby="draft-preview-heading">
     <h3 id="draft-preview-heading">Previsualización validada · simulación hipotética</h3>
     <p>{{ preview.info.label }} · {{ preview.info.id }}</p>
-    <p class="muted text-sm">Estos términos corresponden a la copia exacta preparada por el servidor. Confirmar crea un escenario temporal, no concede autoridad efectiva ni constituye fondos.</p>
+    <p class="muted text-sm">Estos términos corresponden a la copia exacta preparada por el servidor. {{ preview.scope==='InstitutionalHypothetical' ? 'Confirmar registra un escenario durable' : 'Confirmar crea un escenario temporal' }}, no concede autoridad efectiva ni constituye fondos.</p>
     <div class="grid gap-2 sm:grid-cols-2">
       <div class="panel p-3">Capital constituido: <strong>{{ money(preview.preview.totals.capital.$bigint) }}</strong></div>
       <div class="panel p-3">Demanda económica: <strong>{{ money(preview.preview.economicDemand.$bigint) }}</strong></div>

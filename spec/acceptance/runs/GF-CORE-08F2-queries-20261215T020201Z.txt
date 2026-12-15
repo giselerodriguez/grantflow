@@ -1,0 +1,13 @@
+✔ F2 authorized query uses original core; one snapshot and release before worker (95.240413ms)
+✔ F2 denied, stale or failed COMMIT cannot dispatch computation (0.979961ms)
+✔ F2 example and draft are read-authorized and never persist (41.621774ms)
+✔ F2 HTTP new routes validate fixed version targets and changed session before gateway (74.002396ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 309.52666
+EXIT_CODE=0

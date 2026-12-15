@@ -1,0 +1,11 @@
+GF-CORE-08F2 — validación independiente (Node 22.16.0)
+Cliente institucional: 6/6 nuevas, journal simulado.
+Consultas autorizadas: 4/4 nuevas, executor real y SQL simulado.
+HTTP F1: 12/12 regresiones.
+Executor E3: 7/7 regresiones.
+Contratos Vue existentes: 11/11 regresiones.
+HTTP borrador existente: 7/7 regresiones.
+Total: 47/47 (10 nuevas, 37 regresiones).
+TypeScript 5.8.3: comprobación estricta aislada del cliente y journal; comprobación del composable con declaración mínima temporal de Vue. No equivale a vue-tsc.
+Chromium: intento bloqueado por política administrativa de acceso al servidor local (ERR_BLOCKED_BY_ADMINISTRATOR). No se acredita IndexedDB real.
+Sin pnpm/Vue instalados ni Docker en el entorno independiente. Compilaciones Vue y Keycloak/PostgreSQL real pendientes de ejecución local.

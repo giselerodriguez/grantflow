@@ -1,6 +1,6 @@
 import {AuthorityDenied,withAuthorizedRead,withAuthorizedPreparation} from './authority-transaction.mjs';
 import {decodeCanonical} from './codec.mjs';
-import {assembleRestoreSnapshot,replayRestoreSnapshot,inspectCaptured,historyCaptured,verifiedArchive} from './scenario-compute.mjs';
+import {assembleRestoreSnapshot,replayRestoreSnapshot,inspectCaptured,historyCaptured,verifiedArchive,queryScenario} from './scenario-compute.mjs';
 export {replayRestoreSnapshot} from './scenario-compute.mjs';
 import {SCENARIO_LIMITS} from '../application/scenario-lab.mjs';
 const hash=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x);
@@ -93,6 +93,22 @@ function buildReader(workspace,run,runRestore,runReceipt,compute){
       if(!r)return null;require(hash(r.request_digest)&&['Applied','Rejected'].includes(r.outcome)&&['create','import','fork','apply','remove'].includes(r.action),'stored_receipt');
       require(r.scenario_id===null||uuid(r.scenario_id),'stored_receipt');require(r.result_head===null?r.result_revision===null:hash(r.result_head)&&revision(r.result_revision)&&uuid(r.scenario_id),'stored_receipt');
       require(r.outcome!=='Applied'||r.result_head!==null,'stored_receipt');return {...r,response:decodeCanonical(r.response)};});},
+    query(action,args){
+      const simple=action==='example'||action==='prepareDraft';
+      require(simple||['plan','revision','closing','compare'].includes(action),'query_action');
+      const targets=simple?[]:action==='compare'?[args[0],args[1]]:[args[0]];
+      for(const t of targets){target(t.scenarioId);pin(t.expected);}
+      const argument=action==='example'?null:args.at(-1);
+      const work=async task=>{
+        // One authorized repeatable-read transaction, both comparison sides pinned.
+        const captured=await runRestore(async c=>{
+          const results=[];for(const t of targets)results.push(await loadRestoreSnapshot(c,workspace,t.scenarioId,t.expected));return results;
+        });
+        if(captured.some(x=>!x))return null;
+        const input={action,captured,argument};return task?task('query',input):queryScenario(input);
+      };
+      return compute?compute.withSlot(work):work(null);
+    },
     // DTO verificable para transporte; no intenta clonar el handle privado del núcleo.
     restoreArchive(s,p){target(s);p=pin(p);const capture=()=>runRestore(c=>loadRestoreSnapshot(c,workspace,s,p));
       return compute?compute.withSlot(async task=>task('restore',await capture())):capture().then(verifiedArchive);},

@@ -14,11 +14,17 @@ const page=n=>Number.isInteger(n)&&n>=1&&n<=50;
 const id=s=>typeof s==='string'&&/^[A-Za-z0-9._:-]{1,128}$/.test(s);
 const meta=m=>shape(m,['id','label'])&&id(m.id)&&text(m.label,256);
 const fail=(status,code)=>{throw new HTTPError(status,code);};
-const routes=Object.freeze({list:'light',head:'light',receipt:'light',inspect:'page',history:'page',restoreArchive:'heavy',create:'heavy',apply:'heavy',fork:'heavy',import:'heavy',remove:'heavy'});
+const routes=Object.freeze({list:'light',head:'light',receipt:'light',inspect:'page',history:'page',restoreArchive:'heavy',create:'heavy',apply:'heavy',fork:'heavy',import:'heavy',remove:'heavy',example:'heavy',prepareDraft:'heavy',plan:'heavy',revision:'heavy',closing:'heavy',compare:'heavy'});
 const writes=new Set(['create','apply','fork','import','remove']);
 const fields={create:['key','genesis','metadata'],apply:['key','scenarioId','expected','operation'],fork:['key','scenarioId','expected','metadata'],remove:['key','scenarioId','expected']};
 function validArgs(action,a){
  if(!Array.isArray(a))return false;
+ const obj=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
+ const target=t=>shape(t,['scenarioId','expected'])&&uuid(t.scenarioId)&&pin(t.expected);
+ if(action==='example')return a.length===0;
+ if(action==='prepareDraft')return a.length===1&&obj(a[0]);
+ if(['plan','revision','closing'].includes(action))return a.length===2&&target(a[0])&&obj(a[1]);
+ if(action==='compare')return a.length===3&&target(a[0])&&target(a[1])&&a[0].scenarioId!==a[1].scenarioId&&obj(a[2]);
  if(action==='list')return a.length===1&&shape(a[0],['after','pageSize'])&&(a[0].after===null||id(a[0].after))&&page(a[0].pageSize);
  if(['head','receipt'].includes(action))return a.length===1&&uuid(a[0]);
  if(['inspect','restoreArchive'].includes(action))return a.length===2&&uuid(a[0])&&pin(a[1]);
@@ -73,13 +79,14 @@ export function createInstitutionalServer({origin,oidc,execute,staticFiles=new M
      return await redirect(res,'/',[cookieValue(pendingName,'',0),cookieValue(sessionName,fresh,900)]);
    }
    if(target.search)fail(400,'unexpected_query');
-   if(method==='POST'&&path==='/auth/logout'){if(req.headers['transfer-encoding']||Number(req.headers['content-length']??0)!==0)fail(400,'unexpected_body');session.logout(sid,pid);return await json(res,200,{status:'logged_out'},{'Set-Cookie':[cookieValue(sessionName,'',0),cookieValue(pendingName,'',0)]});}
+   if(method==='POST'&&path==='/auth/logout'){if(req.headers['x-gf-principal']!==undefined&&session.get(sid)?.principal!==req.headers['x-gf-principal'])fail(409,'session_changed');if(req.headers['transfer-encoding']||Number(req.headers['content-length']??0)!==0)fail(400,'unexpected_body');session.logout(sid,pid);return await json(res,200,{status:'logged_out'},{'Set-Cookie':[cookieValue(sessionName,'',0),cookieValue(pendingName,'',0)]});}
    if(method==='GET'&&staticFiles.has(path)){const file=staticFiles.get(path);return await send(res,200,file.bytes,{'Content-Type':file.type});}
    if(method==='GET'&&path==='/api/institutional/v1/session'){const who=session.get(sid);if(!who)fail(401,'authentication_required');return await json(res,200,{principal:who.principal,expires:who.expires,mode:'Hypothetical',effectiveAuthorization:false});}
    const match=/^\/api\/institutional\/v1\/workspaces\/([a-f0-9-]{36})\/([A-Za-z]+)$/.exec(path);
    if(!match||!uuid(match[1])||!Object.hasOwn(routes,match[2]))fail(404,'route_not_found');
    if(method!=='POST')fail(405,'method_not_allowed');
    const who=session.get(sid);if(!who)fail(401,'authentication_required');
+   if(req.headers['x-gf-principal']!==undefined&&req.headers['x-gf-principal']!==who.principal)fail(409,'session_changed');
    const [,workspace,action]=match,k=routes[action];if(active[k]>=limits[k])fail(503,'admission_busy');active[k]++;kind=k;
    let args;
    if(action==='import'){
@@ -87,7 +94,7 @@ export function createInstitutionalServer({origin,oidc,execute,staticFiles=new M
      const bytes=await boundedBody(req,MAX,'application/vnd.grantflow.archive+json');let archive;try{archive=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(bytes);}catch{fail(400,'invalid_body');}
      args=[{key,expectedDigest,archive}];
    }else{
-     const bytes=await boundedBody(req,['create','apply'].includes(action)?MAX:4096,'application/json');try{args=decodeCanonical(bytes);}catch{fail(400,'invalid_body');}
+     const bytes=await boundedBody(req,['create','apply','prepareDraft','revision','closing','plan','compare'].includes(action)?MAX:4096,'application/json');try{args=decodeCanonical(bytes);}catch{fail(400,'invalid_body');}
      if(!validArgs(action,args))fail(400,'invalid_request');
    }
    // Revalidación de sesión después de recibir el body y antes de gateway/SQL.

@@ -53,10 +53,10 @@ export class UnconfirmedWrite extends Error {
   }
 }
 export type DraftPreview = {
-  draftDigest: string; info: ScenarioInfo; scope: 'LocalTemporary';
+  draftDigest: string; info: ScenarioInfo; scope: 'LocalTemporary'|'InstitutionalHypothetical';
   preview: { totals: ScenarioView['totals']; economicDemand: WireAmount; needs: number; agreements: number; archiveBytes: number };
 };
-export function createClient(transport: typeof fetch = fetch) {
+export function createClient(transport: typeof fetch = fetch, scope: DraftPreview['scope'] = 'LocalTemporary') {
   async function call(action: string, fields: Obj, expected: string | string[]): Promise<Obj> {
     const response = await transport('/api', {
       method: 'POST', headers: { 'Content-Type': 'application/json', 'X-GrantFlow-Local': '1' },
@@ -99,7 +99,7 @@ export function createClient(transport: typeof fetch = fetch) {
   return {
     async list(): Promise<ScenarioInfo[]> {
       const r = await call('list', {}, 'Listed');
-      if (!Array.isArray(r.scenarios) || r.scenarios.length > 16) throw Error('Catálogo inválido');
+      if (!Array.isArray(r.scenarios) || r.scenarios.length > (scope==='LocalTemporary'?16:50)) throw Error('Catálogo inválido');
       const items = r.scenarios.map(info);
       if (new Set(items.map(x => x.id)).size !== items.length) throw Error('Catálogo duplicado');
       return items;
@@ -112,19 +112,19 @@ export function createClient(transport: typeof fetch = fetch) {
         throw Error(`${r.path}: ${draftRejectionMessage(r.reason)}`);
       }
       const i = info(r.info), meta = object(draft.metadata), p = object(r.preview), totals = object(p.totals);
-      if (r.scope !== 'LocalTemporary' || r.effectiveAuthorization !== false || !isDigest(r.draftDigest) || i.id !== meta.id || i.label !== meta.label || i.operationCount !== 0 || i.parent !== null) throw Error('Preparación de borrador incompatible');
+      if (r.scope !== scope || r.effectiveAuthorization !== false || !isDigest(r.draftDigest) || i.id !== meta.id || i.label !== meta.label || i.operationCount !== 0 || i.parent !== null) throw Error('Preparación de borrador incompatible');
       if (!Array.isArray(draft.needs) || !Array.isArray(draft.agreements) || p.needs !== draft.needs.length || p.agreements !== draft.agreements.length || typeof p.archiveBytes !== 'number' || !Number.isSafeInteger(p.archiveBytes) || p.archiveBytes <= 0 || p.archiveBytes > 16*1024*1024) throw Error('Resumen de borrador incompatible');
       const values = {capital:amount(totals.capital),disbursed:amount(totals.disbursed),returned:amount(totals.returned),remaining:amount(totals.remaining)};
       if (Object.values(values).some(v=>v.$bigint!=='0')) throw Error('Génesis con capital implícito');
-      return {scope:'LocalTemporary',draftDigest:r.draftDigest,info:i,preview:{totals:values,economicDemand:amount(p.economicDemand),needs:draft.needs.length,agreements:draft.agreements.length,archiveBytes:p.archiveBytes}};
+      return {scope,draftDigest:r.draftDigest,info:i,preview:{totals:values,economicDemand:amount(p.economicDemand),needs:draft.needs.length,agreements:draft.agreements.length,archiveBytes:p.archiveBytes}};
     },
     async confirmDraft(draft: Obj, prepared: DraftPreview): Promise<ScenarioInfo> {
       const meta = object(draft.metadata);
-      if (prepared.scope!=='LocalTemporary' || !isDigest(prepared.draftDigest) || prepared.info.id!==meta.id || prepared.info.label!==meta.label || prepared.info.operationCount!==0 || prepared.info.parent!==null) throw Error('Revisá nuevamente el borrador');
+      if (prepared.scope!==scope || !isDigest(prepared.draftDigest) || prepared.info.id!==meta.id || prepared.info.label!==meta.label || prepared.info.operationCount!==0 || prepared.info.parent!==null) throw Error('Revisá nuevamente el borrador');
       return write(async()=>{
         const r=await call('confirmDraft',{draft,expectedDigest:prepared.draftDigest},'Created');
         const i=info(r.info);
-        if (r.scope!=='LocalTemporary'||r.effectiveAuthorization!==false||r.draftDigest!==prepared.draftDigest||i.id!==prepared.info.id||i.label!==prepared.info.label||i.root!==prepared.info.root||i.head!==prepared.info.head||i.operationCount!==0||i.parent!==null) throw Error('Confirmación de borrador incompatible');
+        if (r.scope!==scope||r.effectiveAuthorization!==false||r.draftDigest!==prepared.draftDigest||i.id!==prepared.info.id||i.label!==prepared.info.label||i.root!==prepared.info.root||i.head!==prepared.info.head||i.operationCount!==0||i.parent!==null) throw Error('Confirmación de borrador incompatible');
         return i;
       },`Creación de ${prepared.info.id}`);
     },

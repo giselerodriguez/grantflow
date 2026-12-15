@@ -1,4 +1,6 @@
 import {constants,openSync,fstatSync,readFileSync,closeSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+import {loadBuiltAssets} from '../frontend-vue/assets.mjs';
 import {isAbsolute} from 'node:path';
 import {openReaderPool} from '../persistence-postgres/connection.mjs';
 import {openWriterPool} from '../persistence-postgres/writer-connection.mjs';
@@ -13,7 +15,8 @@ try{
  const origin=process.env.GF_INSTITUTIONAL_ORIGIN??'http://127.0.0.1:8787',issuer=process.env.GF_OIDC_ISSUER;
  const oidc=await createOIDC({issuer,clientId:process.env.GF_OIDC_CLIENT_ID??'grantflow-institutional',clientSecret:secret(process.env.GF_OIDC_CLIENT_SECRET_FILE),redirectURI:origin+'/auth/callback',local:true});
  reader=await openReaderPool();writer=await openWriterPool();compute=createComputeExecutor({size:1});
- app=createInstitutionalServer({origin,oidc,execute:createSessionGateway({issuer,readerPool:reader,writerPool:writer,compute})});
+ const staticFiles=process.env.GF_INSTITUTIONAL_UI==='1'?loadBuiltAssets(fileURLToPath(new URL('../frontend-vue/build/institutional/',import.meta.url))):undefined;
+ app=createInstitutionalServer({origin,oidc,...(staticFiles?{staticFiles}:{}),execute:createSessionGateway({issuer,readerPool:reader,writerPool:writer,compute})});
  await app.listen();console.log('GrantFlow institucional (laboratorio loopback): '+origin);
  for(const signal of ['SIGINT','SIGTERM'])process.once(signal,()=>{void close().catch(()=>{process.exitCode=1;});});
 }catch{console.error('GF institutional: startup_failed');await close();process.exitCode=1;}

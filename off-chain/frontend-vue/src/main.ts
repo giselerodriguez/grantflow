@@ -4,6 +4,7 @@ import ClosingView from './views/ClosingView.vue';
 import { createApp } from 'vue';
 import { createRouter, createWebHashHistory } from 'vue-router';
 import App from './App.vue';
+import InstitutionalRoot from './InstitutionalRoot.vue';
 import SimulationView from './views/SimulationView.vue';
 import ProjectsView from './views/ProjectsView.vue';
 import ProjectDraftView from './views/ProjectDraftView.vue';
@@ -30,4 +31,7 @@ const router = createRouter({ history: createWebHashHistory(), routes: [
   { path: '/cierre', component: ClosingView },
   { path: '/:pathMatch(.*)*', redirect: '/' },
 ] });
-createApp(App).provide(labKey, createLab()).use(router).mount('#app');
+const institutional=import.meta.env.MODE==='institutional';
+const app=createApp(institutional?InstitutionalRoot:App);
+if(!institutional)app.provide(labKey,createLab());
+app.use(router).mount('#app');

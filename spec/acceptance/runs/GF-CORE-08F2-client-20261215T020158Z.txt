@@ -1,0 +1,15 @@
+✔ F2 catalogue keyset pages, UUID/version pins and exact archive export (28.24191ms)
+✔ F2 lost response survives new client; exact receipt reconciles without replay (6.934511ms)
+✔ F2 absent receipt is not rollback; explicit same-key retry and no new request (5.600956ms)
+✔ F2 receipt mismatch and altered persisted body fail closed (5.392706ms)
+✔ F2 pending scope isolation and failed reservation prevent POST mutation (3.360065ms)
+✔ F2 session endpoint accepts only authenticated hypothetical identity (0.629773ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 191.964043
+EXIT_CODE=0

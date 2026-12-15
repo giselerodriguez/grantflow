@@ -1,7 +1,7 @@
 import {Worker} from 'node:worker_threads';
 import {serialize,deserialize} from 'node:v8';
 const MAX=64*1024*1024;
-const kinds=new Set(['restore','inspect','history','mutation']);
+const kinds=new Set(['restore','inspect','history','mutation','query']);
 export class ComputeUnavailable extends Error{constructor(code='compute_busy'){super(code);this.name='ComputeUnavailable';}}
 // Operador confiable, una instancia por proceso. No cola, sin fallback/reintento.
 export function createComputeExecutor({size=1,timeoutMs=60000}={}){

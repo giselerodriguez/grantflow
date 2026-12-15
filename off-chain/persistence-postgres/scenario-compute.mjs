@@ -1,4 +1,7 @@
 // Funciones deterministas de preparación; sin cliente SQL, identidad ni credenciales.
+import {prepareProjectDraft} from "../application/project-draft.mjs";
+import {exampleGenesis} from "../frontend/example.mjs";
+import {prepareScenarioAllocation,prepareScenarioRevision,prepareScenarioClosing,compareScenarios} from "../application/scenario-lab.mjs";
 import {encodeCanonical,decodeCanonical,domainDigest} from './codec.mjs';
 import {SCENARIO_IDENTITY,SCENARIO_LIMITS,createScenario,appendScenarioOperation,importScenario,exportScenario,inspectScenario,forkScenario} from '../application/scenario-lab.mjs';
 const hash=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x);
@@ -89,7 +92,25 @@ case 'import':{
       return {...p,genesisSnapshot,genesisBytes:encodeCanonical(b.genesis),identityBytes:encodeCanonical(b.identity),heads,previous,snapshots,operations,positions};
     }
 default:throw Error('compute_action');}}
+// Read-only calculations on exactly the captured authorized versions.
+export function queryScenario({action,captured=[],argument}){
+  if(action==='example')return {status:'Example',genesis:exampleGenesis()};
+  if(action==='prepareDraft'){
+    const p=prepareProjectDraft(argument);if(p.status!=='PreparedGenesis')return p;
+    return {...p,scope:'InstitutionalHypothetical',draftDigest:domainDigest('grantflow/institutional-draft/v1',{draft:argument,root:p.info.root,head:p.info.head,identity:p.info.identity})};
+  }
+  const states=captured.map(c=>replayRestoreSnapshot(assembleRestoreSnapshot(c)));
+  if(states.some(s=>!s))return null;
+  switch(action){
+    case 'plan':return prepareScenarioAllocation(states[0].scenario,argument);
+    case 'revision':return prepareScenarioRevision(states[0].scenario,argument);
+    case 'closing':return prepareScenarioClosing(states[0].scenario,argument);
+    case 'compare':return compareScenarios(states[0].scenario,states[1].scenario,argument);
+    default:throw Error('compute_action');
+  }
+}
 export function computeTask(kind,input){switch(kind){
+case 'query':return queryScenario(input);
 case 'restore':return verifiedArchive(input);
 case 'inspect':return inspectCaptured(input);
 case 'history':return historyCaptured(input.captured,input.after,input.pageSize);

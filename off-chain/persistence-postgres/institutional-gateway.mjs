@@ -43,6 +43,7 @@ export class InstitutionalRequestFailed extends Error{constructor(){super('insti
 export function createInstitutionalGateway({readerPool,writerPool,compute=null,...identity}){
   const authenticate=createIdentityVerifier(identity);
   const writes=new Set(['create','apply','fork','import','remove']);
+  const queries=Object.freeze({example:0,prepareDraft:1,plan:2,revision:2,closing:2,compare:3});
   const lengths=Object.freeze({list:1,head:1,inspect:2,history:3,restore:2,restoreArchive:2,receipt:1});
   return Object.freeze({async execute(request){
     try{
@@ -54,6 +55,7 @@ export function createInstitutionalGateway({readerPool,writerPool,compute=null,.
         if(args.length!==1)throw new AuthorityDenied();
         return await createWriter(writerPool,workspace,actor,{compute})[action](args[0]);
       }
+      if(Object.hasOwn(queries,action)){if(args.length!==queries[action])throw new AuthorityDenied();return await createReader(readerPool,workspace,actor,{compute}).query(action,args);}
       if(!Object.hasOwn(lengths,action)||args.length!==lengths[action])throw new AuthorityDenied();
       return await createReader(readerPool,workspace,actor,{compute})[action](...args);
     }catch(error){

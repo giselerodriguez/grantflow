@@ -13,7 +13,7 @@ def port():
 def private(path,obj,mode=0o600):
     with path.open('x') as f:json.dump(obj,f);f.write('\n')
     path.chmod(mode)
-def main():
+def main(f2=False):
     if not os.environ.get('GF_POSTGRES_READER_PASSWORD_FILE') or not os.environ.get('GF_POSTGRES_WRITER_PASSWORD_FILE'):raise RuntimeError('exportar rutas de credenciales PostgreSQL de laboratorio')
     # No pull implícito. Ejecutar el ID inmutable de la imagen local comprobada.
     image=run('docker','image','inspect',IMAGE,'--format','{{.Id}}')
@@ -39,8 +39,8 @@ def main():
                 if run('docker','inspect','--format','{{.State.Running}}',cid)!='true':raise RuntimeError('Keycloak stopped before discovery')
                 time.sleep(1)
             else:raise RuntimeError('Keycloak discovery timeout')
-            env={**os.environ,'GF_F1_OIDC_FIXTURE_FILE':str(credentials)}
-            p=subprocess.run(['node','--test','--test-reporter=spec','tests/keycloak-postgres.test.mjs'],cwd=ROOT/'off-chain/institutional-http',env=env,timeout=240,check=False)
+            env={**os.environ,'GF_F1_OIDC_FIXTURE_FILE':str(credentials),'GF_F2_INTEGRATION':'1' if f2 else '0'}
+            p=subprocess.run(['node',*(['--experimental-strip-types'] if f2 else []),'--test','--test-reporter=spec','tests/keycloak-postgres.test.mjs'],cwd=ROOT/'off-chain/institutional-http',env=env,timeout=240,check=False)
             if p.returncode:raise RuntimeError('Keycloak/PostgreSQL tests failed')
             print('PASS F1 OIDC real + PostgreSQL',flush=True)
         finally:
@@ -49,5 +49,7 @@ def main():
                 if actual!=name:raise RuntimeError('contenedor ajeno: no se elimina')
                 run('docker','rm','-f','-v',cid,timeout=40);print('PASS F1 contenedor OIDC descartado',flush=True)
 if __name__=='__main__':
-    try:main()
+    try:
+        if sys.argv[1:] not in ([],['--f2']):raise RuntimeError('argumentos invalidos')
+        main(sys.argv[1:]==['--f2'])
     except Exception as e:print('FAIL F1 '+str(e),file=sys.stderr);sys.exit(1)
