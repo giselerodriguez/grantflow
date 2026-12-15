@@ -1,0 +1,33 @@
+{
+  "contract": "grantflow/conformance/dual-adaptive/v1",
+  "economic_profile": "dual-adaptive/v1",
+  "reference_api": "hypothetical-settlement-reference/v2",
+  "projection_api": "hypothetical-allocation-projection/v2",
+  "required_environments": ["SP-Reference", "SP-PostgreSQL", "SP-Cardano"],
+  "quantities": {
+    "json": "canonical-unsigned-decimal",
+    "capital_asset": "ADA",
+    "asset_unit": "lovelace",
+    "budget_currency": "project-fixed",
+    "budget_unit": "quanta-per-minor-unit",
+    "capital_bits_per_commitment": 64,
+    "line_amount_bits": 64,
+    "Q_p_q_bits": 64,
+    "budget_counter_bits": 256,
+    "time": "integer milliseconds, half-open windows",
+    "conversion": "q divides Q; gcd(p,q)=1; k=p*(Q/q); b=k*l"
+  },
+  "limits": {"atomic_lines": 16, "agreements": 512, "commitments": 512, "needs": 512, "categories": 8192, "relations": 8192, "financial_rules": 512, "income_events": 4096, "settlement_orders": 4096, "historical_lines": 65536},
+  "required_operations": ["OpenProject", "CommitFunds", "ExpandFunds", "PrepareAllocation", "PrepareSettlement", "Settle", "ReviseRate", "ReviseAgreement", "ReviseValuation", "ReviseAuthorization", "BeginClosing", "RetireCommitment", "FinishClosing", "ReadObservation"],
+  "rule_formulas": ["FIXED", "PERCENTAGE", "CAPPED_PERCENTAGE"],
+  "rule_effects": ["ContributionObligation", "AuthorizationMaximum"],
+  "atomicity": "Atomic",
+  "economic_evidence": ["scope-and-profile", "stable-income-id-and-amount", "order-id-and-line-identity", "logical-predecessor-and-successor", "rate-id-version-source-authority-evidence-window", "agreement-commitment-valuation-authorization-versions", "consent-actors-content-and-evidence", "actual-payment-recipient-and-asset-amount", "historical-recognized-quanta", "refund-owner-and-asset-amount", "terminal-marker"],
+  "environment_contracts": {
+    "SP-Reference": {"mode": "Hypothetical", "effect": "isolated-model-transition", "evidence": "explicit-hypotheses-and-ordered-trace", "custody": "none"},
+    "SP-PostgreSQL": {"mode": "Effective", "effect": "institutional-accounting-transition", "evidence": "authenticated-income-authority-transaction-and-durable-receipt", "custody": "requires-explicit-external-contract"},
+    "SP-Cardano": {"mode": "Effective", "effect": "native-asset-transfer-when-confirmed", "evidence": "authenticated-ledger-state-order-signatures-payments-and-confirmation", "custody": "validator-and-ledger"}
+  },
+  "unsupported_in_this_cut": ["automatic-partitioning", "changing-formula-base-or-rule-authority-after-genesis", "live-external-fact-authentication-in-reference", "changing-profile-of-existing-capital", "multi-asset", "mandatory-equity-objective"],
+  "status": "contract-for-next-adapters-not-cross-environment-certification"
+}

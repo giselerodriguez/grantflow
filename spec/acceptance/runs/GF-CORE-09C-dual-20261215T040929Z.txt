@@ -1,0 +1,24 @@
+PASS 09C 12 checkpoints duales: C=20 D=7 R=13 S=0 P=44
+✔ 09C Reference dual: 12 checkpoints de constitución, ampliación, cotización, revisiones, recuperación y cierre (32.540216ms)
+✔ 09C perfil y modalidad cerrados; nominal histórico no acepta dual (2.525119ms)
+✔ 09C ampliación: ingreso explícito, no altera titular, plazo, consumos ni admite replay (5.731845ms)
+✔ 09C cotización: identidad, fuente, autoridad, versión y consentimiento; no repricing (5.921196ms)
+✔ 09C referencia dual rechaza conversión, destino, versión, intervalo, falta de consentimiento y replay (9.446634ms)
+✔ 09C GM+AE+SP dual: 100/7 reconoce 98, sin redondear FULL_REQUIRED (15.54143ms)
+✔ 09C obligación y máximo coexisten; promesa no crea capital y máximo se agrega entre compromisos (5.988517ms)
+✔ 09C control de intervalo incluye compromiso, acuerdo, valoración, autorización y regla (7.850235ms)
+✔ 09C reducción de límites bajo históricos, autorización obsoleta, recuperación sin cotización vigente (3.79651ms)
+✔ 09C verificador detecta ingreso y reconocimiento adulterados y predecesor vencido (5.688425ms)
+✔ 09C no partición automática, límites de líneas y unidades; ramas aisladas (7.22126ms)
+✔ 09C máximos de fórmula por categoría y relación no se duplican por línea (14.87196ms)
+✔ 09C base compartida no admite dos importes para una misma identidad y versión (0.711386ms)
+✔ 09C representación dual canónica y aislamiento de código nominal (12.733854ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 287.662261
+EXIT_CODE=0

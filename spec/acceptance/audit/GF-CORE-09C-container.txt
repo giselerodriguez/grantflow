@@ -1,0 +1,103 @@
+GF-CORE-09C independent validation; Node v22.16.0
+Base source hashes 1922/1922 verified from 09A/09B manifests. Actual 09A/09B acceptance summaries not present in snapshot; runtime requires exact actual 09B HEAD and summary, derives 09A summary hash from 09B. No fabricated local evidence.
+Legacy SCENARIO_IDENTITY codeDigest before and after: 4351f7eb81b308691646260b7a2971cfb1411af89169af2f920afd3579cf4be7
+PASS 09C 12 checkpoints duales: C=20 D=7 R=13 S=0 P=44
+✔ 09C Reference dual: 12 checkpoints de constitución, ampliación, cotización, revisiones, recuperación y cierre (27.655521ms)
+✔ 09C perfil y modalidad cerrados; nominal histórico no acepta dual (3.105889ms)
+✔ 09C ampliación: ingreso explícito, no altera titular, plazo, consumos ni admite replay (5.944895ms)
+✔ 09C cotización: identidad, fuente, autoridad, versión y consentimiento; no repricing (4.120721ms)
+✔ 09C referencia dual rechaza conversión, destino, versión, intervalo, falta de consentimiento y replay (4.762951ms)
+✔ 09C GM+AE+SP dual: 100/7 reconoce 98, sin redondear FULL_REQUIRED (13.772903ms)
+✔ 09C obligación y máximo coexisten; promesa no crea capital y máximo se agrega entre compromisos (2.889512ms)
+✔ 09C control de intervalo incluye compromiso, acuerdo, valoración, autorización y regla (4.802701ms)
+✔ 09C reducción de límites bajo históricos, autorización obsoleta, recuperación sin cotización vigente (2.774919ms)
+✔ 09C verificador detecta ingreso y reconocimiento adulterados y predecesor vencido (2.592554ms)
+✔ 09C no partición automática, límites de líneas y unidades; ramas aisladas (2.98743ms)
+✔ 09C máximos de fórmula por categoría y relación no se duplican por línea (5.121442ms)
+✔ 09C base compartida no admite dos importes para una misma identidad y versión (0.193963ms)
+✔ 09C representación dual canónica y aislamiento de código nominal (16.16276ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 217.203682
+
+
+gf-core09a-conformance
+PASS 09A 16 checkpoints; C=12M D=10M R=2M S=0
+✔ 09A Reference: 16 checkpoints económicos independientes, históricos y cierre (50.395819ms)
+✔ 09A igualdad de totales no oculta destinatario, autoridad ni vigencia alterados (19.656706ms)
+✔ 09A el verificador independiente rechaza conservación y consumos adulterados (13.47849ms)
+✔ 09A históricos y orden de transiciones no se ocultan por normalización (40.31717ms)
+✔ 09A orden físico de colecciones identificadas no exige igualdad (2.466101ms)
+✔ 09A cantidades canónicas y duplicados: falla cerrado (1.710838ms)
+✔ 09A no se acepta etiqueta efectiva, perfil desconocido ni omisión de actores (7.172241ms)
+✔ 09A fixture reproducible e independiente de mutación de entradas (6.832146ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 239.631245
+
+gf-core09b-conformance
+PASS 09B ingresos y admisibilidad histórica: 16 checkpoints
+PASS 09B aritmética dual: 1728 combinaciones de tasas y residuos
+✔ 09B Reference: ingresos observados y admisibilidad histórica de 16 checkpoints (68.586092ms)
+✔ 09B conservación sin procedencia, duplicación, omisión y titular adulterado (3.17947ms)
+✔ 09B vigencias al ejecutar, no las vigencias de una revisión posterior (15.094947ms)
+✔ 09B agreementVersion y decoder comparten representación entera estricta (0.69398ms)
+✔ 09B oráculo dual: representabilidad, división euclidiana y FULL_REQUIRED (1.693161ms)
+✔ 09B comparación exhaustiva acotada con aritmética dual existente (38.946158ms)
+✔ 09B reconocimiento histórico exacto y resistencia al fraccionamiento (1.445306ms)
+✔ 09B intervalo de liquidación debe quedar íntegro dentro de todas las vigencias (1.014505ms)
+✔ 09B SP real rechaza límite agregado aun con líneas individuales válidas y conserva estado (3.111147ms)
+✔ 09B SP real FULL_REQUIRED, atomicidad, identidad y replay (3.189145ms)
+✔ 09B SP real vencimiento exclusivo y devolución independiente del cierre (3.454176ms)
+✔ 09B SP real no acepta perfil dual mediante etiqueta o denominación nominal (2.854489ms)
+✔ 09B revisión histórica: autoridad, facultad, evidencia y conservación del consumo (4.053753ms)
+✔ 09B SP real revisión conserva pago, invalida autorización y bloquea gasto tras reducir límite (3.425332ms)
+✔ 09B proyección dual y AE reales: 100/7 no se redondea a cobertura íntegra (9.72923ms)
+✔ 09B plan dual real, dos tasas históricas y conservación de ambas unidades (2.313049ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 276.146414
+
+gf-core06-scenario
+✔ creación hipotética registra origen, versión y huella sin capital (6.592154ms)
+✔ ramas de origen común reproducen los cuatro máximos y el cierre financiero (67.2723ms)
+✔ persistencia guarda operaciones y no copias financieras importables (5.352178ms)
+✔ reproducción en otro proceso y bytes canónicos idénticos (62.584827ms)
+✔ replay, cabeza obsoleta y evidencia ausente no agregan operaciones (5.303684ms)
+✔ entradas y vistas no exponen estado mutable ni permiten estado plano (1.551257ms)
+✔ identidad de rama no cambia identificadores económicos ni consentimiento previo (4.562103ms)
+✔ comparación exige mismo origen y tiempo común no anterior (5.250594ms)
+✔ selección íntegra inviable no se traduce en asignación cero (4.664447ms)
+✔ manipulación sin recalcular huella y huella externa distinta se rechazan (5.777692ms)
+✔ huella recalculada no permite inventar saldos ni cabezas (10.878248ms)
+✔ cambio de versión o huella de implementación impide reproducción (5.467712ms)
+✔ procedencia de bifurcación exige prefijo reproducido (6.583571ms)
+✔ modo efectivo y estados arbitrarios no se importan ni ejecutan (7.266884ms)
+✔ codec rechaza duplicados, enteros no canónicos y claves reservadas (5.462745ms)
+✔ getters, arrays dispersos, ciclos y archivo excesivo se rechazan (47.337399ms)
+✔ cantidades superiores al entero seguro se preservan sin ambigüedad (5.554473ms)
+✔ informe comparativo conserva parámetros y se verifica tras restaurar ambas ramas (17.938541ms)
+✔ archivo con fuente instalada distinta se rechaza en un proceso independiente (60.830233ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 427.698263

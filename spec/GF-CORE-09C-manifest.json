@@ -1,0 +1,39 @@
+{
+  "base_commit": "093939759d0a08c83408a10780e4e5e965d832d4",
+  "base_summary_sha256": "69bfe88c013273ba5eda70214dca365fbde3b4c44684de627b18b9626531d68a",
+  "deleted_files": [],
+  "increment": "GF-CORE-09C",
+  "independent_validation": {
+    "actual_base_summaries_available": false,
+    "base_source_files_verified": 1922,
+    "legacy_code_digest_unchanged": true,
+    "new_pass": 14,
+    "new_tests": 14,
+    "regression_09a": 8,
+    "regression_09b": 16,
+    "regression_nominal_scenario": 19
+  },
+  "legacy_scenario_code_digest": "4351f7eb81b308691646260b7a2971cfb1411af89169af2f920afd3579cf4be7",
+  "new_files_sha256": {
+    "infra/conformance/accept-09c.py": "25b7dcf312d25fde90717a1ae0259a6aaddccd8bb6d691f9833d908648c53bee",
+    "off-chain/application/allocation-projection-v2.mjs": "4f02336aadda77cf70cddf4089075a1104b51f1daf5692ba965e84863ad8d36a",
+    "off-chain/application/dual-workflow.mjs": "289421bc4e44edb60a950d73855791f625fc10eb02b03e704dda4e74119cdcff",
+    "off-chain/conformance/dual-reference-check.mjs": "4e955f9ff9801485839b84a7674b315dad3e4352fbb501826302a3ddd4c06227",
+    "off-chain/conformance/dual-vector.mjs": "51e5f87466587427d0d926abc51d510b324e12e5bf0848666a37b5b0a31927f4",
+    "off-chain/governance-model/dual-profile.mjs": "e94a38f3403db6eebbf5828d6f0a47a9e95cefda217766709fbefb4bc44b152e",
+    "off-chain/settlement-reference/v2.mjs": "f9a3c12011d0684d39d6639c3814a742515acf49b1df2e6916594bfdb2007d09",
+    "off-chain/tests/gf-core09c-dual.test.mjs": "740dccf673230fdbb9cafafdcb189bbc70499ec9b5f03697ff73cbb84322d364",
+    "spec/GF-CORE-09C-common-profile.md": "09216136b00441adb3991891276753046f709f50aee4fa5e7bfff55d21fb4d41",
+    "spec/GF-CORE-09C-profile.json": "fea3ed38fb33891fd9bb4201c4ed9a7860e6274f2db44e65cc59d0aff7eee8ef",
+    "spec/acceptance/audit/GF-CORE-09C-container.txt": "decaa944cceb82ddbfd8dd13cf74553753f89ca64b2f7925bf6a174fbf98ad11"
+  },
+  "previous_a_manifest_sha256": "4423cbe887155a754d9f09280d198aeb6126f308d389a196754de7cbb071e9ad",
+  "previous_b_log": {
+    "path": "spec/acceptance/runs/GF-CORE-09B-adversarial-20261215T035250Z.txt",
+    "sha256": "b71202ea30626fdf7fe14803e30583cde3d8186efa4a1c8f21bd88ac6d1e551b"
+  },
+  "previous_b_manifest_sha256": "679688afbb5bafd1fa5b297b2c4b388a34e3b2244facd45a9d8d92d2c7f12ede",
+  "replaced_files_after_sha256": {},
+  "replaced_files_before_sha256": {},
+  "scope": "dual-adaptive/v1 Atomic reference and common contract cut; no cross-environment or effective validation"
+}

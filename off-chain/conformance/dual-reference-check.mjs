@@ -1,0 +1,53 @@
+// Verificación independiente de observaciones duales; no importa SP, GM ni AE.
+import assert from 'node:assert/strict';
+import {canonicalQuantity} from './check.mjs';
+import {verifyIncome} from './historical-check.mjs';
+import {rateFactor,verifyDualHistory} from './dual-check.mjs';
+const encode=o=>JSON.parse(JSON.stringify(o,(_,v)=>typeof v==='bigint'?String(v):v));
+const add=(m,k,v)=>m.set(k,(m.get(k)??0n)+v);
+const unique=(rows,key)=>{const m=new Map(rows.map(r=>[r[key],r]));assert.equal(m.size,rows.length);return m;};
+export function verifyDualObservation(s,info,receipts,lifecycle,revisions=[]){
+ assert.equal(s.profile,'dual-adaptive/v1');assert.equal(s.mode,'Hypothetical');assert.equal(info.effectiveAuthorization,false);
+ const genesis=info.hypotheses[0];assert.equal(genesis.kind,'HypotheticalGenesis');
+ const events=[...info.hypotheses.slice(1),...receipts,...lifecycle,...revisions];const next=unique(events,'previousSnapshotId'),heads=new Set([genesis.snapshotId]);let head=genesis.snapshotId,at=genesis.at;
+ for(let i=0;i<events.length;i++){const event=next.get(head);assert(event&&!heads.has(event.snapshotId),'traza causal');const time=event.at??event.context?.at;assert(typeof time==='bigint'&&time>=at,'orden histórico');at=time;head=event.snapshotId;heads.add(head);}
+ assert.equal(head,s.snapshotId,'cabeza causal');assert.equal(head,info.snapshotId);assert.equal(at,s.context.at);
+ const evidenceIds=new Set();const evidence=[...info.hypotheses.map(h=>h.id),...info.rates.map(r=>r.evidenceId),...s.financialRules.map(r=>r.rule.evidenceId),...events.flatMap(e=>(e.evidence??[]).map(x=>x.id??x.evidenceId)),...revisions.map(r=>r.bundleId)];for(const id of evidence){assert(typeof id==='string'&&id.length&&!evidenceIds.has(id),'evidencia repetida');evidenceIds.add(id);}
+ const cs=unique(s.commitments,'commitmentId'),ns=unique(s.needs,'needId'),as=unique(s.agreements,'agreementId');
+ verifyIncome(encode({commitments:s.commitments,contributions:info.hypotheses.filter(x=>x.kind==='HypotheticalContribution').map(x=>({...x,evidenceId:x.id}))}));
+ const d=new Map(),p=new Map(),h=new Map(),rc=new Map(),cats=new Map(),rels=new Map(),refunds=new Map();
+ const rates=info.rates.map(r=>({...r,rateId:JSON.stringify([r.rateId,String(r.version)]),Q:s.Q}));
+ const known=new Map(rates.map(r=>[r.rateId,r]));const paymentRows=[];let recognized=0n;
+ assert.deepEqual(info.rates.at(-1),s.rate);for(let i=0;i<info.rates.length;i++){const r=info.rates[i];assert.equal(r.version,BigInt(i+1));assert.equal(r.rateId,s.rate.rateId);assert.equal(r.authorityId,s.rate.authorityId);}
+ unique(receipts,'orderId');
+ for(const o of receipts){assert.equal(o.effectiveAuthorization,false);assert.equal(o.mode,'Hypothetical');assert.equal(o.atomicity,'Atomic');assert.equal(o.Q,s.Q);const rateId=JSON.stringify([o.rate.rateId,String(o.rate.version)]),r=known.get(rateId);assert(r);assert.deepEqual(r,{...o.rate,rateId,Q:o.Q});const k=rateFactor(encode(r));assert.equal(k,o.k);assert(r.validFrom<=o.at&&o.at<o.validUntil&&o.validUntil<=r.validUntil);let total=0n,b=0n;const payments=new Map(),actors=new Set(),pairs=new Set();
+  for(const l of o.lines){const c=cs.get(l.commitmentId),n=ns.get(l.needId),a=c&&as.get(c.agreementId);assert(c&&n&&a&&c.funderId===a.funderId&&l.recipientId===n.recipientId);assert(l.amount>0n);const pair=JSON.stringify([c.commitmentId,n.needId]);assert(!pairs.has(pair));pairs.add(pair);assert.equal(l.recognizedQuanta,k*l.amount);total+=l.amount;b+=l.recognizedQuanta;add(d,c.commitmentId,l.amount);add(rc,c.commitmentId,l.recognizedQuanta);add(p,n.needId,l.recognizedQuanta);add(h,a.agreementId,l.recognizedQuanta);add(cats,JSON.stringify([a.agreementId,n.categoryId]),l.recognizedQuanta);add(rels,JSON.stringify([a.agreementId,n.needId]),l.recognizedQuanta);add(payments,l.recipientId,l.amount);actors.add(c.funderId);actors.add(n.authorizationAuthorityId);paymentRows.push({paymentId:`${o.orderId}:${paymentRows.length}`,orderId:o.orderId,rateId,rateVersion:r.version,rateEvidenceId:r.evidenceId,at:o.at,lovelace:l.amount,recognizedQuanta:l.recognizedQuanta});}
+  assert.equal(o.total,total);assert.equal(o.recognizedTotal,b);recognized+=b;assert.deepEqual([...actors].sort(),o.evidence.map(e=>e.actorId).sort());for(const e of o.evidence)assert.equal(e.intentDigest,o.intentDigest);assert.equal(o.payments.length,payments.size);for(const row of o.payments){assert.equal(row.amount,payments.get(row.recipientId));payments.delete(row.recipientId);}assert.equal(payments.size,0);
+ }
+ verifyDualHistory(encode({Q:s.Q,rates,payments:paymentRows,paid:recognized}));
+ for(const r of lifecycle.filter(x=>x.kind==='HypotheticalRetirement')){const c=cs.get(r.commitmentId);assert(c&&c.refundOwnerId===r.refundOwnerId);assert.deepEqual(r.payments,r.amount?[{recipientId:c.refundOwnerId,amount:r.amount}]:[]);add(refunds,c.commitmentId,r.amount);}
+ for(const c of cs.values()){assert.equal(c.disbursed,d.get(c.commitmentId)??0n);assert.equal(c.recognized,rc.get(c.commitmentId)??0n);assert.equal(c.returned,refunds.get(c.commitmentId)??0n);}
+ for(const n of ns.values())assert.equal(n.paid,p.get(n.needId)??0n);
+ for(const a of as.values()){assert.equal(a.spent,h.get(a.agreementId)??0n);for(const row of a.categories)assert.equal(row.spent,cats.get(JSON.stringify([a.agreementId,row.categoryId]))??0n);for(const row of a.needs)assert.equal(row.spent,rels.get(JSON.stringify([a.agreementId,row.needId]))??0n);}
+}
+// Se comprueba el predecesor verdadero de la liquidación, no el estado final.
+export function verifyDualPredecessor(s,o){
+ assert.equal(o.previousSnapshotId,s.snapshotId);assert.equal(s.project.phase,'Open');assert(o.at>=s.context.at&&o.at<o.validUntil);assert.deepEqual(o.rate,s.rate);
+ const active=w=>assert(w.validFrom<=o.at&&o.validUntil<=w.validUntil,'vigencia histórica');active(s.project);active(s.rate);
+ const cs=unique(s.commitments,'commitmentId'),as=unique(s.agreements,'agreementId'),ns=unique(s.needs,'needId');const d=new Map(),b=new Map(),aSpend=new Map(),catSpend=new Map(),relSpend=new Map(),byScope=new Map();
+ const k=rateFactor(encode({...s.rate,Q:s.Q}));assert.equal(o.k,k);assert.equal(o.Q,s.Q);
+ for(const l of o.lines){const c=cs.get(l.commitmentId),a=as.get(c.agreementId),n=ns.get(l.needId);assert.equal(c.status,'Live');for(const w of [c,a,n.valuation,n.authorization])active(w);assert.deepEqual([l.commitmentVersion,l.agreementVersion,l.agreementEvidenceId,l.valuationVersion,l.valuationEvidenceId,l.authorizationVersion,l.authorizationEvidenceId],[c.version,a.version,a.evidenceId,n.valuation.version,n.valuation.evidenceId,n.authorization.version,n.authorization.evidenceId]);assert.equal(n.authorization.valuationVersion,n.valuation.version);assert.equal(n.authorization.valuationEvidenceId,n.valuation.evidenceId);assert.equal(l.recipientId,n.recipientId);assert(l.amount>0n);assert.equal(l.recognizedQuanta,l.amount*k);const cat=a.categories.find(r=>r.categoryId===n.categoryId),rel=a.needs.find(r=>r.needId===n.needId&&r.categoryId===n.categoryId);assert(cat&&rel);byScope.set(JSON.stringify([a.agreementId,'Agreement',a.agreementId]),[a,'totalLimit',aSpend]);byScope.set(JSON.stringify([a.agreementId,'Category',cat.categoryId]),[cat,'limit',catSpend]);byScope.set(JSON.stringify([a.agreementId,'Need',rel.needId]),[rel,'limit',relSpend]);add(d,c,l.amount);add(b,n,l.recognizedQuanta);add(aSpend,a,l.recognizedQuanta);add(catSpend,cat,l.recognizedQuanta);add(relSpend,rel,l.recognizedQuanta);}
+ const residual=(l,h)=>l>h?l-h:0n;for(const [c,v] of d)assert(v<=c.remaining);for(const [n,v] of b){assert(v<=residual(n.valuation.amount,n.paid)&&v<=residual(n.authorization.limit,n.paid));if(n.coverage==='FULL_REQUIRED')assert.equal(v,residual(n.valuation.amount,n.paid));}for(const [a,v] of aSpend)assert(v<=residual(a.totalLimit,a.spent));for(const rows of [catSpend,relSpend])for(const [r,v] of rows)assert(v<=residual(r.limit,r.spent));
+ // Oráculo acotado de máximos sobre la base agregada declarada. No evalúa exigibilidad jurídica.
+ for(const {rule,base} of s.financialRules){if(rule.effect!=='AuthorizationMaximum')continue;const target=byScope.get(JSON.stringify([rule.agreementId,rule.scopeKind,rule.scopeId]));if(!target)continue;const [row,,charges]=target;active(rule);assert.equal(rule.baseId,base.baseId);assert.equal(rule.baseVersion,base.version);const f=rule.formula;let limit;if(f.kind==='FIXED')limit=f.amount;else{assert(['PERCENTAGE','CAPPED_PERCENTAGE'].includes(f.kind));assert.equal(rule.rounding,'FLOOR');limit=base.amount*f.p/f.q;if(f.kind==='CAPPED_PERCENTAGE'&&f.cap<limit)limit=f.cap;}assert(charges.get(row)<=residual(limit,row.spent),'máximo de fórmula histórico');}
+}
+
+// Representación de intercambio del corpus: sólo cantidades canónicas; no es
+// un parser público de JSON ni acredita autenticidad de los hechos.
+const quantityFields=new Set(['validFrom','validUntil','at','version','baseVersion','agreementVersion','commitmentVersion','valuationVersion','authorizationVersion','rateVersion','beforeVersion','afterVersion','capital','disbursed','returned','remaining','amount','limit','totalLimit','spent','paid','total','recognized','recognizedQuanta','recognizedTotal','lovelace','Q','p','q','k','cap','exigibleFrom','dueAt']);
+export function canonicalDualObservation(value,key=''){
+ if(quantityFields.has(key))return canonicalQuantity(value,key);
+ if(Array.isArray(value)){assert.equal(Object.getPrototypeOf(value),Array.prototype);assert.equal(Reflect.ownKeys(value).length,value.length+1);const a=Array.from({length:value.length},(_,i)=>{const d=Object.getOwnPropertyDescriptor(value,String(i));assert(d?.enumerable&&'value'in d);return canonicalDualObservation(d.value);});const keys={agreements:['agreementId'],needs:['needId'],commitments:['commitmentId'],categories:['categoryId'],grants:['grantId'],payments:['recipientId'],lines:['commitmentId','needId'],agreementRevisionPolicies:['agreementId']};if(keys[key]){const id=x=>JSON.stringify(keys[key].map(k=>{assert(typeof x[k]==='string'&&x[k].length);return x[k];}));assert.equal(new Set(a.map(id)).size,a.length,'identidades duplicadas');a.sort((x,y)=>id(x)<id(y)?-1:id(x)>id(y)?1:0);}return a;}
+ if(value!==null&&typeof value==='object'){assert.equal(Object.getPrototypeOf(value),Object.prototype);const keys=Reflect.ownKeys(value);assert(keys.every(k=>typeof k==='string'&&!['__proto__','constructor','prototype'].includes(k)));return Object.fromEntries(keys.sort().map(k=>{const d=Object.getOwnPropertyDescriptor(value,k);assert(d?.enumerable&&'value'in d);return [k,canonicalDualObservation(d.value,k)];}));}
+ assert(value===null||typeof value==='boolean'||typeof value==='string'||typeof value==='number'&&Number.isSafeInteger(value));return value;
+}
