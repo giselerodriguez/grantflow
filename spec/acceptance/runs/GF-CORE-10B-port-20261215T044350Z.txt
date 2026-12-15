@@ -1,0 +1,15 @@
+✔ 10B corpus financiero traduce el perfil 09C sin depender de un motor (3.589296ms)
+✔ 10B configuración y consentimientos exactos separados del ejecutor (1.750321ms)
+✔ 10B todos los comandos del vector viajan en una llamada parametrizada por operación (6.026276ms)
+✔ 10B entradas no canónicas, coerciones y getters anidados se rechazan antes de SQL (0.628421ms)
+✔ 10B revisión consentida de regla/base y delegación tiene forma explícita (0.47342ms)
+✔ 10B observación coherente en una sentencia y recuperación por acuse sin retry (0.69688ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 65.935208
+EXIT_CODE=0

@@ -1,0 +1,62 @@
+GF-CORE-10B: validación de autoría (no aceptación SQL)
+v22.16.0
+Python 3.13.5
+
+=== port ===
+✔ 10B corpus financiero traduce el perfil 09C sin depender de un motor (2.67734ms)
+✔ 10B configuración y consentimientos exactos separados del ejecutor (1.413598ms)
+✔ 10B todos los comandos del vector viajan en una llamada parametrizada por operación (2.368055ms)
+✔ 10B entradas no canónicas, coerciones y getters anidados se rechazan antes de SQL (0.927136ms)
+✔ 10B revisión consentida de regla/base y delegación tiene forma explícita (0.470699ms)
+✔ 10B observación coherente en una sentencia y recuperación por acuse sin retry (0.517359ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 65.621995
+
+=== regresión 10A boundary ===
+✔ 10A frontera económica: primitivas comunes no importan AE, GM ni SP (1.336768ms)
+✔ 10A reglas puras compartidas conservan resultado y no confieren autorización (2.272822ms)
+✔ 10A puerto de capital: una llamada parametrizada, BigInt exacto y roles separados (0.510361ms)
+✔ 10A puerto rechaza coerciones, propiedades accesoras y campos extra antes de SQL (0.461487ms)
+✔ 10A pérdida de respuesta: no retry ni inferencia de rollback; consulta explícita (0.279392ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 105.669817
+
+=== regresión 09C ===
+PASS 09C 12 checkpoints duales: C=20 D=7 R=13 S=0 P=44
+✔ 09C Reference dual: 12 checkpoints de constitución, ampliación, cotización, revisiones, recuperación y cierre (18.456426ms)
+✔ 09C perfil y modalidad cerrados; nominal histórico no acepta dual (6.130376ms)
+✔ 09C ampliación: ingreso explícito, no altera titular, plazo, consumos ni admite replay (7.346321ms)
+✔ 09C cotización: identidad, fuente, autoridad, versión y consentimiento; no repricing (12.94165ms)
+✔ 09C referencia dual rechaza conversión, destino, versión, intervalo, falta de consentimiento y replay (3.689451ms)
+✔ 09C GM+AE+SP dual: 100/7 reconoce 98, sin redondear FULL_REQUIRED (8.042683ms)
+✔ 09C obligación y máximo coexisten; promesa no crea capital y máximo se agrega entre compromisos (3.049774ms)
+✔ 09C control de intervalo incluye compromiso, acuerdo, valoración, autorización y regla (5.795821ms)
+✔ 09C reducción de límites bajo históricos, autorización obsoleta, recuperación sin cotización vigente (2.804274ms)
+✔ 09C verificador detecta ingreso y reconocimiento adulterados y predecesor vencido (2.578563ms)
+✔ 09C no partición automática, límites de líneas y unidades; ramas aisladas (2.959648ms)
+✔ 09C máximos de fórmula por categoría y relación no se duplican por línea (9.766986ms)
+✔ 09C base compartida no admite dos importes para una misma identidad y versión (0.378711ms)
+✔ 09C representación dual canónica y aislamiento de código nominal (13.971695ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 179.38603
+
+Python compile: PASS (runner y test SQL)
+PostgreSQL/Docker no instalados; apt sin DNS. Migración y pruebas SQL NO EJECUTADAS.

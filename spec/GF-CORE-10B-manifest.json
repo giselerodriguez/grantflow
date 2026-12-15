@@ -1,0 +1,60 @@
+{
+  "base_a_logs": {
+    "boundary": {
+      "path": "spec/acceptance/runs/GF-CORE-10A-boundary-20261215T042825Z.txt",
+      "sha256": "4dca53ac0cd3b32b2495675208fbac0c968cf2fa646f7219c5adfe571148e26d"
+    },
+    "sql": {
+      "path": "spec/acceptance/runs/GF-CORE-10A-sql-20261215T042831Z.txt",
+      "sha256": "35e5fe582e429a7804ecb44bb94dab86477f3573f82a903f2759d8f8f9511226"
+    }
+  },
+  "base_commit": "a28618463cf5d58caa7093379456d5f51749d13f",
+  "base_manifest_sha256": [
+    "4423cbe887155a754d9f09280d198aeb6126f308d389a196754de7cbb071e9ad",
+    "679688afbb5bafd1fa5b297b2c4b388a34e3b2244facd45a9d8d92d2c7f12ede",
+    "334756e17c761c8a768207ccbb855a81a0e740a7a0cccedd10642c96fd1f9f39",
+    "b1c23885724771ea761addc45b2a3732b433a8e4e507932e19eac2e5480adabf"
+  ],
+  "base_summary_sha256": "b73ac9f4f6dab2778385fcbcfecfc30a70c645291fa6fd16430fa08a92e2dbf6",
+  "deleted_files": [],
+  "fix01": {
+    "original_delta_sha256": "4f25ba54e8f53d9412185b4b4a427dc7372f6583abfd1393a5bcad4581f3e993",
+    "original_manifest_path": "spec/acceptance/audit/GF-CORE-10B-manifest-original.json",
+    "original_manifest_sha256": "4cbcc8e1d3df74ab3c68b94aa73009fc396980d2689c22f0bafdc59b2c3e1278",
+    "port_sources_changed": false,
+    "previous_log_sha256": {
+      "spec/acceptance/runs/GF-CORE-10B-port-20261215T044350Z.txt": "b1cf0d5846cf87efbbbf3e350478cf5967e5e301a18a697b421005568c9c4f5e",
+      "spec/acceptance/runs/GF-CORE-10B-sql-20261215T044359Z.txt": "d72c5ef4b9f2743d5d659519d8da74240c8b64dd9c4d5793b2bafeb5cc864ad5"
+    },
+    "previous_port_exit_code": 0,
+    "previous_sql_exit_code": 1,
+    "reason": "PostgreSQL 17.12 SQLSTATE 42601: reserved identifier authorization; internal column renamed authorization_body, JSON contract unchanged",
+    "runner_after_sha256": "0ceb6be4f3578bd6b995c916a7518edd26497f00ea87c9e2011eb760ce08be26",
+    "runner_before_sha256": "b20906d179e1f4624034ea409eafe3c9f85b879f0d30209b8a42573ce4b7c48c",
+    "sql_after_sha256": "dfeffd860bb2ddc153e005cbfe57cb33be02657e50c16deaf24d54275874a45c",
+    "sql_before_sha256": "4396733eefb18e8e681f927a72c33fe58c18e6122018488e8ad71628cc0a7d46",
+    "sql_execution_after_fix": false
+  },
+  "increment": "GF-CORE-10B",
+  "independent_validation": {
+    "actual_base_summaries_available": false,
+    "base_source_files_verified": 1946,
+    "new_node_tests_pass": 6,
+    "regression_pass": 19,
+    "sql_execution": false
+  },
+  "new_files_sha256": {
+    "infra/conformance/accept-10b.py": "0ceb6be4f3578bd6b995c916a7518edd26497f00ea87c9e2011eb760ce08be26",
+    "infra/financial-postgres/002_transitions.sql": "dfeffd860bb2ddc153e005cbfe57cb33be02657e50c16deaf24d54275874a45c",
+    "infra/financial-postgres/test-transitions.py": "d1f696e480fe0c80e953e73c234fc647d6f81fe12f2f39044e0ecea5fa32ad12",
+    "off-chain/conformance/postgres-vector.mjs": "aa18129ab6b6c415c1ec66d57da908396ba5a544ea3a61782f68c0597d6ed593",
+    "off-chain/settlement-postgres/transition-port.mjs": "fd0f51ef72579cf90ccfc69025006205695eff0611f58d50289b235d6ef05e71",
+    "off-chain/tests/gf-core10b-transitions.test.mjs": "2402f6c6dc85c6369e385ec6d3b0b2a5b7c268b167007c8a0e6ab853abfc8318",
+    "spec/GF-CORE-10B-financial-transitions.md": "c5ae9590c7ca8ef153541cf8938763355fe7f391dfef482e47b30cd463ec3f79",
+    "spec/acceptance/audit/GF-CORE-10B-container.txt": "83b91abc23fb2121aeac767071a6cc5b6e7d72347dbe7efb6a9785d797ab7ceb",
+    "spec/acceptance/audit/GF-CORE-10B-manifest-original.json": "4cbcc8e1d3df74ab3c68b94aa73009fc396980d2689c22f0bafdc59b2c3e1278"
+  },
+  "replaced_files_sha256": {},
+  "scope": "dual financial transitions lab cut; SQL acceptance pending; no external asset transfer"
+}

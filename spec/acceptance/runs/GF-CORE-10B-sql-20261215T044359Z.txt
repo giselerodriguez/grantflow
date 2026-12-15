@@ -1,0 +1,20 @@
+PG_VERSION=17.12 (Debian 17.12-1.pgdg13+1)
+PASS 10B contenedor aislado eliminado
+Traceback (most recent call last):
+  File "/home/gisele/proyectos/grantflow/infra/financial-postgres/test-transitions.py", line 172, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/home/gisele/proyectos/grantflow/infra/financial-postgres/test-transitions.py", line 83, in main
+    for f in ('001_capital.sql','002_transitions.sql'):sql((ROOT/'infra/financial-postgres'/f).read_text())
+                                                       ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/gisele/proyectos/grantflow/infra/financial-postgres/test-capital.py", line 29, in sql
+    require(r.returncode==0,'SQL falló: '+r.stderr.strip()[:1500])
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/gisele/proyectos/grantflow/infra/financial-postgres/test-capital.py", line 18, in require
+    if not ok: raise RuntimeError(msg)
+               ^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: SQL falló: ERROR:  42601: syntax error at or near "authorization"
+LINE 2: ...WED','FULL_REQUIRED')), valuation jsonb NOT NULL, authorizat...
+                                                             ^
+LOCATION:  scanner_yyerror, scan.l:1244
+EXIT_CODE=1

@@ -1,0 +1,12 @@
+PG_VERSION=17.12 (Debian 17.12-1.pgdg13+1)
+PASS 10B SQL 1 migraciones aisladas, génesis, fronteras de permisos y fórmulas
+PASS 10B SQL 2 prefijo común de capital, sin ingresos fabricados
+PASS 10B SQL 3 consentimiento, revocación, versiones, conversión, orden atómico y replay
+PASS 10B SQL 4 vector dual 12/12, históricos 30+14, devolución 13 y cierre
+PASS 10B SQL 5 revisión de fórmula/base y delegación mediante titulares directos
+PASS 10B SQL 6 límites de fórmula por acuerdo/categoría/relación sin duplicación entre compromisos
+PASS 10B SQL 7 representabilidad 100/7, FULL_REQUIRED y autorización residual
+PASS 10B SQL 8 acuse concurrente único, cierre consentido y devolución sin veto
+PASS 10B SQL 8/8 grupos; vector dual 12/12
+PASS 10B contenedor aislado eliminado
+EXIT_CODE=0

@@ -1,0 +1,57 @@
+{
+  "increment": "GF-CORE-10B",
+  "status": "POSTGRES_DUAL_TRANSITIONS_LAB_CUT_VALIDATED",
+  "accepted_at_utc": "2026-12-15T04:52:36.279656+00:00",
+  "base_commit": "a28618463cf5d58caa7093379456d5f51749d13f",
+  "base_summary_sha256": "b73ac9f4f6dab2778385fcbcfecfc30a70c645291fa6fd16430fa08a92e2dbf6",
+  "manifest_sha256": "9b5d2c90abf6e6eb042b5cae68ddd599fae0e4726982db52aab66b38ce8f265f",
+  "delta_sha256": "6b601511dbf9717a6bc85f54e52b4500a8efd6a8bad294d2054421da2d31bb2e",
+  "new_files_sha256": {
+    "infra/conformance/accept-10b.py": "0ceb6be4f3578bd6b995c916a7518edd26497f00ea87c9e2011eb760ce08be26",
+    "infra/financial-postgres/002_transitions.sql": "dfeffd860bb2ddc153e005cbfe57cb33be02657e50c16deaf24d54275874a45c",
+    "infra/financial-postgres/test-transitions.py": "d1f696e480fe0c80e953e73c234fc647d6f81fe12f2f39044e0ecea5fa32ad12",
+    "off-chain/conformance/postgres-vector.mjs": "aa18129ab6b6c415c1ec66d57da908396ba5a544ea3a61782f68c0597d6ed593",
+    "off-chain/settlement-postgres/transition-port.mjs": "fd0f51ef72579cf90ccfc69025006205695eff0611f58d50289b235d6ef05e71",
+    "off-chain/tests/gf-core10b-transitions.test.mjs": "2402f6c6dc85c6369e385ec6d3b0b2a5b7c268b167007c8a0e6ab853abfc8318",
+    "spec/GF-CORE-10B-financial-transitions.md": "c5ae9590c7ca8ef153541cf8938763355fe7f391dfef482e47b30cd463ec3f79",
+    "spec/acceptance/audit/GF-CORE-10B-container.txt": "83b91abc23fb2121aeac767071a6cc5b6e7d72347dbe7efb6a9785d797ab7ceb",
+    "spec/acceptance/audit/GF-CORE-10B-manifest-original.json": "4cbcc8e1d3df74ab3c68b94aa73009fc396980d2689c22f0bafdc59b2c3e1278"
+  },
+  "logs": {
+    "port": {
+      "path": "spec/acceptance/runs/GF-CORE-10B-port-20261215T044350Z.txt",
+      "sha256": "b1cf0d5846cf87efbbbf3e350478cf5967e5e301a18a697b421005568c9c4f5e",
+      "exit_code": 0
+    },
+    "sql": {
+      "path": "spec/acceptance/runs/GF-CORE-10B-sql-20261215T044744Z.txt",
+      "sha256": "d00406cb2c333d5b313abc04f6a90bd3087d471f39b6cdf0ac1ff2fd234680c2",
+      "exit_code": 0
+    },
+    "attempt:GF-CORE-10B-sql-20261215T044359Z.txt": {
+      "path": "spec/acceptance/runs/GF-CORE-10B-sql-20261215T044359Z.txt",
+      "sha256": "d72c5ef4b9f2743d5d659519d8da74240c8b64dd9c4d5793b2bafeb5cc864ad5",
+      "exit_code": 1
+    }
+  },
+  "previous_distinct_tests_accredited": 594,
+  "new_node_tests": 6,
+  "cumulative_distinct_tests_accredited": 600,
+  "new_sql_control_groups": 8,
+  "cumulative_sql_control_groups_accredited": 39,
+  "dual_vector_checkpoints": 12,
+  "sp_postgresql_financial_validated": false,
+  "rf_arq_001_validated": false,
+  "effective_financial_authorization": false,
+  "external_transfer_validated": false,
+  "production_ready": false,
+  "pending": [
+    "authenticated_time_and_external_facts",
+    "principal_integration",
+    "general_eligibility_and_authority_changes",
+    "reference_parity_for_rule_and_delegation_revision",
+    "financial_AE_GM_projection_and_preparation",
+    "full_conformance_concurrency_failure_recovery_performance"
+  ],
+  "next_increment": "GF-CORE-10C"
+}
