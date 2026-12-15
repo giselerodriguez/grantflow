@@ -2,6 +2,7 @@ import {createHash,createPublicKey,verify} from 'node:crypto';
 import {createReader} from './reader.mjs';
 import {createWriter} from './writer.mjs';
 import {AuthorityDenied} from './authority-transaction.mjs';
+import {ComputeUnavailable} from './compute-executor.mjs';
 import {CommitOutcomeUnknown} from './writer-connection.mjs';
 
 // Perfil JWS compacto interno v1. No es un cliente OIDC genérico, no emite tokens.
@@ -39,10 +40,10 @@ export function createIdentityVerifier({issuer,audience,publicKey}){
 export class InstitutionalRequestFailed extends Error{constructor(){super('institutional_request_failed');this.name='InstitutionalRequestFailed';}}
 // Entrada confiable para futura capa HTTP. Una aserción por invocación, nunca un contexto
 // reutilizable o un factory devuelto al cliente. El workspace es una solicitud, no un permiso.
-export function createInstitutionalGateway({readerPool,writerPool,...identity}){
+export function createInstitutionalGateway({readerPool,writerPool,compute=null,...identity}){
   const authenticate=createIdentityVerifier(identity);
   const writes=new Set(['create','apply','fork','import','remove']);
-  const lengths=Object.freeze({list:1,head:1,inspect:2,history:3,restore:2,receipt:1});
+  const lengths=Object.freeze({list:1,head:1,inspect:2,history:3,restore:2,restoreArchive:2,receipt:1});
   return Object.freeze({async execute(request){
     try{
       if(!shape(request,['assertion','workspace','action','args']))throw new AuthorityDenied();
@@ -51,13 +52,14 @@ export function createInstitutionalGateway({readerPool,writerPool,...identity}){
       if(!uuid(workspace)||typeof action!=='string'||!Array.isArray(args))throw new AuthorityDenied();
       if(writes.has(action)){
         if(args.length!==1)throw new AuthorityDenied();
-        return await createWriter(writerPool,workspace,actor)[action](args[0]);
+        return await createWriter(writerPool,workspace,actor,{compute})[action](args[0]);
       }
       if(!Object.hasOwn(lengths,action)||args.length!==lengths[action])throw new AuthorityDenied();
-      return await createReader(readerPool,workspace,actor)[action](...args);
+      return await createReader(readerPool,workspace,actor,{compute})[action](...args);
     }catch(error){
       if(error instanceof AuthorityDenied)throw new AuthorityDenied();
       if(error instanceof CommitOutcomeUnknown)throw new CommitOutcomeUnknown();
+      if(error instanceof ComputeUnavailable)throw new ComputeUnavailable('compute_unavailable');
       // No publicar SQL, constraint names, tokens, payloads ni stack del repositorio.
       throw new InstitutionalRequestFailed();
     }

@@ -1,0 +1,33 @@
+GF-CORE-08E3 independent container audit
+v22.16.0
+Python 3.13.5
+Regresiones ejecutadas individualmente (distintas): snapshot-release 5/5; writer 7/7; catalogue-write 6/6; institutional-gateway 8/8; reader 6/6; authorized-reader 6/6; authorized-writer 8/8. Total 46/46. Gateway verificado nuevamente tras mapeo ComputeUnavailable.
+Pruebas nuevas finales: compute-executor
+✔ E3 worker returns exact archive DTO, legacy private handle stays valid (78.24433ms)
+✔ E3 worker mutation preparation preserves BigInt, Buffer, archive and deterministic outcome (99.308441ms)
+✔ E3 saturation rejects before acquiring SQL; no queue or implicit retry (63.830111ms)
+✔ E3 failed read COMMIT never dispatches task; corruption fails closed after release (106.427916ms)
+✔ E3 timeout discards work without retry and executor close is idempotent (6.150299ms)
+✔ E3 bounded executor rejects invalid configuration and expired or repeated lease (63.244366ms)
+✔ E3 closing an active worker rejects the job and does not reopen executor (11.492988ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 523.476719
+Prueba nueva final: compute-boundary
+E3_BOUNDARY {"bytes":16663927,"operations":107}
+✔ E3 worker imports and verifies a near-16 MiB archive without changing bytes or Buffers (15296.866208ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15386.351819
+SQL template literal inventory exact: reader 7, writer 25; no migration or dependency changes.
+PostgreSQL and Docker not available in this container. compute-postgres and comparative workload not executed.

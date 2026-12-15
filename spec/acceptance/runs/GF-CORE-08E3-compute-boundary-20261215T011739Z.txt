@@ -1,0 +1,11 @@
+E3_BOUNDARY {"bytes":16663927,"operations":107}
+✔ E3 worker imports and verifies a near-16 MiB archive without changing bytes or Buffers (19286.573011ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 19531.197602
+EXIT_CODE=0

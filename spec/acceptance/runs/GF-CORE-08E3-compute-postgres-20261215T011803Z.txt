@@ -1,0 +1,15 @@
+E3_FIXTURE e1278701-add4-4fe0-b2bd-ef5ff338cb60
+✔ E3 SQL worker create apply fork import exact archives and receipts; legacy handle remains valid (375.130329ms)
+✔ E3 SQL revocation after real worker preparation blocks definitive write and receipt (736.840838ms)
+✔ E3 SQL overload is transient without receipt; explicit retry and stale version are durable (472.275846ms)
+PASS E3 fixtures eliminados y ausencia verificada
+✔ E3 SQL two independent worker slots racing the same key publish one exact effect (602.590199ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3066.686942
+EXIT_CODE=0

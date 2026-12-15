@@ -1,8 +1,9 @@
 import {randomUUID,createHash} from 'node:crypto';
-import {prepareWriterRead,replayRestoreSnapshot} from './reader.mjs';
+import {prepareWriterRead} from './reader.mjs';
+import {prepareMutation} from './scenario-compute.mjs';
 import {AuthorityDenied,withAuthorizedWrite} from './authority-transaction.mjs';
 import {encodeCanonical,decodeCanonical,domainDigest} from './codec.mjs';
-import {createScenario,appendScenarioOperation,inspectScenario,exportScenario,forkScenario,importScenario,SCENARIO_LIMITS} from '../application/scenario-lab.mjs';
+import {SCENARIO_LIMITS} from '../application/scenario-lab.mjs';
 const uuid=x=>typeof x==='string'&&/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/.test(x);
 const id=x=>typeof x==='string'&&/^[A-Za-z0-9._:-]{1,128}$/.test(x);
 const hash=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x);
@@ -15,16 +16,8 @@ const one=async(c,sql,args)=>{const {rows}=await c.query(sql,args);need(rows.len
 const exact=(a,b)=>Buffer.isBuffer(a)&&Buffer.isBuffer(b)&&a.equals(b);
 const lock=async(c,domain,parts)=>c.query('SELECT pg_catalog.pg_advisory_xact_lock($1::bigint)',[BigInt.asIntN(64,BigInt('0x'+domainDigest(domain,parts).slice(0,16))).toString()]);
 function result(action,scenarioId,head,revision,operationCount){return {status:'Applied',action,scenarioId,head,revision,operationCount,effectiveAuthorization:false};}
-function prepare(r){
-  if(r.status==='Rejected')return {rejected:reject(r.reason)};
-  const e=exportScenario(r.scenario);if(e.status!=='Exported')return {rejected:reject(e.reason??'export_failed')};
-  const {body}=decodeCanonical(Buffer.from(e.archive));const project=inspectScenario(r.scenario).project;
-  need(project.mode==='Hypothetical'&&project.effectiveAuthorization===false&&project.snapshot.snapshotId===body.snapshotId,'prepared_mode');
-  need(domainDigest('grantflow/scenario-view/v1',project)===body.viewDigest,'prepared_view');
-  return {body,view:encodeCanonical(project)};
-}
 // Contexto interno confiable: identidad resuelta por el adaptador, no autenticación ni API HTTP.
-export function createWriter(pool,workspace,principal){
+export function createWriter(pool,workspace,principal,{compute=null}={}){
   if(!uuid(workspace)||workspace.length!==36||!id(principal)||/[^A-Za-z0-9._:-]/.test(principal))throw new AuthorityDenied();
   const receipt=async(c,key)=>one(c,`SELECT request_digest,action,scenario_id,outcome,response,result_head,result_revision::text AS result_revision FROM gf_lab.request_receipt WHERE workspace_id=$1 AND principal_id=$2 AND request_key=$3`,[workspace,principal,key]);
   function replay(row,digest,action){
@@ -51,9 +44,16 @@ export function createWriter(pool,workspace,principal){
     const scope={workspace,principal,capability:action==='remove'?'retire':'simulate'};
     // Una sola instantánea autorizada para acuse y datos iniciales; no retener
     // conexión durante replay/cálculo. Una repetición es lectura sin efectos.
-    const initial=await prepareWriterRead(pool,scope,q.key,['apply','fork'].includes(action)?{scenarioId:q.scenarioId,expected:q.expected}:null);
-    if(initial.previous)return replay(initial.previous,digest,action);
-    const prepared=await prepareOutside(q,initial);
+    const target=['apply','fork'].includes(action)?{scenarioId:q.scenarioId,expected:q.expected}:null;
+    const prepareRequest=async task=>{
+      const initial=await prepareWriterRead(pool,scope,q.key,target,{captureOnly:!!task});
+      if(initial.previous)return {previous:initial.previous};
+      return {prepared:task?await task('mutation',{action,q,initial}):await prepareOutside(q,initial)};
+    };
+    // Admission before capture, no waiting queue. Release the compute slot before write locks.
+    const preparation=compute&&action!=='remove'?await compute.withSlot(prepareRequest):await prepareRequest(null);
+    if(preparation.previous)return replay(preparation.previous,digest,action);
+    const {prepared}=preparation;
     return withAuthorizedWrite(pool,scope,async c=>{
       await lock(c,'grantflow/lab-request-lock/v1',[workspace,principal,q.key]);
       // READ COMMITTED: sentencia posterior al lock observa el COMMIT de un competidor.
@@ -67,7 +67,6 @@ export function createWriter(pool,workspace,principal){
   const locked=async(c,q)=>one(c,`SELECT origin_id,head,revision::text AS revision,operation_count,catalog_state FROM gf_lab.scenario WHERE workspace_id=$1 AND scenario_id=$2 FOR UPDATE`,[workspace,q.scenarioId]);
   const versionFailure=(row,q)=>!row||row.catalog_state!=='Active'?reject('scenario_not_found'):row.head!==q.expected.head||row.revision!==q.expected.revision?reject('stale_scenario'):null;
   const reserve=async(c,visible)=>{await lock(c,'grantflow/lab-visible-lock/v1',[workspace,visible]);return !await one(c,'SELECT scenario_id FROM gf_lab.scenario WHERE workspace_id=$1 AND visible_id=$2',[workspace,visible]);};
-  function validLabel(b){return b.metadata.label.isWellFormed()&&!b.metadata.label.includes('\0');}
   async function publish(c,action,origin,p,steps){
     const b=p.body,scenarioId=randomUUID(),count=b.entries.length;
     await c.query(`INSERT INTO gf_lab.scenario (workspace_id,scenario_id,origin_id,visible_id,label,head,revision,operation_count,catalog_state,parent_visible_id,parent_head,parent_count) VALUES ($1,$2,$3,$4,$5,$6,0,$7,'Active',$8,$9,$10)`,[workspace,scenarioId,origin,b.metadata.id,b.metadata.label,b.head,count,b.parent?.id??null,b.parent?.head??null,b.parent?.operationCount??null]);
@@ -83,9 +82,7 @@ export function createWriter(pool,workspace,principal){
     need(old&&exact(old.implementation_identity,p.identityBytes)&&exact(old.genesis,p.genesisBytes)&&old.genesis_snapshot_id===p.genesisSnapshot,'stored_origin_conflict');return old.origin_id;
   }
   return Object.freeze({
-    create(input){return execute('create',input,q=>{
-      const r=createScenario(q.genesis,q.metadata);if(r.status==='Created'&&(!q.metadata.label.isWellFormed()||q.metadata.label.includes('\0')))return {rejected:reject('scenario_metadata')};const p=prepare(r);return p.rejected?p:{...p,genesisBytes:encodeCanonical(p.body.genesis),identityBytes:encodeCanonical(p.body.identity)};
-    },async(c,q,p)=>{
+    create(input){return execute('create',input,(q,initial)=>prepareMutation('create',q,initial),async(c,q,p)=>{
       if(p.rejected)return p.rejected;const b=p.body;
       // Reserva por ID visible, no por workspace entero. Todos los futuros create/fork/import deben compartirla.
       await lock(c,'grantflow/lab-visible-lock/v1',[workspace,b.metadata.id]);
@@ -102,15 +99,7 @@ export function createWriter(pool,workspace,principal){
       await c.query(`INSERT INTO gf_lab.scenario_view (workspace_id,scenario_id,head,revision,view_digest,project_view) VALUES ($1,$2,$3,0,$4,$5)`,[workspace,scenarioId,b.root,b.viewDigest,p.view]);
       return result('create',scenarioId,b.root,'0',0);
     });},
-    apply(input){return execute('apply',input,(q,initial)=>{
-      if(initial.stale)return {rejected:reject('stale_scenario')};
-      const restored=replayRestoreSnapshot(initial.snapshot);
-      if(!restored)return {rejected:reject('scenario_not_found')};
-      const p=prepare(appendScenarioOperation(restored.scenario,q.operation));
-      if(p.rejected)return p;const b=p.body,e=b.entries.at(-1);
-      need(e.head===b.head&&e.snapshotId===b.snapshotId&&domainDigest('grantflow/scenario-step/v1',{previous:q.expected.head,operation:e.operation,snapshotId:e.snapshotId})===e.head,'prepared_chain');
-      return {...p,operationBytes:encodeCanonical(e.operation),previousCount:restored.header.operationCount,previousRoot:restored.header.root};
-    },async(c,q,p)=>{
+    apply(input){return execute('apply',input,(q,initial)=>prepareMutation('apply',q,initial),async(c,q,p)=>{
       const row=await one(c,`SELECT origin_id,head,revision::text AS revision,operation_count,catalog_state FROM gf_lab.scenario WHERE workspace_id=$1 AND scenario_id=$2 FOR UPDATE`,[workspace,q.scenarioId]);
       if(!row||row.catalog_state!=='Active')return reject('scenario_not_found');
       if(row.head!==q.expected.head||row.revision!==q.expected.revision)return reject('stale_scenario');
@@ -128,14 +117,7 @@ export function createWriter(pool,workspace,principal){
       const v=await c.query(`UPDATE gf_lab.scenario_view SET head=$3,revision=$4,view_digest=$5,project_view=$6 WHERE workspace_id=$1 AND scenario_id=$2 AND head=$7 AND revision=$8`,[workspace,q.scenarioId,e.head,next,b.viewDigest,p.view,row.head,row.revision]);need(v.rowCount===1,'writer_view_cas');
       return result('apply',q.scenarioId,e.head,next,position);
     });},
-    fork(input){return execute('fork',input,(q,initial)=>{
-      if(initial.stale)return {rejected:reject('stale_scenario')};
-      const restored=replayRestoreSnapshot(initial.snapshot);
-      if(!restored)return {rejected:reject('scenario_not_found')};
-      const p=prepare(forkScenario(restored.scenario,q.metadata));if(p.rejected)return p;
-      if(!validLabel(p.body))return {rejected:reject('scenario_metadata')};
-      return p;
-    },async(c,q,p)=>{
+    fork(input){return execute('fork',input,(q,initial)=>prepareMutation('fork',q,initial),async(c,q,p)=>{
       const row=await locked(c,q),failure=versionFailure(row,q);if(failure)return failure;if(p.rejected)return p.rejected;
       const b=p.body;need(b.head===row.head&&b.entries.length===row.operation_count,'prepared_count');
       if(!await reserve(c,b.metadata.id))return reject('scenario_identity_reserved');
@@ -146,16 +128,7 @@ export function createWriter(pool,workspace,principal){
         need(copy.rows.every(r=>expected[r.position]===r.head),'fork_chain');
       });
     });},
-    import(input){return execute('import',input,q=>{
-      const r=importScenario(q.archive,q.expectedDigest),p=prepare(r);if(p.rejected)return p;
-      const b=p.body;if(!validLabel(b))return {rejected:reject('scenario_metadata')};
-      need(exportScenario(r.scenario).archive===q.archive,'import_archive');
-      const genesis=createScenario(b.genesis,b.metadata);need(genesis.status==='Created','import_genesis');
-      const genesisSnapshot=inspectScenario(genesis.scenario).project.snapshot.snapshotId;
-      const heads=[b.root],previous=[null],snapshots=[genesisSnapshot],operations=[null],positions=[0];
-      for(const e of b.entries){previous.push(heads.at(-1));heads.push(e.head);snapshots.push(e.snapshotId);operations.push(encodeCanonical(e.operation));positions.push(positions.length);}
-      return {...p,genesisSnapshot,genesisBytes:encodeCanonical(b.genesis),identityBytes:encodeCanonical(b.identity),heads,previous,snapshots,operations,positions};
-    },async(c,q,p)=>{
+    import(input){return execute('import',input,(q,initial)=>prepareMutation('import',q,initial),async(c,q,p)=>{
       if(p.rejected)return p.rejected;const b=p.body;if(!await reserve(c,b.metadata.id))return reject('scenario_identity_reserved');
       const origin=await importedOrigin(c,p),args=[workspace,origin,p.heads,p.positions,p.previous,p.snapshots,p.operations];
       // Un solo lote en orden de posición; arbitrar todos los índices únicos.
