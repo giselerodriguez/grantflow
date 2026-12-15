@@ -1,0 +1,18 @@
+D5_ISOLATED_CONTAINER=grantflow-d5-278786463b3e4513ab885295348e1d20
+PASS C4 fresh migration=001 sha256=2721602d00628a95c9a68784e89002efd39e03c79a0765bffa505cd4539bf7fc
+PASS C4 fresh bootstrap y logins SCRAM
+PASS C4 fresh migration=002 sha256=8cd3c16383f3fb4eb7ac982f42c0c6c2b0e33d02541ec149a65500953e1e87c4
+PASS C4 fresh migration=003 sha256=6efb7f61d794ff43c11dd391a3c65aebc9ece8e8b8be52472793081671200714
+PASS C4 fresh migration=004 sha256=3419eb31ced3a20e5530119e533e2a3b1543086bc3695edc937ba39c95de7e03
+PASS C4 fresh migration=005 sha256=1bc51c18b1cc4682efdd25475974c0a564b7b12a7c89037395d4246e75cd008c
+PASS C4 fresh migration=006 sha256=6402e0b232cc2f16ef459514bbcd88e5d3a72542d4cf4cd31d0eece1fcd17034
+PASS D5 fresh migraciones 001-006
+PASS D5 before dos ramas, retiro y tres acuses durables
+D5_PORT_REBOUND before=62056 after=62069 changed=true
+PASS D5 restart postmaster nuevo, mismo volumen y estado exacto
+PASS D5 after archivo exacto, acuses exactos y reenvios sin duplicacion
+PASS D5 after reserva irreversible y autorizacion vigente
+PASS D5 dominio inalterado y solo un nuevo rechazo durable
+PASS D5 contenedor y volumen descartados
+PASS D5 reinicio controlado y recuperacion integral
+EXIT_CODE=0

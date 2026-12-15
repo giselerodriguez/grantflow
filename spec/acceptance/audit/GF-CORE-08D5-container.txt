@@ -1,0 +1,15 @@
+GF-CORE-08D5 — Validación independiente
+Node v22.16.0
+PASS sintaxis de fixture JavaScript
+PASS D5 fixture de archivos y codec (ramas válidas, archivo y request canónico)
+PASS sintaxis Python restart y runner
+PASS fuentes y manifiestos de base por SHA-256: 341/341
+No PostgreSQL ni Docker disponibles en este entorno. Reinicio, conexión y aceptación Git pendientes de ejecución local. No se acreditan pruebas Node nuevas por este control de preparación.
+
+Correctivo 01 (controles locales, no PostgreSQL real)
+PASS compilación Python de ambos scripts corregidos
+PASS resolución de dos puertos válidos distintos y rechazo de siete bindings/identidades/volúmenes inválidos (Docker simulado)
+PASS identificación por huella del log negativo original y rechazo de log alterado o intento adicional
+PASS conservación de comprobaciones de postmaster, huellas de estado y uso del nuevo puerto antes de fase after
+PASS fixture Node sin cambios
+Pendiente: reinicio real del contenedor y cierre de D5. No se acreditan pruebas Node nuevas.
