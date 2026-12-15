@@ -1,0 +1,12 @@
+✔ 11A fixture binds prefix economic amounts and maps logical time explicitly (15.995275ms)
+✔ 11A observation adapter checks linked predecessor and per-owner funding (5.950612ms)
+✔ 11A observation adapter rejects false balance or wrong refund and missing payer change (10.485085ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 157.485015
+EXIT_CODE=0

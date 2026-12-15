@@ -1,0 +1,16 @@
+✔ 11A prefijo comun: 0/10/20, mismo NFT y titular de devolucion distinto (2.418767ms)
+✔ 11A no sustituir ampliacion por emision de otro compromiso (2.793092ms)
+✔ 11A no inflar principal con ADA tecnica ni cambiar titular (0.952987ms)
+✔ 11A procedencia: no reutilizar evidencia o input (6.814421ms)
+✔ 11A no trasladar costo tecnico o fee al aportante sin declaracion (0.406464ms)
+✔ 11A no admitir cambio a tercero, output duplicado o saldo adulterado (0.389611ms)
+✔ 11A cantidades exactas y version del compromiso (0.787032ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 79.694402
+EXIT_CODE=0

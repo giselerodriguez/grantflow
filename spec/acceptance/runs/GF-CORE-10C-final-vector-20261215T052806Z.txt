@@ -1,0 +1,33 @@
+PASS SHA-256 infra/financial-postgres/001_capital.sql
+PASS SHA-256 infra/financial-postgres/002_transitions.sql
+PASS SHA-256 infra/financial-postgres/003_planning.sql
+PASS SHA-256 infra/financial-postgres/004_runtime.sql
+PASS SHA-256 infra/financial-postgres/test-final.py
+PASS SHA-256 infra/financial-postgres/test-transitions.py
+PASS SHA-256 infra/financial-postgres/test-capital.py
+PASS SHA-256 off-chain/conformance/postgres-vector.mjs
+PASS SHA-256 off-chain/conformance/dual-vector.mjs
+PASS identidad CORE-10 congelada
+CLOCK_MODE=Logical
+MIGRATIONS=001,002,003,004
+PG_VERSION=17.12 (Debian 17.12-1.pgdg13+1)
+PASS checkpoint 1/12
+PASS checkpoint 2/12
+PASS checkpoint 3/12
+PASS checkpoint 4/12
+PASS checkpoint 5/12
+PASS checkpoint 6/12
+PASS checkpoint 7/12
+PASS checkpoint 8/12
+PASS checkpoint 9/12
+PASS checkpoint 10/12
+PASS checkpoint 11/12
+PASS checkpoint 12/12
+PASS historicos 30+14
+PASS recuperacion 13 al titular
+PASS transiciones, acuses y consentimientos
+PASS rechazo de nuevo cierre terminal
+RESULTADO FINAL {'capital': '20', 'disbursed': '7', 'returned': '13', 'remaining': '0', 'recognized': '44', 'phase': 'Closed'}
+PASS CORE-10 vector dual 12/12 sobre migraciones 001-004
+PASS 10C contenedor y volumen descartables eliminados
+EXIT_CODE=0
