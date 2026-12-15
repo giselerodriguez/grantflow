@@ -82,7 +82,7 @@ function initialState(g) {
   {const ids=[g.hypothesis.id,g.rate.evidenceId,...g.agreements.map(a=>a.evidenceId),...g.needs.flatMap(n=>[n.valuation.evidenceId,n.authorization.evidenceId]),...g.financialRules.map(x=>x.rule.evidenceId)];if(new Set(ids).size!==ids.length)return rejected('dual_genesis_evidence');}
   const hash=digest(g.originSnapshotId,'openProject',g), snapshotId=`spref-${hash}`;
   const snapshot=structuredClone({profile:g.profile,mode:g.mode,snapshotId,context:c,project:p,agreements:g.agreements,commitments:[],needs:g.needs,rate:g.rate,Q:u.Q,financialRules:g.financialRules});
-  return {snapshot,originSnapshotId:g.originSnapshotId,denomination:structuredClone(u),openerId:g.openerId,closingAuthorities:structuredClone(g.closingAuthorities??[]),agreementRevisionPolicies:structuredClone(g.agreementRevisionPolicies??[]),initialVersionEvidenceIds:[...g.agreements.map(a=>a.evidenceId),...g.needs.flatMap(n=>[n.valuation.evidenceId,n.authorization.evidenceId])],hypotheses:[{...g.hypothesis,at:c.at,digest:hash,snapshotId}],rates:[structuredClone(g.rate)]};
+  return {snapshot,originSnapshotId:g.originSnapshotId,denomination:structuredClone(u),openerId:g.openerId,closingAuthorities:structuredClone(g.closingAuthorities??[]),agreementRevisionPolicies:structuredClone(g.agreementRevisionPolicies??[]),initialVersionEvidenceIds:[...g.agreements.map(a=>a.evidenceId),...g.needs.flatMap(n=>[n.valuation.evidenceId,n.authorization.evidenceId]),...g.financialRules.map(x=>x.rule.evidenceId)],hypotheses:[{...g.hypothesis,at:c.at,digest:hash,snapshotId}],rates:[structuredClone(g.rate)]};
 }
 // Validación de una orden sobre el registro privado, sin aceptar resultados AE/GM.
 // El predecesor es un control de cabeza; la intención vincula sólo estados relevantes.
@@ -273,6 +273,47 @@ function revisionConsents(v,x,evidence){
   return required.size?null:rows.sort((a,b)=>cmp(a.partyId??a.actorId,b.partyId??b.actorId));
 }
 
+// Revisión de fórmula/base y delegación por titulares directos (10B/10C).
+// No concede facultades efectivas. Conserva base, mandato y consumos históricos.
+function validateAdaptiveRevision(r,x){
+ const s=r.snapshot,c=s.context;
+ if(!shape(x,[...scope,'mode','expectedSnapshotId','at','kind','targetId','after'])||!lifecycleCommand(r,x,['kind','targetId','after'])||!['Rule','Delegation'].includes(x.kind)||!id(x.targetId)||s.project.phase!=='Open'||!active(s.project,x.at)||revisions(r).length>=REVISION_LIMITS.revisions)return rejected('adaptive_revision_scope');
+ let before,agreement,policy,after=x.after,changes={},bundleId;
+ if(x.kind==='Rule'){
+  before=s.financialRules.find(z=>z.rule.ruleId===x.targetId);
+  if(!before||!shape(after,['rule','base']))return rejected('rule_missing_or_shape');
+  const b=before.rule,a=after.rule,bb=before.base,ab=after.base;
+  if(!shape(a,Object.keys(b))||!shape(ab,Object.keys(bb))||!eq(b,a,[...scope,'mode','ruleId','agreementId','scopeKind','scopeId','effect','authorityId','baseId'])||a.version!==b.version+1n||!uint(a.version)||a.validFrom!==x.at||!window(a)||a.validUntil>s.project.validUntil||!eq(ab,bb,[...scope,'baseId'])||!uint(ab.version)||ab.version<bb.version||ab.version>bb.version+1n||a.baseVersion!==ab.version||!uint(ab.amount))return rejected('rule_successor');
+  agreement=s.agreements.find(z=>z.agreementId===b.agreementId);
+  const bases=new Map();const remember=z=>bases.set(JSON.stringify([z.baseId,String(z.version)]),z.amount);
+  for(const row of s.financialRules)remember(row.base);
+  for(const rev of revisions(r))if(rev.kind==='Rule'){remember(rev.before.base);remember(rev.after.base);}
+  const k=JSON.stringify([ab.baseId,String(ab.version)]);
+  if(bases.has(k)?bases.get(k)!==ab.amount:ab.version!==bb.version+1n||bases.size>=4096)return rejected('base_conflict_or_capacity');
+  const rows=s.financialRules.map(z=>z===before?after:z);
+  if(!evaluateProfileRules(rows,s.agreements,{...c,at:x.at}))return rejected('rule_invalid');
+  bundleId=a.evidenceId;changes={financialRules:rows};
+ }else{
+  before=r.agreementRevisionPolicies.find(z=>z.agreementId===x.targetId);
+  agreement=s.agreements.find(z=>z.agreementId===x.targetId);
+  if(!before||!shape(after,policyKeys)||!eq(before,after,[...scope,'agreementId','policyId'])||!uint(after.version)||after.version!==before.version+1n||after.validFrom!==x.at||!window(after)||after.validUntil>s.project.validUntil||!dense(after.requiredParties,REVISION_LIMITS.parties)||!dense(after.grants,REVISION_LIMITS.parties)||after.requiredParties.length!==before.requiredParties.length||!before.requiredParties.every(k=>after.requiredParties.includes(k))||after.grants.length!==after.requiredParties.length)return rejected('policy_successor');
+  if(!validPolicies([after],s.agreements,{...c,at:x.at})||new Set(after.grants.map(g=>g.partyId)).size!==after.grants.length||new Set(after.grants.map(g=>g.actorId)).size!==after.grants.length)return rejected('policy_grants');
+  bundleId=`delegation-${digest(s.snapshotId,'policy-revision',x)}`;policy=after;
+ }
+ if(!agreement||!active(agreement,x.at))return rejected('agreement_window');
+ const oldPolicy=r.agreementRevisionPolicies.find(z=>z.agreementId===agreement.agreementId);
+ const requiredActors=[...new Set([agreement.funderId,...(oldPolicy?.requiredParties??[])])].sort(cmp),seen=versionEvidenceIds(r);
+ if(!id(bundleId)||seen.has(bundleId)||(r.revisionEvidence??0)+requiredActors.length>REVISION_LIMITS.evidence)return rejected('adaptive_revision_replay_or_limit');
+ const intentDigest=digest(s.snapshotId,'hypothetical-adaptive-revision/v1',{command:x,before,requiredActors});
+ return {status:'Prepared',intentDigest,bundleId,requiredActors,seen,before,changes,policy,effectiveAuthorization:false};
+}
+function adaptiveConsents(v,evidence){
+ if(!dense(evidence,REVISION_LIMITS.parties)||evidence.length!==v.requiredActors.length)return null;
+ const actors=new Set(v.requiredActors),ids=v.seen;ids.add(v.bundleId);const rows=[];
+ for(const e of evidence){if(!shape(e,['kind','id','actorId','intentDigest'])||e.kind!=='HypotheticalAdaptiveRevisionConsent'||!id(e.id)||ids.has(e.id)||!actors.delete(e.actorId)||e.intentDigest!==v.intentDigest)return null;ids.add(e.id);rows.push({...e});}
+ return actors.size?null:rows.sort((a,b)=>cmp(a.actorId,b.actorId));
+}
+
 // GF-CORE-04D: salidas terminales sin veto posterior al vencimiento.
 const lifecycle = r => r.lifecycle??[];
 const lifecycleKeys=[...scope,'mode','expectedSnapshotId','at'];
@@ -370,6 +411,21 @@ class ReferenceState {
     const receipt={kind:x.kind,targetId:x.targetId,mode:'Hypothetical',context:{...snap.context,at:x.at},previousSnapshotId:snap.snapshotId,snapshotId,intentDigest:v.intentDigest,bundleId:v.bundleId,before:v.before,after,evidence:consents,effectiveAuthorization:false};
     const next={...snap,snapshotId,context:{...snap.context,at:x.at},agreements,needs};
     return {...applied(new ReferenceState(token,{...r,snapshot:next,revisions:[...revisions(r),receipt],revisionEvidence:(r.revisionEvidence??0)+consents.length}),snapshotId),receipt:structuredClone(receipt)};
+  }
+  static prepareAdaptive(s,x){
+    if(!ReferenceState.valid(s))return rejected('reference_state_required');
+    const v=validateAdaptiveRevision(s.#record,x);if(v.status==='Rejected')return v;
+    return {status:'Prepared',intentDigest:v.intentDigest,bundleId:v.bundleId,requiredActors:v.requiredActors,effectiveAuthorization:false};
+  }
+  static reviseAdaptive(s,x,evidence){
+    if(!ReferenceState.valid(s))return rejected('reference_state_required');
+    const r=s.#record,snap=r.snapshot,v=validateAdaptiveRevision(r,x);if(v.status==='Rejected')return v;
+    const consents=adaptiveConsents(v,evidence);if(!consents)return rejected('adaptive_revision_consent');
+    const snapshotId=`spref-${digest(snap.snapshotId,'reviseAdaptiveTerms',{command:x,evidence:consents,intentDigest:v.intentDigest})}`;
+    const receipt={kind:x.kind,targetId:x.targetId,mode:'Hypothetical',context:{...snap.context,at:x.at},previousSnapshotId:snap.snapshotId,snapshotId,intentDigest:v.intentDigest,bundleId:v.bundleId,before:structuredClone(v.before),after:structuredClone(x.after),evidence:consents,effectiveAuthorization:false};
+    const next={...snap,...structuredClone(v.changes),snapshotId,context:{...snap.context,at:x.at}};
+    const policies=v.policy?r.agreementRevisionPolicies.map(p=>p.agreementId===v.policy.agreementId?structuredClone(v.policy):p):r.agreementRevisionPolicies;
+    return {...applied(new ReferenceState(token,{...r,snapshot:next,agreementRevisionPolicies:policies,revisions:[...revisions(r),receipt],revisionEvidence:(r.revisionEvidence??0)+consents.length}),snapshotId),receipt:structuredClone(receipt)};
   }
   static prepareRate(s,x){
     if(!ReferenceState.valid(s))return rejected('reference_state_required');
@@ -480,3 +536,6 @@ export const readClosingAuthorities=(state)=>ReferenceState.closingAuthorities(s
 export const expandFunds=(state,command)=>ReferenceState.commit(state,command,true);
 export const prepareRateRevision=(state,command)=>ReferenceState.prepareRate(state,command);
 export const reviseRate=(state,command,evidence)=>ReferenceState.reviseRate(state,command,evidence);
+
+export const prepareAdaptiveRevision=(state,command)=>ReferenceState.prepareAdaptive(state,command);
+export const reviseAdaptiveTerms=(state,command,evidence)=>ReferenceState.reviseAdaptive(state,command,evidence);

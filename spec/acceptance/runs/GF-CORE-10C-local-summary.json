@@ -1,0 +1,104 @@
+{
+  "increment": "GF-CORE-10C",
+  "status": "POSTGRES_FINANCIAL_LAB_PROFILE_VALIDATED",
+  "accepted_at_utc": "2026-12-15T05:13:59.538677+00:00",
+  "base_commit": "ad4a6251f30ab899a5158a86539dba881e916f21",
+  "base_summary_sha256": "2e87731eb932576cef6f3c2bc9888ad5e9c12171bb43da7c988be942fbb57256",
+  "manifest_sha256": "217e1dc8978c1308f134b883cb976ce0b94141a2322ff5575674026338210fdc",
+  "delta_sha256": "f0a9f095a19cfb279cf9012172857ffbab338961ce18303d5de9b28730b87c43",
+  "new_files_sha256": {
+    "infra/conformance/accept-10c.py": "159bd1491b8a26d417d761416670e49afc153317efe82cf96011000367d46c4c",
+    "infra/financial-postgres/003_planning.sql": "5483dc3363a82be9b157bafb797bf2d0bb4853b67317c1738e3c8d6fdcceee55",
+    "infra/financial-postgres/004_runtime.sql": "e5cfaba0ee3066b9d6415f65d49a4a7bbdb6867a1baf0a46d16b768d145b54a5",
+    "infra/financial-postgres/test-final.py": "d80002cce49f95a6d9a0d510c8a64358e23d51b865530d183c39ee8a02a14656",
+    "off-chain/application/financial-planning.mjs": "6a43dd22935aa941c3922eb52f7ea2d25c0f2b5da2048bc46a253f88cb31c4b1",
+    "off-chain/persistence-postgres/tests/gf10c-financial-runtime.mjs": "810b15fd2554df41f7f08656a85bb00060301fcaba97b11eb94e49a1f6b4444e",
+    "off-chain/settlement-postgres/institutional-gateway.mjs": "f656bac5acc26985e38c428a8573dfa7018ba2bba9de7f3ea3f3c25be8cb339c",
+    "off-chain/settlement-postgres/planning-port.mjs": "3592ee3dbc51ed4fdc73346eb6152d499b9f53706b1e97f01723d39fa344ff83",
+    "off-chain/tests/gf-core10c-adaptation.test.mjs": "f9def29eff9ed2ba9e0c89e42c876a91e18441f84f1c6a6ee33c9c92adf7e785",
+    "off-chain/tests/gf-core10c-institutional.test.mjs": "4b0515bf2c1b81108cdaa6ffa0968bdc94281468e02ae47f8093265be4bebc22",
+    "off-chain/tests/gf-core10c-planning.test.mjs": "b3f1d6707607242c9c610c397de5345751dd9c9dff5b1576292bbd138c0a77e6",
+    "spec/GF-CORE-10C-financial-integration.md": "066bbffa8c77ed817eb5c776a71c6551ad7d859af2a4666487236cb10bd36a5e",
+    "spec/acceptance/audit/GF-CORE-10C-container.txt": "e2a896101b7eda070c08301eb110a5eae51aaf16b34f3da13744868538a1c55f"
+  },
+  "replaced_files_after_sha256": {
+    "off-chain/conformance/dual-reference-check.mjs": "ded405e8a2b2b3a1a118cf15b5be0853040add1dedbb8a54f3282277cace70b7",
+    "off-chain/settlement-reference/v2.mjs": "006e2472f49cb38c2206c6447785bbc3885f22554b87eb6f75a07de0daca2ee0"
+  },
+  "logs": {
+    "node": {
+      "path": "spec/acceptance/runs/GF-CORE-10C-node-20261215T050950Z.txt",
+      "sha256": "f3e88e7f056adf139d71a80d804f8ba7c09b2afa9c5ead357797f2371ef32511",
+      "exit_code": 0
+    },
+    "integration": {
+      "path": "spec/acceptance/runs/GF-CORE-10C-integration-20261215T050958Z.txt",
+      "sha256": "1364598868466cbc1c5cd07b9b3663dbda7b1836c66e957f96930a9e54ef6068",
+      "exit_code": 0
+    },
+    "identity": {
+      "path": "spec/acceptance/runs/GF-CORE-10C-identity-20261215T051020Z.txt",
+      "sha256": "e38edb218f742cee835e65076a7593cb9fac681bad4589352b2fb3189856df48",
+      "exit_code": 0
+    },
+    "performance": {
+      "path": "spec/acceptance/runs/GF-CORE-10C-performance-20261215T051032Z.txt",
+      "sha256": "9214196d60c82a1a52b7bc78d39972af74ceb44efb1806dad31815c88baab640",
+      "exit_code": 0
+    }
+  },
+  "previous_distinct_tests_accredited": 600,
+  "new_node_tests": 14,
+  "cumulative_distinct_tests_accredited": 614,
+  "new_sql_control_groups": 11,
+  "cumulative_sql_control_groups_accredited": 50,
+  "dual_vector_checkpoints": 12,
+  "performance": {
+    "scope": "psql autocommit; no incluye consentimiento/planificación",
+    "metrics": [
+      {
+        "lines": 1,
+        "n": 100,
+        "p50": 3.057,
+        "p95": 5.444,
+        "p99": 8.255,
+        "max": 11.784,
+        "nested_calls": 82,
+        "reported_rows": 82
+      },
+      {
+        "lines": 16,
+        "n": 100,
+        "p50": 7.693,
+        "p95": 9.884,
+        "p99": 10.847,
+        "max": 19.452,
+        "nested_calls": 382,
+        "reported_rows": 457
+      }
+    ],
+    "point_lookup_indexes": [
+      "receipt_pkey",
+      "commitment_pkey",
+      "need_limit_pkey"
+    ]
+  },
+  "sp_postgresql_financial_lab_validated": true,
+  "sp_postgresql_financial_validated": false,
+  "rf_arq_001_validated": false,
+  "external_transfer_validated": false,
+  "production_ready": false,
+  "pending": [
+    "external_income_authenticity_and_custody",
+    "general_eligibility_and_authority_changes",
+    "consented_partition",
+    "public_integration_and_real_oidc_for_financial_gateway",
+    "trusted_runtime_credentials_no_financial_rls",
+    "configuration_and_accreditation_uncertain_outcome",
+    "representative_cardinality_concurrent_load_and_internal_fanout",
+    "project_lock_contention",
+    "physical_storage_loss_and_failover",
+    "cardano_and_three_environment_conformance"
+  ],
+  "next_increment": "GF-CORE-11"
+}

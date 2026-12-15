@@ -1,0 +1,69 @@
+{
+  "acceptance": "pending real evidence review; no automatic acceptance in this candidate",
+  "base_b_logs": {
+    "attempt:GF-CORE-10B-sql-20261215T044359Z.txt": {
+      "exit_code": 1,
+      "path": "spec/acceptance/runs/GF-CORE-10B-sql-20261215T044359Z.txt",
+      "sha256": "d72c5ef4b9f2743d5d659519d8da74240c8b64dd9c4d5793b2bafeb5cc864ad5"
+    },
+    "port": {
+      "exit_code": 0,
+      "path": "spec/acceptance/runs/GF-CORE-10B-port-20261215T044350Z.txt",
+      "sha256": "b1cf0d5846cf87efbbbf3e350478cf5967e5e301a18a697b421005568c9c4f5e"
+    },
+    "sql": {
+      "exit_code": 0,
+      "path": "spec/acceptance/runs/GF-CORE-10B-sql-20261215T044744Z.txt",
+      "sha256": "d00406cb2c333d5b313abc04f6a90bd3087d471f39b6cdf0ac1ff2fd234680c2"
+    }
+  },
+  "base_commit": "ad4a6251f30ab899a5158a86539dba881e916f21",
+  "base_manifest_sha256": [
+    "4423cbe887155a754d9f09280d198aeb6126f308d389a196754de7cbb071e9ad",
+    "679688afbb5bafd1fa5b297b2c4b388a34e3b2244facd45a9d8d92d2c7f12ede",
+    "334756e17c761c8a768207ccbb855a81a0e740a7a0cccedd10642c96fd1f9f39",
+    "b1c23885724771ea761addc45b2a3732b433a8e4e507932e19eac2e5480adabf",
+    "9b5d2c90abf6e6eb042b5cae68ddd599fae0e4726982db52aab66b38ce8f265f"
+  ],
+  "base_summary_sha256": "2e87731eb932576cef6f3c2bc9888ad5e9c12171bb43da7c988be942fbb57256",
+  "deleted_files": [],
+  "increment": "GF-CORE-10C",
+  "independent_validation": {
+    "actual_base_summaries_available": false,
+    "base_source_paths_checked": 1956,
+    "base_source_paths_unchanged": 1954,
+    "new_node_tests_pass": 14,
+    "regression_pass": 68,
+    "sql_execution": false
+  },
+  "local_required": [
+    "node",
+    "integration",
+    "identity",
+    "performance"
+  ],
+  "new_files_sha256": {
+    "infra/conformance/accept-10c.py": "159bd1491b8a26d417d761416670e49afc153317efe82cf96011000367d46c4c",
+    "infra/financial-postgres/003_planning.sql": "5483dc3363a82be9b157bafb797bf2d0bb4853b67317c1738e3c8d6fdcceee55",
+    "infra/financial-postgres/004_runtime.sql": "e5cfaba0ee3066b9d6415f65d49a4a7bbdb6867a1baf0a46d16b768d145b54a5",
+    "infra/financial-postgres/test-final.py": "d80002cce49f95a6d9a0d510c8a64358e23d51b865530d183c39ee8a02a14656",
+    "off-chain/application/financial-planning.mjs": "6a43dd22935aa941c3922eb52f7ea2d25c0f2b5da2048bc46a253f88cb31c4b1",
+    "off-chain/persistence-postgres/tests/gf10c-financial-runtime.mjs": "810b15fd2554df41f7f08656a85bb00060301fcaba97b11eb94e49a1f6b4444e",
+    "off-chain/settlement-postgres/institutional-gateway.mjs": "f656bac5acc26985e38c428a8573dfa7018ba2bba9de7f3ea3f3c25be8cb339c",
+    "off-chain/settlement-postgres/planning-port.mjs": "3592ee3dbc51ed4fdc73346eb6152d499b9f53706b1e97f01723d39fa344ff83",
+    "off-chain/tests/gf-core10c-adaptation.test.mjs": "f9def29eff9ed2ba9e0c89e42c876a91e18441f84f1c6a6ee33c9c92adf7e785",
+    "off-chain/tests/gf-core10c-institutional.test.mjs": "4b0515bf2c1b81108cdaa6ffa0968bdc94281468e02ae47f8093265be4bebc22",
+    "off-chain/tests/gf-core10c-planning.test.mjs": "b3f1d6707607242c9c610c397de5345751dd9c9dff5b1576292bbd138c0a77e6",
+    "spec/GF-CORE-10C-financial-integration.md": "066bbffa8c77ed817eb5c776a71c6551ad7d859af2a4666487236cb10bd36a5e",
+    "spec/acceptance/audit/GF-CORE-10C-container.txt": "e2a896101b7eda070c08301eb110a5eae51aaf16b34f3da13744868538a1c55f"
+  },
+  "replaced_files_after_sha256": {
+    "off-chain/conformance/dual-reference-check.mjs": "ded405e8a2b2b3a1a118cf15b5be0853040add1dedbb8a54f3282277cace70b7",
+    "off-chain/settlement-reference/v2.mjs": "006e2472f49cb38c2206c6447785bbc3885f22554b87eb6f75a07de0daca2ee0"
+  },
+  "replaced_files_before_sha256": {
+    "off-chain/conformance/dual-reference-check.mjs": "4e955f9ff9801485839b84a7674b315dad3e4352fbb501826302a3ddd4c06227",
+    "off-chain/settlement-reference/v2.mjs": "f158e17c9f4d5371442d9c5db01e6afc7346aa9db843e8a850b0f8db61ea4505"
+  },
+  "status": "CANDIDATE_PENDING_LOCAL_SQL_AND_PERFORMANCE_REVIEW"
+}

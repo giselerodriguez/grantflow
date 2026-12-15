@@ -1,0 +1,23 @@
+✔ 10C Reference revisa fórmula y base por titulares; pago anterior y otra base intactos (19.111671ms)
+✔ 10C Reference revisión rechaza delegado, replay, ámbito y base histórica conflictiva (5.555741ms)
+✔ 10C Reference cambia delegado sin ampliar partes ni facultades unilateralmente (9.898031ms)
+✔ 10C identidad firmada, dos pools y ámbito local; mismo login no implica mismo principal (9.731556ms)
+✔ 10C aserción adulterada, vencimiento, ámbito y forma se rechazan antes de conectar (2.063596ms)
+✔ 10C pool incorrecto o contexto residual se descarta sin ejecutar operación (1.752015ms)
+✔ 10C COMMIT incierto no reintenta ni presume rollback; acuse por el principal original (2.590551ms)
+✔ 10C sesión institucional existente, reautenticación y cierre sin exponer aserción al cliente (8.296793ms)
+✔ 10C proyección AE/GM de lectura financiera y 100/7 exacto, no autorización (9.083668ms)
+✔ 10C FULL_REQUIRED, representabilidad y autorización no intercambiables (4.545575ms)
+✔ 10C intervalo completo, regla y compromiso no admiten vencimiento dentro de orden (4.956868ms)
+✔ 10C lectura vinculada a ámbito, predecesor, representación y estado (4.544103ms)
+✔ 10C read port una consulta y comando exacto compatible con writer, sin ejecución implícita (2.758267ms)
+✔ 10C copia solicitud antes del await, entrada inválida y pérdida de lectura no ejecutan nada (2.33297ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 146.369268
+EXIT_CODE=0

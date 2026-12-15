@@ -1,0 +1,154 @@
+GF-CORE-10C | Validación independiente de contenedor de desarrollo
+NODE=v22.16.0
+PostgreSQL/Docker no disponibles: no se ejecutaron migraciones ni suites SQL.
+Las pruebas institucionales Node usan pools simulados y proveedor OIDC simulado.
+✔ 10C Reference revisa fórmula y base por titulares; pago anterior y otra base intactos (20.156768ms)
+✔ 10C Reference revisión rechaza delegado, replay, ámbito y base histórica conflictiva (7.051389ms)
+✔ 10C Reference cambia delegado sin ampliar partes ni facultades unilateralmente (8.178188ms)
+✔ 10C identidad firmada, dos pools y ámbito local; mismo login no implica mismo principal (8.524995ms)
+✔ 10C aserción adulterada, vencimiento, ámbito y forma se rechazan antes de conectar (2.558593ms)
+✔ 10C pool incorrecto o contexto residual se descarta sin ejecutar operación (1.802195ms)
+✔ 10C COMMIT incierto no reintenta ni presume rollback; acuse por el principal original (2.951695ms)
+✔ 10C sesión institucional existente, reautenticación y cierre sin exponer aserción al cliente (3.671179ms)
+✔ 10C proyección AE/GM de lectura financiera y 100/7 exacto, no autorización (10.927718ms)
+✔ 10C FULL_REQUIRED, representabilidad y autorización no intercambiables (5.718973ms)
+✔ 10C intervalo completo, regla y compromiso no admiten vencimiento dentro de orden (5.689518ms)
+✔ 10C lectura vinculada a ámbito, predecesor, representación y estado (5.821969ms)
+✔ 10C read port una consulta y comando exacto compatible con writer, sin ejecución implícita (2.597011ms)
+✔ 10C copia solicitud antes del await, entrada inválida y pérdida de lectura no ejecutan nada (1.472147ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 158.930625
+REGRESSION gf-core09a-conformance
+PASS 09A 16 checkpoints; C=12M D=10M R=2M S=0
+✔ 09A Reference: 16 checkpoints económicos independientes, históricos y cierre (51.724238ms)
+✔ 09A igualdad de totales no oculta destinatario, autoridad ni vigencia alterados (15.36289ms)
+✔ 09A el verificador independiente rechaza conservación y consumos adulterados (13.272416ms)
+✔ 09A históricos y orden de transiciones no se ocultan por normalización (36.770939ms)
+✔ 09A orden físico de colecciones identificadas no exige igualdad (2.507945ms)
+✔ 09A cantidades canónicas y duplicados: falla cerrado (1.927367ms)
+✔ 09A no se acepta etiqueta efectiva, perfil desconocido ni omisión de actores (5.534546ms)
+✔ 09A fixture reproducible e independiente de mutación de entradas (7.280057ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 236.460063
+REGRESSION gf-core09b-conformance
+PASS 09B ingresos y admisibilidad histórica: 16 checkpoints
+PASS 09B aritmética dual: 1728 combinaciones de tasas y residuos
+✔ 09B Reference: ingresos observados y admisibilidad histórica de 16 checkpoints (65.66816ms)
+✔ 09B conservación sin procedencia, duplicación, omisión y titular adulterado (3.161415ms)
+✔ 09B vigencias al ejecutar, no las vigencias de una revisión posterior (18.519847ms)
+✔ 09B agreementVersion y decoder comparten representación entera estricta (1.155129ms)
+✔ 09B oráculo dual: representabilidad, división euclidiana y FULL_REQUIRED (1.723809ms)
+✔ 09B comparación exhaustiva acotada con aritmética dual existente (43.894834ms)
+✔ 09B reconocimiento histórico exacto y resistencia al fraccionamiento (1.419979ms)
+✔ 09B intervalo de liquidación debe quedar íntegro dentro de todas las vigencias (1.101888ms)
+✔ 09B SP real rechaza límite agregado aun con líneas individuales válidas y conserva estado (3.447968ms)
+✔ 09B SP real FULL_REQUIRED, atomicidad, identidad y replay (3.114253ms)
+✔ 09B SP real vencimiento exclusivo y devolución independiente del cierre (2.96676ms)
+✔ 09B SP real no acepta perfil dual mediante etiqueta o denominación nominal (2.556489ms)
+✔ 09B revisión histórica: autoridad, facultad, evidencia y conservación del consumo (4.368822ms)
+✔ 09B SP real revisión conserva pago, invalida autorización y bloquea gasto tras reducir límite (3.64692ms)
+✔ 09B proyección dual y AE reales: 100/7 no se redondea a cobertura íntegra (10.845773ms)
+✔ 09B plan dual real, dos tasas históricas y conservación de ambas unidades (2.62991ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 263.162995
+REGRESSION gf-core09c-dual
+PASS 09C 12 checkpoints duales: C=20 D=7 R=13 S=0 P=44
+✔ 09C Reference dual: 12 checkpoints de constitución, ampliación, cotización, revisiones, recuperación y cierre (26.158918ms)
+✔ 09C perfil y modalidad cerrados; nominal histórico no acepta dual (3.101393ms)
+✔ 09C ampliación: ingreso explícito, no altera titular, plazo, consumos ni admite replay (6.114954ms)
+✔ 09C cotización: identidad, fuente, autoridad, versión y consentimiento; no repricing (3.560459ms)
+✔ 09C referencia dual rechaza conversión, destino, versión, intervalo, falta de consentimiento y replay (3.266042ms)
+✔ 09C GM+AE+SP dual: 100/7 reconoce 98, sin redondear FULL_REQUIRED (8.131105ms)
+✔ 09C obligación y máximo coexisten; promesa no crea capital y máximo se agrega entre compromisos (2.594457ms)
+✔ 09C control de intervalo incluye compromiso, acuerdo, valoración, autorización y regla (3.704296ms)
+✔ 09C reducción de límites bajo históricos, autorización obsoleta, recuperación sin cotización vigente (3.683425ms)
+✔ 09C verificador detecta ingreso y reconocimiento adulterados y predecesor vencido (3.599788ms)
+✔ 09C no partición automática, límites de líneas y unidades; ramas aisladas (2.117314ms)
+✔ 09C máximos de fórmula por categoría y relación no se duplican por línea (3.989087ms)
+✔ 09C base compartida no admite dos importes para una misma identidad y versión (0.186953ms)
+✔ 09C representación dual canónica y aislamiento de código nominal (11.316526ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 161.478007
+REGRESSION gf-core10a-boundary
+✔ 10A frontera económica: primitivas comunes no importan AE, GM ni SP (1.16346ms)
+✔ 10A reglas puras compartidas conservan resultado y no confieren autorización (2.683221ms)
+✔ 10A puerto de capital: una llamada parametrizada, BigInt exacto y roles separados (0.747442ms)
+✔ 10A puerto rechaza coerciones, propiedades accesoras y campos extra antes de SQL (0.573017ms)
+✔ 10A pérdida de respuesta: no retry ni inferencia de rollback; consulta explícita (0.322238ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 89.940904
+REGRESSION gf-core10b-transitions
+✔ 10B corpus financiero traduce el perfil 09C sin depender de un motor (11.354183ms)
+✔ 10B configuración y consentimientos exactos separados del ejecutor (2.082942ms)
+✔ 10B todos los comandos del vector viajan en una llamada parametrizada por operación (3.31654ms)
+✔ 10B entradas no canónicas, coerciones y getters anidados se rechazan antes de SQL (0.98492ms)
+✔ 10B revisión consentida de regla/base y delegación tiene forma explícita (0.569642ms)
+✔ 10B observación coherente en una sentencia y recuperación por acuse sin retry (0.636043ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 78.518928
+REGRESSION gf-core06-scenario
+✔ creación hipotética registra origen, versión y huella sin capital (7.680564ms)
+✔ ramas de origen común reproducen los cuatro máximos y el cierre financiero (55.150453ms)
+✔ persistencia guarda operaciones y no copias financieras importables (4.656167ms)
+✔ reproducción en otro proceso y bytes canónicos idénticos (57.911953ms)
+✔ replay, cabeza obsoleta y evidencia ausente no agregan operaciones (4.976472ms)
+✔ entradas y vistas no exponen estado mutable ni permiten estado plano (1.146164ms)
+✔ identidad de rama no cambia identificadores económicos ni consentimiento previo (3.796295ms)
+✔ comparación exige mismo origen y tiempo común no anterior (5.803303ms)
+✔ selección íntegra inviable no se traduce en asignación cero (3.663143ms)
+✔ manipulación sin recalcular huella y huella externa distinta se rechazan (4.610327ms)
+✔ huella recalculada no permite inventar saldos ni cabezas (10.232496ms)
+✔ cambio de versión o huella de implementación impide reproducción (7.45388ms)
+✔ procedencia de bifurcación exige prefijo reproducido (7.390354ms)
+✔ modo efectivo y estados arbitrarios no se importan ni ejecutan (3.633519ms)
+✔ codec rechaza duplicados, enteros no canónicos y claves reservadas (3.808835ms)
+✔ getters, arrays dispersos, ciclos y archivo excesivo se rechazan (45.865732ms)
+✔ cantidades superiores al entero seguro se preservan sin ambigüedad (3.802475ms)
+✔ informe comparativo conserva parámetros y se verifica tras restaurar ambas ramas (15.414788ms)
+✔ archivo con fuente instalada distinta se rechaza en un proceso independiente (57.963085ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 398.26788
+PASS Python syntax: test-final.py, accept-10c.py
+EXIT_CODE=0 (Node/Python syntax only)

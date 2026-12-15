@@ -1,0 +1,9 @@
+PG_VERSION=17.12 (Debian 17.12-1.pgdg13+1)
+PASS 10C ID 1 sesión institucional, roles SQL separados, contexto local y acceso directo restringido
+PASS 10C ID 2 ingreso acreditado por otro principal, reloj SQL y acuse propio sin duplicación
+PASS 10C ID 3 AE/GM a SQL real, ventana de reloj, consentimientos y liquidación 14/98
+PASS 10C ID 4 reautenticación, acuse durable y conexión reutilizada sin contexto residual
+PASS 10C ID 4/4 grupos de identidad y reloj
+PASS 10C ID modo lógico no puede acceder al proyecto de reloj servidor
+PASS 10C contenedor y volumen descartables eliminados
+EXIT_CODE=0

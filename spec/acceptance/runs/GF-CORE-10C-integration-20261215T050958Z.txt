@@ -1,0 +1,11 @@
+PG_VERSION=17.12 (Debian 17.12-1.pgdg13+1)
+PASS 10C SQL 1 lectura autorizada, AE/GM y liquidación 100/7 real sin redondeo
+PASS 10C SQL 2 FULL_REQUIRED exacta y autorización insuficiente
+PASS 10C SQL 3 predecesor de planificación invalidado sin consumo
+PASS 10C SQL 4 dos órdenes diferentes concurrentes, un único efecto
+PASS 10C SQL 5 lock de proyecto aislado, timeout sin efecto y salida explícita
+PASS 10C SQL 6 rollback por desconexión, COMMIT con respuesta descartada y reinicio durable
+PASS 10C SQL 7 estado Live/Retired explícito aun con saldo cero
+PASS 10C SQL 7/7 grupos de integración dirigida
+PASS 10C contenedor y volumen descartables eliminados
+EXIT_CODE=0
