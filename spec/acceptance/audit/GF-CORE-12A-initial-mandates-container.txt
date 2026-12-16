@@ -1,0 +1,117 @@
+BASE=1c9c0c7047d36df4769ee7e084a0f7487da6b327
+NODE_CASES_NEW=5
+REGRESSION_CASES_NOT_NEW=41
+BASELINE empty mandate Rejected genesis_revision_policies
+BASELINE rule version 2 Applied
+BASELINE policy version 2 Applied
+=== eligibility ===
+✔ 12A: nuevo perfil y activo explícito; estado e historial anteriores no se reinterpretan (12.171443ms)
+✔ 12A: la delegación de máximos no concede nuevas categorías ni relaciones (5.639524ms)
+✔ 12A: titulares directos amplían elegibilidad; AE y liquidación posterior conservan histórico (7.607739ms)
+✔ 12A: rechazo independiente de delegados, consentimiento parcial, contenido adulterado, replay y evidencia de ingreso (4.79357ms)
+✔ 12A: no borra ámbitos ni consumos, no cambia máximos previos ni acepta destino inexistente (2.247595ms)
+✔ 12A: revisión ordinaria de máximos conserva delegación y acumulados (3.171467ms)
+✔ 12A: ausencia de política no crea delegación; titular directo único (2.059913ms)
+✔ 12A: puertos SQL sucesores parametrizados y exactos; sin ejecución ante forma inválida (2.237861ms)
+✔ 12A: lectura contable simulada al planificador sucesor, sin confundir propuesta con ejecución (2.83458ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 137.053771
+=== settlement-consent ===
+✔ 12A: cambio ajeno de valoración conserva intención y consentimiento, pero no la cabeza de ejecución (9.973333ms)
+✔ 12A: regla pertinente revisada exige consentimiento nuevo aunque el importe aún sea admisible (4.134548ms)
+✔ 12A: valoración pertinente sustituida no queda revalidada por actualizar cabeza (2.35746ms)
+✔ 12A: importe o ventana modificados requieren consentimiento nuevo aun con cabeza correcta (2.995772ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 95.62883
+=== eligibility-status ===
+✔ 12A: restricción explícita de categoría conserva máximos, consumo e histórico; AE y SP excluyen destino (17.425928ms)
+✔ 12A: delegado de máximos no habilita destinos y rehabilitar categoría no rehabilita necesidad bloqueada (11.920616ms)
+✔ 12A: restricción rechaza facultades insuficientes, alcance adulterado, duplicados, replay y no-op (4.751517ms)
+✔ 12A: el consentimiento previo no revive tras restringir y rehabilitar (3.910049ms)
+✔ 12A: titulares directos pueden revisar máximos sin delegación vigente; ausencia no concede facultades a terceros (7.266775ms)
+✔ 12A: ninguna restricción bloquea retiro vencido ni crea saldo; ramas aisladas (3.235403ms)
+✔ 12A: proyección rechaza observaciones de restricciones inválidas; puerto acepta sólo DTO explícito parametrizado (2.403781ms)
+✔ 12A: planificador institucional interpreta restricciones sin confundirlas con máximos ni transferencias (3.148172ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 135.368428
+=== agreement-mandates ===
+✔ 12A mandatos: creación sin política previa por titular, sin introducir cotitulares (13.275526ms)
+✔ 12A mandatos: ampliación y restricción requieren facultades distintas, sin escalamiento de máximos (8.437498ms)
+✔ 12A mandatos: renovación exige todos los titulares directos; se rechazan facultades desconocidas, identidad alterada y duplicados (3.172118ms)
+✔ 12A mandatos: revocación unilateral sólo sustrae grants propios; reotorgar no revive evidencia antigua (6.484347ms)
+✔ 12A mandatos: revocación total conserva cotitulares, permite vía directa y recuperación (3.298758ms)
+✔ 12A mandatos: vigencia semiabierta y concesión parcial no autorizan; revocar tras vencimiento no renueva (4.132175ms)
+✔ 12A mandatos: las ramas y la contabilidad no se mutan por gestionar delegaciones (2.591454ms)
+✔ 12A mandatos: puerto parametrizado y DTO cerrado para revisión y revocación (1.545658ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 117.321705
+=== consent-lifecycle ===
+✔ 12A ciclo: preparar sin ejecutar no agrega recibos ni consume capacidad económica (150.277856ms)
+✔ 12A ciclo: evidencia aplicada no se reutiliza entre familias de operaciones (2.163629ms)
+✔ 12A ciclo: puertos de cancelación, expiración y observación estrictamente parametrizados (0.878012ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 226.799912
+=== partitionable ===
+✔ 12A Partitionable: manifiesto canónico conserva cada línea, importes y asignación; sin omisiones ni duplicados (8.891092ms)
+✔ 12A Partitionable: 17 líneas explícitas; no se divide por debajo de una necesidad ni compromiso (3.368354ms)
+✔ 12A Partitionable: dos hijos consentidos, orden independiente, FULL_REQUIRED y conservación; no ejecución Atomic encubierta (7.96701ms)
+✔ 12A Partitionable: evidencia ajena, plan alterado, ámbito y fragmento FULL_REQUIRED rechazados (3.627904ms)
+✔ 12A Partitionable: no reserva global; máximo compartido vuelve a comprobarse y el hijo anterior no se revierte (3.291778ms)
+✔ 12A Partitionable: cierre y devolución siguen disponibles tras ejecución parcial (2.4567ms)
+✔ 12A Partitionable: puerto cerrado y parametrizado, sin ejecutar ante selección inválida (2.30372ms)
+✔ 12A Partitionable: propuesta AE explícita preserva todas las líneas, nunca degrada Atomic (14.55287ms)
+✔ 12A Partitionable: liquidación real hipotética de 17 líneas en hijos 16+1, checkpoint independiente (14.782577ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 150.292118
+=== initial-mandates ===
+✔ 12A constitución: dos titulares sin mandatos, vía directa sin revisión ficticia (8.483418ms)
+✔ 12A constitución: concesión parcial no autoriza; múltiples facultades explícitas sí (3.859994ms)
+✔ 12A constitución: versión inicial 1 y rechazo de actores o facultades inválidos (1.804718ms)
+✔ 12A constitución: identidad de política única por proyecto (0.277699ms)
+✔ 12A constitución: puerto parametrizado conserva titulares y facultades explícitos (3.910901ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 91.523097
+SQL_PENDING=true
+EXIT_CODE=0

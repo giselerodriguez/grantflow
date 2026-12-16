@@ -81,7 +81,7 @@ function initialState(g) {
   }
   if(withPolicies&&!validPolicies(g.agreementRevisionPolicies,g.agreements,c))return rejected('genesis_revision_policies');
   if(withClosing&&(!dense(g.closingAuthorities,limits.agreements)||!g.closingAuthorities.length||!g.closingAuthorities.every(id)||new Set(g.closingAuthorities).size!==g.closingAuthorities.length))return rejected('genesis_closing_authorities');
-  if(c.at>MAX_U64||p.validUntil>MAX_U64||rateFactor(g.rate,u.Q)===null||g.rate.version!==1n||g.rate.p!==u.p||g.rate.q!==u.q||!active(g.rate,c.at)||g.rate.validUntil>p.validUntil||g.agreements.some(a=>a.validUntil>MAX_U64)||g.needs.some(n=>n.valuation.validUntil>MAX_U64||n.authorization.validUntil>MAX_U64)||(g.agreementRevisionPolicies??[]).some(p=>p.validUntil>MAX_U64)||!evaluateProfileRules(g.financialRules,g.agreements,c))return rejected('dual_genesis_rate_or_rules');
+  if(c.at>MAX_U64||p.validUntil>MAX_U64||rateFactor(g.rate,u.Q)===null||g.rate.version!==1n||g.rate.p!==u.p||g.rate.q!==u.q||!active(g.rate,c.at)||g.rate.validUntil>p.validUntil||g.agreements.some(a=>a.validUntil>MAX_U64)||g.needs.some(n=>n.valuation.validUntil>MAX_U64||n.authorization.validUntil>MAX_U64)||(g.agreementRevisionPolicies??[]).some(p=>p.validUntil>MAX_U64)||!evaluateProfileRules(g.financialRules,g.agreements,c)||g.financialRules.some(x=>x.rule.version!==1n))return rejected('dual_genesis_rate_or_rules');
   {const ids=[g.hypothesis.id,g.rate.evidenceId,...g.agreements.map(a=>a.evidenceId),...g.needs.flatMap(n=>[n.valuation.evidenceId,n.authorization.evidenceId]),...g.financialRules.map(x=>x.rule.evidenceId)];if(new Set(ids).size!==ids.length)return rejected('dual_genesis_evidence');}
   const hash=digest(g.originSnapshotId,'openProject',g), snapshotId=`spref-${hash}`;
   const snapshot=structuredClone({profile:g.profile,assetId:u.assetId,mode:g.mode,snapshotId,context:c,project:p,agreements:g.agreements,commitments:[],needs:g.needs,rate:g.rate,Q:u.Q,financialRules:g.financialRules,eligibilityRestrictions:[]});
@@ -188,15 +188,12 @@ function validPolicies(policies,agreements,c) {
   if(!dense(policies,limits.agreements))return false;
   const as=new Map(agreements.map(a=>[a.agreementId,a])), seen=new Set(), ids=new Set();let count=0;
   for(const p of policies){
-    if(!shape(p,policyKeys)||!same(p,c)||!id(p.policyId)||!pos(p.version)||!window(p)||!active(p,c.at)||!dense(p.requiredParties,REVISION_LIMITS.parties)||!dense(p.grants,REVISION_LIMITS.parties))return false;
-    const a=as.get(p.agreementId),required=new Set(p.requiredParties),represented=new Set(),grants=new Set();
+    if(!shape(p,policyKeys)||!same(p,c)||p.version!==1n)return false;
+    const a=as.get(p.agreementId);
+    if(!a||seen.has(p.agreementId)||ids.has(p.policyId)||!validAgreementMandate(p,a)||!active(p,c.at))return false;
     count+=p.grants.length;
-    if(!a||seen.has(p.agreementId)||ids.has(p.policyId)||count>REVISION_LIMITS.grantsTotal||!p.requiredParties.every(id)||required.size!==p.requiredParties.length||!required.has(a.funderId))return false;
-    for(const g of p.grants){
-      if(!shape(g,['grantId','partyId','actorId','action','validFrom','validUntil'])||![g.grantId,g.partyId,g.actorId].every(id)||g.action!=='ReviseAgreementLimits'||!required.has(g.partyId)||!window(g)||!inside(g,p)||grants.has(g.grantId))return false;
-      grants.add(g.grantId);represented.add(g.partyId);
-    }
-    if(represented.size!==required.size||!validAgreementMandate(p,a))return false;
+    // Cota de constitución del perfil institucional; las revisiones tienen su propia cota.
+    if(count>512)return false;
     seen.add(p.agreementId);ids.add(p.policyId);
   }
   return true;
