@@ -1,0 +1,22 @@
+aiken v1.1.24+bacbeb3
+    Compiling grantflow/on-chain 0.0.0 (.)
+    Compiling aiken-lang/stdlib v4.0.0 (./build/packages/aiken-lang-stdlib)
+    Compiling input-output-hk/contracts-library-aiken v0.1.0 (./build/packages/input-output-hk-contracts-library-aiken)
+        Error aiken::check::unknown::module
+
+  × While trying to make sense of your code...
+  ╰─▶ I stumbled upon a reference to an unknown module: 'assets'
+      
+    ╭─[./lib/grantflow/core11b_recovery.ak:44:141]
+ 42 │ }
+ 43 │ pub fn protected(f: Family, o: Output) -> Bool {
+ 44 │   o.address.payment_credential == Script(f.capital_custody) || o.address.payment_credential == Script(f.financial_custody) || dict.to_pairs(assets.tokens(o.value,f.policy)) != []
+    ·                                                                                                                                             ───┬──
+    ·                                                                                                                                                ╰── unknown module
+ 45 │ }
+ 46 │ pub fn cash(owner: ByteArray, coin: Int) -> Output {
+    ╰────
+  help: Did you forget to add a package as dependency?
+
+      Summary 1 error, 0 warnings
+EXIT_CODE=1

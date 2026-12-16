@@ -1,0 +1,33 @@
+aiken v1.1.24+bacbeb3
+    Compiling grantflow/on-chain 0.0.0 (.)
+    Compiling aiken-lang/stdlib v4.0.0 (./build/packages/aiken-lang-stdlib)
+    Compiling input-output-hk/contracts-library-aiken v0.1.0 (./build/packages/input-output-hk-contracts-library-aiken)
+   Collecting test *isolated_four* within module(s): *gf_core11b_settlement_test*
+ Benchmarking ...
+{
+  "benchmarks": [
+    {
+      "name": "isolated_four",
+      "module": "gf_core11b_settlement_test",
+      "measures": [
+        {
+          "size": 0,
+          "memory": 87695932,
+          "cpu": 30550457418
+        },
+        {
+          "size": 1,
+          "memory": 87695932,
+          "cpu": 30550457418
+        }
+      ]
+    }
+  ],
+  "seed": 2862824022
+}
+      Summary 0 errors, 0 warnings
+AIKEN_EXIT_CODE=0
+OBS 11B four: memory=87695932 cpu=30550457418; presupuesto histórico total: memoria=501.12% cpu=305.50%
+PRESUPUESTO_HISTORICO=EXCEDIDO
+PASS 11B benchmark four: medicion registrada; no acredita transaccion
+EXIT_CODE=0

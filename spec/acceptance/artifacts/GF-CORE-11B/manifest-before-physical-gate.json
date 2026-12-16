@@ -1,0 +1,426 @@
+{
+  "increment": "GF-CORE-11B",
+  "status": "IN_PROGRESS_STRUCTURAL_REFACTOR_PENDING_AIKEN",
+  "base_commit": "610e57195ea5082f5d2f9ac7c94e010712c8e5e7",
+  "base_summary_sha256": "eba2bbae8824b5491ba4d68b6b689c8bc53526afd4467a5fd5f3ed94c9b6a4ca",
+  "new_files_sha256": {
+    "infra/conformance/check-11b-aiken-log.py": "b94695be3a6c6ed59d028a0c5a00bf0be0d30c6ed3b773d9298d1e20d0593720",
+    "infra/conformance/check-11b-delta.py": "77738593f5648ad357226ad7ac15f0e078e33b4900e33b5eb5fc813bf8593377",
+    "infra/conformance/run-11b-performance.sh": "2268fbd3a500f0d43ea757d3e8eb0c3935c172bfac51ac6b6ace2f58b8475a9d",
+    "off-chain/conformance/cardano-causal-observation.mjs": "8792e5ef225fb9c398aaa12fd85dce397447270915a4aee4943caaa84c619a8a",
+    "off-chain/tests/gf-core11b-causal-observation.test.mjs": "076d745b15306c5c6ffb174481fb7cae5b0a04d96819574ade019051789ca8a6",
+    "on-chain/lib/grantflow/core11b_auth.ak": "c5eac2c71df6ef866477a7d2f75e452000406e6b7a67fa0ea82ef044c1d4c22e",
+    "on-chain/lib/grantflow/core11b_capacity_io.ak": "f6d2be993d754fb9394cd082bb9a8f0342dc9ec0e2794181996599fd6ab95524",
+    "on-chain/lib/grantflow/core11b_capital.ak": "9d9eb0de9f01ae18fa0802e371f49f646ed12ef8e282adbe645940c3212e5146",
+    "on-chain/lib/grantflow/core11b_evidence.ak": "129ee77aec1734e35c6ae4f95661c80aa6fb61924da8ec8eddd07e37c2e39b56",
+    "on-chain/lib/grantflow/core11b_financial.ak": "4ec3c440582065c163700636c0ca03b1280ad65e809ffe0dbc76c0d7255b9e45",
+    "on-chain/lib/grantflow/core11b_genesis.ak": "c54c5a08969733217e0a577ae5044db519ed5d752935dd59cd8f215d97e309b1",
+    "on-chain/lib/grantflow/core11b_order_link.ak": "99d28e5e6631ab37437c54c9323eadf3886d0c85b5f6d594e6861e67a9f7a06a",
+    "on-chain/lib/grantflow/core11b_recovery.ak": "0ac4f009de0cd1af90801114e03765615116e288c018506eaa24ce48779fe2ae",
+    "on-chain/lib/grantflow/core11b_registry.ak": "3e1f982b3810d0cda3e997956ac6b92591187a03dbfd0e38d8369e00209b3fa7",
+    "on-chain/lib/grantflow/core11b_settlement.ak": "3e9b2731452cf0c5a65365f37d441b69030de1c201110a8e609f69ec966e6164",
+    "on-chain/lib/grantflow/core11b_state.ak": "0b1a2c49ee3612b3b4bc071aeb8d60464a76d2ca27c58fb1d20e86c8a1b23f39",
+    "on-chain/validators/core11b_capital_candidate.ak": "345beb7c11cc0998e2d0f8f00a4bc826fba45987a56df230e9990ea6f1fd356b",
+    "on-chain/validators/core11b_custody_candidate.ak": "b40d3ea4b050d53fefb07b8f1f9b04778e22451e02fdffc01154939e0ce1f126",
+    "on-chain/validators/core11b_issuance_candidate.ak": "189e9f0b528243ecc095533c5459aaaa4b96790c8895330c342b2b00fc199bf3",
+    "on-chain/validators/core11b_policy_candidate.ak": "67bc03d0034cf27656d445bd99798cfaa1aa80ffff48eba2a1aa794f047e3482",
+    "on-chain/validators/core11b_settlement_candidate.ak": "8aded330dd978563bbbdaecd4030a9e338570b60e058e5f4c53611823e96a960",
+    "on-chain/validators/gf_core11b_capital_test.ak": "fa570795c2a2ab488fc3866052efe1af66ac6e5194d841611474286ec0e1f305",
+    "on-chain/validators/gf_core11b_cleanup_test.ak": "3c4021ae6df0bb8bb4c0f3b6e9df11c6e57bf8a5ce9ed0233c969717350d8078",
+    "on-chain/validators/gf_core11b_settlement_test.ak": "5377ee4e17ccb26e9dba8a15064f996d9356fb79ae757af2cc6f73e7fffe6634",
+    "on-chain/validators/gf_core11b_state_test.ak": "9b9e1d99634ef4ec2fa46362ad942fb79a413f591099d141bf9f619067d833a8",
+    "spec/GF-CORE-11B-capital-y-retorno-candidato.md": "cd46f0543e3e04f1a9cb4e0eeebc0832365d77575d31ab1b5f990d9f1686d9fa",
+    "spec/GF-CORE-11B-implementacion.md": "a03a572a56a2c76b76ad832069cdf4d15acb8b4d08a307c32ebe91ac5836d03c",
+    "spec/GF-CORE-11B-liquidacion-candidata.md": "b24f71d18b1389831a5df5062570c57025b4a06fbee5057a7f1168803bf60a13",
+    "spec/GF-CORE-11B-performance.md": "4b731fe89f38ffa4af651360cbe02c34216b5d687e56ff695233a4a1aa89ddb3",
+    "spec/GF-CORE-11B-refactor-estructural.md": "45762560c41a55646c27ffeb9517301c8a73fc7db5d4d848739af86ba0058426",
+    "spec/acceptance/artifacts/GF-CORE-11A/.gitattributes": "dd6bd3d7efd2364febd12831453b0c838fc39d3c075f0a2fc2433338c9129b5b",
+    "spec/acceptance/artifacts/GF-CORE-11A/plutus.json": "dcf41f1931e060314dbda8dcc1b3f1de357fac73b4d9b6ff5074519fe502f084",
+    "spec/acceptance/artifacts/GF-CORE-11B/.gitattributes": "5c38237bcd4f46b1a5326ce1dc640611ffc3ee68f653feb0ee3c1efa5a605ff3",
+    "spec/acceptance/artifacts/GF-CORE-11B/manifest-before-capital-and-return.json": "e9acf54c437f343b88b69d3f2a8b388755df1c27cda8b4ad17869028df33f8ba",
+    "spec/acceptance/artifacts/GF-CORE-11B/manifest-before-performance-import.json": "94f380a20d2e2d100e1e6920ae8f19279448e8c55f98a63a06e20f837d291f3b",
+    "spec/acceptance/artifacts/GF-CORE-11B/manifest-before-performance.json": "7b2cec30a1f69f2de900366ec679a42f76c16128835c9a30a0a4b1daa6d3d638",
+    "spec/acceptance/artifacts/GF-CORE-11B/manifest-before-settlement.json": "6fe4f51671ecefe2ba36192a79eb8652869bced5f0fe82aff7a70315ac828892",
+    "spec/acceptance/artifacts/GF-CORE-11B/manifest-before-structural.json": "319132f9be6f622abafe55247841a728068860cf9aab2b7adc118371b74d6d4f",
+    "spec/acceptance/artifacts/GF-CORE-11B/manifest-before-type-annotations.json": "a7cbb6a96f2fcca5d3df6c2235f7b15a1ab7a2b4cc931a20b73353580d121ddd",
+    "spec/acceptance/artifacts/GF-CORE-11B/sources-before-performance.zip": "c09b592aa49722fdb0cfe9499021426fd28bc405cf7fc2e5a563d611078af74d",
+    "spec/acceptance/artifacts/GF-CORE-11B/sources-before-structural.zip": "943bd343e671cfb3a7cb067315f4d972850f4e671f1d7dc27141986d587606a2",
+    "spec/acceptance/runs/GF-CORE-11B-aiken-wsl-20261215T153139Z.txt": "6790013242f6f667f9052415e67d014462358e4d1b6b538ca6ce4ddd780ca97f",
+    "spec/acceptance/runs/GF-CORE-11B-aiken-wsl-20261215T153516Z.txt": "684c5d59c56539c50d700b452dea335ed063dfd9b0b167a8a34decd0819d88b1",
+    "spec/acceptance/runs/GF-CORE-11B-aiken-wsl-20261215T153915Z.txt": "13d2f0259193b60208287a065533245fb7de32a3647920cc89f9aec2481e5ee5",
+    "spec/acceptance/runs/GF-CORE-11B-aiken-wsl-20261215T155537Z.txt": "c66aabbe45577131ac7ec68c5c896f6b68a3a1eaccffb79e7d485e827dfe553e",
+    "spec/acceptance/runs/GF-CORE-11B-aiken-wsl-20261215T155650Z.txt": "c66aabbe45577131ac7ec68c5c896f6b68a3a1eaccffb79e7d485e827dfe553e",
+    "spec/acceptance/runs/GF-CORE-11B-aiken-wsl-20261215T160138Z.txt": "9aef87bc6e7947722eee9b235df90a9af183ae614672420d9b5022dac5fddd85",
+    "spec/acceptance/runs/GF-CORE-11B-aiken-wsl-20261215T160312Z.txt": "0208ad0ae33f34e4303e4a80b63779f5e209c8ec7837176f457c7894904e8798",
+    "spec/acceptance/runs/GF-CORE-11B-aiken-wsl-20261215T161722Z.txt": "0b780fcf14845fb0af187b05dea64a5e1e28620ee78746bd20c2252643ae2819",
+    "spec/acceptance/runs/GF-CORE-11B-aiken-wsl-20261215T161917Z.txt": "c7eca274ade49f53e7b7df602879aa1dfe10c6f720e33158a8866256ee1a800b",
+    "spec/acceptance/runs/GF-CORE-11B-aiken-wsl-20261215T162054Z.txt": "2e9e9163bbdc98e21b36eefa8a71e0cb86db4cd5f2a2588466a075923b8ad700",
+    "spec/acceptance/runs/GF-CORE-11B-aiken-wsl-20261215T165644Z.txt": "4798e848b3599a02a2344844e8c541c29d18a684528e2b1e4d66213a722ef19f",
+    "spec/acceptance/runs/GF-CORE-11B-aiken-wsl-20261215T170115Z.txt": "92e97d97d2af75bde74dcdeafc37a993a189ace0f5f6204dd41eac1daab26bf3",
+    "spec/acceptance/runs/GF-CORE-11B-aiken-wsl-20261215T170318Z.txt": "01092b68beafa0de93af913581efe2f4a44d7741ea9c943e5703f576f7736520",
+    "spec/acceptance/runs/GF-CORE-11B-aiken-wsl-20261215T171123Z.txt": "40b9519dae30067aa43bd62220bc0d84d61b7989dd667177527de20d360c88ba",
+    "spec/acceptance/runs/GF-CORE-11B-aiken-wsl-20261215T171348Z.txt": "082457d8be4fa7567d8a103bde8b2057def15a265fbaa404f6a35625f829c974",
+    "spec/acceptance/runs/GF-CORE-11B-aiken-wsl-20261215T171529Z.txt": "d3f8b0d9561199863d3bb476ab014e704c795fb4f9fea993bae017e28225e41e",
+    "spec/acceptance/runs/GF-CORE-11B-aiken-wsl-20261215T171741Z.txt": "277e80e39b12d61822812b9362fb3bec9b5daac1481b6fbbd01339b719101d0a",
+    "spec/acceptance/runs/GF-CORE-11B-bench-wsl-20261215T162226Z.txt": "b17bd286eef8b81437a6860186496330036c42bf76ccf3d430a790ec0f7bd8f0",
+    "spec/acceptance/runs/GF-CORE-11B-bench-wsl-20261215T172109Z.txt": "7278e394b97430c1deb06ecadd73c9caa494f85c73994f11125f7d640767b6ca",
+    "spec/acceptance/runs/GF-CORE-11B-bench-wsl-20261215T172436Z.txt": "9096e8b241ba14687ddb69026b851339ec1451b3b19f7c9b1ffad89665b56d52",
+    "spec/acceptance/runs/GF-CORE-11B-bench-wsl-20261215T172607Z.txt": "a4d3f22ddce76c97e40a2362f5d6114908b3ae0caf30c257063e632faaddd6b0",
+    "spec/acceptance/runs/GF-CORE-11B-bench-wsl-20261215T172752Z.txt": "80824d7dc4e6d7aa4a866807afa0e3ccd76c86b065c352bec2c61c22d141a7b5",
+    "spec/acceptance/runs/GF-CORE-11B-bench-wsl-20261215T172929Z.txt": "68d23dacde7f53d37016034fdbcea56fccadd891eb54ce9c0b51ff51ee487bbe",
+    "spec/acceptance/runs/GF-CORE-11B-bench-wsl-20261215T173057Z.txt": "48a51d5b8fbd87a80ce3f2d3af8e0bc47eb4ed310d4d6585a915b7818aa9e7ce",
+    "spec/acceptance/runs/GF-CORE-11B-bench-wsl-20261215T173227Z.txt": "f1ae2995979cb5b61ac83764563af74a0135d9dcfdb68a90961e74f3e9ea8ed8",
+    "spec/acceptance/runs/GF-CORE-11B-bench-wsl-20261215T173354Z.txt": "ac78cf97d3c0875a18967a00bed912c3a3b0e736c3076d60eac877a1775343b8",
+    "spec/acceptance/runs/GF-CORE-11B-causal-container-20261215T150452Z.txt": "4bb84e60f1e9419561ed7fef0fd3775031c5aa44a071cf97f8078b57f8b1f625",
+    "spec/acceptance/runs/GF-CORE-11B-causal-container-20261215T150848Z.txt": "e6a466305cc454793b42daff6daf9b0917cbf8dc0ca2d9fb96b40dc4a57cb2d4",
+    "spec/acceptance/runs/GF-CORE-11B-causal-container-20261215T150902Z.txt": "177c7b9c1d39e2e91bef8d1907db6c22d261df3346f1741f64e2ef0055d10225",
+    "spec/acceptance/runs/GF-CORE-11B-causal-wsl-20261215T153132Z.txt": "386f09a369a800f8e7abd3f500a2f8ba8600224ed29dd2ba292c82a8a6887644",
+    "spec/decisions/GF-CORE-11B-nota-entrada-20261215.md": "36334d9301978f7c54066212f97cac133d353f4a6d225c37a20d5f6411451434",
+    "spec/decisions/GF-DEC-20261215-cardano-arquitectura-financiera-11B-aprobacion.md": "7247dfcbf0df7d29e2e73e1551b4dca4f30aafad7ab0943c915e275466c10263",
+    "spec/decisions/GF-DEC-20261215-cardano-arquitectura-financiera-11B-propuesta.md": "09d5c132df6a59dd4bd86d99c72550fcede77157c716b77133cacd2248972ef2",
+    "spec/acceptance/artifacts/GF-CORE-11B/manifest-before-structural-cut-fix.json": "4e802761f8c1b1e5d79ae2955a1601d78fd1b41b671dc377c3d19c86f1cb048f"
+  },
+  "replaced_files": [],
+  "deleted_files": [],
+  "frozen_dependencies_sha256": {
+    "off-chain/conformance/check.mjs": "cc1434cde4efa8d9ab4d0921e95cf10849d5bc2ca5243e9627b7f3506e5d5e92",
+    "off-chain/conformance/dual-check.mjs": "601d03ce6d5cf15c2d56aa6142aa120043b7210231badc3088dd5816284e6fdd",
+    "off-chain/conformance/dual-reference-check.mjs": "ded405e8a2b2b3a1a118cf15b5be0853040add1dedbb8a54f3282277cace70b7",
+    "off-chain/conformance/dual-vector.mjs": "51e5f87466587427d0d926abc51d510b324e12e5bf0848666a37b5b0a31927f4",
+    "off-chain/conformance/historical-check.mjs": "717b1cfcc1b336e3fbac09ecbcef8e953d6625cf79cc8939b8c9b5d33a5c5f0e",
+    "off-chain/coordination/dual-arithmetic.mjs": "3fe14e82533a73e86a0cfe5eb04f9d324fd98acdf80c14adc71ba10c0225515e",
+    "off-chain/economic-contracts/dual-profile.mjs": "e94a38f3403db6eebbf5828d6f0a47a9e95cefda217766709fbefb4bc44b152e",
+    "off-chain/economic-contracts/financial-rule.mjs": "126d4501b66e75a4a4cbd32b06a5f2efb30fec647ebb1d984e51caf57f1cae1b",
+    "off-chain/package-lock.json": "0fdbf53687f22cf4b5772cd37c51fa2d323aa133f98bd1b60f3e8750fab41727",
+    "off-chain/package.json": "6ad2a770fa65c7e2ba8375054aba6211455633d180c472d1e3745c4ace314abf",
+    "off-chain/settlement-reference/v2.mjs": "006e2472f49cb38c2206c6447785bbc3885f22554b87eb6f75a07de0daca2ee0",
+    "on-chain/aiken.lock": "fa3f46ca6ea34786463bfb894bcd8a655741b01db84448f7c8f9be0d5c0d2f0e",
+    "on-chain/aiken.toml": "ef529ae0b5b1bc6060c2d39ec787719b527d9f5b0a88df766a63fb565a3b5281",
+    "on-chain/lib/grantflow/agreement_budget.ak": "7f3170cf897aa74e85fa14f36060c3030c18c8b06a0c5e24326e685dfcd669f0",
+    "on-chain/lib/grantflow/closure.ak": "03e7b0e8d5f1b9deb7f462bde1f3a35ae7a0b3815f1158d06d078706d3062d97",
+    "on-chain/lib/grantflow/dual_agreement.ak": "684df7ab200ab107d8c1af66ae25af9c4d37f5fa14f4c2a15047165fa0ed2f30",
+    "on-chain/lib/grantflow/dual_arithmetic.ak": "27f99d4071a7a037c4cee6f40148f3b01a04714edebf5f18fa8c892e145a5153",
+    "on-chain/lib/grantflow/dual_authorization.ak": "a5b7e9806d05b6721d62a3fb0453807c14cc55cd9b947f36f5a62a211e9f887d",
+    "on-chain/lib/grantflow/dual_commitment_maintenance.ak": "ccded772111e2cbac39a3fc7c2db7eba1074df71969db70d1600a937a41482d8",
+    "on-chain/lib/grantflow/dual_custody.ak": "9b771a51cce0d120c3bc4210d3e724a76afcf3968a5cb11306dcdeb01c5058d1",
+    "on-chain/lib/grantflow/dual_forwarding.ak": "a6a91f1ee2aa280c370220880ae3a80720f5ba806818dc94f1f2281ed6b5bf5b",
+    "on-chain/lib/grantflow/dual_lifecycle_forward.ak": "53d41f75ebc829d21d49af51c1e1e421c563f4a1601074ecd72c701f6deb7991",
+    "on-chain/lib/grantflow/dual_lifecycle_genesis.ak": "ca33e37528ba7eb34ec68beed2da493b0d56bebbf7be8216bc06f79ee0ab7dee",
+    "on-chain/lib/grantflow/dual_lifecycle_identity.ak": "e81e5ffc3f120f524a928c439d0fce78ab765e180fd443b445020ee82996e594",
+    "on-chain/lib/grantflow/dual_lifecycle_issue.ak": "93fe48bd5edb8d9debaf0bfbc0a277474ad8eba05ea27440b3cb39da46cd5f47",
+    "on-chain/lib/grantflow/dual_maintenance_forward.ak": "c69e97bcb45e0dc94c31d79bd1e2652b94f6048c788aba7aeea4e4153b40680f",
+    "on-chain/lib/grantflow/dual_order_io.ak": "6ba53dfa8e913c56b1d926de9eedd6c064e040b6bbe356cacb0f7bd7c3b43de6",
+    "on-chain/lib/grantflow/dual_owned_profile.ak": "f646333017027598813a35ed26162d40e762646a36aaea8b595b7630cbf29e53",
+    "on-chain/lib/grantflow/dual_ownership.ak": "22c15f9c6aab4e2030a1c81869a5e9eab47fadad2eb64ba6e3c3a4db6302936e",
+    "on-chain/lib/grantflow/dual_receipt.ak": "f3c0aeaab26376f1ad33a900136bfdeb9ec37ade7f7b0229add33c92e2510270",
+    "on-chain/lib/grantflow/dual_recovery.ak": "b0365d45c29a93df552c38aa6c0b20b0d66db11c51c6661066d9ca047295916a",
+    "on-chain/lib/grantflow/dual_settlement.ak": "a1f9baf1773229d6e58272678388168e5fc24ea342be593c778e689662528f6d",
+    "on-chain/lib/grantflow/dual_split_forwarding.ak": "8c9d384ad03979e5a60f1401df1fdaa132fe8954551bf9b5fa4e86ef3de91534",
+    "on-chain/lib/grantflow/dual_split_identity.ak": "a522dc4fe05e89e67efeac9d830eaf1c20b4bcb278a25515ec026e705443a41f",
+    "on-chain/lib/grantflow/dual_state_maintenance.ak": "1576e89b111e8de0e9aa421d21f0ab097f40567697f97e6763e3203ee6ca9f40",
+    "on-chain/lib/grantflow/dual_time.ak": "0c137c54deb22b3b93cf01acef0977d9a72bb68021224b5854167120c8d2a8da",
+    "on-chain/lib/grantflow/dual_valuation.ak": "9d90c28974c6ba3dfd60e43df6b9f5ed8cd6f0123829052ce2bb6c247d0c8092",
+    "on-chain/lib/grantflow/identity.ak": "f26f5c01d128cd293a310493845cd7c76d3e2fa6628182ee3dcbdc5407b6cc69",
+    "on-chain/lib/grantflow/obligation_registry.ak": "9e04a3e4d088c03c63ef5085349e7ec585952b92457ee35160ce016bd9de1ec0",
+    "on-chain/lib/grantflow/order_identity.ak": "6946bcf3db2e527336bd5943f84a2ca77b467250831e94162099baa82a8c20e9",
+    "on-chain/lib/grantflow/order_registry.ak": "5f6370f2b1777b6d5829460e4be7bd6e86f513351eb6c28217f220fe33ba1582",
+    "on-chain/lib/grantflow/project_state.ak": "319b70e8f2a44b4d1071c919a0abe04dd8773c77b90e2a0cc86c8d0e69f966fe",
+    "on-chain/lib/grantflow/registry_state.ak": "18a5e95bbb67489cbeb7b7cf70c28c2cadcd61b3b5392e95af026888f3782ba4",
+    "on-chain/lib/grantflow/settlement_outputs.ak": "7013ef1838a3a95213468ea943e265970b39e46c887fca4a5cd28fcc9050aecd",
+    "on-chain/lib/grantflow/settlement_state.ak": "87c26b5088d28f22242aacfe1098b2ad901e38a83e54c5f4aa77397f455eda81",
+    "on-chain/lib/grantflow/types.ak": "8a13ffb1f84553002ed2049be83e10171d0e00970258e194e32aaba1582c0bc2",
+    "spec/GF-ARQ-001.md": "339acbc8a10752e9a9a9d2f56853b396a811e58274d9640ba377e9d82ba33764",
+    "spec/GF-CORE-09C-common-profile.md": "09216136b00441adb3991891276753046f709f50aee4fa5e7bfff55d21fb4d41",
+    "spec/GF-CORE-09C-profile.json": "fea3ed38fb33891fd9bb4201c4ed9a7860e6274f2db44e65cc59d0aff7eee8ef",
+    "spec/GF-ECON-001.md": "b56c860e2c4f0aeec0fd4e5738233e9a785f601875610fe6cfcbb9293ac89c23",
+    "spec/GF-ECON-002.md": "85fc778548e769fe71837e6ce649c4e6654db8020fc8bd468ad0cbde6ec74396",
+    "spec/acceptance/runs/GF-CORE-11A-local-summary.json": "eba2bbae8824b5491ba4d68b6b689c8bc53526afd4467a5fd5f3ed94c9b6a4ca"
+  },
+  "tests": {
+    "node_final": {
+      "passed": 12,
+      "failed": 0,
+      "log": "spec/acceptance/runs/GF-CORE-11B-causal-container-20261215T150902Z.txt",
+      "node": "v22.16.0"
+    },
+    "aiken": {
+      "written": 29,
+      "executed": true,
+      "previous_attempt": {
+        "version": "v1.1.24+bacbeb3",
+        "exit_code": 1,
+        "classification": "COMPILE_ERROR_UNKNOWN_MODULE_BEFORE_TESTS",
+        "log": "spec/acceptance/runs/GF-CORE-11B-aiken-wsl-20261215T153139Z.txt",
+        "sha256": "6790013242f6f667f9052415e67d014462358e4d1b6b538ca6ce4ddd780ca97f"
+      },
+      "prior_source_result": {
+        "total": 29,
+        "passed": 29,
+        "unit": 29,
+        "property": 0,
+        "log": "spec/acceptance/runs/GF-CORE-11B-aiken-wsl-20261215T153915Z.txt",
+        "sha256": "13d2f0259193b60208287a065533245fb7de32a3647920cc89f9aec2481e5ee5",
+        "source_sha256": {
+          "on-chain/lib/grantflow/core11b_order_link.ak": "61513c6f1b9a2612e82ee75bff86d85e76390af0748af947097ee6057f529253",
+          "on-chain/validators/gf_core11b_state_test.ak": "533f84bca22f7c5113d5e0243e6422f51bb59b7dbd25b7eb9b3b180586573071"
+        },
+        "empty_filter_attempt": {
+          "log": "spec/acceptance/runs/GF-CORE-11B-aiken-wsl-20261215T153516Z.txt",
+          "sha256": "684c5d59c56539c50d700b452dea335ed063dfd9b0b167a8a34decd0819d88b1",
+          "tests": 0
+        },
+        "regression_required": "5 order_binding tests due ABI change"
+      }
+    },
+    "distinct_tests_accredited": 649,
+    "sql_groups_accredited": 50,
+    "node_wsl": {
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0,
+      "node": "v24.16.0",
+      "log": "spec/acceptance/runs/GF-CORE-11B-causal-wsl-20261215T153132Z.txt",
+      "sha256": "386f09a369a800f8e7abd3f500a2f8ba8600224ed29dd2ba292c82a8a6887644"
+    },
+    "aiken_settlement": {
+      "written": 13,
+      "executed": false,
+      "expected_regression_binding": 5,
+      "compile_attempts": [
+        {
+          "log": "spec/acceptance/runs/GF-CORE-11B-aiken-wsl-20261215T155537Z.txt",
+          "sha256": "c66aabbe45577131ac7ec68c5c896f6b68a3a1eaccffb79e7d485e827dfe553e",
+          "suite_requested": "binding",
+          "exit_code": 1,
+          "tests_executed": 0,
+          "classification": "COMPILE_ERROR_UNKNOWN_RECORD_ACCESS"
+        },
+        {
+          "log": "spec/acceptance/runs/GF-CORE-11B-aiken-wsl-20261215T155650Z.txt",
+          "sha256": "c66aabbe45577131ac7ec68c5c896f6b68a3a1eaccffb79e7d485e827dfe553e",
+          "suite_requested": "settlement",
+          "exit_code": 1,
+          "tests_executed": 0,
+          "classification": "COMPILE_ERROR_UNKNOWN_RECORD_ACCESS"
+        }
+      ]
+    },
+    "binding_wsl_verified": {
+      "passed": 5,
+      "new_distinct": 0,
+      "log": "spec/acceptance/runs/GF-CORE-11B-aiken-wsl-20261215T160138Z.txt"
+    },
+    "settlement_wsl_verified": {
+      "passed": 13,
+      "new_distinct": 13,
+      "log": "spec/acceptance/runs/GF-CORE-11B-aiken-wsl-20261215T160312Z.txt"
+    }
+  },
+  "family_activated": false,
+  "ledger_authenticated": false,
+  "deployable": false,
+  "remaining": "Compilation, authenticated revisions/early close and staged issuance if required, complete inductive proof, codecs/builders, applied scripts/ledger CBOR and ExUnits, real deposits/concurrency/recovery, 09C conformance",
+  "correction": {
+    "id": "GF-CORE-11B-FIX-IMPORT-ASSETS",
+    "previous_manifest_sha256": "17dced9e316c483b6892f7beed720723c9e39696f4dfdc271676d710a5876ceb",
+    "path": "on-chain/lib/grantflow/core11b_recovery.ak",
+    "previous_sha256": "ac5ac856b949af11ad960029bd7f06d2e2f9392a410b0f73f4adcda73a4d45f9",
+    "replacement_sha256": "222a77d24a5fe5c96b43b0d90abc75801e2a7d17bb1f7967e2c8f32cd5139a88",
+    "change": "Añadir use cardano/assets; sin cambio de predicados.",
+    "aiken_verified": true
+  },
+  "delta_update": {
+    "previous_manifest_sha256": "6fe4f51671ecefe2ba36192a79eb8652869bced5f0fe82aff7a70315ac828892",
+    "new": [
+      "on-chain/lib/grantflow/core11b_financial.ak",
+      "on-chain/lib/grantflow/core11b_settlement.ak",
+      "on-chain/validators/core11b_settlement_candidate.ak",
+      "on-chain/validators/gf_core11b_settlement_test.ak",
+      "infra/conformance/check-11b-aiken-log.py",
+      "spec/GF-CORE-11B-liquidacion-candidata.md",
+      "spec/acceptance/artifacts/GF-CORE-11B/manifest-before-settlement.json",
+      "spec/acceptance/artifacts/GF-CORE-11B/.gitattributes"
+    ],
+    "replaced": [
+      "on-chain/lib/grantflow/core11b_order_link.ak",
+      "on-chain/validators/gf_core11b_state_test.ak",
+      "spec/GF-CORE-11B-delta-manifest.json"
+    ],
+    "deleted": [],
+    "previous_sha256": {
+      "on-chain/lib/grantflow/core11b_order_link.ak": "61513c6f1b9a2612e82ee75bff86d85e76390af0748af947097ee6057f529253",
+      "on-chain/validators/gf_core11b_state_test.ak": "533f84bca22f7c5113d5e0243e6422f51bb59b7dbd25b7eb9b3b180586573071"
+    },
+    "logs_already_present_sha256": {
+      "spec/acceptance/runs/GF-CORE-11B-aiken-wsl-20261215T153139Z.txt": "6790013242f6f667f9052415e67d014462358e4d1b6b538ca6ce4ddd780ca97f",
+      "spec/acceptance/runs/GF-CORE-11B-aiken-wsl-20261215T153516Z.txt": "684c5d59c56539c50d700b452dea335ed063dfd9b0b167a8a34decd0819d88b1",
+      "spec/acceptance/runs/GF-CORE-11B-aiken-wsl-20261215T153915Z.txt": "13d2f0259193b60208287a065533245fb7de32a3647920cc89f9aec2481e5ee5",
+      "spec/acceptance/runs/GF-CORE-11B-causal-wsl-20261215T153132Z.txt": "386f09a369a800f8e7abd3f500a2f8ba8600224ed29dd2ba292c82a8a6887644"
+    }
+  },
+  "type_annotation_fix": {
+    "id": "GF-CORE-11B-FIX-SETTLEMENT-TYPES",
+    "previous_manifest_sha256": "a7cbb6a96f2fcca5d3df6c2235f7b15a1ab7a2b4cc931a20b73353580d121ddd",
+    "previous_manifest_archive": "spec/acceptance/artifacts/GF-CORE-11B/manifest-before-type-annotations.json",
+    "previous_source_sha256": "f0e1be994cf618e7e0125737fd7a9d67c5a32eae1540150e64ad6e75c0692298",
+    "replacement_source_sha256": "e97c8cffdd7332984ebb0c7daa254b322ab50350bd93c14e5cc4c2b68ab4acab",
+    "previous_attributes_sha256": "6d5b9b24aca1f22e40e456986ee25fa696126957dae8cd2f3bc0bd1dc72b882d",
+    "change": "Anotaciones explícitas de Actor y acumuladores de foldl con listas vacías; sin cambio de lógica, ABI ni casos de prueba.",
+    "aiken_verified": false,
+    "logs_already_present_sha256": {
+      "spec/acceptance/runs/GF-CORE-11B-aiken-wsl-20261215T155537Z.txt": "c66aabbe45577131ac7ec68c5c896f6b68a3a1eaccffb79e7d485e827dfe553e",
+      "spec/acceptance/runs/GF-CORE-11B-aiken-wsl-20261215T155650Z.txt": "c66aabbe45577131ac7ec68c5c896f6b68a3a1eaccffb79e7d485e827dfe553e"
+    }
+  },
+  "capital_and_return": {
+    "previous_manifest_archive": "spec/acceptance/artifacts/GF-CORE-11B/manifest-before-capital-and-return.json",
+    "previous_manifest_sha256": "e9acf54c437f343b88b69d3f2a8b388755df1c27cda8b4ad17869028df33f8ba",
+    "prior_tests_distinct_passed": 54,
+    "prior_binding_regression_passed": 5,
+    "new_unit_tests_written": {
+      "capital": 14,
+      "cleanup": 7
+    },
+    "cleanup_regression_required": 2,
+    "benchmarks_written": [
+      "isolated_settlement"
+    ],
+    "aiken_executed_in_container": false,
+    "deployable": false,
+    "full_family_integrated": false,
+    "scope": "K candidate exact effects and typed financial cleanup; isolated S benchmark; pending full family and conformance"
+  },
+  "performance_delta": {
+    "previous_manifest_sha256": "7b2cec30a1f69f2de900366ec679a42f76c16128835c9a30a0a4b1daa6d3d638",
+    "baseline_source_archive_sha256": "c09b592aa49722fdb0cfe9499021426fd28bc405cf7fc2e5a563d611078af74d",
+    "prior_distinct_successful": 75,
+    "prior_accredited": 649,
+    "candidate_total": 724,
+    "baseline_negative": {
+      "memory": 42769399,
+      "cpu": 16413850611,
+      "log_sha256": "b17bd286eef8b81437a6860186496330036c42bf76ccf3d430a790ec0f7bd8f0"
+    },
+    "prior_logs_sha256": {
+      "spec/acceptance/runs/GF-CORE-11B-aiken-wsl-20261215T161722Z.txt": "0b780fcf14845fb0af187b05dea64a5e1e28620ee78746bd20c2252643ae2819",
+      "spec/acceptance/runs/GF-CORE-11B-aiken-wsl-20261215T161917Z.txt": "c7eca274ade49f53e7b7df602879aa1dfe10c6f720e33158a8866256ee1a800b",
+      "spec/acceptance/runs/GF-CORE-11B-aiken-wsl-20261215T162054Z.txt": "2e9e9163bbdc98e21b36eefa8a71e0cb86db4cd5f2a2588466a075923b8ad700",
+      "spec/acceptance/runs/GF-CORE-11B-bench-wsl-20261215T162226Z.txt": "b17bd286eef8b81437a6860186496330036c42bf76ccf3d430a790ec0f7bd8f0"
+    },
+    "regression_counts": {
+      "binding": 5,
+      "lane": 1,
+      "settlement": 13,
+      "capital": 14
+    },
+    "new_adversarial_counts": {
+      "binding": 4,
+      "settlement": 3,
+      "capital": 1
+    },
+    "size_observations": 8,
+    "benchmarks": 8,
+    "aiken_executed_in_container": false,
+    "before_source_sha256": {
+      "on-chain/lib/grantflow/core11b_registry.ak": "07eddc29ccc9ac1573f17aabe6472dc31c0e1d787b6490fbb70be48116ae67d2",
+      "on-chain/lib/grantflow/core11b_capacity_io.ak": "5f2941055710b59519dc2432b768ceea33540f4723c6ce2f7d5979f086a0662f",
+      "on-chain/lib/grantflow/core11b_settlement.ak": "e97c8cffdd7332984ebb0c7daa254b322ab50350bd93c14e5cc4c2b68ab4acab",
+      "on-chain/lib/grantflow/core11b_capital.ak": "f383e5cad14205736f2213f57785d5a536d5dfbad37d94837ae2feb11e4d2b17",
+      "on-chain/lib/grantflow/core11b_order_link.ak": "6baa6e0f38282e7998e7f89cb7b1d1a39f5b979ee0ca811d4fe1e430a1848808",
+      "on-chain/validators/gf_core11b_state_test.ak": "2c480618f5d50c70c507fcc51b51eeca383ac55eaea6737060f1e2eebc153fec",
+      "on-chain/validators/gf_core11b_settlement_test.ak": "cb82ef2b669214822864933a6ca864390fd199c5a938c6215e2001fbd6595a17",
+      "on-chain/validators/gf_core11b_capital_test.ak": "e53599ef13b44462be18118ba4781e518bc56429ea48ad28fa1e9c0c1cdbb5e5",
+      "infra/conformance/check-11b-aiken-log.py": "7a5e2ff8a3d30f1962b28269d28f6f62ede228fd9d1fd159583116f0de5dba1e",
+      "spec/acceptance/artifacts/GF-CORE-11B/.gitattributes": "b46a05ca9f75986e56a45045f1a58bd8633f00189bf31a679a9a2eedd1c911d9"
+    },
+    "new_paths": [
+      "infra/conformance/run-11b-performance.sh",
+      "spec/GF-CORE-11B-performance.md",
+      "spec/acceptance/artifacts/GF-CORE-11B/manifest-before-performance.json",
+      "spec/acceptance/artifacts/GF-CORE-11B/sources-before-performance.zip"
+    ],
+    "replacement_paths": [
+      "on-chain/lib/grantflow/core11b_registry.ak",
+      "on-chain/lib/grantflow/core11b_capacity_io.ak",
+      "on-chain/lib/grantflow/core11b_settlement.ak",
+      "on-chain/lib/grantflow/core11b_capital.ak",
+      "on-chain/lib/grantflow/core11b_order_link.ak",
+      "on-chain/validators/gf_core11b_state_test.ak",
+      "on-chain/validators/gf_core11b_settlement_test.ak",
+      "on-chain/validators/gf_core11b_capital_test.ak",
+      "infra/conformance/check-11b-aiken-log.py",
+      "spec/acceptance/artifacts/GF-CORE-11B/.gitattributes"
+    ]
+  },
+  "performance_import_fix": {
+    "previous_manifest_sha256": "94f380a20d2e2d100e1e6920ae8f19279448e8c55f98a63a06e20f837d291f3b",
+    "previous_manifest_archive": "spec/acceptance/artifacts/GF-CORE-11B/manifest-before-performance-import.json",
+    "path": "on-chain/validators/gf_core11b_state_test.ak",
+    "previous_source_sha256": "c611ca5000cc7042fb1091f0649f9d598a482bf4801d03cb15ff9cc44aa432d7",
+    "replacement_source_sha256": "e52e00f99bc7c563fa5dee732ac052ec4b9b4c9c6751e84833b0f0cdf3ceeb24",
+    "change": "Añadir use aiken/collection/list a la suite de estados; sin cambios de predicados, pruebas ni benchmarks.",
+    "reported_compile_attempt": {
+      "log": "spec/acceptance/runs/GF-CORE-11B-aiken-wsl-20261215T165644Z.txt",
+      "sha256_reported": "4798e848b3599a02a2344844e8c541c29d18a684528e2b1e4d66213a722ef19f",
+      "exit_code": 1,
+      "tests_executed": 0,
+      "classification": "COMPILE_ERROR_UNKNOWN_MODULE_LIST",
+      "raw_log_verified_in_container": false
+    },
+    "aiken_verified": false
+  },
+  "structural_refactor": {
+    "prior_manifest_sha256": "319132f9be6f622abafe55247841a728068860cf9aab2b7adc118371b74d6d4f",
+    "prior_sources_sha256": "943bd343e671cfb3a7cb067315f4d972850f4e671f1d7dc27141986d587606a2",
+    "performance_logs_sha256": {
+      "spec/acceptance/runs/GF-CORE-11B-aiken-wsl-20261215T165644Z.txt": "4798e848b3599a02a2344844e8c541c29d18a684528e2b1e4d66213a722ef19f",
+      "spec/acceptance/runs/GF-CORE-11B-aiken-wsl-20261215T170115Z.txt": "92e97d97d2af75bde74dcdeafc37a993a189ace0f5f6204dd41eac1daab26bf3",
+      "spec/acceptance/runs/GF-CORE-11B-aiken-wsl-20261215T170318Z.txt": "01092b68beafa0de93af913581efe2f4a44d7741ea9c943e5703f576f7736520",
+      "spec/acceptance/runs/GF-CORE-11B-aiken-wsl-20261215T171123Z.txt": "40b9519dae30067aa43bd62220bc0d84d61b7989dd667177527de20d360c88ba",
+      "spec/acceptance/runs/GF-CORE-11B-aiken-wsl-20261215T171348Z.txt": "082457d8be4fa7567d8a103bde8b2057def15a265fbaa404f6a35625f829c974",
+      "spec/acceptance/runs/GF-CORE-11B-aiken-wsl-20261215T171529Z.txt": "d3f8b0d9561199863d3bb476ab014e704c795fb4f9fea993bae017e28225e41e",
+      "spec/acceptance/runs/GF-CORE-11B-aiken-wsl-20261215T171741Z.txt": "277e80e39b12d61822812b9362fb3bec9b5daac1481b6fbbd01339b719101d0a",
+      "spec/acceptance/runs/GF-CORE-11B-bench-wsl-20261215T172109Z.txt": "7278e394b97430c1deb06ecadd73c9caa494f85c73994f11125f7d640767b6ca",
+      "spec/acceptance/runs/GF-CORE-11B-bench-wsl-20261215T172436Z.txt": "9096e8b241ba14687ddb69026b851339ec1451b3b19f7c9b1ffad89665b56d52",
+      "spec/acceptance/runs/GF-CORE-11B-bench-wsl-20261215T172607Z.txt": "a4d3f22ddce76c97e40a2362f5d6114908b3ae0caf30c257063e632faaddd6b0",
+      "spec/acceptance/runs/GF-CORE-11B-bench-wsl-20261215T172752Z.txt": "80824d7dc4e6d7aa4a866807afa0e3ccd76c86b065c352bec2c61c22d141a7b5",
+      "spec/acceptance/runs/GF-CORE-11B-bench-wsl-20261215T172929Z.txt": "68d23dacde7f53d37016034fdbcea56fccadd891eb54ce9c0b51ff51ee487bbe",
+      "spec/acceptance/runs/GF-CORE-11B-bench-wsl-20261215T173057Z.txt": "48a51d5b8fbd87a80ce3f2d3af8e0bc47eb4ed310d4d6585a915b7818aa9e7ce",
+      "spec/acceptance/runs/GF-CORE-11B-bench-wsl-20261215T173227Z.txt": "f1ae2995979cb5b61ac83764563af74a0135d9dcfdb68a90961e74f3e9ea8ed8",
+      "spec/acceptance/runs/GF-CORE-11B-bench-wsl-20261215T173354Z.txt": "ac78cf97d3c0875a18967a00bed912c3a3b0e736c3076d60eac877a1775343b8"
+    },
+    "candidate_tests_before": 732,
+    "formal_tests": 649,
+    "sql_groups": 50,
+    "aiken_pending": {
+      "state": 42,
+      "settlement": 34,
+      "capital": 20,
+      "cleanup": 10
+    },
+    "new_cases_pending": 27,
+    "regression_cases": 71,
+    "existing_observers": 8,
+    "page_size": 16,
+    "evidence_credits": [
+      32768,
+      32768
+    ],
+    "family_activated": false,
+    "ledger_authenticated": false,
+    "deployable": false
+  },
+  "structural_cut_fix": {
+    "prior_manifest_sha256": "4e802761f8c1b1e5d79ae2955a1601d78fd1b41b671dc377c3d19c86f1cb048f",
+    "source_before_sha256": "9215d248639bb41f3c730940f93a07fba337e2186e96234acec63ddd3cb6bb94",
+    "source_after_sha256": "129ee77aec1734e35c6ae4f95661c80aa6fb61924da8ec8eddd07e37c2e39b56",
+    "reason": "Separar el retorno de tupla de la llamada recursiva en cut; evitar illegal::invoke. Sin cambio de algoritmo.",
+    "failed_run_reported": {
+      "path": "spec/acceptance/runs/GF-CORE-11B-aiken-wsl-20261215T202526Z.txt",
+      "sha256_reported": "f97ab195324840b74ffac0e1e1574cbabf1ee7e95e221533e5b44d99fcd904e8",
+      "exit_code": 1,
+      "original_log_available": false
+    },
+    "aiken_pending": true
+  }
+}

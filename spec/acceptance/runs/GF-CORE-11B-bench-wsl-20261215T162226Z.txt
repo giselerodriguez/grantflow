@@ -1,0 +1,29 @@
+aiken v1.1.24+bacbeb3
+    Compiling grantflow/on-chain 0.0.0 (.)
+    Compiling aiken-lang/stdlib v4.0.0 (./build/packages/aiken-lang-stdlib)
+    Compiling input-output-hk/contracts-library-aiken v0.1.0 (./build/packages/input-output-hk-contracts-library-aiken)
+   Collecting test *isolated_settlement* within module(s): *gf_core11b_settlement_test*
+ Benchmarking ...
+{
+  "benchmarks": [
+    {
+      "name": "isolated_settlement",
+      "module": "gf_core11b_settlement_test",
+      "measures": [
+        {
+          "size": 0,
+          "memory": 42769399,
+          "cpu": 16413850611
+        },
+        {
+          "size": 1,
+          "memory": 42769399,
+          "cpu": 16413850611
+        }
+      ]
+    }
+  ],
+  "seed": 1500532824
+}
+      Summary 0 errors, 0 warnings
+EXIT_CODE=0

@@ -1,0 +1,195 @@
+aiken v1.1.24+bacbeb3
+    Compiling grantflow/on-chain 0.0.0 (.)
+    Compiling aiken-lang/stdlib v4.0.0 (./build/packages/aiken-lang-stdlib)
+    Compiling input-output-hk/contracts-library-aiken v0.1.0 (./build/packages/input-output-hk-contracts-library-aiken)
+   Collecting all tests scenarios within module(s): *gf_core11b_settlement_test*
+      Testing ...
+{
+  "seed": 3749381675,
+  "summary": {
+    "total": 13,
+    "passed": 13,
+    "failed": 0,
+    "kind": {
+      "unit": 13,
+      "property": 0
+    }
+  },
+  "modules": [
+    {
+      "name": "gf_core11b_settlement_test",
+      "summary": {
+        "total": 13,
+        "passed": 13,
+        "failed": 0,
+        "kind": {
+          "unit": 13,
+          "property": 0
+        }
+      },
+      "tests": [
+        {
+          "title": "atomic_two_commitments_one_need",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 56265396,
+            "cpu": 22094761947
+          }
+        },
+        {
+          "title": "lane_alternative_same_intent",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 112505275,
+            "cpu": 44187882624
+          }
+        },
+        {
+          "title": "aggregate_absolute_limit_rejects",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 53348538,
+            "cpu": 19591334710
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect Some(spent) = debit_budget(effective_limit(a,AgreementScope,a.id,a.limit,w),a.spent,total(charges))"
+          ]
+        },
+        {
+          "title": "aggregate_rule_limit_rejects",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 53350350,
+            "cpu": 19586605637
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect Some(spent) = debit_budget(effective_limit(a,AgreementScope,a.id,a.limit,w),a.spent,total(charges))"
+          ]
+        },
+        {
+          "title": "full_required_residual_rejects",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 53837720,
+            "cpu": 19759828696
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = n.coverage != FullRequired || paid == v.amount"
+          ]
+        },
+        {
+          "title": "missing_authority_signature_rejects",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 23578339,
+            "cpu": 10321947469
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = h == b.intent_hash && valid_consents(p.consents,actors(ags,ns),h,tx)"
+          ]
+        },
+        {
+          "title": "extra_mint_even_with_correct_binding_rejects",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 49686541,
+            "cpu": 18429138544
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = tx.mint == expected_mint"
+          ]
+        },
+        {
+          "title": "changed_outputs_with_rebound_hash_rejects",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 55190034,
+            "cpu": 20975901275
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = run(b,t)"
+          ]
+        },
+        {
+          "title": "extra_protected_input_rejects",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 17031754,
+            "cpu": 8643842234
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = list.length(p.commitments) <= 16 && list.length(p.agreements) <= 16 && list.length(p.needs) <= 16 && list.length(p.gaps) <= 33 && same_set(b.inputs,refs)"
+          ]
+        },
+        {
+          "title": "bad_conversion_rejects",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 23366232,
+            "cpu": 10673554574
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = ordered_ids(list.map(cs,fn(c) { c.id })) && ordered_ids(list.map(ags,fn(a) { a.id })) && ordered_ids(list.map(ns,fn(n) { n.id })) && list.all(p.lines,fn(l) { line_ok(l,cs,ags,ns,k,w) })"
+          ]
+        },
+        {
+          "title": "expired_maximum_rejects",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 53391480,
+            "cpu": 19605074392
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect Some(spent) = debit_budget(effective_limit(a,AgreementScope,a.id,a.limit,w),a.spent,total(charges))"
+          ]
+        },
+        {
+          "title": "saturated_lane_rejects",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 25135923,
+            "cpu": 10789811144
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect Some(after) = lane_successor(before,increase)"
+          ]
+        },
+        {
+          "title": "obligation_formula_is_not_authorization",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 114562,
+            "cpu": 39947808
+          }
+        }
+      ]
+    }
+  ]
+}
+      Summary 13 checks, 0 errors, 0 warnings
+AIKEN_EXIT_CODE=0
+PASS 11B settlement: 13/13, nombres exactos
+EXIT_CODE=0

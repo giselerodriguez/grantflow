@@ -1,0 +1,340 @@
+aiken v1.1.24+bacbeb3
+    Compiling grantflow/on-chain 0.0.0 (.)
+    Compiling aiken-lang/stdlib v4.0.0 (./build/packages/aiken-lang-stdlib)
+    Compiling input-output-hk/contracts-library-aiken v0.1.0 (./build/packages/input-output-hk-contracts-library-aiken)
+   Collecting all tests scenarios within module(s): *gf_core11b_state_test*
+      Testing ...
+{
+  "seed": 2292995729,
+  "summary": {
+    "total": 29,
+    "passed": 29,
+    "failed": 0,
+    "kind": {
+      "unit": 29,
+      "property": 0
+    }
+  },
+  "modules": [
+    {
+      "name": "gf_core11b_state_test",
+      "summary": {
+        "total": 29,
+        "passed": 29,
+        "failed": 0,
+        "kind": {
+          "unit": 29,
+          "property": 0
+        }
+      },
+      "tests": [
+        {
+          "title": "opaque_identity_and_domains",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1172091,
+            "cpu": 360313754
+          }
+        },
+        {
+          "title": "historical_limits_never_reset",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 2939239,
+            "cpu": 851862114
+          }
+        },
+        {
+          "title": "accumulate_constitution_and_expansion",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1517210,
+            "cpu": 441005629
+          }
+        },
+        {
+          "title": "independent_capacity_states",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 2214011,
+            "cpu": 626920626
+          }
+        },
+        {
+          "title": "lane_io_excludes_other_lane",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 3560310,
+            "cpu": 1057093813
+          }
+        },
+        {
+          "title": "local_registry_rejects_same_identity_after_insertion",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 4833406,
+            "cpu": 1421002072
+          }
+        },
+        {
+          "title": "registry_multi_entry_preserves_predecessor",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 5942934,
+            "cpu": 1801683403
+          }
+        },
+        {
+          "title": "registry_exact_io",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 9606702,
+            "cpu": 2997910784
+          }
+        },
+        {
+          "title": "registry_cannot_substitute_project",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 149894,
+            "cpu": 48499477
+          }
+        },
+        {
+          "title": "retirement_expired_no_veto",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 5607451,
+            "cpu": 1945508514
+          }
+        },
+        {
+          "title": "retirement_closing_no_veto_before_own_expiry",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 5622022,
+            "cpu": 1948200288
+          }
+        },
+        {
+          "title": "retirement_saturated_counters",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 5611867,
+            "cpu": 1947119645
+          }
+        },
+        {
+          "title": "retirement_zero_balance",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 6121316,
+            "cpu": 2043025407
+          }
+        },
+        {
+          "title": "retirement_technical_topup_from_payer",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 5613595,
+            "cpu": 1947695970
+          }
+        },
+        {
+          "title": "retirement_reject_wrong_refund_destination",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 5577898,
+            "cpu": 1912432799
+          }
+        },
+        {
+          "title": "retirement_reject_before_expiry",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 3513666,
+            "cpu": 1152786681
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = and {\n    p.control != p.commitment,\n    only_refs(f,[ri],tx),\n    list.length(list.filter(tx.inputs,fn(i) { protected(f,i.output) })) == 2,\n    r.phase == Closing || (r.phase == Open && w.valid_from >= c.window.valid_until),\n    c.balance > 0 || p.principal_supplement == 0,\n    uint64(c.balance+p.principal_supplement),uint64(c.deposit+p.technical_supplement),\n    tx.mint == assets.from_asset(f.policy,capital_token(c),-1),\n    list.length(tx.redeemers) == 3,\n    pairs.get_first(tx.redeemers,Mint(f.policy)) == Some(m),\n    pairs.get_first(tx.redeemers,Spend(p.control)) == Some(s),\n    pairs.get_first(tx.redeemers,Spend(p.commitment)) == Some(s),\n  }"
+          ]
+        },
+        {
+          "title": "retirement_reject_new_withdraw",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 1757778,
+            "cpu": 566440820
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = valid_refs(tx) && no_other_effects(tx) && tx.withdrawals == [] && uint64(tx.fee) && uint64(p.control_increase) && uint64(p.principal_supplement) && uint64(p.technical_supplement)"
+          ]
+        },
+        {
+          "title": "retirement_reject_missing_burn",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 3797889,
+            "cpu": 1251301645
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = and {\n    p.control != p.commitment,\n    only_refs(f,[ri],tx),\n    list.length(list.filter(tx.inputs,fn(i) { protected(f,i.output) })) == 2,\n    r.phase == Closing || (r.phase == Open && w.valid_from >= c.window.valid_until),\n    c.balance > 0 || p.principal_supplement == 0,\n    uint64(c.balance+p.principal_supplement),uint64(c.deposit+p.technical_supplement),\n    tx.mint == assets.from_asset(f.policy,capital_token(c),-1),\n    list.length(tx.redeemers) == 3,\n    pairs.get_first(tx.redeemers,Mint(f.policy)) == Some(m),\n    pairs.get_first(tx.redeemers,Spend(p.control)) == Some(s),\n    pairs.get_first(tx.redeemers,Spend(p.commitment)) == Some(s),\n  }"
+          ]
+        },
+        {
+          "title": "retirement_reject_extra_protected_output",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 5731063,
+            "cpu": 1883220459
+          }
+        },
+        {
+          "title": "close_expired_then_finish",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 3732656,
+            "cpu": 1280904618
+          }
+        },
+        {
+          "title": "finish_reject_live_commitment",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 1418210,
+            "cpu": 469318665
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = r.phase == Closing && ctrl.live == 0 && only_refs(f,[ci],tx)"
+          ]
+        },
+        {
+          "title": "finish_reject_non_closing",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 944546,
+            "cpu": 324106166
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = r.phase == Closing && ctrl.live == 0 && only_refs(f,[ci],tx)"
+          ]
+        },
+        {
+          "title": "cleanup_after_closed_without_owner_veto",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1792548,
+            "cpu": 629888267
+          }
+        },
+        {
+          "title": "cleanup_reject_open",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 858201,
+            "cpu": 279790437
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = r.phase == Closed && only_refs(f,[ri],tx) && list.length(list.filter(tx.inputs,fn(x) { protected(f,x.output) })) == 1"
+          ]
+        },
+        {
+          "title": "order_binding_followers_and_specialist",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 2553952,
+            "cpu": 1203755113
+          }
+        },
+        {
+          "title": "order_binding_reject_undeclared_input",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1351253,
+            "cpu": 702686593
+          }
+        },
+        {
+          "title": "order_binding_reject_alternate_specialist",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1373373,
+            "cpu": 713170230
+          }
+        },
+        {
+          "title": "order_binding_reject_output_mutation",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1215400,
+            "cpu": 652446027
+          }
+        },
+        {
+          "title": "order_binding_reject_different_family",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 840066,
+            "cpu": 441945548
+          }
+        }
+      ]
+    }
+  ]
+}
+
+  ⚠ I found an expect trying to match a type with one constructor
+    ╭─[./lib/grantflow/core11b_order_link.ak:37:3]
+ 36 │   expect m: RecordMint = raw
+ 37 │   expect RecordOrder(b) = m
+    ·   ───┬── ───────┬──────   ┬
+    ·      │          │         ╰── is not Data
+    ·      │          ╰── only one constructor
+    ·      ╰── use let
+ 38 │   let s: Data = ExecuteOrder(b)
+    ╰────
+  help: If your type has one constructor, unless you are casting from
+        Data, you can
+        prefer using a let binding like so...
+        
+        ╰─▶ let RecordOrder(b) = m
+
+      Summary 29 checks, 0 errors, 1 warning
+AIKEN_EXIT_CODE=0
+PASS: 29/29 pruebas unitarias Aiken
+EXIT_CODE=0

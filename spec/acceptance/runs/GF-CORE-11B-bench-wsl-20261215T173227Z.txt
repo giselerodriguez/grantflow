@@ -1,0 +1,33 @@
+aiken v1.1.24+bacbeb3
+    Compiling grantflow/on-chain 0.0.0 (.)
+    Compiling aiken-lang/stdlib v4.0.0 (./build/packages/aiken-lang-stdlib)
+    Compiling input-output-hk/contracts-library-aiken v0.1.0 (./build/packages/input-output-hk-contracts-library-aiken)
+   Collecting test *isolated_constitution* within module(s): *gf_core11b_capital_test*
+ Benchmarking ...
+{
+  "benchmarks": [
+    {
+      "name": "isolated_constitution",
+      "module": "gf_core11b_capital_test",
+      "measures": [
+        {
+          "size": 0,
+          "memory": 13750683,
+          "cpu": 4616094700
+        },
+        {
+          "size": 1,
+          "memory": 13750683,
+          "cpu": 4616094700
+        }
+      ]
+    }
+  ],
+  "seed": 1403152573
+}
+      Summary 0 errors, 0 warnings
+AIKEN_EXIT_CODE=0
+OBS 11B constitution: memory=13750683 cpu=4616094700; presupuesto histórico total: memoria=78.58% cpu=46.16%
+PRESUPUESTO_HISTORICO=DENTRO_SOLO_PREDICADO
+PASS 11B benchmark constitution: medicion registrada; no acredita transaccion
+EXIT_CODE=0

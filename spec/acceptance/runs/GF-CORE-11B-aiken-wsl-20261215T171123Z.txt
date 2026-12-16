@@ -1,0 +1,47 @@
+aiken v1.1.24+bacbeb3
+    Compiling grantflow/on-chain 0.0.0 (.)
+    Compiling aiken-lang/stdlib v4.0.0 (./build/packages/aiken-lang-stdlib)
+    Compiling input-output-hk/contracts-library-aiken v0.1.0 (./build/packages/input-output-hk-contracts-library-aiken)
+   Collecting test *lane_io* within module(s): *gf_core11b_state_test*
+      Testing ...
+{
+  "seed": 690419686,
+  "summary": {
+    "total": 1,
+    "passed": 1,
+    "failed": 0,
+    "kind": {
+      "unit": 1,
+      "property": 0
+    }
+  },
+  "modules": [
+    {
+      "name": "gf_core11b_state_test",
+      "summary": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "kind": {
+          "unit": 1,
+          "property": 0
+        }
+      },
+      "tests": [
+        {
+          "title": "lane_io_excludes_other_lane",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 3560510,
+            "cpu": 1057125813
+          }
+        }
+      ]
+    }
+  ]
+}
+      Summary 1 check, 0 errors, 0 warnings
+AIKEN_EXIT_CODE=0
+PASS 11B lane: 1/1, nombres exactos
+EXIT_CODE=0

@@ -1,0 +1,44 @@
+aiken v1.1.24+bacbeb3
+    Compiling grantflow/on-chain 0.0.0 (.)
+    Compiling aiken-lang/stdlib v4.0.0 (./build/packages/aiken-lang-stdlib)
+    Compiling input-output-hk/contracts-library-aiken v0.1.0 (./build/packages/input-output-hk-contracts-library-aiken)
+   Collecting test *gf_core11b_state_test* across all modules
+{
+  "seed": 637645311,
+  "summary": {
+    "total": 0,
+    "passed": 0,
+    "failed": 0,
+    "kind": {
+      "unit": 0,
+      "property": 0
+    }
+  },
+  "modules": []
+}
+
+  ⚠ I found an expect trying to match a type with one constructor
+    ╭─[./lib/grantflow/core11b_order_link.ak:37:3]
+ 36 │   expect m: RecordMint = raw
+ 37 │   expect RecordOrder(b) = m
+    ·   ───┬── ───────┬──────   ┬
+    ·      │          │         ╰── is not Data
+    ·      │          ╰── only one constructor
+    ·      ╰── use let
+ 38 │   let s: Data = ExecuteOrder(b)
+    ╰────
+  help: If your type has one constructor, unless you are casting from
+        Data, you can
+        prefer using a let binding like so...
+        
+        ╰─▶ let RecordOrder(b) = m
+
+
+  ⚠ Suspicious test filter (-m) yielding no test scenarios.
+  help: Did you mean to match all tests within a specific module? Like
+        so:
+        
+        ╰─▶ -m "gf_core11b_state_test.{..}"
+
+      Summary 0 errors, 2 warnings
+EXIT_CODE=0

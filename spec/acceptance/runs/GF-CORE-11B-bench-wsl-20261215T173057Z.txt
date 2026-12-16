@@ -1,0 +1,33 @@
+aiken v1.1.24+bacbeb3
+    Compiling grantflow/on-chain 0.0.0 (.)
+    Compiling aiken-lang/stdlib v4.0.0 (./build/packages/aiken-lang-stdlib)
+    Compiling input-output-hk/contracts-library-aiken v0.1.0 (./build/packages/input-output-hk-contracts-library-aiken)
+   Collecting test *isolated_extensive* within module(s): *gf_core11b_settlement_test*
+ Benchmarking ...
+{
+  "benchmarks": [
+    {
+      "name": "isolated_extensive",
+      "module": "gf_core11b_settlement_test",
+      "measures": [
+        {
+          "size": 0,
+          "memory": 42323152,
+          "cpu": 15472249946
+        },
+        {
+          "size": 1,
+          "memory": 42323152,
+          "cpu": 15472249946
+        }
+      ]
+    }
+  ],
+  "seed": 3109061059
+}
+      Summary 0 errors, 0 warnings
+AIKEN_EXIT_CODE=0
+OBS 11B extensive: memory=42323152 cpu=15472249946; presupuesto histórico total: memoria=241.85% cpu=154.72%
+PRESUPUESTO_HISTORICO=EXCEDIDO
+PASS 11B benchmark extensive: medicion registrada; no acredita transaccion
+EXIT_CODE=0

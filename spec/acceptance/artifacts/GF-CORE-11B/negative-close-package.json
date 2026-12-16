@@ -1,0 +1,16 @@
+{
+  "files_sha256": {
+    "README.md": "933f423e620cf2f54b5ec74367ff6954dfd3f3e85f427b944ddb5971634044f7",
+    "infra/conformance/close-11b-negative.py": "a8638b307e605aeb0154124c23cc9446bead7d3b6cb649f6017a1fc3045f23c2",
+    "spec/GF-CORE-11B-cierre-negativo.md": "ddd776d61adbd8291025854e2e73fdc84e9a7cfdb571199721f4604a224c41ce",
+    "spec/acceptance/artifacts/GF-CORE-11B/manifest-before-negative-close.json": "785eeeef68a1bddaf01f5e749ec481e1899005af6c7e734cf2a8a9007f606c97",
+    "spec/acceptance/artifacts/GF-CORE-11B/physical/.gitattributes": "06ba2d5db36c4f5334da5d4234d3a5034b1d926b17d2c517cd134ce4d9ce5235",
+    "spec/acceptance/artifacts/GF-CORE-11B/sources-before-performance.zip": "c09b592aa49722fdb0cfe9499021426fd28bc405cf7fc2e5a563d611078af74d",
+    "spec/acceptance/artifacts/GF-CORE-11B/sources-before-structural.zip": "943bd343e671cfb3a7cb067315f4d972850f4e671f1d7dc27141986d587606a2",
+    "spec/acceptance/runs/GF-CORE-11B-physical-wsl-20261216T000509Z.txt": "c1355d889f8ddd5752456426271ff930ef5d35bb9d21d54ff1f1e8956fd144aa",
+    "spec/acceptance/runs/GF-CORE-11B-physical-wsl-20261216T000702Z.txt": "4b90f3bd33dab0d0939c0ef008257811f1b1904a00134d13ec86881587bc162d",
+    "spec/acceptance/runs/GF-CORE-11B-physical-wsl-20261216T000922Z.txt": "76830de2e2d82fe8d4370bdcbb9ad6961d4abe0236d8f308c70b40c7c6334731",
+    "spec/acceptance/runs/GF-CORE-11B-physical-wsl-20261216T001139Z.txt": "f65ab6beaabbc187680d403b26bb2645fb24dcef9a799c23e65444bcc9f7498b"
+  },
+  "readme_base_sha256": "49a3c4d209ceb7e82cdbfecce081dfaf547e970093f36d309a9b01122acf9662"
+}

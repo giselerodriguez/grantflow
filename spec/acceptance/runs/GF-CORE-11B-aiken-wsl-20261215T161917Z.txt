@@ -1,0 +1,60 @@
+aiken v1.1.24+bacbeb3
+    Compiling grantflow/on-chain 0.0.0 (.)
+    Compiling aiken-lang/stdlib v4.0.0 (./build/packages/aiken-lang-stdlib)
+    Compiling input-output-hk/contracts-library-aiken v0.1.0 (./build/packages/input-output-hk-contracts-library-aiken)
+   Collecting test *cleanup_* within module(s): *gf_core11b_state_test*
+      Testing ...
+{
+  "seed": 667500422,
+  "summary": {
+    "total": 2,
+    "passed": 2,
+    "failed": 0,
+    "kind": {
+      "unit": 2,
+      "property": 0
+    }
+  },
+  "modules": [
+    {
+      "name": "gf_core11b_state_test",
+      "summary": {
+        "total": 2,
+        "passed": 2,
+        "failed": 0,
+        "kind": {
+          "unit": 2,
+          "property": 0
+        }
+      },
+      "tests": [
+        {
+          "title": "cleanup_after_closed_without_owner_veto",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1806748,
+            "cpu": 632160267
+          }
+        },
+        {
+          "title": "cleanup_reject_open",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 878201,
+            "cpu": 282990437
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = r.phase == Closed && only_refs(f,[ri],tx) && list.length(list.filter(tx.inputs,fn(x) { protected(f,x.output) })) == 1"
+          ]
+        }
+      ]
+    }
+  ]
+}
+      Summary 2 checks, 0 errors, 0 warnings
+AIKEN_EXIT_CODE=0
+PASS 11B cleanup_regression: 2/2, nombres exactos
+EXIT_CODE=0

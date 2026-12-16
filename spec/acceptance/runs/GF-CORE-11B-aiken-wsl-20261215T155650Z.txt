@@ -1,0 +1,39 @@
+aiken v1.1.24+bacbeb3
+    Compiling grantflow/on-chain 0.0.0 (.)
+    Compiling aiken-lang/stdlib v4.0.0 (./build/packages/aiken-lang-stdlib)
+    Compiling input-output-hk/contracts-library-aiken v0.1.0 (./build/packages/input-output-hk-contracts-library-aiken)
+]8;;https://aiken-lang.org/language-tour/variables-and-constants#type-annotations\        Error aiken::check::unknown::record_access (link)]8;;\
+
+  × While trying to make sense of your code...
+  ╰─▶ I couldn't figure out the type of a record you're trying to
+      access.
+      
+     ╭─[./lib/grantflow/core11b_settlement.ak:176:44]
+ 174 │ fn unique_actors(xs: List<Actor>) -> List<Actor> {
+ 175 │   list.foldl(xs,[],fn(a,acc) {
+ 176 │     let matching = list.filter(acc,fn(x) { x.id == a.id })
+     ·                                            ┬
+     ·                                            ╰── annotation needed
+ 177 │     when matching is {
+ 178 │       [] -> [a,..acc]
+     ╰────
+  help: I do my best to infer types of any expression; yet sometimes I
+        need help (don't we all?).
+        
+        Take for example the following expression:
+        
+           ┍━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+           │ let foo = fn(x) { x.transaction }
+        
+        At this stage, I can't quite figure out whether 'x' has indeed a
+        field 'transaction', because I don't know what the type of 'x'
+        is.
+        You can help me by providing a type-annotation for 'x', as such:
+        
+           ┍━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+           │ let foo = fn(x: ScriptContext) { x.transaction }
+        
+
+      Summary 1 error, 0 warnings
+AIKEN_EXIT_CODE=1
+EXIT_CODE=1

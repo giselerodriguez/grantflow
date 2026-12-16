@@ -1,0 +1,22 @@
+v24.16.0
+✔ 11B dos órdenes sobre referencias independientes no adquieren dependencia causal global (3.67585ms)
+✔ 11B cambiar lane no evita replay de orden ni de evidencia (1.624885ms)
+✔ 11B reconstrucción con otro hash físico no evita replay de ingreso (0.221293ms)
+✔ 11B una ampliación no puede sustituir la identidad del ingreso reconstruido (0.549207ms)
+✔ 11B compromiso retirado no se recrea con nueva referencia (0.301265ms)
+✔ 11B referencias consumidas, doble gasto y conflictos de registro fallan cerrado (0.56164ms)
+✔ 11B sucesor de registro compartido crea arista física, no autoridad económica (0.377478ms)
+✔ 11B mezcla de ámbitos, salida ajena, orden invertido y versiones regresivas se rechazan (0.838639ms)
+✔ 11B identidades opacas no se normalizan y el ámbito de otro proyecto es independiente (4.635621ms)
+✔ 11B se rechazan alias simultáneos y altas sin identidad del ancla (0.364695ms)
+✔ 11B reanclar cabeza lógica de orden independiente preserva digest y consentimientos originales (9.554557ms)
+✔ 11B reanclaje no modifica versiones, importes ni reemplaza consentimientos de orden dependiente (3.017697ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 95.522817
+EXIT_CODE=0

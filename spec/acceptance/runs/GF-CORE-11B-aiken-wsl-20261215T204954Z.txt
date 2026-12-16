@@ -1,0 +1,278 @@
+aiken v1.1.24+bacbeb3
+    Compiling grantflow/on-chain 0.0.0 (.)
+    Compiling aiken-lang/stdlib v4.0.0 (./build/packages/aiken-lang-stdlib)
+    Compiling input-output-hk/contracts-library-aiken v0.1.0 (./build/packages/input-output-hk-contracts-library-aiken)
+   Collecting all tests scenarios within module(s): *gf_core11b_capital_test*
+      Testing ...
+{
+  "seed": 3356726034,
+  "summary": {
+    "total": 20,
+    "passed": 20,
+    "failed": 0,
+    "kind": {
+      "unit": 20,
+      "property": 0
+    }
+  },
+  "modules": [
+    {
+      "name": "gf_core11b_capital_test",
+      "summary": {
+        "total": 20,
+        "passed": 20,
+        "failed": 0,
+        "kind": {
+          "unit": 20,
+          "property": 0
+        }
+      },
+      "tests": [
+        {
+          "title": "capital_constitution_separate_funding_and_windows",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 14176899,
+            "cpu": 5095144456
+          }
+        },
+        {
+          "title": "capital_expansion_preserves_history_and_holder",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 10707951,
+            "cpu": 3905066659
+          }
+        },
+        {
+          "title": "capital_combined_payer_no_double_count",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 14243032,
+            "cpu": 5305686649
+          }
+        },
+        {
+          "title": "capital_reject_technical_payer_substituting_principal",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 13933439,
+            "cpu": 4975527893
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = uint64(amount)"
+          ]
+        },
+        {
+          "title": "capital_reject_missing_funder_consent",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 5920100,
+            "cpu": 2246795128
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = root.phase == Open && root.window.valid_until < max_u64 && p.root != p.agreement && only_refs(f,[ri,ai,ti],tx) && a.family == f && a.id == c.agreement && a.version == p.agreement_version && a.evidence == p.agreement_evidence && a.funder_id == c.funder_id && a.funder_key == c.funder && list.has(tx.extra_signatories,c.funder) && within_window(w,root.window) && within_window(w,a.window) && within_window(w,c.window)"
+          ]
+        },
+        {
+          "title": "capital_reject_recreated_commitment_id",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 9701094,
+            "cpu": 3448798118
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect Some([before,inserted]) = checked_gap(f,kind,get_input(tx.inputs,p.predecessor),[p.entry],p.increase,tx.extra_signatories)"
+          ]
+        },
+        {
+          "title": "capital_reject_reconstructed_income_id",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 6642756,
+            "cpu": 2385094471
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = x != y"
+          ]
+        },
+        {
+          "title": "capital_reject_agreement_version_substitution",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 5942977,
+            "cpu": 2447681002
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = root.phase == Open && root.window.valid_until < max_u64 && p.root != p.agreement && only_refs(f,[ri,ai,ti],tx) && a.family == f && a.id == c.agreement && a.version == p.agreement_version && a.evidence == p.agreement_evidence && a.funder_id == c.funder_id && a.funder_key == c.funder && list.has(tx.extra_signatories,c.funder) && within_window(w,root.window) && within_window(w,a.window) && within_window(w,c.window)"
+          ]
+        },
+        {
+          "title": "capital_reject_refund_owner_change",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 10287377,
+            "cpu": 3741818733
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = c.deposit >= before.deposit && c == Capital { ..before,version:before.version+1,contributed:before.contributed+p.amount,balance:before.balance+p.amount,deposit:c.deposit }"
+          ]
+        },
+        {
+          "title": "capital_reject_recognized_history_reset",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 10308145,
+            "cpu": 3746916133
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = c.deposit >= before.deposit && c == Capital { ..before,version:before.version+1,contributed:before.contributed+p.amount,balance:before.balance+p.amount,deposit:c.deposit }"
+          ]
+        },
+        {
+          "title": "capital_reject_unrepresentable_expiry",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 4052683,
+            "cpu": 1760765957
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = valid_refs(tx) && no_other_effects(tx) && valid_capital(c) && c.family == f && positive64(p.amount) && valid_id(p.income_id) && c.window.valid_until < max_u64"
+          ]
+        },
+        {
+          "title": "capital_reject_after_project_start_closing",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 5989154,
+            "cpu": 2246596647
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = root.phase == Open && root.window.valid_until < max_u64 && p.root != p.agreement && only_refs(f,[ri,ai,ti],tx) && a.family == f && a.id == c.agreement && a.version == p.agreement_version && a.evidence == p.agreement_evidence && a.funder_id == c.funder_id && a.funder_key == c.funder && list.has(tx.extra_signatories,c.funder) && within_window(w,root.window) && within_window(w,a.window) && within_window(w,c.window)"
+          ]
+        },
+        {
+          "title": "capital_reject_saturated_income_count",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 9408278,
+            "cpu": 3441704159
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect Some(next) = control_successor(ctrl,action,p.control_increase)"
+          ]
+        },
+        {
+          "title": "capital_reject_new_unrelated_mint",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 10203054,
+            "cpu": 3737398584
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = and {\n    list.length(actual) == list.length(refs),\n    list.all(refs,fn(ref) { list.length(list.filter(actual,fn(i) { i.output_reference == ref })) == 1 }),\n    list.all(actual,fn(i) { list.length(list.filter(refs,fn(r) { r == i.output_reference })) == 1 }),\n    tx.mint == expected_mint,\n    tx.withdrawals == [Pair(Script(f.capital),0)],\n    list.length(tx.redeemers) == list.length(actual)+1+mint_count,\n    pairs.get_first(tx.redeemers,Mint(f.policy)) == (if mint_count == 0 { None } else { Some(m) }),\n    pairs.get_first(tx.redeemers,Withdraw(Script(f.capital))) == Some(k),\n    list.all(refs,fn(ref) { pairs.get_first(tx.redeemers,Spend(ref)) == Some(s) }),\n  }"
+          ]
+        },
+        {
+          "title": "capital_reject_noncanonical_outputs",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 14233222,
+            "cpu": 5311122809
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = validate_capital(p,linked(p,Transaction { ..t,outputs:list.reverse(t.outputs) }))"
+          ]
+        },
+        {
+          "title": "size_capital_constitution",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 3150540,
+            "cpu": 1706646807
+          },
+          "traces": [
+            "GF11B_K_SIZE: 5, 7, 5, 1126, 650, 404, 942, 46"
+          ]
+        },
+        {
+          "title": "size_capital_expansion",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 2737305,
+            "cpu": 1451041767
+          },
+          "traces": [
+            "GF11B_K_SIZE: 5, 5, 4, 1029, 812, 333, 891, 46"
+          ]
+        },
+        {
+          "title": "structural_capital_reject_stale_conditions",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 4970088,
+            "cpu": 2061811027
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = valid_agreement_account(a) && owner_ok(s.owner) && positive64(s.deposit) && a.id == t.id && a.version == t.version && a.conditions_hash == agreement_conditions_hash(t) && account == agreement_account_output(f,a) && conditions == agreement_conditions_state_output(f,s)"
+          ]
+        },
+        {
+          "title": "structural_constitution_all_purposes",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 19489909,
+            "cpu": 6831621489
+          }
+        },
+        {
+          "title": "structural_expansion_mintless_all_purposes",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 14756703,
+            "cpu": 5257042482
+          }
+        }
+      ]
+    }
+  ]
+}
+      Summary 20 checks, 0 errors, 0 warnings
+AIKEN_EXIT_CODE=0
+OBS size_capital_constitution: GF11B_K_SIZE: 5, 7, 5, 1126, 650, 404, 942, 46
+OBS size_capital_expansion: GF11B_K_SIZE: 5, 5, 4, 1029, 812, 333, 891, 46
+PASS 11B capital: 20/20, nombres exactos
+EXIT_CODE=0

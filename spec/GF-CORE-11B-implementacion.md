@@ -1,0 +1,28 @@
+# GF-CORE-11B — Trabajo de implementación recibido
+
+Estado: **IN_PROGRESS / no desplegable**. No constituye nuevo subincremento. No hay commit de aceptación ni acumulación formal de pruebas. Ver decisión de aprobación 20261215, perfil 09C, GF-ECON-001/002 y GF-ARQ-001.
+
+## Código incluido
+
+| Ruta | Responsabilidad implementada | Condición que todavía no acredita |
+|---|---|---|
+| `core11b_state.ak` | ABI lógica inicial de familia, raíz/fase, capital, control acumulado, lanes e identidad opaca; predicados y outputs exactos | Génesis/emisión y vinculación de hashes a una instancia auténtica |
+| `core11b_registry.ak` | Inserción local ordenada, incluso varios IDs en una brecha, validación del sucesor y acuñación/salida local exacta | Cerrar el mint global y los inputs/outputs de todas las brechas y estados; financiación por titular y emisión única del centinela |
+| `core11b_capacity_io.ak` | Consumo/sucesión de un lane; excluye el otro en inputs/outputs y mint de ambos | Autenticación de ambos en génesis, selección fungible del constructor y cierre de orden global |
+| `core11b_recovery.ak` | Retiro por vencimiento o Closing, destinos y fondos separados, burn exacto, decremento, Start por expiración, Finish en Closing con cero vivos, limpieza de control/lanes/nodos tras Closed | Inducción de toda la familia, cierre temprano, limpieza de restantes estados y disponibilidad/ejecutabilidad física |
+| `core11b_order_link.ak` | Enlace de binding P/S con seguidores y conjunto exacto de referencias protegidas, redeemers y digest de outputs | No valida por sí solo el mint exacto de orden, intenciones/consentimientos, economía S, pagos ni autenticidad del datum; no es autorización |
+| `cardano-causal-observation.mjs` | Comprobación de traza normalizada con aristas de productor y lectura/consumo, no replay de IDs observados, reanclaje hipotético de órdenes Reference | Decodificación CBOR, integridad de ancla, procedencia física, autenticación, finality/rollback y observación financiera completa |
+
+Las fuentes Aiken nuevas son **bibliotecas y un módulo de pruebas**, no nuevos handlers activados. No se modifican los históricos. Los `Family` suministrados a los predicados de IO deben quedar autenticados en la composición de P/C/F/I/K/S: nunca tomar una familia declarada por el atacante como confianza. Los seguidores requieren autenticar su dato, NFT y dirección de clase antes de usar `follower_link`. `order_envelope` tampoco es un validador de liquidación. Las pruebas directas de estos predicados construyen `Transaction` sintéticos; no simulan fase 1 ni garantizan factibilidad de min-ADA. Se reservan versiones terminales (inalcanzables bajo las cotas legítimas), no se habilita cambio de perfil. No trasladar la limitación histórica `agreement_budget.max_budget_categories=16`, `max_budget_needs=32` al perfil 09C (8192 categorías/relaciones globales); la representación integral debe preservar admisibilidad semántica y documentar limitaciones físicas separadas.
+
+## Pruebas y alcance
+
+- `off-chain/tests/gf-core11b-causal-observation.test.mjs`: 12 casos unitarios Node, con observación sintética y dos órdenes reales del modelo hipotético Reference; incluye dos acuerdos/necesidades, órdenes independientes en ambos órdenes, replay por otro lane, ingresos, retiro/recreación, ámbito, predecesores consumidos, conflicto de registro, versiones y consentimientos no reemplazables. Ejecutado en contenedor; log y metadatos en `spec/acceptance/runs/`.
+- `on-chain/validators/gf_core11b_state_test.ak`: 29 casos escritos, **NO ejecutados** (Aiken no disponible en contenedor). Incluye identidades, registros, cotas, lane, retiro sin firmas discrecionales, cero saldo, saturación, topup externo, pagos erróneos, burn ausente, cierre, limpieza y enlace de propósitos. Las expectativas deben comprobarse en WSL. `fail` tests son pruebas de rechazo, no fallos esperados de campaña. No contar como aprobados hasta ejecutar y revisar.
+- El blueprint 11A preservado se verifica por SHA-256 antes de toda prueba/compilación nueva. No se necesita recompilar ni repetir la campaña 11A. No ejecutar `npm test` global. No se usó Blockfrost, Mesh, Scalus, Docker, PostgreSQL ni red.
+
+## Auditoría
+
+Fan-out: el gate de orden verifica seguidores por input y conjunto una vez; aún no hay medición de S ni prueba de que el costo físico de hashing/redeemer sea aceptable. Se evita recorrido de historial en inserción, pero la búsqueda del nodo, la disponibilidad y los depósitos son costos reales pendientes. `unique_refs` histórico es cuadrático en referencias presentes en la transacción; comprobación de multiplicidades de outputs terminales está acotada por pocos outputs. El binding se serializa por seguidor (crece con inputs/referencias), medir ExUnits y optimizar con evidencia. La observación off-chain mantiene mapas de UTxO y IDs vistos (memoria proporcional a historia), y aristas de lectura/consumo, sin locks ni viaje externo; no ejecutar replay completo en cada petición. Costo SQL 0 aquí, sin inferencia sobre PostgreSQL. Latencia: tiempos de test no son p95/p99 de transacción. Concurrencia: control de capital compartido aceptado; lanes y registro pueden competir; las pruebas de observación no prueban que el ledger acepte ambos. Ninguna modificación de AE/GM/SP-Reference/SP-PostgreSQL.
+
+Bloqueos para aceptación: familia incompleta y Aiken no ejecutado; no existen scripts aplicados/CBOR ni nueva caracterización. El cierre temprano y la inducción de control son particularmente críticos. NO firmar, publicar, enviar, financiar o usar mainnet. No se declara cierre 11B, conformidad 09C Cardano ni RF-ARQ-001. No hay incremento adicional: completar las responsabilidades restantes en 11B.

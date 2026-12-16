@@ -1,0 +1,26 @@
+aiken v1.1.24+bacbeb3
+    Compiling grantflow/on-chain 0.0.0 (.)
+    Compiling aiken-lang/stdlib v4.0.0 (./build/packages/aiken-lang-stdlib)
+    Compiling input-output-hk/contracts-library-aiken v0.1.0 (./build/packages/input-output-hk-contracts-library-aiken)
+        Error aiken::check::illegal::invoke
+
+  × While trying to make sense of your code...
+  ╰─▶ I tripped over a call attempt on something that isn't a function.
+      
+    ╭─[./lib/grantflow/core11b_evidence.ak:70:35]
+ 68 │     when xs is {
+ 69 │       [] -> ([],[])
+ 70 │       [x,..rest] -> { let (a,b) = cut(rest,n-1) ([x,..a],b) }
+    ·                                   ──────┬──────
+    ·                                         ╰── not a function
+ 71 │     }
+ 72 │   }
+    ╰────
+  help: It seems like you're trying to call something that isn't a
+        function. I am inferring the following type:
+        
+        ╰─▶ (List<ByteArray>, List<ByteArray>)
+
+      Summary 1 error, 0 warnings
+AIKEN_EXIT_CODE=1
+EXIT_CODE=1

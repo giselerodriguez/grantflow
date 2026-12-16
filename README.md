@@ -10,6 +10,8 @@ No presupone que todos los participantes desempeñen roles excluyentes ni que la
 
 El [modelo económico cooperativo GF-ECON-001](spec/GF-ECON-001.md) establece el alcance objetivo acordado. Las capacidades adaptativas, la contabilidad dual y las nuevas garantías son requisitos pendientes de implementación y validación; los estados y experimentos descritos a continuación corresponden a la línea base existente.
 
+> **Estado de investigación (15/12/2026): CORE-11B cerrado con resultado experimental negativo.** La familia candidata de SP-Cardano no es publicable bajo los parámetros Preprod registrados (4 de 6 scripts exceden 16.384 B). No se declara una imposibilidad general de Cardano, ni aceptación funcional de CORE-11B ni cumplimiento de RF-ARQ-001; CORE-11C queda bloqueado. Las evidencias históricas permanecen intactas. Consultar el [dictamen de cierre](spec/GF-CORE-11B-cierre-negativo.md) y su [manifiesto](spec/GF-CORE-11B-cierre-negativo.json). Se revisará el alcance futuro por separado. Las descripciones históricas siguientes no constituyen un aval de despliegue de la familia 11B.
+
 ## Arquitectura
 
 | Componente | Responsabilidad | Estado actual |

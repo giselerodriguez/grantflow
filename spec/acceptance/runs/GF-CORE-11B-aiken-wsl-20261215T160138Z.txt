@@ -1,0 +1,83 @@
+aiken v1.1.24+bacbeb3
+    Compiling grantflow/on-chain 0.0.0 (.)
+    Compiling aiken-lang/stdlib v4.0.0 (./build/packages/aiken-lang-stdlib)
+    Compiling input-output-hk/contracts-library-aiken v0.1.0 (./build/packages/input-output-hk-contracts-library-aiken)
+   Collecting test *order_binding* within module(s): *gf_core11b_state_test*
+      Testing ...
+{
+  "seed": 763769520,
+  "summary": {
+    "total": 5,
+    "passed": 5,
+    "failed": 0,
+    "kind": {
+      "unit": 5,
+      "property": 0
+    }
+  },
+  "modules": [
+    {
+      "name": "gf_core11b_state_test",
+      "summary": {
+        "total": 5,
+        "passed": 5,
+        "failed": 0,
+        "kind": {
+          "unit": 5,
+          "property": 0
+        }
+      },
+      "tests": [
+        {
+          "title": "order_binding_followers_and_specialist",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 2558016,
+            "cpu": 1209842909
+          }
+        },
+        {
+          "title": "order_binding_reject_undeclared_input",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1351705,
+            "cpu": 704956075
+          }
+        },
+        {
+          "title": "order_binding_reject_alternate_specialist",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1373825,
+            "cpu": 715439712
+          }
+        },
+        {
+          "title": "order_binding_reject_output_mutation",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1215852,
+            "cpu": 654715509
+          }
+        },
+        {
+          "title": "order_binding_reject_different_family",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 840518,
+            "cpu": 444215030
+          }
+        }
+      ]
+    }
+  ]
+}
+      Summary 5 checks, 0 errors, 0 warnings
+AIKEN_EXIT_CODE=0
+PASS 11B binding: 5/5, nombres exactos
+EXIT_CODE=0

@@ -1,0 +1,11 @@
+manifest-before-settlement.json -text
+manifest-before-type-annotations.json -text
+manifest-before-capital-and-return.json -text
+manifest-before-performance.json -text
+sources-before-performance.zip -text
+manifest-before-performance-import.json -text
+
+sources-before-structural.zip -text
+manifest-before-structural.json -text
+manifest-before-structural-cut-fix.json -text
+manifest-before-physical-gate.json -text

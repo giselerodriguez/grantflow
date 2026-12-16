@@ -1,0 +1,23 @@
+aiken v1.1.24+bacbeb3
+    Compiling grantflow/on-chain 0.0.0 (.)
+    Compiling aiken-lang/stdlib v4.0.0 (./build/packages/aiken-lang-stdlib)
+    Compiling input-output-hk/contracts-library-aiken v0.1.0 (./build/packages/input-output-hk-contracts-library-aiken)
+        Error aiken::check::unknown::module
+
+  × While trying to make sense of your code...
+  ╰─▶ I stumbled upon a reference to an unknown module: 'list'
+      
+     ╭─[./validators/gf_core11b_state_test.ak:218:17]
+ 216 │   let (b,t) = order_tx()
+ 217 │   let wrong: Data = RecordOrder(order_tag,digest)
+ 218 │   let altered = list.map(t.redeemers,fn(pair) { let Pair(p,_) = pair if p == Mint(policy) { Pair(p,wrong) } else { pair } })
+     ·                 ──┬─
+     ·                   ╰── unknown module
+ 219 │   let tx = Transaction { ..t,redeemers:altered }
+ 220 │   !order_envelope(family(),b,tx) && !follower_link(family(),ref(1),tx)
+     ╰────
+  help: Did you forget to add a package as dependency?
+
+      Summary 1 error, 0 warnings
+AIKEN_EXIT_CODE=1
+EXIT_CODE=1

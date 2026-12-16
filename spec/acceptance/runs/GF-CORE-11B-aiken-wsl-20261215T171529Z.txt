@@ -1,0 +1,312 @@
+aiken v1.1.24+bacbeb3
+    Compiling grantflow/on-chain 0.0.0 (.)
+    Compiling aiken-lang/stdlib v4.0.0 (./build/packages/aiken-lang-stdlib)
+    Compiling input-output-hk/contracts-library-aiken v0.1.0 (./build/packages/input-output-hk-contracts-library-aiken)
+   Collecting all tests scenarios within module(s): *gf_core11b_settlement_test*
+      Testing ...
+{
+  "seed": 4022453930,
+  "summary": {
+    "total": 22,
+    "passed": 22,
+    "failed": 0,
+    "kind": {
+      "unit": 22,
+      "property": 0
+    }
+  },
+  "modules": [
+    {
+      "name": "gf_core11b_settlement_test",
+      "summary": {
+        "total": 22,
+        "passed": 22,
+        "failed": 0,
+        "kind": {
+          "unit": 22,
+          "property": 0
+        }
+      },
+      "tests": [
+        {
+          "title": "atomic_two_commitments_one_need",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 41771955,
+            "cpu": 16072477088
+          }
+        },
+        {
+          "title": "lane_alternative_same_intent",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 83517815,
+            "cpu": 32143315646
+          }
+        },
+        {
+          "title": "aggregate_absolute_limit_rejects",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 36652339,
+            "cpu": 14334133072
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect Some(spent) = debit_budget(effective_limit(a,AgreementScope,a.id,a.limit,w),a.spent,total(charges))"
+          ]
+        },
+        {
+          "title": "aggregate_rule_limit_rejects",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 36654151,
+            "cpu": 14329403999
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect Some(spent) = debit_budget(effective_limit(a,AgreementScope,a.id,a.limit,w),a.spent,total(charges))"
+          ]
+        },
+        {
+          "title": "full_required_residual_rejects",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 37141361,
+            "cpu": 14502269732
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = n.coverage != FullRequired || paid == v.amount"
+          ]
+        },
+        {
+          "title": "missing_authority_signature_rejects",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 23003190,
+            "cpu": 10196627130
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = h == b.intent_hash && valid_consents(p.consents,actors(ags,ns),h,tx)"
+          ]
+        },
+        {
+          "title": "extra_mint_even_with_correct_binding_rejects",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 34252846,
+            "cpu": 13572526725
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = tx.mint == expected_mint"
+          ]
+        },
+        {
+          "title": "changed_outputs_with_rebound_hash_rejects",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 41855682,
+            "cpu": 17036610371
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = run(b,t)"
+          ]
+        },
+        {
+          "title": "extra_protected_input_rejects",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 16764004,
+            "cpu": 8853780198
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = list.length(p.commitments) <= 16 && list.length(p.agreements) <= 16 && list.length(p.needs) <= 16 && list.length(p.gaps) <= 33 && same_set(b.inputs,refs)"
+          ]
+        },
+        {
+          "title": "bad_conversion_rejects",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 22769859,
+            "cpu": 10714223363
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = c.funder_id == a.funder_id && c.funder == a.funder_key && l.recipient == n.recipient_id &&\n  positive64(l.amount) && recognize(k,l.amount) == Some(l.recognized) && within_window(w,c.window) && within_window(w,a.window) &&\n  l.commitment_version == c.version && l.agreement_version == a.version && l.agreement_evidence == a.evidence &&\n  l.valuation_version == n.valuation.version && l.valuation_evidence == n.valuation.evidence && l.authorization_version == n.authorization.version && l.authorization_evidence == n.authorization.evidence"
+          ]
+        },
+        {
+          "title": "expired_maximum_rejects",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 36695281,
+            "cpu": 14347872754
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect Some(spent) = debit_budget(effective_limit(a,AgreementScope,a.id,a.limit,w),a.spent,total(charges))"
+          ]
+        },
+        {
+          "title": "saturated_lane_rejects",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 33098683,
+            "cpu": 13200241864
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect Some(after) = lane_successor(before,increase)"
+          ]
+        },
+        {
+          "title": "obligation_formula_is_not_authorization",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 114562,
+            "cpu": 39947808
+          }
+        },
+        {
+          "title": "size_one",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 7086506,
+            "cpu": 4857695735
+          },
+          "traces": [
+            "GF11B_SIZE: 1, 1, 7, 11, 8, 1722, 2639, 3247, 1400, 46"
+          ]
+        },
+        {
+          "title": "size_two",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 13262273,
+            "cpu": 7156820486
+          },
+          "traces": [
+            "GF11B_SIZE: 2, 1, 8, 12, 9, 1829, 2991, 3594, 1461, 46"
+          ]
+        },
+        {
+          "title": "size_four",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 40412107,
+            "cpu": 19808446234
+          },
+          "traces": [
+            "GF11B_SIZE: 4, 4, 16, 29, 17, 3885, 6347, 9748, 3149, 46"
+          ]
+        },
+        {
+          "title": "size_eight",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 89182423,
+            "cpu": 41064566638
+          },
+          "traces": [
+            "GF11B_SIZE: 8, 8, 28, 53, 29, 6779, 11291, 18416, 5491, 46"
+          ]
+        },
+        {
+          "title": "size_sixteen",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 259960684,
+            "cpu": 105945302428
+          },
+          "traces": [
+            "GF11B_SIZE: 16, 16, 52, 101, 53, 12595, 21179, 35752, 10203, 46"
+          ]
+        },
+        {
+          "title": "size_extensive",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 14274783,
+            "cpu": 9587469470
+          },
+          "traces": [
+            "GF11B_SIZE: 2, 1, 8, 12, 9, 1829, 4463, 5066, 1461, 46"
+          ]
+        },
+        {
+          "title": "perf_reject_noncanonical_outputs",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 41876356,
+            "cpu": 17019677202
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = run(b,t)"
+          ]
+        },
+        {
+          "title": "perf_reject_duplicate_output_rebound",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 41834704,
+            "cpu": 16974174869
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = run(b,t)"
+          ]
+        },
+        {
+          "title": "perf_reject_registry_mint_absent",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 34231746,
+            "cpu": 13564093642
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = tx.mint == expected_mint"
+          ]
+        }
+      ]
+    }
+  ]
+}
+      Summary 22 checks, 0 errors, 0 warnings
+AIKEN_EXIT_CODE=0
+OBS size_one: GF11B_SIZE: 1, 1, 7, 11, 8, 1722, 2639, 3247, 1400, 46
+OBS size_two: GF11B_SIZE: 2, 1, 8, 12, 9, 1829, 2991, 3594, 1461, 46
+OBS size_four: GF11B_SIZE: 4, 4, 16, 29, 17, 3885, 6347, 9748, 3149, 46
+OBS size_eight: GF11B_SIZE: 8, 8, 28, 53, 29, 6779, 11291, 18416, 5491, 46
+OBS size_sixteen: GF11B_SIZE: 16, 16, 52, 101, 53, 12595, 21179, 35752, 10203, 46
+OBS size_extensive: GF11B_SIZE: 2, 1, 8, 12, 9, 1829, 4463, 5066, 1461, 46
+PASS 11B settlement: 22/22, nombres exactos
+EXIT_CODE=0

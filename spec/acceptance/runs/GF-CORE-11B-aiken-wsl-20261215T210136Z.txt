@@ -1,0 +1,140 @@
+aiken v1.1.24+bacbeb3
+    Compiling grantflow/on-chain 0.0.0 (.)
+    Compiling aiken-lang/stdlib v4.0.0 (./build/packages/aiken-lang-stdlib)
+    Compiling input-output-hk/contracts-library-aiken v0.1.0 (./build/packages/input-output-hk-contracts-library-aiken)
+   Collecting all tests scenarios within module(s): *gf_core11b_cleanup_test*
+      Testing ...
+{
+  "seed": 3318243040,
+  "summary": {
+    "total": 10,
+    "passed": 10,
+    "failed": 0,
+    "kind": {
+      "unit": 10,
+      "property": 0
+    }
+  },
+  "modules": [
+    {
+      "name": "gf_core11b_cleanup_test",
+      "summary": {
+        "total": 10,
+        "passed": 10,
+        "failed": 0,
+        "kind": {
+          "unit": 10,
+          "property": 0
+        }
+      },
+      "tests": [
+        {
+          "title": "cleanup_financial_rate_expired",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 2291769,
+            "cpu": 786846234
+          }
+        },
+        {
+          "title": "cleanup_financial_agreement_with_history",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1576573,
+            "cpu": 613478023
+          }
+        },
+        {
+          "title": "cleanup_financial_need_over_revised_limit",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1514055,
+            "cpu": 603875189
+          }
+        },
+        {
+          "title": "cleanup_financial_reject_owner_substitution",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 2296384,
+            "cpu": 779481273
+          }
+        },
+        {
+          "title": "cleanup_financial_reject_closing",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 945406,
+            "cpu": 309866468
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = r.phase == Closed && only_refs(f,[ri],tx) && list.length(list.filter(tx.inputs,fn(x) { protected(f,x.output) })) == 1"
+          ]
+        },
+        {
+          "title": "cleanup_financial_reject_terminal_root",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 985042,
+            "cpu": 338172468
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect x: RateDatum = raw"
+          ]
+        },
+        {
+          "title": "cleanup_financial_reject_burn_extra",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 2020154,
+            "cpu": 662066155
+          },
+          "traces": [
+            "the validator crashed / exited prematurely",
+            "expect True = and {\n    uint64(deposit+p.supplement), tx.mint == assets.from_asset(f.policy,token,-1),\n    list.length(tx.redeemers) == 2,\n    pairs.get_first(tx.redeemers,Mint(f.policy)) == Some(m),\n    pairs.get_first(tx.redeemers,Spend(p.target)) == Some(s),\n  }"
+          ]
+        },
+        {
+          "title": "cleanup_agreement_conditions_without_account",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1553983,
+            "cpu": 582372701
+          }
+        },
+        {
+          "title": "cleanup_need_conditions_without_account",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1560303,
+            "cpu": 585467874
+          }
+        },
+        {
+          "title": "cleanup_grouped_evidence_without_owner_veto",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1421489,
+            "cpu": 518352102
+          }
+        }
+      ]
+    }
+  ]
+}
+      Summary 10 checks, 0 errors, 0 warnings
+AIKEN_EXIT_CODE=0
+PASS 11B cleanup: 10/10, nombres exactos
+EXIT_CODE=0

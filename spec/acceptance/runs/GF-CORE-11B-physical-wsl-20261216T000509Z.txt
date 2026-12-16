@@ -1,0 +1,20 @@
+PASS 11B DELTA 90 archivos con hash + manifiesto; dependencias 52; 11A fuentes 22, logs 12
+PASS 11A BLUEPRINT PRESERVADO dcf41f1931e060314dbda8dcc1b3f1de357fac73b4d9b6ff5074519fe502f084
+ESTADO CORE-11B IN_PROGRESS; no aceptación, no despliegue; HEAD intacto
+WORKDIR=/home/gisele/grantflow-11b-physical-bSglDj68
+SOURCE_SHA256=cd29c497bc4c8925f6ab86dc4429b80d30f73add6fa5b5ab41984c380148cfbd
+aiken v1.1.24+bacbeb3
+    Compiling grantflow/on-chain 0.0.0 (.)
+    Compiling aiken-lang/stdlib v4.0.0 (./build/packages/aiken-lang-stdlib)
+    Compiling input-output-hk/contracts-library-aiken v0.1.0 (./build/packages/input-output-hk-contracts-library-aiken)
+   Generating project's blueprint (./plutus.json)
+      Summary 0 errors, 0 warnings
+BLUEPRINT_SHA256=0a0a19230f166dd5476a13b125c718b0a098b7286abf44f39e4dd7ed786f1293
+ARTEFACTOS=/home/gisele/grantflow-11b-physical-bSglDj68
+11B IDENTIDADES DIMENSIONALES {"blueprint_sha256":"0a0a19230f166dd5476a13b125c718b0a098b7286abf44f39e4dd7ed786f1293","seed":{"txHash":"0000000000000000000000000000000000000000000000000000000000002af9","outputIndex":0},"manifest_placeholder":"5555555555555555555555555555555555555555555555555555555555555555","scripts":{"policy":{"hash":"6168674049a7c6d80ccf6388e19ef49c2a43efc7a6ffd522b61e95ab","ledger_script_bytes":18768,"transport_bytes":18771,"transport_overhead_bytes":3},"capital_custody":{"hash":"f1a764edfc7ebd40351d44622e229b32afe9554b5d37931918869168","ledger_script_bytes":8316,"transport_bytes":8319,"transport_overhead_bytes":3},"financial_custody":{"hash":"4eb8790196404cc24e8bd40686fee37b5a9a19cafe579a9a87450477","ledger_script_bytes":8316,"transport_bytes":8319,"transport_overhead_bytes":3},"issuance":{"hash":"ac57f16b387988a0263867c5f39be817bac74c4b3bcd6d3aeedae37b","ledger_script_bytes":18008,"transport_bytes":18011,"transport_overhead_bytes":3},"capital":{"hash":"838b85cc37920a3b8a640618efdd9a5a48e6bdcc00da2ac219dbfc8c","ledger_script_bytes":20132,"transport_bytes":20135,"transport_overhead_bytes":3},"settlement":{"hash":"d0a873a5b156908593cfa4d9ab98a6f5923f218bf1a4cd5832a3dbff","ledger_script_bytes":31916,"transport_bytes":31919,"transport_overhead_bytes":3}},"definition_bound":false}
+PASS 11B SIZE {"roles":6,"historical_max_tx_size":16384,"raw_over_historical":["policy","issuance","capital","settlement"],"publication_verified":false}
+LECTURAS {"rest":{},"mesh_chain_calls":0,"signed":false,"submitted":false,"ledger_phase1":false,"deployable":false}
+PASS 11B DELTA 90 archivos con hash + manifiesto; dependencias 52; 11A fuentes 22, logs 12
+PASS 11A BLUEPRINT PRESERVADO dcf41f1931e060314dbda8dcc1b3f1de357fac73b4d9b6ff5074519fe502f084
+ESTADO CORE-11B IN_PROGRESS; no aceptación, no despliegue; HEAD intacto
+EXIT_CODE=0

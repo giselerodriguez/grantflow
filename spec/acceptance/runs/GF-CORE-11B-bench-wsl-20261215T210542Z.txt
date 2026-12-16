@@ -1,0 +1,33 @@
+aiken v1.1.24+bacbeb3
+    Compiling grantflow/on-chain 0.0.0 (.)
+    Compiling aiken-lang/stdlib v4.0.0 (./build/packages/aiken-lang-stdlib)
+    Compiling input-output-hk/contracts-library-aiken v0.1.0 (./build/packages/input-output-hk-contracts-library-aiken)
+   Collecting test *isolated_family_one* within module(s): *gf_core11b_settlement_test*
+ Benchmarking ...
+{
+  "benchmarks": [
+    {
+      "name": "isolated_family_one",
+      "module": "gf_core11b_settlement_test",
+      "measures": [
+        {
+          "size": 0,
+          "memory": 28360487,
+          "cpu": 10317588062
+        },
+        {
+          "size": 1,
+          "memory": 28360487,
+          "cpu": 10317588062
+        }
+      ]
+    }
+  ],
+  "seed": 2095352556
+}
+      Summary 0 errors, 0 warnings
+AIKEN_EXIT_CODE=0
+OBS 11B family_one: memory=28360487 cpu=10317588062; presupuesto histórico total: memoria=162.06% cpu=103.18%
+PRESUPUESTO_HISTORICO=EXCEDIDO
+PASS 11B benchmark family_one: medicion sintetica registrada; no acredita transaccion
+EXIT_CODE=0

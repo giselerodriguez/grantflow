@@ -1,0 +1,84 @@
+v22.16.0
+TAP version 13
+# Subtest: 11B dos órdenes sobre referencias independientes no adquieren dependencia causal global
+ok 1 - 11B dos órdenes sobre referencias independientes no adquieren dependencia causal global
+  ---
+  duration_ms: 5.658501
+  type: 'test'
+  ...
+# Subtest: 11B cambiar lane no evita replay de orden ni de evidencia
+ok 2 - 11B cambiar lane no evita replay de orden ni de evidencia
+  ---
+  duration_ms: 1.430262
+  type: 'test'
+  ...
+# Subtest: 11B reconstrucción con otro hash físico no evita replay de ingreso
+ok 3 - 11B reconstrucción con otro hash físico no evita replay de ingreso
+  ---
+  duration_ms: 0.266341
+  type: 'test'
+  ...
+# Subtest: 11B una ampliación no puede sustituir la identidad del ingreso reconstruido
+ok 4 - 11B una ampliación no puede sustituir la identidad del ingreso reconstruido
+  ---
+  duration_ms: 0.716538
+  type: 'test'
+  ...
+# Subtest: 11B compromiso retirado no se recrea con nueva referencia
+ok 5 - 11B compromiso retirado no se recrea con nueva referencia
+  ---
+  duration_ms: 0.475926
+  type: 'test'
+  ...
+# Subtest: 11B referencias consumidas, doble gasto y conflictos de registro fallan cerrado
+ok 6 - 11B referencias consumidas, doble gasto y conflictos de registro fallan cerrado
+  ---
+  duration_ms: 0.670388
+  type: 'test'
+  ...
+# Subtest: 11B sucesor de registro compartido crea arista física, no autoridad económica
+ok 7 - 11B sucesor de registro compartido crea arista física, no autoridad económica
+  ---
+  duration_ms: 0.348725
+  type: 'test'
+  ...
+# Subtest: 11B mezcla de ámbitos, salida ajena, orden invertido y versiones regresivas se rechazan
+ok 8 - 11B mezcla de ámbitos, salida ajena, orden invertido y versiones regresivas se rechazan
+  ---
+  duration_ms: 1.776052
+  type: 'test'
+  ...
+# Subtest: 11B identidades opacas no se normalizan y el ámbito de otro proyecto es independiente
+ok 9 - 11B identidades opacas no se normalizan y el ámbito de otro proyecto es independiente
+  ---
+  duration_ms: 1.674373
+  type: 'test'
+  ...
+# Subtest: 11B se rechazan alias simultáneos y altas sin identidad del ancla
+ok 10 - 11B se rechazan alias simultáneos y altas sin identidad del ancla
+  ---
+  duration_ms: 0.926314
+  type: 'test'
+  ...
+# Subtest: 11B reanclar cabeza lógica de orden independiente preserva digest y consentimientos originales
+ok 11 - 11B reanclar cabeza lógica de orden independiente preserva digest y consentimientos originales
+  ---
+  duration_ms: 11.306096
+  type: 'test'
+  ...
+# Subtest: 11B reanclaje no modifica versiones, importes ni reemplaza consentimientos de orden dependiente
+ok 12 - 11B reanclaje no modifica versiones, importes ni reemplaza consentimientos de orden dependiente
+  ---
+  duration_ms: 3.966813
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 136.549736
+EXIT_CODE=0

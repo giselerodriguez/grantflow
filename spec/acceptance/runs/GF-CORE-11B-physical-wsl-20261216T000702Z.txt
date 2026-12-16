@@ -1,0 +1,8 @@
+PASS 11B DELTA 90 archivos con hash + manifiesto; dependencias 52; 11A fuentes 22, logs 12
+PASS 11A BLUEPRINT PRESERVADO dcf41f1931e060314dbda8dcc1b3f1de357fac73b4d9b6ff5074519fe502f084
+ESTADO CORE-11B IN_PROGRESS; no aceptación, no despliegue; HEAD intacto
+WORKDIR incorrecto
+PASS 11B DELTA 90 archivos con hash + manifiesto; dependencias 52; 11A fuentes 22, logs 12
+PASS 11A BLUEPRINT PRESERVADO dcf41f1931e060314dbda8dcc1b3f1de357fac73b4d9b6ff5074519fe502f084
+ESTADO CORE-11B IN_PROGRESS; no aceptación, no despliegue; HEAD intacto
+EXIT_CODE=1
