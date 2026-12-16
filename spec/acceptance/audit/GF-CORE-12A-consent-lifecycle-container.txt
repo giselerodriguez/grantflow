@@ -1,0 +1,34 @@
+GF-CORE-12A — salida capturada Node (contenedor de preparación)
+✔ 12A ciclo: preparar sin ejecutar no agrega recibos ni consume capacidad económica (93.560232ms)
+✔ 12A ciclo: evidencia aplicada no se reutiliza entre familias de operaciones (1.547553ms)
+✔ 12A ciclo: puertos de cancelación, expiración y observación estrictamente parametrizados (0.802816ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 169.465816
+Resultado de ejecución: 3/3, proceso exitoso.
+
+Regresión dirigida del puerto modificado (mandatos, no casos nuevos):
+✔ 12A mandatos: creación sin política previa por titular, sin introducir cotitulares (17.246998ms)
+✔ 12A mandatos: ampliación y restricción requieren facultades distintas, sin escalamiento de máximos (15.586657ms)
+✔ 12A mandatos: renovación exige todos los titulares directos; se rechazan facultades desconocidas, identidad alterada y duplicados (8.080956ms)
+✔ 12A mandatos: revocación unilateral sólo sustrae grants propios; reotorgar no revive evidencia antigua (8.421461ms)
+✔ 12A mandatos: revocación total conserva cotitulares, permite vía directa y recuperación (5.035438ms)
+✔ 12A mandatos: vigencia semiabierta y concesión parcial no autorizan; revocar tras vencimiento no renueva (5.591636ms)
+✔ 12A mandatos: las ramas y la contabilidad no se mutan por gestionar delegaciones (2.455591ms)
+✔ 12A mandatos: puerto parametrizado y DTO cerrado para revisión y revocación (1.489244ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 157.558119
+Resultado de ejecución: 8/8, proceso exitoso.
+Validación sintáctica Python: PASS.
+SQL: no ejecutado en servidor; pendiente WSL.

@@ -1,0 +1,12 @@
+✔ 12A ciclo: preparar sin ejecutar no agrega recibos ni consume capacidad económica (89.880754ms)
+✔ 12A ciclo: evidencia aplicada no se reutiliza entre familias de operaciones (2.458962ms)
+✔ 12A ciclo: puertos de cancelación, expiración y observación estrictamente parametrizados (0.758415ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 150.333208
+EXIT_CODE=0

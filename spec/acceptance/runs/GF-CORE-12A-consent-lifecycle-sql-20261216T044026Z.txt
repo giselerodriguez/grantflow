@@ -1,0 +1,10 @@
+PG_VERSION=17.12 (Debian 17.12-1.pgdg13+1)
+PASS 12A SQL 1 migración y contadores aplicados sin reescribir evidencia
+PASS 12A SQL 2 cancelación propia, rechazo, replay y conservación
+PASS 12A SQL 3 vencimiento por reloj lógico, autorización y reserva de identidad
+PASS 12A SQL 4 fronteras de pendientes y consumos independientes (contadores inyectados)
+PASS 12A SQL 5 cota de cotización independiente y recuperación sin veto
+PASS 12A SQL 6 carrera cancelación/consumo y perfil histórico
+PASS 10C contenedor y volumen descartables eliminados
+PASS 12A SQL 6/6 grupos ciclo consentimiento; no aceptación de producción
+EXIT_CODE=0
