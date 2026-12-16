@@ -1,0 +1,5 @@
+PG_VERSION=17.12 (Debian 17.12-1.pgdg13+1)
+PASS 12B.2 telemetría SQL 1 HTTP/OIDC/pg real, siete viajes, reconciliación y descarte medidos sin datos privados
+PASS 10C contenedor y volumen descartables eliminados
+PASS 12B.2 telemetría 1/1 grupo SQL/HTTP/pg; no benchmark ni aceptación productiva
+EXIT_CODE=0

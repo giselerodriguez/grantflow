@@ -1,6 +1,6 @@
 // CORE-12A: perfil sucesor, sin alterar las rutas de reproducción v1/v2.
 import { createHash } from 'node:crypto';
-import {deriveRate,recognize,MAX_U64} from '../coordination/dual-arithmetic.mjs';
+import {deriveRate,recognize,MAX_U64} from '../economic-contracts/dual-arithmetic.mjs';
 import {DUAL_LIMITS,rateFactor,contains,evaluateProfileRules,profileMaximum} from '../economic-contracts/dual-profile.mjs';
 import {ADAPTIVE_PROFILE,ELIGIBILITY_CONSENT_KIND,eligibilityDigest,ELIGIBILITY_STATUS_CONSENT_KIND,eligibilityStatusDigest,validateEligibilityStatus,indexEligibilityRestrictions,DIRECT_MAXIMUM_CONSENT_KIND,directMaximumDigest,validAgreementMandate,activeAgreementMandate,validateMandateSuccessor,mandateDigest,MANDATE_CONSENT_KIND,ownMandateRevocationParty} from '../economic-contracts/adaptive-profile-v2.mjs';
 

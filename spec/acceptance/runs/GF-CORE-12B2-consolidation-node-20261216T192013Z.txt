@@ -1,0 +1,13 @@
+✔ 12B.2 consolidación: única aritmética pura y API histórica idéntica (1.263685ms)
+✔ 12B.2 consolidación: instrumentación conserva SQL, resultados y liberación previa a planificación (4.797181ms)
+✔ 12B.2 consolidación: errores, descarte, cardinalidad fija y ausencia de datos privados (3.76331ms)
+✔ 12B.2 consolidación: HTTP/OIDC real, rutas activas, telemetría acotada y reconciliación (85.809348ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 192.875364
+EXIT_CODE=0

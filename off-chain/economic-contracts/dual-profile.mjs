@@ -1,6 +1,6 @@
 // Perfil económico común. Predicados puros: no autentican hechos ni ejecutan pagos.
 import {evaluateFinancialRule} from './financial-rule.mjs';
-import {deriveRate,MAX_U64} from '../coordination/dual-arithmetic.mjs';
+import {deriveRate,MAX_U64} from './dual-arithmetic.mjs';
 export const DUAL_PROFILE='dual-adaptive/v1';
 export const DUAL_LIMITS=Object.freeze({lines:16,rules:512,incomes:4096});
 const id=x=>typeof x==='string'&&x.length>0&&x.length<=128&&!/[^A-Za-z0-9._:-]/.test(x);

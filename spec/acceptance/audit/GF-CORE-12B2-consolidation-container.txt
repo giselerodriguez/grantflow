@@ -1,0 +1,252 @@
+GF-CORE-12B2 consolidación — evidencia de autoría
+Base reportada por WSL: c60aeff9c11de76e75bd9ecbc8d3fe7015617d0b
+Base reconstruida de archivos y manifiestos previos; 2300/2308 bytes comprobados antes de modificación.
+Ocho logs no disponibles; hashes de WSL preservados sin reconstrucción ficticia.
+Node: v22.16.0
+Docker/psql no disponibles en autoría; no ejecutada suite SQL ni CI remoto.
+AST Python, YAML, node --check 13 archivos: PASS.
+Pruebas nuevas: 4. Regresiones dirigidas: 133 (no nuevos casos acreditados).
+No benchmark. No cambios en migraciones ni AE/GM.
+
+COMANDO: node --test --test-reporter=spec off-chain/tests/gf-core12b2-consolidation.test.mjs
+SHA256 stdout capturado: 5028ecc40e027770bf1732f3e5fa8296519ae3cdf8e2a46059d4d5f783dbdf42
+✔ 12B.2 consolidación: única aritmética pura y API histórica idéntica (1.636293ms)
+✔ 12B.2 consolidación: instrumentación conserva SQL, resultados y liberación previa a planificación (7.306489ms)
+✔ 12B.2 consolidación: errores, descarte, cardinalidad fija y ausencia de datos privados (8.388041ms)
+✔ 12B.2 consolidación: HTTP/OIDC real, rutas activas, telemetría acotada y reconciliación (401.871423ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 615.064646
+EXIT_CODE=0 (ejecución de autoría observada)
+
+COMANDO: node --test --test-reporter=spec off-chain/experiments/tests/dual-arithmetic.test.mjs
+SHA256 stdout capturado: a871e7d30dc559342884bf9940981988fa81e37e478c31a216e82fb07540a051
+✔ derive_rate_01 (1.368301ms)
+✔ derive_rate_02 (0.161459ms)
+✔ derive_rate_03 (0.428775ms)
+✔ derive_rate_04 (0.1213ms)
+✔ derive_rate_05 (0.086238ms)
+✔ derive_rate_06 (0.161208ms)
+✔ derive_rate_07 (0.080169ms)
+✔ derive_rate_08 (0.06712ms)
+✔ derive_rate_09 (0.241808ms)
+✔ derive_rate_10 (0.407353ms)
+✔ derive_rate_11 (0.185455ms)
+✔ derive_rate_12 (0.075121ms)
+✔ derive_rate_13 (0.077064ms)
+✔ derive_rate_14 (0.081491ms)
+✔ derive_rate_15 (0.054261ms)
+✔ derive_rate_16 (0.149972ms)
+✔ derive_rate_17 (0.066078ms)
+✔ recognize_01 (0.062412ms)
+✔ recognize_02 (0.044746ms)
+✔ recognize_03 (0.042073ms)
+✔ recognize_04 (0.046078ms)
+✔ recognize_05 (0.042483ms)
+✔ recognize_06 (1.609487ms)
+✔ recognize_07 (0.092868ms)
+✔ recognize_08 (0.05444ms)
+✔ recognize_09 (0.046989ms)
+✔ recognize_10 (0.066389ms)
+✔ budget_capacity_01 (0.070154ms)
+✔ budget_capacity_02 (0.069883ms)
+✔ budget_capacity_03 (0.075993ms)
+✔ budget_capacity_04 (0.082673ms)
+✔ budget_capacity_05 (0.120208ms)
+✔ budget_capacity_06 (0.055182ms)
+✔ budget_capacity_07 (0.072448ms)
+✔ budget_capacity_08 (0.071917ms)
+✔ budget_capacity_09 (0.054962ms)
+✔ budget_capacity_10 (0.133217ms)
+✔ budget_remainder_01 (0.073359ms)
+✔ budget_remainder_02 (0.044236ms)
+✔ budget_remainder_03 (0.125566ms)
+✔ budget_remainder_04 (0.055132ms)
+✔ budget_remainder_05 (0.043584ms)
+✔ budget_remainder_06 (0.04034ms)
+✔ budget_remainder_07 (0.051056ms)
+✔ budget_remainder_08 (0.117524ms)
+✔ budget_remainder_09 (0.48635ms)
+✔ budget_remainder_10 (0.078746ms)
+✔ residual_budget_01 (0.07418ms)
+✔ residual_budget_02 (0.171794ms)
+✔ residual_budget_03 (0.051295ms)
+✔ residual_budget_04 (0.043174ms)
+✔ residual_budget_05 (0.044075ms)
+✔ residual_budget_06 (0.08094ms)
+✔ residual_budget_07 (0.072408ms)
+✔ residual_budget_08 (0.042953ms)
+✔ residual_budget_09 (0.062142ms)
+✔ residual_budget_10 (0.049403ms)
+✔ add_quanta_01 (0.057205ms)
+✔ add_quanta_02 (0.041802ms)
+✔ add_quanta_03 (0.040781ms)
+✔ add_quanta_04 (0.039929ms)
+✔ add_quanta_05 (0.04713ms)
+✔ add_quanta_06 (0.060689ms)
+✔ add_quanta_07 (0.138835ms)
+✔ add_quanta_08 (0.064005ms)
+✔ add_quanta_09 (0.088822ms)
+✔ add_quanta_10 (0.064615ms)
+✔ debit_budget_01 (0.068661ms)
+✔ debit_budget_02 (0.051346ms)
+✔ debit_budget_03 (0.054481ms)
+✔ debit_budget_04 (0.057836ms)
+✔ debit_budget_05 (0.073599ms)
+✔ debit_budget_06 (0.053298ms)
+✔ debit_budget_07 (0.048702ms)
+✔ debit_budget_08 (0.04695ms)
+✔ debit_budget_09 (0.181298ms)
+✔ debit_budget_10 (0.056073ms)
+✔ debit_budget_11 (0.102451ms)
+✔ debit_budget_12 (0.058837ms)
+✔ full_required_lovelace_01 (0.073169ms)
+✔ full_required_lovelace_02 (0.051376ms)
+✔ full_required_lovelace_03 (0.130373ms)
+✔ full_required_lovelace_04 (0.121901ms)
+✔ full_required_lovelace_05 (0.078055ms)
+✔ full_required_lovelace_06 (0.055492ms)
+✔ full_required_lovelace_07 (0.060179ms)
+✔ full_required_lovelace_08 (0.049122ms)
+✔ full_required_lovelace_09 (0.086699ms)
+✔ full_required_lovelace_10 (0.061491ms)
+✔ full_required_lovelace_11 (0.046419ms)
+✔ full_required_lovelace_12 (0.048031ms)
+✔ no coerción desde Number, string u otros tipos en ningún argumento (0.333103ms)
+✔ enumeración de razones: coprimalidad independiente por búsqueda de divisores (20.917967ms)
+✔ enumeración de capacidades por desigualdad original y residual euclídeo (4.632208ms)
+✔ fragmentación extrema sin pérdida, dentro de la cota por línea (0.269259ms)
+✔ reconocimiento histórico con tres tasas y límites revisados (0.143763ms)
+✔ límite compartido proyectado una sola vez, no por compromiso (0.100589ms)
+ℹ tests 97
+ℹ suites 0
+ℹ pass 97
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 152.418713
+EXIT_CODE=0 (ejecución de autoría observada)
+
+COMANDO: node --test --test-reporter=spec off-chain/tests/gf-core12a-partitionable.test.mjs
+SHA256 stdout capturado: b08d1d142a87f3fa46d8d91d05f8c03233c27cdfb55938087742b57f4c7ccb75
+✔ 12A Partitionable: manifiesto canónico conserva cada línea, importes y asignación; sin omisiones ni duplicados (19.691889ms)
+✔ 12A Partitionable: 17 líneas explícitas; necesidad indivisible y versión base común del compromiso (8.236576ms)
+✔ 12A Partitionable: dos hijos consentidos, orden independiente, FULL_REQUIRED y conservación; no ejecución Atomic encubierta (13.400653ms)
+✔ 12A Partitionable: evidencia ajena, plan alterado, ámbito y fragmento FULL_REQUIRED rechazados (9.082679ms)
+✔ 12A Partitionable: no reserva global; máximo compartido vuelve a comprobarse y el hijo anterior no se revierte (3.305394ms)
+✔ 12A Partitionable: cierre y devolución siguen disponibles tras ejecución parcial (4.021044ms)
+✔ 12A Partitionable: puerto cerrado y parametrizado, sin ejecutar ante selección inválida (3.137135ms)
+✔ 12A Partitionable: propuesta AE explícita preserva todas las líneas, nunca degrada Atomic (21.471945ms)
+✔ 12A Partitionable: liquidación real hipotética de 17 líneas en hijos 16+1, checkpoint independiente (16.769271ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 212.948033
+EXIT_CODE=0 (ejecución de autoría observada)
+
+COMANDO: node --test --test-reporter=spec off-chain/tests/gf-core12a-common-profile.test.mjs
+SHA256 stdout capturado: e6e30602cbea9374d68ecfcce40965ac0bc00729b1cd535755495fd965864da8
+✔ 12A conformidad: 8192 mandatos desde constitución y rechazo de 8193 (184.600598ms)
+✔ 12A conformidad: puerto conserva 8192 mandatos y no trunca titulares (77.495313ms)
+✔ 12A conformidad: trayectoria común, grupo indivisible, compromiso compartido, revocación y retorno (17.179618ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 376.868539
+EXIT_CODE=0 (ejecución de autoría observada)
+
+COMANDO: node --test --test-reporter=spec off-chain/tests/gf-core12b1-financial-session.test.mjs
+SHA256 stdout capturado: 03d94b540a31bde9e2df71d985ef3908e5e8a866e985c1a964b5d4583f29d3c6
+✔ 12B.1 sesión: puerto v2, pools separados, scope y contexto por solicitud (7.288471ms)
+✔ 12B.1 sesión: baja y reactivación no rehabilitan cookie anterior (3.210032ms)
+✔ 12B.1 conexión: contexto sucio, rol adicional, transacción residual y expiración rechazan antes de operación (1.602212ms)
+✔ 12B.1 conexión: commit incierto, rollback confirmado y socket se descartan sin retry (1.80959ms)
+✔ 12B.1 HTTP real con proveedor OIDC local: sesión ligada a epoch, rutas cerradas y baja (227.518543ms)
+✔ 12B.1 preflight del login: privilegios directos y funciones adicionales rechazados (1.154409ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 383.015223
+EXIT_CODE=0 (ejecución de autoría observada)
+
+COMANDO: node --test --test-reporter=spec off-chain/tests/gf-core12b2-reconciliation.test.mjs
+SHA256 stdout capturado: eaf16b043f112dba0c7d14567500d57fe10c45ebcd93e2404e92b1095c937f1a
+✔ 12B.2 reconciliación: mismos bytes de puerto para ingreso, transición y partición; sin escritura (2.508034ms)
+✔ 12B.2 reconciliación: estados explícitos, alcance y rutas no soportadas (0.704283ms)
+✔ 12B.2 frontera: ACL exacta por versión, lectura en pool escritor sin lock de mutación ni retry (1.902006ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 99.813871
+EXIT_CODE=0 (ejecución de autoría observada)
+
+COMANDO: node --test --test-reporter=spec off-chain/tests/gf-core12b2-operational.test.mjs
+SHA256 stdout capturado: 07f9dcb793d814356636919077014d5d87f5bafbe3cd5734944131c9d13a2cf6
+✔ 12B.2 operaciones: siete codecs idénticos entre ejecución histórica, nueva y reconciliación (7.681193ms)
+✔ 12B.2 operaciones: UUID estable, scope, estados cerrados y sin llamada por entrada inválida (0.886062ms)
+✔ 12B.2 frontera operativa: ACL por versión, siete viajes, lectura sin lock, no rutas de escritura antiguas (4.218036ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 121.434716
+EXIT_CODE=0 (ejecución de autoría observada)
+
+COMANDO: node --test --test-reporter=spec off-chain/institutional-http/tests/http.test.mjs
+SHA256 stdout capturado: ebf2a57346a3c34040d1632fc8fcdbe799ff470d85eee6869fe44d19c3f64475
+✔ F1 discovery rejects issuer mismatch, unsafe endpoints and missing S256 (136.080977ms)
+✔ F1 OIDC code PKCE, signed claims, stable principal, no tokens and session rotation (435.003545ms)
+✔ F1 rejects forged signature, nonce, issuer, audience, azp, expiration and alg (699.027916ms)
+✔ F1 one-use browser-bound state and callback issuer are required (143.537719ms)
+✔ F1 session expires, logout needs exact Origin and cannot use bearer identity (134.305057ms)
+✔ F1 strict route, scope, canonical arguments, content type and Origin before gateway (146.180391ms)
+✔ F1 mapping distinguishes authorization, saturation and uncertain commit; no implicit retry (179.659311ms)
+✔ F1 heavy admission has no queue and preserves light requests (152.762782ms)
+✔ F1 raw archive input/output preserves full byte boundary and digest (666.894303ms)
+✔ F1 disconnect does not release mutation admission early or abandon in-flight work (1100.881779ms)
+✔ F1 login/session capacities and cancellation are bounded without eviction (1.648321ms)
+✔ F1 HTTP signed session bridge preserves stable issuer/subject, fixed capability and five SQL trips (339.61572ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4264.098381
+EXIT_CODE=0 (ejecución de autoría observada)
+
+Logs ausentes de base (SHA-256 reportado por WSL):
+aa9ce30eabced7cec8da7bd02ebe08deb33b3ab897ea1b44d281b3615306c0ac  spec/acceptance/runs/GF-CORE-12B1-evidence-guard-sql-20261216T130312Z.txt
+4471d49f636bac70aec01af20c93f0fba54d29dae5b7e59e603f92c0af81405f  spec/acceptance/runs/GF-CORE-12B1-rls-sql-20261216T145426Z.txt
+ae5237c1bee95304f80eb9a97fffb042f7a264f1041ff29a1d5951418a03d862  spec/acceptance/runs/GF-CORE-12B1-session-node-20261216T175219Z.txt
+9b9dd4b2f536b90368b9ed9e6339bb520b28691e3e65d2bbb2c82007900ea6dc  spec/acceptance/runs/GF-CORE-12B1-session-sql-20261216T175259Z.txt
+123b4916a7f9f9def851921c0734ad3b19acde7f3582c1bbc7c59bf707b1f472  spec/acceptance/runs/GF-CORE-12B2-reconciliation-node-20261216T184843Z.txt
+5edf5dd5cff28c51174bc4784a4402450375875223f25ee0cc7b62a78ac946ff  spec/acceptance/runs/GF-CORE-12B2-reconciliation-sql-20261216T184851Z.txt
+42a268b0f9ca6c421426cf027447fe75661f7245ca61b7f40df833eefe8dec2b  spec/acceptance/runs/GF-CORE-12B2-operational-node-20261216T190553Z.txt
+5595fa40c4e9d3b43ed3390c9a60380691dc75d2145568ad86422b21b0e68ad1  spec/acceptance/runs/GF-CORE-12B2-operational-sql-20261216T190601Z.txt

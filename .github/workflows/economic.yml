@@ -60,6 +60,9 @@ jobs:
       - name: Recuperación de operaciones sin recibo económico
         shell: bash
         run: node --test --test-reporter=spec --test-timeout=60000 off-chain/tests/gf-core12b2-operational.test.mjs
+      - name: Consolidación de aritmética y telemetría financiera
+        shell: bash
+        run: node --test --test-reporter=spec --test-timeout=60000 off-chain/tests/gf-core12b2-consolidation.test.mjs
   postgres:
     name: PostgreSQL / conformidad y autorización
     runs-on: ubuntu-24.04
@@ -111,3 +114,6 @@ jobs:
       - name: Recibos operativos SQL y HTTP reales
         shell: bash
         run: python3 infra/financial-postgres/test-operational-receipts.py
+      - name: Telemetría en frontera financiera con driver real
+        shell: bash
+        run: python3 infra/financial-postgres/test-financial-telemetry.py

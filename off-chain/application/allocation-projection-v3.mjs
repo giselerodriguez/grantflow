@@ -3,7 +3,7 @@ import {evaluateJointSelection} from '../governance-model/joint-selection.mjs';
 import { evaluateAgreement } from '../governance-model/index.mjs';
 import {rateFactor,evaluateProfileRules,profileMaximum} from '../economic-contracts/dual-profile.mjs';
 import {ADAPTIVE_PROFILE,indexEligibilityRestrictions} from '../economic-contracts/adaptive-profile-v2.mjs';
-import {MAX_U64} from '../coordination/dual-arithmetic.mjs';
+import {MAX_U64} from '../economic-contracts/dual-arithmetic.mjs';
 import { evaluateNeed } from '../governance-model/valuation.mjs';
 import { OPERATING_LIMITS as limits, solveBounded, verifyOptimality } from '../allocation-engine/index.mjs';
 

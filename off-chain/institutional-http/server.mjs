@@ -1,3 +1,4 @@
+import {measure,measureSync} from '../observability/financial-telemetry.mjs';
 import {createServer} from 'node:http';
 import {createServer as createTLSServer} from 'node:https';
 import {decodeCanonical,encodeCanonical} from '../persistence-postgres/codec.mjs';
@@ -55,7 +56,7 @@ const security={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','X
 const landing=Buffer.from('<!doctype html><html lang="es"><meta charset="utf-8"><title>GrantFlow institucional</title><h1>GrantFlow — laboratorio institucional</h1><p>Sin liquidación financiera efectiva.</p><p><a href="/auth/login">Iniciar sesión</a> · <a href="/api/institutional/v1/session">Consultar sesión</a></p></html>');
 // Perfil exclusivamente loopback. TLS directo opcional; no confianza en cabeceras de proxy.
 export const INSTITUTIONAL_ADMISSION_LIMITS=Object.freeze({light:8,page:4,heavy:1});
-export function createInstitutionalServer({origin,oidc,execute,staticFiles=new Map([['/',{bytes:landing,type:'text/html; charset=utf-8'}]]),limits=INSTITUTIONAL_ADMISSION_LIMITS,clock,tls,financial=null}){
+export function createInstitutionalServer({origin,oidc,execute,staticFiles=new Map([['/',{bytes:landing,type:'text/html; charset=utf-8'}]]),limits=INSTITUTIONAL_ADMISSION_LIMITS,clock,tls,financial=null,telemetry=null}){
  const url=new URL(origin),secure=url.protocol==='https:';if(url.origin!==origin||url.hostname!=='127.0.0.1'||!url.port||(!secure&&url.protocol!=='http:')||secure!==!!tls)throw Error('institutional_loopback_required');
  if(secure&&(!shape(tls,['key','cert'])||!Buffer.isBuffer(tls.key)||!Buffer.isBuffer(tls.cert)))throw Error('institutional_tls_configuration');
  const prefix=secure?'__Host-':'',sessionName=prefix+'gf_institutional_session',pendingName=prefix+'gf_institutional_login';
@@ -67,7 +68,8 @@ export function createInstitutionalServer({origin,oidc,execute,staticFiles=new M
  const json=(res,status,value,headers={})=>send(res,status,encodeCanonical(value),{'Content-Type':'application/json; charset=utf-8',...headers});
  const redirect=(res,target,cookies)=>send(res,303,Buffer.alloc(0),{Location:target,'Set-Cookie':cookies});
  function error(res,e){const [status,code]=e instanceof HTTPError?[e.status,e.code]:e instanceof AuthorityDenied?[403,'authority_denied']:e instanceof ComputeUnavailable?[503,'compute_unavailable']:e instanceof CommitOutcomeUnknown?[503,'commit_outcome_unknown']:[500,'institutional_request_failed'];return json(res,status,{error:code},{Connection:'close'});}
- async function handle(req,res){let kind=null;
+ async function handle(req,res){let kind=null;const trace=financial?telemetry?.begin():undefined;let outcome='other';
+  const respond=(status,value,headers)=>{const bytes=measureSync(trace,'responseEncode',()=>encodeCanonical(value));return measure(trace,'responseSend',()=>send(res,status,bytes,{'Content-Type':'application/json; charset=utf-8',...headers}));};
   try{
    if(closing)fail(503,'server_draining');
    if(req.headers.host!==url.host||typeof req.url!=='string'||req.url.length>8192||!req.url.startsWith('/')||req.url.startsWith('//')||req.url.includes('\\'))fail(400,'invalid_target');
@@ -76,36 +78,38 @@ export function createInstitutionalServer({origin,oidc,execute,staticFiles=new M
    if(method==='POST'&&req.headers.origin!==origin)fail(403,'origin_denied');
    if(method==='GET'&&(req.headers['transfer-encoding']||Number(req.headers['content-length']??0)!==0))fail(400,'unexpected_body');
    const sid=cookie(req,sessionName),pid=cookie(req,pendingName);
-   if(method==='GET'&&path==='/auth/login'&&!target.search){const p=session.begin(pid);return await redirect(res,p.url,[cookieValue(pendingName,p.id,180)]);}
-   if(method==='GET'&&path==='/auth/callback'){
+   if(method==='GET'&&path==='/auth/login'&&!target.search){trace?.route('login');const p=session.begin(pid);return await redirect(res,p.url,[cookieValue(pendingName,p.id,180)]);}
+   if(method==='GET'&&path==='/auth/callback'){trace?.route('callback');
      const one=k=>{const values=target.searchParams.getAll(k);if(values.length>1)fail(401,'login_invalid');return values[0]??null;};
      const state=one('state'),code=one('code'),iss=one('iss');if(!state||!code||target.searchParams.has('error'))fail(401,'login_invalid');
-     let fresh;try{fresh=await session.finish(pid,state,code,iss,sid);}catch(e){if(e instanceof HTTPError)throw e;fail(401,'login_invalid');}
+     let fresh;try{fresh=await session.finish(pid,state,code,iss,sid,trace);}catch(e){if(e instanceof HTTPError)throw e;fail(401,'login_invalid');}
      return await redirect(res,'/',[cookieValue(pendingName,'',0),cookieValue(sessionName,fresh,900)]);
    }
    if(target.search)fail(400,'unexpected_query');
-   if(method==='POST'&&path==='/auth/logout'){if(req.headers['x-gf-principal']!==undefined&&session.get(sid)?.principal!==req.headers['x-gf-principal'])fail(409,'session_changed');if(req.headers['transfer-encoding']||Number(req.headers['content-length']??0)!==0)fail(400,'unexpected_body');session.logout(sid,pid);return await json(res,200,{status:'logged_out'},{'Set-Cookie':[cookieValue(sessionName,'',0),cookieValue(pendingName,'',0)]});}
-   if(method==='GET'&&staticFiles.has(path)){const file=financial&&path==='/'?{bytes:Buffer.from('<!doctype html><html lang="es"><meta charset="utf-8"><title>GrantFlow financiero</title><h1>GrantFlow — contabilidad institucional</h1><p>Sin prueba de transferencia externa.</p><p><a href="/auth/login">Iniciar sesión</a> · <a href="/api/institutional/v1/session">Consultar sesión</a></p></html>'),type:'text/html; charset=utf-8'}:staticFiles.get(path);return await send(res,200,file.bytes,{'Content-Type':file.type});}
-   if(method==='GET'&&path==='/api/institutional/v1/session'){const who=session.get(sid);if(!who)fail(401,'authentication_required');if(financial){if(active.light>=limits.light)fail(503,'admission_busy');active.light++;kind='light';try{await financial.validateSession(who);}catch(e){if(e instanceof AuthorityDenied){session.logout(sid,pid);fail(401,'authentication_required');}throw e;}if(session.get(sid)!==who)fail(401,'authentication_required');}return await json(res,200,{principal:who.principal,expires:who.expires,mode:financial?'InstitutionalAccounting':'Hypothetical',effectiveAuthorization:false});}
+   if(method==='POST'&&path==='/auth/logout'){trace?.route('logout');if(req.headers['x-gf-principal']!==undefined&&session.get(sid)?.principal!==req.headers['x-gf-principal'])fail(409,'session_changed');if(req.headers['transfer-encoding']||Number(req.headers['content-length']??0)!==0)fail(400,'unexpected_body');session.logout(sid,pid);return await json(res,200,{status:'logged_out'},{'Set-Cookie':[cookieValue(sessionName,'',0),cookieValue(pendingName,'',0)]});}
+   if(method==='GET'&&staticFiles.has(path)){trace?.route('public');const file=financial&&path==='/'?{bytes:Buffer.from('<!doctype html><html lang="es"><meta charset="utf-8"><title>GrantFlow financiero</title><h1>GrantFlow — contabilidad institucional</h1><p>Sin prueba de transferencia externa.</p><p><a href="/auth/login">Iniciar sesión</a> · <a href="/api/institutional/v1/session">Consultar sesión</a></p></html>'),type:'text/html; charset=utf-8'}:staticFiles.get(path);return await send(res,200,file.bytes,{'Content-Type':file.type});}
+   if(method==='GET'&&path==='/api/institutional/v1/session'){trace?.route('session');const who=measureSync(trace,'sessionLookup',()=>session.get(sid));if(!who)fail(401,'authentication_required');if(financial){if(active.light>=limits.light)fail(503,'admission_busy');active.light++;kind='light';try{await financial.validateSession(who,trace);}catch(e){if(e instanceof AuthorityDenied){session.logout(sid,pid);fail(401,'authentication_required');}throw e;}if(session.get(sid)!==who)fail(401,'authentication_required');}return await json(res,200,{principal:who.principal,expires:who.expires,mode:financial?'InstitutionalAccounting':'Hypothetical',effectiveAuthorization:false});}
    if(financial){
      const match=/^\/api\/financial\/v2\/workspaces\/([A-Za-z0-9._:-]{1,128})\/([A-Za-z]+)$/.exec(path);
      if(!match||!Object.hasOwn(financialRoutes,match[2]))fail(404,'route_not_found');
+     trace?.route(match[2]);
      if(method!=='POST')fail(405,'method_not_allowed');
-     const who=session.get(sid);if(!who)fail(401,'authentication_required');
+     const who=measureSync(trace,'sessionLookup',()=>session.get(sid));if(!who)fail(401,'authentication_required');
      if(req.headers['x-gf-principal']!==undefined&&req.headers['x-gf-principal']!==who.principal)fail(409,'session_changed');
-     const [,workspace,action]=match,route=financialRoutes[action],k=route.heavy?'heavy':'light';
+     const [,workspace,action]=match,route=(financial.routes??financialRoutes)[action];if(!route)fail(403,'authority_denied');const k=route.heavy?'heavy':'light';
      if(active[k]>=limits[k])fail(503,'admission_busy');active[k]++;kind=k;
-     let args;try{args=decodeCanonical(await boundedBody(req,route.heavy?MAX:4096,'application/json'));}catch(e){if(e instanceof HTTPError)throw e;fail(400,'invalid_body');}
+     let args;try{const bytes=await measure(trace,'body',()=>boundedBody(req,route.heavy?MAX:4096,'application/json'));args=measureSync(trace,'bodyDecode',()=>decodeCanonical(bytes));}catch(e){if(e instanceof HTTPError)throw e;fail(400,'invalid_body');}
      if(!Array.isArray(args)||args.length!==route.count)fail(400,'invalid_request');
      if(session.get(sid)!==who)fail(401,'authentication_required');
      if(req.aborted||res.destroyed)fail(400,'request_aborted');
-     const result=await financial.execute(who,workspace,action,args);
-     return await json(res,result===null?404:200,result===null?{error:'not_found'}:result);
+     const result=await measure(trace,'gateway',()=>financial.execute(who,workspace,action,args,trace));
+     if(action==='reconcileMutation'||action==='reconcileOperational')outcome=['Confirmed','Conflict','NotObserved'].includes(result?.status)?result.status:'other';
+     return await respond(result===null?404:200,result===null?{error:'not_found'}:result);
    }
    const match=/^\/api\/institutional\/v1\/workspaces\/([a-f0-9-]{36})\/([A-Za-z]+)$/.exec(path);
    if(!match||!uuid(match[1])||!Object.hasOwn(routes,match[2]))fail(404,'route_not_found');
    if(method!=='POST')fail(405,'method_not_allowed');
-   const who=session.get(sid);if(!who)fail(401,'authentication_required');
+   const who=measureSync(trace,'sessionLookup',()=>session.get(sid));if(!who)fail(401,'authentication_required');
    if(req.headers['x-gf-principal']!==undefined&&req.headers['x-gf-principal']!==who.principal)fail(409,'session_changed');
    const [,workspace,action]=match,k=routes[action];if(active[k]>=limits[k])fail(503,'admission_busy');active[k]++;kind=k;
    let args;
@@ -129,8 +133,8 @@ export function createInstitutionalServer({origin,oidc,execute,staticFiles=new M
    }
    if(writes.has(action)&&(!['Applied','Rejected'].includes(result.status)||result.effectiveAuthorization!==false))fail(500,'mutation_response_invalid');
    return await json(res,200,result);
-  }catch(e){if(!res.headersSent&&!res.destroyed)await error(res,e);else if(!res.destroyed)res.destroy();}
-  finally{if(kind!==null)active[kind]--;}
+  }catch(e){outcome=e instanceof CommitOutcomeUnknown?'commitUnknown':e instanceof AuthorityDenied?'denied':e instanceof HTTPError&&e.code==='admission_busy'?'busy':'other';if(!res.headersSent&&!res.destroyed)await error(res,e);else if(!res.destroyed)res.destroy();}
+  finally{if(kind!==null)active[kind]--;trace?.finish(res.headersSent?res.statusCode:0,outcome);}
  }
  const makeServer=secure?createTLSServer:createServer;
  const server=makeServer({...(secure?{...tls,minVersion:'TLSv1.2'}:{}),maxHeaderSize:16384,headersTimeout:10000,requestTimeout:15000,keepAliveTimeout:3000,connectionsCheckingInterval:1000},(req,res)=>{

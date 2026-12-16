@@ -1,3 +1,4 @@
+import {measure,measureSync} from '../observability/financial-telemetry.mjs';
 import {CommitOutcomeUnknown} from '../persistence-postgres/writer-connection.mjs';
 import {AuthorityDenied} from '../persistence-postgres/authority-transaction.mjs';
 const deny=()=>new AuthorityDenied();
@@ -30,31 +31,35 @@ export async function validateFinancialPool(pool,mode,{recovery=false,operationa
  }finally{c.removeListener('error',onError);c.release(!ok||broken);}
 }
 
-export async function withFinancialSession(pool,{principal,workspace,epoch=null,mode,expires=null,clock=()=>Math.floor(Date.now()/1000)},work){
+export async function withFinancialSession(pool,{principal,workspace,epoch=null,mode,expires=null,clock=()=>Math.floor(Date.now()/1000),trace},work){
  if(!validPrincipal(principal)||typeof workspace!=='string'||workspace.length<1||workspace.length>128||/[^A-Za-z0-9._:-]/.test(workspace)||!['read','write','receipt','login'].includes(mode)|| (mode==='login'?epoch!==null:!validEpoch(epoch))||typeof work!=='function')throw deny();
  const writing=mode==='write',roles=allowed[writing||mode==='receipt'?'write':'read'];
- const c=await pool.connect();let broken=false,committing=false,completed=false;
+ const c=await measure(trace,'pool',()=>pool.connect());let broken=false,committing=false,completed=false;
+ const q=(stage,...args)=>measure(trace,stage,()=>c.query(...args));
+ let finishTx;
+ const finishCheckout=trace?.start('checkout');
  const onError=()=>{broken=true;};c.on('error',onError);
  try{
-  await assertRole(c,roles);
+  await assertRole({query:(...args)=>q('sqlGuard',...args)},roles);
   // Fails in an already open transaction; also clears session-level prepared state.
-  expect(await c.query('DISCARD ALL'),'DISCARD');
-  expect(await c.query(writing?'BEGIN ISOLATION LEVEL READ COMMITTED READ WRITE':'BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY'),'BEGIN');
-  const ctx=await c.query("SELECT set_config('gf.fin_principal',$1,true) AS principal,set_config('gf.fin_workspace',$2,true) AS workspace",[principal,workspace]);
+  expect(await q('sqlDiscard','DISCARD ALL'),'DISCARD');
+  finishTx=trace?.start('transaction');
+  expect(await q('sqlBegin',writing?'BEGIN ISOLATION LEVEL READ COMMITTED READ WRITE':'BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY'),'BEGIN');
+  const ctx=await q('sqlContext',"SELECT set_config('gf.fin_principal',$1,true) AS principal,set_config('gf.fin_workspace',$2,true) AS workspace",[principal,workspace]);
   if(ctx.rows?.length!==1||ctx.rows[0].principal!==principal||ctx.rows[0].workspace!==workspace)throw deny();
   let current;
-  if(writing){await c.query('SELECT gf_fin.lock_session_epoch($1::text)',[epoch]);}
-  else {const e=await c.query('SELECT gf_fin.read_session_epoch() AS epoch');current=e.rows?.length===1?e.rows[0].epoch:null;if(!validEpoch(current)||(mode!=='login'&&current!==epoch))throw deny();}
+  if(writing){await q('sqlEpoch','SELECT gf_fin.lock_session_epoch($1::text)',[epoch]);}
+  else {const e=await q('sqlEpoch','SELECT gf_fin.read_session_epoch() AS epoch');current=e.rows?.length===1?e.rows[0].epoch:null;if(!validEpoch(current)||(mode!=='login'&&current!==epoch))throw deny();}
   if(broken)throw new Error('financial_connection_lost');
   if(mode!=='login'&&(!Number.isSafeInteger(expires)||expires<=clock()))throw deny();
-  const result=await work(c,current);
+  const result=await measure(trace,'port',()=>work(trace?{query:(...args)=>q('sqlPort',...args)}:c,current));
   if(broken)throw new Error('financial_connection_lost');
-  committing=true;const end=await c.query('COMMIT');
+  committing=true;const end=await q('sqlCommit','COMMIT');
   if(end?.command==='ROLLBACK'){committing=false;throw new Error('financial_transaction_rolled_back');}
-  expect(end,'COMMIT');if(broken)throw new Error('financial_connection_lost');completed=true;return result;
+  expect(end,'COMMIT');if(broken)throw new Error('financial_connection_lost');completed=true;finishTx?.();return result;
  }catch(e){
   if(committing&&writing)throw new CommitOutcomeUnknown();
-  if(!committing&&!broken)try{await c.query('ROLLBACK');}catch{}
+  if(!committing&&!broken)try{await q('sqlRollback','ROLLBACK');}catch{}
   throw e;
- }finally{c.removeListener('error',onError);c.release(!completed||broken);}
+ }finally{finishTx?.();c.removeListener('error',onError);try{measureSync(trace,'release',()=>c.release(!completed||broken));trace?.connection(!completed||broken);}finally{finishCheckout?.();}}
 }
