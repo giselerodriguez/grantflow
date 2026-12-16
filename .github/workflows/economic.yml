@@ -57,6 +57,9 @@ jobs:
       - name: Reconciliación financiera por comando exacto
         shell: bash
         run: node --test --test-reporter=spec --test-timeout=60000 off-chain/tests/gf-core12b2-reconciliation.test.mjs
+      - name: Recuperación de operaciones sin recibo económico
+        shell: bash
+        run: node --test --test-reporter=spec --test-timeout=60000 off-chain/tests/gf-core12b2-operational.test.mjs
   postgres:
     name: PostgreSQL / conformidad y autorización
     runs-on: ubuntu-24.04
@@ -105,3 +108,6 @@ jobs:
       - name: Reconciliación SQL y HTTP con COMMIT real
         shell: bash
         run: python3 infra/financial-postgres/test-mutation-reconciliation.py
+      - name: Recibos operativos SQL y HTTP reales
+        shell: bash
+        run: python3 infra/financial-postgres/test-operational-receipts.py

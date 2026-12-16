@@ -1,0 +1,8 @@
+PG_VERSION=17.12 (Debian 17.12-1.pgdg13+1)
+PASS 12B.2 operativo SQL 1 migración aditiva, 33 RLS, ACL exactas y respuesta histórica
+PASS 12B.2 operativo SQL 2 seis acciones, huella canónica, aislamiento, retiro y permisos
+PASS 12B.2 operativo SQL 3 lote real 256+1, duplicado concurrente, detalle privado y rollback
+PASS 12B.2 operativo SQL 4 HTTP/OIDC/pg real, COMMIT perdido, identidad estable, rutas cerradas y revocación
+PASS 10C contenedor y volumen descartables eliminados
+PASS 12B.2 operativo 4/4 grupos SQL/HTTP/pg; no aceptación productiva
+EXIT_CODE=0
