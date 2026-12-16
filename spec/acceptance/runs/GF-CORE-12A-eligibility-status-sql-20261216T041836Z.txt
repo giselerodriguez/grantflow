@@ -1,0 +1,10 @@
+PG_VERSION=17.12 (Debian 17.12-1.pgdg13+1)
+PASS 12A SQL 1 migración preserva consentimiento 006 y fronteras de permisos
+PASS 12A SQL 2 restricción directa, ataques, replay, histórico y proyección
+PASS 12A SQL 3 máximos separados, restauración independiente y conservación final
+PASS 12A SQL 4 rehabilitación no reactiva consentimiento anterior
+PASS 12A SQL 5 revisión directa con política ausente, vencida o vigente
+PASS 12A SQL 6 retiro vencido sin veto y rechazo de perfil histórico
+PASS 10C contenedor y volumen descartables eliminados
+PASS 12A SQL 6/6 grupos restricciones y máximos directos; no aceptación de producción
+EXIT_CODE=0

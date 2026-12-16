@@ -32,14 +32,14 @@ function request(r){
 export function prepareFinancialAllocation(observation,req){
  try{
   const r=request(req),o=decode(observation);
-  if(!shape(o,['workspaceId','projectId','profile','unitId','assetId','Q','head','lastAt','phase','validFrom','validUntil','rate','commitments','agreements','categories','relations','needs','rules'])||o.workspaceId!==r.workspaceId||o.projectId!==r.projectId||o.profile!==ADAPTIVE_PROFILE||!id(o.assetId)||!id(o.unitId)||!uint(o.head,U64)||!uint(o.lastAt,U64)||r.at<o.lastAt)return fail('observation_scope_or_time');
+  if(!shape(o,['workspaceId','projectId','profile','unitId','assetId','Q','head','lastAt','phase','validFrom','validUntil','rate','commitments','agreements','categories','relations','needs','rules',...(Object.hasOwn(o??{},'eligibilityRestrictions')?['eligibilityRestrictions']:[])])||o.workspaceId!==r.workspaceId||o.projectId!==r.projectId||o.profile!==ADAPTIVE_PROFILE||!id(o.assetId)||!id(o.unitId)||!uint(o.head,U64)||!uint(o.lastAt,U64)||r.at<o.lastAt)return fail('observation_scope_or_time');
   for(const [xs,limit] of [[o.agreements,512],[o.commitments,512],[o.needs,512],[o.categories,8192],[o.relations,8192],[o.rules,512]])if(!Array.isArray(xs)||xs.length>limit)return fail('observation_cardinality');
   if(o.phase!=='Open'||!contains(o,r.at,r.validUntil)||!o.rate||!contains(o.rate,r.at,r.validUntil))return fail('project_or_rate_window');
   const scope={scenarioId:r.workspaceId,projectId:r.projectId,unitId:o.unitId};const context={...scope,at:r.at};const mode='Hypothetical';
   const agreements=unique(o.agreements,'agreementId'),cs=unique(o.commitments,'commitmentId'),ns=unique(o.needs,'needId');
   const cats=group(o.categories),rels=group(o.relations);
   for(const a of [...cats.keys(),...rels.keys()])if(!agreements.has(a))return fail('orphan_scope');
-  const snapshot={profile:o.profile,assetId:o.assetId,mode,snapshotId:`fin-head-${o.head}`,context,project:{...scope,phase:o.phase,validFrom:o.validFrom,validUntil:o.validUntil},Q:o.Q,rate:o.rate,
+  const snapshot={profile:o.profile,assetId:o.assetId,mode,snapshotId:`fin-head-${o.head}`,context,project:{...scope,phase:o.phase,validFrom:o.validFrom,validUntil:o.validUntil},Q:o.Q,rate:o.rate,...(Object.hasOwn(o,'eligibilityRestrictions')?{eligibilityRestrictions:o.eligibilityRestrictions}:{}),
     agreements:o.agreements.map(a=>({...a,...scope,categories:cats.get(a.agreementId)??[],needs:rels.get(a.agreementId)??[]})),commitments:o.commitments.map(c=>({...c,...scope,mode})),needs:o.needs.map(n=>({...n,...scope,mode,authorization:{...n.authorization,...scope,needId:n.needId}})),financialRules:o.rules.map(x=>({rule:{...x.rule,...scope,mode},base:{...x.base,...scope}}))};
   const plan=planAllocation(snapshot,r.selection);
   if(plan.status!=='OptimalProjected')return {...plan,effectiveAuthorization:false};

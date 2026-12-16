@@ -1,0 +1,54 @@
+CORE-12A: pruebas nuevas y regresiones de fuentes sucesoras modificadas; no aceptación integral
+v22.16.0
+NUEVAS: gf-core12a-eligibility-status.test.mjs
+✔ 12A: restricción explícita de categoría conserva máximos, consumo e histórico; AE y SP excluyen destino (16.690238ms)
+✔ 12A: delegado de máximos no habilita destinos y rehabilitar categoría no rehabilita necesidad bloqueada (12.456469ms)
+✔ 12A: restricción rechaza facultades insuficientes, alcance adulterado, duplicados, replay y no-op (6.555918ms)
+✔ 12A: el consentimiento previo no revive tras restringir y rehabilitar (4.886818ms)
+✔ 12A: titulares directos pueden revisar máximos sin delegación vigente; ausencia no concede facultades a terceros (5.517243ms)
+✔ 12A: ninguna restricción bloquea retiro vencido ni crea saldo; ramas aisladas (2.433186ms)
+✔ 12A: proyección rechaza observaciones de restricciones inválidas; puerto acepta sólo DTO explícito parametrizado (2.76787ms)
+✔ 12A: planificador institucional interpreta restricciones sin confundirlas con máximos ni transferencias (3.385762ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 138.986248
+EXIT_CODE_NEW=0
+REGRESION LOCAL (no sumar): gf-core12a-eligibility.test.mjs
+✔ 12A: nuevo perfil y activo explícito; estado e historial anteriores no se reinterpretan (16.181271ms)
+✔ 12A: la delegación de máximos no concede nuevas categorías ni relaciones (5.517824ms)
+✔ 12A: titulares directos amplían elegibilidad; AE y liquidación posterior conservan histórico (7.289013ms)
+✔ 12A: rechazo independiente de delegados, consentimiento parcial, contenido adulterado, replay y evidencia de ingreso (7.505279ms)
+✔ 12A: no borra ámbitos ni consumos, no cambia máximos previos ni acepta destino inexistente (1.545298ms)
+✔ 12A: revisión ordinaria de máximos conserva delegación y acumulados (2.583643ms)
+✔ 12A: ausencia de política no crea delegación; titular directo único (1.775295ms)
+✔ 12A: puertos SQL sucesores parametrizados y exactos; sin ejecución ante forma inválida (1.996589ms)
+✔ 12A: lectura contable simulada al planificador sucesor, sin confundir propuesta con ejecución (2.39615ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 153.632345
+EXIT_CODE_REG_ELIGIBILITY=0
+REGRESION LOCAL (no sumar): gf-core12a-settlement-consent.test.mjs
+✔ 12A: cambio ajeno de valoración conserva intención y consentimiento, pero no la cabeza de ejecución (15.266673ms)
+✔ 12A: regla pertinente revisada exige consentimiento nuevo aunque el importe aún sea admisible (4.975117ms)
+✔ 12A: valoración pertinente sustituida no queda revalidada por actualizar cabeza (1.932231ms)
+✔ 12A: importe o ventana modificados requieren consentimiento nuevo aun con cabeza correcta (2.874781ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 104.504397
+EXIT_CODE_REG_CONSENT=0
+SQL: no ejecutado; no hay PostgreSQL ni Docker disponibles en el entorno de preparación

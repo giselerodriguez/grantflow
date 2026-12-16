@@ -1,0 +1,17 @@
+✔ 12A: restricción explícita de categoría conserva máximos, consumo e histórico; AE y SP excluyen destino (20.642402ms)
+✔ 12A: delegado de máximos no habilita destinos y rehabilitar categoría no rehabilita necesidad bloqueada (9.077987ms)
+✔ 12A: restricción rechaza facultades insuficientes, alcance adulterado, duplicados, replay y no-op (4.660085ms)
+✔ 12A: el consentimiento previo no revive tras restringir y rehabilitar (3.597321ms)
+✔ 12A: titulares directos pueden revisar máximos sin delegación vigente; ausencia no concede facultades a terceros (5.191945ms)
+✔ 12A: ninguna restricción bloquea retiro vencido ni crea saldo; ramas aisladas (1.931584ms)
+✔ 12A: proyección rechaza observaciones de restricciones inválidas; puerto acepta sólo DTO explícito parametrizado (2.132109ms)
+✔ 12A: planificador institucional interpreta restricciones sin confundirlas con máximos ni transferencias (3.411073ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 115.818436
+EXIT_CODE=0

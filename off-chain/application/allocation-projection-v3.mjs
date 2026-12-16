@@ -1,7 +1,7 @@
 // GF-CORE-03D: proyección nominal hipotética. No autoriza ni ejecuta efectos.
 import { evaluateAgreement } from '../governance-model/index.mjs';
 import {rateFactor,evaluateProfileRules,profileMaximum} from '../economic-contracts/dual-profile.mjs';
-import {ADAPTIVE_PROFILE} from '../economic-contracts/adaptive-profile-v2.mjs';
+import {ADAPTIVE_PROFILE,indexEligibilityRestrictions} from '../economic-contracts/adaptive-profile-v2.mjs';
 import {MAX_U64} from '../coordination/dual-arithmetic.mjs';
 import { evaluateNeed } from '../governance-model/valuation.mjs';
 import { OPERATING_LIMITS as limits, solveBounded, verifyOptimality } from '../allocation-engine/index.mjs';
@@ -26,7 +26,7 @@ const bump = (map,key,n) => map.set(key,(map.get(key)??0n)+n);
 // son hipotéticos suministrados por la aplicación, no evidencia autenticada.
 export function projectAllocation(snapshot, selection=[]) {
   const dual=Object.getOwnPropertyDescriptor(snapshot??{},'profile')?.value===ADAPTIVE_PROFILE;
-  if (!shape(snapshot,['profile','assetId','mode','snapshotId','context','project','agreements','commitments','needs','rate','Q','financialRules'])) return invalid('snapshot_shape');
+  if (!shape(snapshot,['profile','assetId','mode','snapshotId','context','project','agreements','commitments','needs','rate','Q','financialRules',...(Object.hasOwn(snapshot??{},'eligibilityRestrictions')?['eligibilityRestrictions']:[])])) return invalid('snapshot_shape');
   if (!dual || snapshot.mode!=='Hypothetical'||!id(snapshot.assetId)) return unsupported('profile_or_mode');
   const {context:c,project:p,agreements:as,commitments:cs,needs:ns}=snapshot;
   if (!id(snapshot.snapshotId) || !shape(c,[...scope,'at']) || !scope.every(k=>id(c[k])) || !uint(c.at) || !shape(p,[...scope,'phase','validFrom','validUntil']) || !same(p,c) || !window(p) || !['Open','Closing','Closed'].includes(p.phase)) return invalid('context_or_project');
@@ -60,10 +60,11 @@ export function projectAllocation(snapshot, selection=[]) {
     if (!['Evaluated','Inactive'].includes(g.status) || agreements.has(a.agreementId)) return invalid('agreement_or_duplicate');
     agreements.set(a.agreementId,{a,g});
   }
+  const restricted=indexEligibilityRestrictions(as,Object.hasOwn(snapshot,'eligibilityRestrictions')?snapshot.eligibilityRestrictions:[]);if(!restricted)return invalid('eligibility_restrictions');
   rules=evaluateProfileRules(snapshot.financialRules,as,c);
   if(!rules)return invalid('dual_rules');
   for(const {a,g} of agreements.values()){
-    const categories=projectActive&&g.status==='Evaluated' ? a.categories.map(x=>({id:x.categoryId,capacity:rem(maximum(a.agreementId,'Category',x.categoryId,x.limit),x.spent)/k})) : a.categories.map(x=>({id:x.categoryId,capacity:0n}));
+    const categories=projectActive&&g.status==='Evaluated' ? a.categories.map(x=>({id:x.categoryId,capacity:restricted.get(a.agreementId)?.categories.has(x.categoryId)?0n:rem(maximum(a.agreementId,'Category',x.categoryId,x.limit),x.spent)/k})) : a.categories.map(x=>({id:x.categoryId,capacity:0n}));
     aRows.push({id:a.agreementId,capacity:projectActive&&g.status==='Evaluated'?rem(maximum(a.agreementId,'Agreement',a.agreementId,a.totalLimit),a.spent)/k:0n,categories});
     for (const n of a.needs) {
       if (needs.get(n.needId)?.categoryId!==n.categoryId) return invalid('agreement_need_link');
@@ -96,6 +97,7 @@ export function projectAllocation(snapshot, selection=[]) {
   for (const [agreementId,{a,g}] of agreements) {
     if (!projectActive || g.status!=='Evaluated' || g.remaining===0n) continue;
     for (const n of a.needs) {
+      const disabled=restricted.get(a.agreementId);if(disabled?.categories.has(n.categoryId)||disabled?.needs.has(n.needId))continue;
       const cap=min(rem(maximum(a.agreementId,'Need',n.needId,n.limit),n.spent)/k,caps.get(n.needId));
       if (cap>0n) eligibility.push({agreementId,demandId:n.needId,capacity:cap});
     }
