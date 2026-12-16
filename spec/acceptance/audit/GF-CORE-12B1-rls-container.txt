@@ -1,0 +1,15 @@
+BASE=60bb38531aad60fcced71c77fb69b445b6f02bfe
+PASS inventario fuente: 25 tablas por workspace + 7 privadas, 32 total
+PASS 2262 archivos congelados disponibles con bytes contrastados (hash por ruta), 1 workflow previo verificado
+PENDIENTES de bytes originales en autoría, hashes acreditados WSL en manifiestos anteriores: spec/acceptance/runs/GF-CORE-12B1-evidence-guard-sql-20261216T130312Z.txt, spec/acceptance/runs/GF-CORE-12B1-evidence-guard-sql-20261216T130523Z.txt
+PASS sintaxis Python (compilación sin ejecutar suites), YAML, adición exacta a CI
+PASS núcleo y migraciones 001–017 preservados
+SQL_RUNTIME=NOT_RUN (sin PostgreSQL ni Docker en autoría)
+CI_RUNTIME=NOT_RUN
+No se acredita rendimiento, ausencia general de bypass ni preparación productiva.
+
+INCIDENCIA WSL 20261216T145426Z: RLS 1 PASS; RLS 2 interrumpido por SQLSTATE 42809 (attestation no es secuencia). EXIT_CODE=1.
+LOG_SHA256=4471d49f636bac70aec01af20c93f0fba54d29dae5b7e59e603f92c0af81405f (informado por terminal; bytes originales no disponibles en autoría).
+CORRECCION: CASE por relkind para consultas ACL de secuencias y tablas/columnas; no depende del orden de evaluación de AND. No cambia roles, privilegios esperados, condiciones de rechazo ni políticas.
+PASS compilación Python; contraste de los seis hashes del delta previo y CRC. Migración 018, verificador, CI, contrato y 2264 hashes congelados sin modificaciones.
+SQL_RUNTIME_CORRECCION=NOT_RUN; pendientes RLS 2–6 y nueva ejecución de la suite.

@@ -81,3 +81,6 @@ jobs:
       - name: Directorio financiero y revocación global
         shell: bash
         run: python3 infra/financial-postgres/test-institutional-identity.py
+      - name: Aislamiento financiero RLS y privilegios efectivos
+        shell: bash
+        run: python3 infra/financial-postgres/test-financial-rls.py

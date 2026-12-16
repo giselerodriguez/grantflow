@@ -1,0 +1,22 @@
+PG_VERSION=17.12 (Debian 17.12-1.pgdg13+1)
+PASS 12B.1 RLS 1 inventario 32 tablas, ENABLE/FORCE, preflight ACL y preservación Server/Logical
+PASS 10C contenedor y volumen descartables eliminados
+Traceback (most recent call last):
+  File "/home/gisele/proyectos/grantflow/infra/financial-postgres/test-financial-rls.py", line 158, in <module>
+    if __name__=='__main__': main()
+                             ~~~~^^
+  File "/home/gisele/proyectos/grantflow/infra/financial-postgres/test-financial-rls.py", line 75, in main
+    for role,expected in [(g.READER,READER),(g.WRITER,WRITER),(i.ADMIN,ADMIN)]: acl(role,expected)
+                                                                                ~~~^^^^^^^^^^^^^^^
+  File "/home/gisele/proyectos/grantflow/infra/financial-postgres/test-financial-rls.py", line 50, in acl
+    require(sql("SELECT count(*) FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname='gf_fin' AND c.relkind='S' AND has_sequence_privilege("+b.literal(role)+",c.oid,'USAGE,SELECT,UPDATE');")=='0','ACL secuencia '+role)
+            ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/gisele/proyectos/grantflow/infra/financial-postgres/test-capital.py", line 29, in sql
+    require(r.returncode==0,'SQL falló: '+r.stderr.strip()[:1500])
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/gisele/proyectos/grantflow/infra/financial-postgres/test-capital.py", line 18, in require
+    if not ok: raise RuntimeError(msg)
+               ^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: SQL falló: ERROR:  42809: "attestation" is not a sequence
+LOCATION:  has_sequence_privilege_name_id, acl.c:2185
+EXIT_CODE=1

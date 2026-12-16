@@ -1,0 +1,10 @@
+PG_VERSION=17.12 (Debian 17.12-1.pgdg13+1)
+PASS 12B.1 RLS 1 inventario 32 tablas, ENABLE/FORCE, preflight ACL y preservación Server/Logical
+PASS 12B.1 RLS 2 ACL exactas por rol, funciones privadas y propietario/search_path
+PASS 12B.1 RLS 3 sonda sin WHERE, contexto ausente/inválido, escritura cruzada y ACL accidental
+PASS 12B.1 RLS 4 permisos vigentes, ámbito, reloj y contexto local tras COMMIT/ROLLBACK
+PASS 12B.1 RLS 5 ejecución y recibo, revocación concurrente multiámbito y no replay
+PASS 12B.1 RLS 6 acreditación, ingreso, liquidación y recibos aislados con proyecto homónimo
+PASS 10C contenedor y volumen descartables eliminados
+PASS 12B.1 RLS 6/6 grupos aislamiento financiero; no aceptación productiva
+EXIT_CODE=0
