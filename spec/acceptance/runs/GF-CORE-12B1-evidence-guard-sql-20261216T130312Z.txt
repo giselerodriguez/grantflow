@@ -1,0 +1,35 @@
+PG_VERSION=17.12 (Debian 17.12-1.pgdg13+1)
+PASS 10C contenedor y volumen descartables eliminados
+Traceback (most recent call last):
+  File "/home/gisele/proyectos/grantflow/infra/financial-postgres/test-institutional-evidence-guard.py", line 188, in <module>
+    if __name__=='__main__': main()
+                             ~~~~^^
+  File "/home/gisele/proyectos/grantflow/infra/financial-postgres/test-institutional-evidence-guard.py", line 162, in main
+    register(p,'legacy',error='P0001')
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/gisele/proyectos/grantflow/infra/financial-postgres/test-institutional-evidence-guard.py", line 63, in register
+    return runtime_call('valuer', 'register_consent', dict(actorId='val', evidenceId=eid, validFrom=p['at'], validUntil=p['after']['validUntil'], command=p), error)
+  File "/home/gisele/proyectos/grantflow/infra/financial-postgres/test-institutional-evidence-guard.py", line 59, in runtime_call
+    return scoped(subject, 'SELECT gf_fin.' + fn + '(' + b.jsonarg(p) + ');', error=error)
+  File "/home/gisele/proyectos/grantflow/infra/financial-postgres/test-institutional-evidence-guard.py", line 50, in scoped
+    result = sql(scoped_stmt(subject, statement, w), role, error)
+  File "/home/gisele/proyectos/grantflow/infra/financial-postgres/test-capital.py", line 26, in sql
+    require(r.returncode!=0 and re.search(r'ERROR:\s+'+re.escape(error)+r':',r.stderr) is not None,
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            'se esperaba SQLSTATE '+error+'; '+r.stderr.strip()[:1200])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/gisele/proyectos/grantflow/infra/financial-postgres/test-capital.py", line 18, in require
+    if not ok: raise RuntimeError(msg)
+               ^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: se esperaba SQLSTATE P0001; ERROR:  23505: duplicate key value violates unique constraint "version_evidence_pkey"
+DETAIL:  Key (workspace_id, project_id, evidence_id)=(W, B1-SERVER, legacy) already exists.
+CONTEXT:  SQL statement "INSERT INTO gf_fin.version_evidence VALUES(w,j,e)"
+PL/pgSQL function gf_fin.mark_evidence(gf_fin.ident,gf_fin.ident,gf_fin.ident) line 3 at SQL statement
+SQL statement "SELECT gf_fin.mark_evidence(w,j,e)"
+PL/pgSQL function gf_fin.register_consent_internal_009(jsonb) line 27 at PERFORM
+PL/pgSQL function gf_fin.register_consent(jsonb) line 2 at RETURN
+SCHEMA NAME:  gf_fin
+TABLE NAME:  version_evidence
+CONSTRAINT NAME:  version_evidence_pkey
+LOCATION:  _bt_check_unique, nbtinsert.c:666
+EXIT_CODE=1

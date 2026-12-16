@@ -1,0 +1,9 @@
+PG_VERSION=17.12 (Debian 17.12-1.pgdg13+1)
+PASS 12B.1 SQL 1 migración conservadora, pendiente previo no promovido e identidad no reutilizable
+PASS 12B.1 SQL 2 revocación/reotorgamiento, evidencia anterior rechazada y nueva aplicada
+PASS 12B.1 SQL 3 recibo propio exige permiso vigente; separación de ejecución, ámbito y no enumeración
+PASS 12B.1 SQL 4 revocación concurrente observada, rechazo sin efectos y sin replay
+PASS 12B.1 SQL 5 generación y datos privados sin acceso directo; historia preservada
+PASS 10C contenedor y volumen descartables eliminados
+PASS 12B.1 SQL 5/5 grupos frontera financiera inicial; no aceptación productiva
+EXIT_CODE=0

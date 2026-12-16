@@ -1,0 +1,35 @@
+# CORE-12B.1 — Seguridad institucional: entrada y primera corrección
+
+Estado: IN_PROGRESS. Base: `e7ce69f6d420d92f31d4c4e84de8b75557bbfa42`. No es aceptación de 12B.1 ni de producción. La decisión funcional de CORE-12A está registrada en `GF-CORE-12A-cierre-funcional.md`.
+
+## Auditoría de reutilización
+
+| Componente revisado | Observación / decisión |
+|---|---|
+| `infra/postgres/migrations/003_lab_authority.sql`, `004_lab_domain_rls.sql`, `off-chain/persistence-postgres/authority-transaction.mjs` | Laboratorio con principal activo, permiso por workspace, FOR SHARE, RLS y descarte de conexiones dudosas. Reutilizar patrón, no confundir datos hipotéticos con financieros. |
+| `off-chain/institutional-http/oidc.mjs`, `session.mjs` | OIDC Code + PKCE, verificación RS256, issuer/sub estable, sesiones acotadas en memoria. No equivalen a revocación global durable ni a infraestructura productiva. |
+| `off-chain/settlement-postgres/institutional-gateway.mjs` | Usa puertos anteriores a v2 y planificación anterior. No exponer como integración completa del perfil congelado. Mantener histórico y adaptar composición en 12B.2. La transacción merece pruebas adicionales de eventos de conexión y resultado de COMMIT. |
+| `infra/financial-postgres/004_runtime.sql` (`caller`, `require_grant`, `read_receipt`) | Contexto GUC de principal y workspace con roles separados; permisos por actor y capacidad bajo FOR SHARE. `read_receipt` comprobaba identidad del dueño, pero no un permiso de lectura de recibo vigente. |
+| `015_common_profile_conformance.sql` (`register_consent_internal_009`, `consume_consents`) | Consumo requiere grant actual, no identidad de su otorgamiento. Revocar y volver a conceder la misma clave podía volver a admitir evidencia pendiente de un grant anterior, si las restantes precondiciones seguían válidas. |
+| `.github/workflows/off-chain.yml` | No incluye las once suites económicas 12A ni pruebas SQL. Se agrega workflow independiente y reproducible sin cambiar el histórico. |
+
+La auditoría anterior es estática; no acredita explotación ni reproduce un ataque sobre producción. El límite de confianza del modelo A permanece: operador y backend de confianza, credenciales SQL compartidas; GUC no contiene SQL arbitrario de un rol comprometido. Las tablas financieras no tenían RLS en 001–015; aislamiento por funciones SECURITY DEFINER y ámbito explícito no equivale a RLS ENABLE+FORCE.
+
+## Primera corrección (migración 016)
+
+1. `OwnReceipt` explícito y de ámbito workspace para sesiones Server, distinto de Read/Execute. Consultar exige grant vigente antes de consultar proyecto o recibo. Resultado exclusivamente del principal autenticado. No se crean grants implícitos. El escritor conserva su ruta de consulta READ ONLY heredada; composición con pool lector se revisará con los puertos activos. El modo Logical histórico conserva su conducta.
+2. Cada alta o UPDATE de `scope_grant` recibe generación bigint única mediante secuencia NO CYCLE, administrada por el propietario. El `UPDATE` sin cambio de columnas también se considera nuevo otorgamiento; es deliberadamente conservador. DELETE seguido de INSERT no recupera la generación anterior. La secuencia no es un secreto ni una identidad económica. No se concede acceso a runtime a la secuencia o a las tablas. El backend confiable y el operador no deben reiniciar secuencias ni reescribir filas para restaurar permisos anteriores.
+3. Registro de consentimiento conserva la generación del grant bajo el mismo lock FOR SHARE que autorizaba la operación. Consumo exige esa generación en el lookup y lock ya existentes. No se modifica la resolución de autoridades económicas, los bindings, los importes ni las garantías de Partitionable. Un otorgamiento posterior no reactiva evidencia pendiente anterior. El rechazo revierte toda la transacción. La revocación se serializa por fila de grant; no se añaden locks globales ni una consulta por firmante. No se certifica aún desactivación global de principal o de membresía.
+4. Migración fuera de servicio: no se modifica la historia de consentimientos ya consumidos ni sus recibos. Los pendientes Server anteriores a 016 carecen de procedencia de generación; no se les asigna artificialmente una. Deben cancelarse/expirar y emitirse nuevamente por vía autorizada. El modo Logical sigue el contrato histórico y no se promueve a Server. Antes de aplicar sobre datos reales, inventariar pendientes, planificar reconciliación y proteger capacidad de revocación/cierre. Requiere decisión operativa explícita de provisioning de OwnReceipt. No se ejecuta sobre producción.
+
+## Pruebas y aceptación de esta entrega
+
+- Sintaxis Python/YAML y existencia de los archivos CI comprobadas en autoría; no se ejecutó PostgreSQL ni el workflow remoto en autoría.
+- `test-institutional-evidence-guard.py` usa PostgreSQL real aislado, reloj Server, grants por principal y cinco grupos: migración conservadora con Logical preservado; revocación/reotorgamiento/UPDATE y consumo legítimo; recibo propio y revocación del permiso; carrera con bloqueo observado; ACL y preservación. Debe obtener EXIT_CODE=0 y registrar log antes de consolidar.
+- `economic.yml` incluye 11 archivos Node y 11 archivos SQL anteriores, cada uno en ejecución independiente, más el nuevo test SQL. Las pruebas históricas instalan sus fronteras de migración originales, no prueban automáticamente todas las trayectorias bajo 016. El test nuevo instala 001–016. La ejecución remota y la cobertura integral sobre el esquema final siguen pendientes.
+
+## Auditoría transversal y pendientes de 12B.1
+
+No hay cambios AE, GM, contratos o Reference; 001–015 intactas. No se agregan viajes de red ni consultas por evidencia a registro/consumo; una columna adicional y secuencia en altas/cambios administrativos, un lookup indexado por PK para consulta de recibo. No se han medido planes, cardinalidades reales, p95/p99, tiempo de lock o deadlocks bajo carga. Se mantiene costo previo de reconstrucción de bindings y consumo individual, no se pretende eliminar N+1 interno. La adición de generación no resuelve crecimiento de historial; 12B.2/3 deben definir cuotas y frecuencia, conservación y archivo sin permitir replay ni bloquear recuperación.
+
+Pendiente dentro del mismo incremento 12B.1: identidad institucional durable, organizaciones/membresías/workspaces y relación explícita con grants; autoridad administrativa mínima y auditada; desactivación global y de ámbito serializada con todos los efectos y consumos (incluidas generaciones); RLS ENABLE+FORCE de datos protegidos con pruebas de privilegios y contexto; pruebas de lectura en vuelo según contrato, pools limpios y ausencia de escalamiento. No duplicar sin necesidad el modelo del laboratorio ni asumir que ambas persistencias comparten base física. La autorización económica de GM/SP no se reemplaza. Sin locks durante AE/replay; los recibos no se convierten en permisos. Integrar puertos v2 y API en 12B.2; medir y endurecer en 12B.3. No se amplía el roadmap ni se declara finalizada 12B.1 por esta entrega.

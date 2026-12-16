@@ -1,0 +1,22 @@
+BASE_COMMIT=e7ce69f6d420d92f31d4c4e84de8b75557bbfa42
+PASS 2248 rutas ZIP de base preservadas; CRC correcto
+PASS 171 hashes del candidato final y dos logs finales
+PASS sintaxis Python, YAML y shell de CI
+PASS diferencias exactas registro/consumo: generación del otorgamiento
+PASS 11 archivos Node + 11 archivos SQL y prueba nueva presentes
+OBS no se repitió ninguna prueba económica; PostgreSQL y Docker no disponibles en autoría
+OBS ejecución SQL y CI PENDIENTES; CORE-12B.1 IN_PROGRESS
+
+CORRECCION VERIFICADOR CRLF 2026-12-16
+OBS WSL: 2245 exactos; tres CSV históricos con CRLF; HEAD coincide con manifiesto según diagnóstico de usuaria.
+PASS autoría: hashes LF del ZIP y hashes CRLF reconstruidos de las tres rutas coinciden.
+PASS fixture Git local sintético: 2248 exactos y 2245 exactos + 3 CRLF conocidos.
+PASS fixture adversarial: CRLF alterado, atributo -text y archivo nuevo alterado rechazados; --files-only no acepta excepción CRLF.
+OBS fixture no equivale a verificar el HEAD real de WSL; SQL y CI siguen pendientes.
+
+CORRECCION EXPECTATIVA SQLSTATE 2026-12-16
+OBS WSL integridad PASS; SQL EXIT_CODE=1 en grupo 1 por expectativa P0001 frente a 23505 de version_evidence_pkey.
+OBS log fallido informado: GF-CORE-12B1-evidence-guard-sql-20261216T130312Z.txt SHA256=aa9ce30eabced7cec8da7bd02ebe08deb33b3ab897ea1b44d281b3615306c0ac; hash informado, no recalculado en autoría. Conservar log original.
+PASS revisión de 009, 015, 016 y test-consent-lifecycle.py: duplicado de identidad reservado se rechaza con 23505.
+PASS corrección limitada a expectativa y comprobación de ausencia de efectos financieros; sintaxis Python AST válida.
+OBS no se modificó SQL ni verificador; ejecución PostgreSQL y CI siguen pendientes.
