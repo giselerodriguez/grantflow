@@ -2,6 +2,7 @@
 // El tag Hypothetical es sólo el tipo interno de una propuesta sin efecto.
 import {planAllocation} from './allocation-projection-v3.mjs';
 import {ADAPTIVE_PROFILE} from '../economic-contracts/adaptive-profile-v2.mjs';
+import {createPartitionPlan,inspectPartitionPlan,PARTITION_LIMITS} from '../economic-contracts/partition-plan.mjs';
 import {contains,DUAL_LIMITS,rateFactor} from '../economic-contracts/dual-profile.mjs';
 const MAX=(1n<<256n)-1n, U64=(1n<<64n)-1n;
 const fail=reason=>({status:'Rejected',reason,effectiveAuthorization:false});
@@ -29,7 +30,7 @@ function request(r){
  const selection=Array.from({length:r.selection.length},(_,i)=>{const d=Object.getOwnPropertyDescriptor(r.selection,String(i));if(!d?.enumerable||!('value'in d)||!id(d.value))throw new TypeError('selection');return d.value;});
  if(new Set(selection).size!==selection.length)throw new TypeError('selection');return {...r,selection};
 }
-export function prepareFinancialAllocation(observation,req){
+function prepare(observation,req,partitionGroups){
  try{
   const r=request(req),o=decode(observation);
   if(!shape(o,['workspaceId','projectId','profile','unitId','assetId','Q','head','lastAt','phase','validFrom','validUntil','rate','commitments','agreements','categories','relations','needs','rules',...(Object.hasOwn(o??{},'eligibilityRestrictions')?['eligibilityRestrictions']:[])])||o.workspaceId!==r.workspaceId||o.projectId!==r.projectId||o.profile!==ADAPTIVE_PROFILE||!id(o.assetId)||!id(o.unitId)||!uint(o.head,U64)||!uint(o.lastAt,U64)||r.at<o.lastAt)return fail('observation_scope_or_time');
@@ -44,7 +45,7 @@ export function prepareFinancialAllocation(observation,req){
   const plan=planAllocation(snapshot,r.selection);
   if(plan.status!=='OptimalProjected')return {...plan,effectiveAuthorization:false};
   if(plan.total===0n)return {status:'NoAllocation',plan,effectiveAuthorization:false};
-  if(plan.solution.allocations.length>DUAL_LIMITS.lines)return {status:'Unsupported',reason:'atomic_line_limit',effectiveAuthorization:false};
+  if(plan.solution.allocations.length>(partitionGroups===null?DUAL_LIMITS.lines:PARTITION_LIMITS.lines))return {status:'Unsupported',reason:partitionGroups===null?'atomic_line_limit':'partition_line_limit',effectiveAuthorization:false};
   const k=rateFactor(o.rate,o.Q);if(k===null||plan.unitSemantics.k!==k)return fail('rate');
   // El proyector resuelve en un instante. No promete factibilidad de un intervalo
   // mayor: si alguna línea queda fuera, rechaza la propuesta completa (no recorta).
@@ -58,9 +59,17 @@ export function prepareFinancialAllocation(observation,req){
    actors.add(a.funderId);actors.add(n.authorizationAuthorityId);
    lines.push({commitmentId:c.commitmentId,needId:n.needId,recipientId:n.recipientId,amount:l.amount,recognizedQuanta:l.amount*k,commitmentVersion:c.version,agreementVersion:a.version,agreementEvidenceId:a.evidenceId,valuationVersion:n.valuation.version,valuationEvidenceId:n.valuation.evidenceId,authorizationVersion:n.authorization.version,authorizationEvidenceId:n.authorization.evidenceId});
   }
+  if(partitionGroups!==null){
+   const manifest=createPartitionPlan({profile:o.profile,scopeId:r.workspaceId,projectId:r.projectId,unitId:o.unitId,assetId:o.assetId,at:String(r.at),validUntil:String(r.validUntil),rateVersion:String(o.rate.version),rateEvidenceId:o.rate.evidenceId},lines,partitionGroups),descriptor=inspectPartitionPlan(manifest);
+   const partitions=descriptor.children.map(c=>({index:c.index,orderId:c.orderId,consentActors:[...new Set(c.lines.flatMap(l=>[agreements.get(cs.get(l.commitmentId).agreementId).funderId,ns.get(l.needId).authorizationAuthorityId]))].sort()}));
+   return {status:'PreparedPartitionableProposal',effectiveAuthorization:false,externalTransfer:false,plan,manifest,planId:descriptor.planId,expectedHead:o.head,partitions};
+  }
   return {status:'PreparedFinancialProposal',effectiveAuthorization:false,externalTransfer:false,consentActors:[...actors].sort(),plan,command:{workspaceId:r.workspaceId,projectId:r.projectId,requestId:r.requestId,executorId:r.executorId,expectedHead:o.head,at:r.at,operation:'Settle',validUntil:r.validUntil,atomicity:'Atomic',orderId:r.orderId,rateVersion:o.rate.version,rateEvidenceId:o.rate.evidenceId,lines}};
  }catch(e){if(e instanceof TypeError)return fail('malformed_observation_or_request');throw e;}
 }
+export function prepareFinancialAllocation(observation,req){return prepare(observation,req,null);}
+// La selección de grupos es explícita. Una orden Atomic fallida nunca entra aquí automáticamente.
+export function preparePartitionedFinancialAllocation(observation,req,groups){if(!Array.isArray(groups))return fail('partition_groups_required');return prepare(observation,req,groups);}
 export async function planFinancialProject(reader,req){
  let r;try{r=request(req);}catch(e){if(e instanceof TypeError)return fail('request');throw e;}
  // Sin transacción SQL abierta durante el cálculo si el reader usa autocommit.

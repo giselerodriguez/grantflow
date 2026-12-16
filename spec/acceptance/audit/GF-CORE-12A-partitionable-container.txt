@@ -1,0 +1,27 @@
+NODE_VERSION=v22.16.0
+NUEVOS: ejecución final del archivo Partitionable
+✔ 12A Partitionable: manifiesto canónico conserva cada línea, importes y asignación; sin omisiones ni duplicados (11.208475ms)
+✔ 12A Partitionable: 17 líneas explícitas; no se divide por debajo de una necesidad ni compromiso (4.303593ms)
+✔ 12A Partitionable: dos hijos consentidos, orden independiente, FULL_REQUIRED y conservación; no ejecución Atomic encubierta (7.50799ms)
+✔ 12A Partitionable: evidencia ajena, plan alterado, ámbito y fragmento FULL_REQUIRED rechazados (5.810352ms)
+✔ 12A Partitionable: no reserva global; máximo compartido vuelve a comprobarse y el hijo anterior no se revierte (4.057172ms)
+✔ 12A Partitionable: cierre y devolución siguen disponibles tras ejecución parcial (4.50746ms)
+✔ 12A Partitionable: puerto cerrado y parametrizado, sin ejecutar ante selección inválida (3.119239ms)
+✔ 12A Partitionable: propuesta AE explícita preserva todas las líneas, nunca degrada Atomic (21.097812ms)
+✔ 12A Partitionable: liquidación real hipotética de 17 líneas en hijos 16+1, checkpoint independiente (21.976335ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 188.514348
+EXIT_CODE=0
+REGRESIONES: resumen de las ejecuciones por archivo realizadas durante esta preparación (no casos nuevos):
+gf-core12a-eligibility.test.mjs 9/9
+gf-core12a-settlement-consent.test.mjs 4/4
+gf-core12a-eligibility-status.test.mjs 8/8
+gf-core12a-agreement-mandates.test.mjs 8/8
+gf-core12a-consent-lifecycle.test.mjs 3/3
+SQL: pendiente de ejecución real; Python AST validado, SQL inspeccionado estáticamente.

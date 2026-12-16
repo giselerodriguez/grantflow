@@ -1,0 +1,18 @@
+✔ 12A Partitionable: manifiesto canónico conserva cada línea, importes y asignación; sin omisiones ni duplicados (7.238327ms)
+✔ 12A Partitionable: 17 líneas explícitas; no se divide por debajo de una necesidad ni compromiso (2.937717ms)
+✔ 12A Partitionable: dos hijos consentidos, orden independiente, FULL_REQUIRED y conservación; no ejecución Atomic encubierta (5.904966ms)
+✔ 12A Partitionable: evidencia ajena, plan alterado, ámbito y fragmento FULL_REQUIRED rechazados (2.912207ms)
+✔ 12A Partitionable: no reserva global; máximo compartido vuelve a comprobarse y el hijo anterior no se revierte (2.070026ms)
+✔ 12A Partitionable: cierre y devolución siguen disponibles tras ejecución parcial (2.023142ms)
+✔ 12A Partitionable: puerto cerrado y parametrizado, sin ejecutar ante selección inválida (1.82608ms)
+✔ 12A Partitionable: propuesta AE explícita preserva todas las líneas, nunca degrada Atomic (27.779338ms)
+✔ 12A Partitionable: liquidación real hipotética de 17 líneas en hijos 16+1, checkpoint independiente (12.24309ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 138.394091
+EXIT_CODE=0

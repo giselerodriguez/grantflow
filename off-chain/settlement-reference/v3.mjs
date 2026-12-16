@@ -4,6 +4,8 @@ import {deriveRate,recognize,MAX_U64} from '../coordination/dual-arithmetic.mjs'
 import {DUAL_LIMITS,rateFactor,contains,evaluateProfileRules,profileMaximum} from '../economic-contracts/dual-profile.mjs';
 import {ADAPTIVE_PROFILE,ELIGIBILITY_CONSENT_KIND,eligibilityDigest,ELIGIBILITY_STATUS_CONSENT_KIND,eligibilityStatusDigest,validateEligibilityStatus,indexEligibilityRestrictions,DIRECT_MAXIMUM_CONSENT_KIND,directMaximumDigest,validAgreementMandate,activeAgreementMandate,validateMandateSuccessor,mandateDigest,MANDATE_CONSENT_KIND,ownMandateRevocationParty} from '../economic-contracts/adaptive-profile-v2.mjs';
 
+import {inspectPartitionPlan,referencePartitionOrder,reservedPartitionId} from '../economic-contracts/partition-plan.mjs';
+
 export const SP_REFERENCE_API_VERSION = 'hypothetical-settlement-reference/v3';
 export const OPERATING_LIMITS = Object.freeze({ agreements:512, commitments:512, needs:512, categories:8192, relations:8192, quantityBits:256, idLength:128 });
 const limits = OPERATING_LIMITS;
@@ -396,14 +398,18 @@ class ReferenceState {
     for(const c of r.snapshot.commitments) for(const k of Object.keys(totals)) totals[k]+=c[k];
     return structuredClone({apiVersion:SP_REFERENCE_API_VERSION,mode:'Hypothetical',originSnapshotId:r.originSnapshotId,snapshotId:r.snapshot.snapshotId,denomination:r.denomination,openerId:r.openerId,hypotheses:r.hypotheses,totals,rates:r.rates,effectiveAuthorization:false});
   }
-  static prepare(s,x) {
+  static prepare(s,x) {return ReferenceState.#prepare(s,x,null);}
+  static #prepare(s,x,partition) {
     if(!ReferenceState.valid(s)) return rejected('reference_state_required');
+    if(reservedPartitionId(x?.orderId)&&partition===null)return rejected('partition_manifest_required');
     const v=validateSettlement(s.#record,x);
     if(v.status==='Rejected') return v;
     return {status:'Prepared',intentDigest:v.intentDigest,requiredActors:v.requiredActors,total:v.total,recognizedTotal:v.recognizedTotal,k:v.k,effectiveAuthorization:false};
   }
-  static settle(s,x,evidence) {
+  static settle(s,x,evidence) {return ReferenceState.#settle(s,x,evidence,null);}
+  static #settle(s,x,evidence,partition) {
     if(!ReferenceState.valid(s)) return rejected('reference_state_required');
+    if(reservedPartitionId(x?.orderId)&&partition===null)return rejected('partition_manifest_required');
     const r=s.#record,snap=r.snapshot,v=validateSettlement(r,x);
     if(v.status==='Rejected') return v;
     const consents=validateEvidence(r,v,evidence);
@@ -416,8 +422,31 @@ class ReferenceState {
     const snapshotId=`spref-${hash}`;
     const receipt={kind:'HypotheticalSettlement',mode:'Hypothetical',profile:snap.profile,scenarioId:x.scenarioId,projectId:x.projectId,unitId:x.unitId,assetId:r.denomination.assetId,atomicity:x.atomicity,orderId:x.orderId,at:x.at,previousSnapshotId:snap.snapshotId,snapshotId,intentDigest:v.intentDigest,lines:v.lines,evidence:consents,total:v.total,recognizedTotal:v.recognizedTotal,k:v.k,Q:snap.Q,rate:structuredClone(snap.rate),validUntil:x.validUntil,payments:[...v.recipients].sort(([a],[b])=>cmp(a,b)).map(([recipientId,amount])=>({recipientId,amount})),effectiveAuthorization:false};
     const next={...snap,snapshotId,context:{...snap.context,at:x.at},commitments,agreements,needs};
-    const successor=new ReferenceState(token,{...r,snapshot:next,settlements:[...history(r),receipt],historicalLines:(r.historicalLines??0)+v.lines.length,historicalEvidence:(r.historicalEvidence??0)+consents.length});
+    if(partition)Object.assign(receipt,{partitionPlanId:partition.planId,partitionIndex:partition.index});
+    const plans=partition&&!r.partitionPlans?.some(p=>p.planId===partition.planId)?[...(r.partitionPlans??[]),{planId:partition.planId,manifest:structuredClone(partition.manifest)}]:(r.partitionPlans??[]);
+    const successor=new ReferenceState(token,{...r,partitionPlans:plans,snapshot:next,settlements:[...history(r),receipt],historicalLines:(r.historicalLines??0)+v.lines.length,historicalEvidence:(r.historicalEvidence??0)+consents.length});
     return {...applied(successor,snapshotId),receipt:structuredClone(receipt)};
+  }
+  static #partition(s,m,index){
+    if(!ReferenceState.valid(s))return null;
+    const snap=s.#record.snapshot;
+    try{const p=inspectPartitionPlan(m);if(m.assetId!==snap.assetId||m.profile!==snap.profile||m.scopeId!==snap.context.scenarioId||m.projectId!==snap.context.projectId||m.unitId!==snap.context.unitId)return null;
+      return {planId:p.planId,index,manifest:m,order:referencePartitionOrder(m,index,snap.snapshotId)};
+    }catch(e){if(e instanceof TypeError)return null;throw e;}
+  }
+  static preparePartition(s,m,index,expectedSnapshotId){
+    const p=ReferenceState.#partition(s,m,index);if(!p||p.order.expectedSnapshotId!==expectedSnapshotId)return rejected('partition_manifest_scope_or_head');
+    const v=ReferenceState.#prepare(s,p.order,p);return v.status==='Prepared'?{...v,partitionPlanId:p.planId,partitionIndex:index,orderId:p.order.orderId}:v;
+  }
+  static settlePartition(s,m,index,expectedSnapshotId,evidence){
+    const p=ReferenceState.#partition(s,m,index);if(!p||p.order.expectedSnapshotId!==expectedSnapshotId)return rejected('partition_manifest_scope_or_head');
+    return ReferenceState.#settle(s,p.order,evidence,p);
+  }
+  static partitionProgress(s,planId){
+    if(!ReferenceState.valid(s))throw new TypeError('reference_state_required');
+    const p=s.#record.partitionPlans?.find(x=>x.planId===planId);if(!p)return null;
+    const receipts=history(s.#record).filter(x=>x.partitionPlanId===planId);
+    return structuredClone({...p,applied:receipts.map(r=>({index:r.partitionIndex,orderId:r.orderId,snapshotId:r.snapshotId}))});
   }
   static receipts(s) {
     if(!ReferenceState.valid(s)) throw new TypeError('reference_state_required');
@@ -578,3 +607,7 @@ export const reviseRate=(state,command,evidence)=>ReferenceState.reviseRate(stat
 
 export const prepareAdaptiveRevision=(state,command)=>ReferenceState.prepareAdaptive(state,command);
 export const reviseAdaptiveTerms=(state,command,evidence)=>ReferenceState.reviseAdaptive(state,command,evidence);
+
+export const preparePartition=(state,manifest,index,head)=>ReferenceState.preparePartition(state,manifest,index,head);
+export const settlePartition=(state,manifest,index,head,evidence)=>ReferenceState.settlePartition(state,manifest,index,head,evidence);
+export const readPartitionProgress=(state,planId)=>ReferenceState.partitionProgress(state,planId);

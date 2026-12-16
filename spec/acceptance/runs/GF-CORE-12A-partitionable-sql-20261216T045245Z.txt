@@ -1,0 +1,10 @@
+PG_VERSION=17.12 (Debian 17.12-1.pgdg13+1)
+PASS 12A SQL 1 migración, recibos anteriores y encapsulamiento de rutas internas
+PASS 12A SQL 2 identidad común, ataques, hijos independientes, replay y conciliación
+PASS 12A SQL 3 FULL_REQUIRED, máximo compartido y recuperación tras ejecución parcial
+PASS 12A SQL 4 carrera entre hijos, conciliación y rebase sin nuevo consentimiento
+PASS 12A SQL 5 liquidación institucional 17 líneas 16+1 y checkpoint independiente
+PASS 12A SQL 6 perfil histórico conserva Atomic y rechaza manifiesto sucesor
+PASS 10C contenedor y volumen descartables eliminados
+PASS 12A SQL 6/6 grupos Partitionable; no aceptación de producción
+EXIT_CODE=0
