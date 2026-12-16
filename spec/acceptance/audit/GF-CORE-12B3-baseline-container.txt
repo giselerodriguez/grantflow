@@ -1,0 +1,22 @@
+GF-CORE-12B3 BASELINE_CANDIDATE
+Base declarada: 028ddb323051b874bab5298bbdfb3b1bbe2df4bc
+Node: v22.16.0
+Base reconstruida: 2311 bytes SHA-256 exactos; 8 logs originales no disponibles, hashes preservados en manifiesto.
+PASS sintaxis Python AST y JavaScript node --check de todos los archivos nuevos.
+No hay Docker/psql ni driver pg instalado en autoría. No se ejecutaron PostgreSQL, benchmark ni CI remoto.
+No se modificaron archivos de base. Las pruebas siguientes verifican el instrumento, no rendimiento real.
+
+✔ 12B.3 instrumento: percentiles nearest-rank, cola insuficiente no se inventa y estados separados (1.709694ms)
+✔ 12B.3 instrumento: fixtures reales de codecs y oráculo matemático local 16/128/512 (137.592799ms)
+✔ 12B.3 instrumento: liquidación 1/16, fondos independientes y cota de consumo (2.727612ms)
+✔ 12B.3 instrumento: cliente externo consume HTTP completo y separa admisión; servidor doble de prueba, no benchmark (225.173514ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 499.920075
+
+EXIT_CODE=0 (suite local de instrumento)

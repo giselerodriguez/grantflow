@@ -1,0 +1,13 @@
+✔ 12B.3 instrumento: percentiles nearest-rank, cola insuficiente no se inventa y estados separados (1.376186ms)
+✔ 12B.3 instrumento: fixtures reales de codecs y oráculo matemático local 16/128/512 (94.805592ms)
+✔ 12B.3 instrumento: liquidación 1/16, fondos independientes y cota de consumo (3.0423ms)
+✔ 12B.3 instrumento: cliente externo consume HTTP completo y separa admisión; servidor doble de prueba, no benchmark (202.000724ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 398.867038
+EXIT_CODE=0
