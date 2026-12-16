@@ -202,8 +202,8 @@ function validPolicies(policies,agreements,c) {
     const a=as.get(p.agreementId);
     if(!a||seen.has(p.agreementId)||ids.has(p.policyId)||!validAgreementMandate(p,a)||!active(p,c.at))return false;
     count+=p.grants.length;
-    // Cota de constitución del perfil institucional; las revisiones tienen su propia cota.
-    if(count>512)return false;
+    // Misma cota contractual para constitución y evolución del perfil sucesor.
+    if(count>REVISION_LIMITS.grantsTotal)return false;
     seen.add(p.agreementId);ids.add(p.policyId);
   }
   return true;
@@ -238,7 +238,7 @@ function validateAgreementAfter(snap,b,a){
 function validateRevision(r,x){
   const snap=r.snapshot,c=snap.context;
   if(!shape(x,[...scope,'mode','expectedSnapshotId','at','kind','targetId','after'])||x.mode!=='Hypothetical'||!same(x,c)||x.expectedSnapshotId!==snap.snapshotId||!uint(x.at)||x.at<c.at||!id(x.targetId)||!['Agreement','Valuation','Authorization'].includes(x.kind))return rejected('revision_shape_scope_or_head');
-  if(snap.project.phase!=='Open'||!active(snap.project,x.at)||revisions(r).length>=REVISION_LIMITS.revisions)return rejected('revision_project_or_history');
+  if(snap.project.phase!=='Open'||!active(snap.project,x.at)||revisions(r).length-(r.agreementRevocations??0)>=REVISION_LIMITS.revisions)return rejected('revision_project_or_history');
   const after=x.after;let before,policy,actor,old;
   if(x.kind==='Agreement'){
     before=snap.agreements.find(a=>a.agreementId===x.targetId);
@@ -293,7 +293,7 @@ function revisionConsents(v,x,evidence){
 // No concede facultades efectivas. Conserva base, mandato y consumos históricos.
 function validateAdaptiveRevision(r,x){
  const s=r.snapshot,c=s.context;
- if(!shape(x,[...scope,'mode','expectedSnapshotId','at','kind','targetId','after'])||!lifecycleCommand(r,x,['kind','targetId','after'])||!['Rule','Delegation','RevokeDelegation','Eligibility','EligibilityStatus','AgreementDirect','EligibilityDelegated','EligibilityStatusDelegated'].includes(x.kind)||!id(x.targetId)||s.project.phase!=='Open'||!active(s.project,x.at)||revisions(r).length>=REVISION_LIMITS.revisions)return rejected('adaptive_revision_scope');
+ if(!shape(x,[...scope,'mode','expectedSnapshotId','at','kind','targetId','after'])||!lifecycleCommand(r,x,['kind','targetId','after'])||!['Rule','Delegation','RevokeDelegation','Eligibility','EligibilityStatus','AgreementDirect','EligibilityDelegated','EligibilityStatusDelegated'].includes(x.kind)||!id(x.targetId)||s.project.phase!=='Open'||!active(s.project,x.at)||(x.kind!=='RevokeDelegation'&&revisions(r).length-(r.agreementRevocations??0)>=REVISION_LIMITS.revisions))return rejected('adaptive_revision_scope');
  let before,agreement,policy,after=x.after,changes={},bundleId,current,revokingParty;
  if(['EligibilityStatus','EligibilityStatusDelegated'].includes(x.kind)){
   agreement=s.agreements.find(z=>z.agreementId===x.targetId);if(!agreement)return rejected('eligibility_status_agreement');
@@ -362,7 +362,7 @@ function validateAdaptiveRevision(r,x){
  const mandateRevision=['Delegation','RevokeDelegation'].includes(x.kind);
  const intentDigest=mandateRevision?mandateDigest({assetId:r.denomination.assetId,command:x,agreement,before,requiredActors}):x.kind==='AgreementDirect'?directMaximumDigest({assetId:r.denomination.assetId,command:x,before,policy:oldPolicy??null,requiredActors}):isStatus?eligibilityStatusDigest({assetId:r.denomination.assetId,command:x,before,policy:oldPolicy??null,current,requiredActors}):isEligibility?eligibilityDigest({assetId:r.denomination.assetId,command:x,before,policy:oldPolicy??null,requiredActors}):digest(s.snapshotId,'hypothetical-adaptive-revision/v1',{command:x,before,requiredActors,...(authorityMandate?{authorityMandate}:{})});
  if(mandateRevision)bundleId=`mandate-${intentDigest}`;
- if(!id(bundleId)||seen.has(bundleId)||(r.revisionEvidence??0)+requiredActors.length>REVISION_LIMITS.evidence)return rejected('adaptive_revision_replay_or_limit');
+ if(!id(bundleId)||seen.has(bundleId)||(x.kind!=='RevokeDelegation'&&(r.revisionEvidence??0)+requiredActors.length>REVISION_LIMITS.evidence))return rejected('adaptive_revision_replay_or_limit');
  return {status:'Prepared',intentDigest,bundleId,requiredActors,seen,before,changes,policy,current,authorityMandate,consentKind:mandateRevision?MANDATE_CONSENT_KIND:x.kind==='AgreementDirect'?DIRECT_MAXIMUM_CONSENT_KIND:isStatus?ELIGIBILITY_STATUS_CONSENT_KIND:isEligibility?ELIGIBILITY_CONSENT_KIND:'HypotheticalAdaptiveRevisionConsent',effectiveAuthorization:false};
 }
 function adaptiveConsents(v,evidence){
@@ -526,13 +526,13 @@ class ReferenceState {
     const receipt={kind:x.kind,targetId:x.targetId,mode:'Hypothetical',context:{...snap.context,at:x.at},previousSnapshotId:snap.snapshotId,snapshotId,intentDigest:v.intentDigest,bundleId:v.bundleId,before:structuredClone(v.before),after:structuredClone(x.after),...(v.authorityMandate?{authorityMandate:structuredClone(v.authorityMandate)}:{}),...(['EligibilityStatus','EligibilityStatusDelegated'].includes(x.kind)?{previousRestrictions:structuredClone(v.current)}:{}),evidence:consents,effectiveAuthorization:false};
     const next={...snap,...structuredClone(v.changes),snapshotId,context:{...snap.context,at:x.at}};
     const policies=v.policy?[...r.agreementRevisionPolicies.filter(p=>p.agreementId!==v.policy.agreementId),structuredClone(v.policy)].sort((a,b)=>cmp(a.agreementId,b.agreementId)):r.agreementRevisionPolicies;
-    return {...applied(new ReferenceState(token,{...r,snapshot:next,agreementRevisionPolicies:policies,revisions:[...revisions(r),receipt],revisionEvidence:(r.revisionEvidence??0)+consents.length}),snapshotId),receipt:structuredClone(receipt)};
+    return {...applied(new ReferenceState(token,{...r,snapshot:next,agreementRevisionPolicies:policies,revisions:[...revisions(r),receipt],agreementRevocations:(r.agreementRevocations??0)+(x.kind==='RevokeDelegation'?1:0),revisionEvidence:(r.revisionEvidence??0)+(x.kind==='RevokeDelegation'?0:consents.length)}),snapshotId),receipt:structuredClone(receipt)};
   }
   static readAuthorityMandates(s){if(!ReferenceState.valid(s))throw new TypeError('reference_state_required');return structuredClone(s.#record.authorityMandates??[]);}
   static #authority(s,x){
     if(!ReferenceState.valid(s))return rejected('reference_state_required');
     const r=s.#record,snap=r.snapshot;
-    if(!lifecycleCommand(r,x,['targetId','after'])||(x.after?.representativeId!==null&&(revisions(r).length>=REVISION_LIMITS.revisions||(r.revisionEvidence??0)>=REVISION_LIMITS.evidence)))return rejected('authority_mandate_scope');
+    if(!lifecycleCommand(r,x,['targetId','after'])||(x.after?.representativeId!==null&&(revisions(r).length-(r.agreementRevocations??0)>=REVISION_LIMITS.revisions||(r.revisionEvidence??0)>=REVISION_LIMITS.evidence)))return rejected('authority_mandate_scope');
     const v=validateAuthoritySuccessor(snap,r.authorityMandates??[],x.targetId,x.after,x.at),seen=versionEvidenceIds(r);
     if(!v||seen.has(x.after.evidenceId))return rejected('authority_mandate');
     return {...v,status:'Prepared',intentDigest:digest(snap.snapshotId,'hypothetical-authority-mandate/v1',{command:x,before:v.before}),bundleId:x.after.evidenceId,requiredActors:[v.holderId],seen,consentKind:'HypotheticalAuthorityMandateConsent'};

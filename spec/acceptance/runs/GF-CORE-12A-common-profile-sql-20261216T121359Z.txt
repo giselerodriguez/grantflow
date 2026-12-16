@@ -1,0 +1,11 @@
+PG_VERSION=17.12 (Debian 17.12-1.pgdg13+1)
+PASS 12A SQL 1 migración, reclasificación y evidencia anterior preservada
+PASS 12A SQL 2 constitución real de 8192 mandatos; rechazo 8193
+PASS 12A SQL 3 frontera inyectada de cabeza v2 y preservación v1
+PASS 12A SQL 4 saturación inyectada, reemplazo protegido, revocación y cierre
+PASS 12A SQL 5 revocación de acuerdo y ciclo de plazas protegidas
+CHECKPOINTS [["4","0","0","4","0","1","0","0","0","0"],["4","0","0","4","0","1","0","0","0","1"],["4","2","0","2","12","2","6","6","0","1"],["4","2","0","2","12","2","6","6","0","2"],["4","3","0","1","18","3","6","6","6","2"],["4","3","1","0","18","4","6","6","6","2"]]
+PASS 12A SQL 6 trayectoria diferencial con oráculo independiente, grupo, mandato, compromiso y retorno
+PASS 10C contenedor y volumen descartables eliminados
+PASS 12A SQL 6/6 grupos conformidad candidata; no aceptación de producción
+EXIT_CODE=0

@@ -1,0 +1,32 @@
+CORE-12A conformidad: auditoría de autoría
+BASE INFORMADA f08936a2b646a1285434228dee762a5a94b848a2
+PASS base 163 hashes (162 preservados + 1 versión anterior verificada en ZIP)
+NODE v22.16.0
+SQL NOT_EXECUTED: PostgreSQL y Docker no disponibles
+PYTHON py_compile test-common-profile PASS
+Regresiones por archivo (66 no nuevas) + 3 casos nuevos:
+final-gf-core12a-agreement-mandates.test.mjs.log: PASS 8 sha256=703b7bc19c07ec0bad481a9aa415f73b82aed956c6e2c128bb8d8dcc94fddadc
+final-gf-core12a-authority-continuity.test.mjs.log: PASS 7 sha256=a8949a9a6b5e42b9b6b4caf67d6a47a957a1523b7274d257d1227d2b493b3058
+final-gf-core12a-common-profile.test.mjs.log: PASS 3 sha256=920150be51bb4fbe72fa9543d6ddaff6deb95d7e316f86e1705e6e29b2c15c4c
+final-gf-core12a-consent-lifecycle.test.mjs.log: PASS 3 sha256=eca0fc123f2bfe51e867fb97dc906268c60fb8280251f21b6764704fbfdc6394
+final-gf-core12a-eligibility-status.test.mjs.log: PASS 8 sha256=82c978a77c4b651a241450337f84a13832eb691f10409f44210d8912e0436ba0
+final-gf-core12a-eligibility.test.mjs.log: PASS 9 sha256=f485b48e20321f9231e315c4ca35a1853fa4e94aa93bb55eedca1b9a1c6871ce
+final-gf-core12a-initial-mandates.test.mjs.log: PASS 5 sha256=41867b98a8f8e3eb0519c89ce16726fe5025e9614bddf8c9a97d85b2cab1f39e
+final-gf-core12a-joint-obligations.test.mjs.log: PASS 8 sha256=b7af27610460e56eaec1b43d6af34661035a1cda4bc24f0e3f79bee89dfa806e
+final-gf-core12a-partitionable.test.mjs.log: PASS 9 sha256=cade5531a707523295e800fc0339dcc4d31545f49f5e39cc44f5605523bbb15d
+final-gf-core12a-settlement-consent.test.mjs.log: PASS 4 sha256=f9d7be6c533216bf0041df3ce9acfdffe71be0311346b3b103469314dd56a70d
+final-gf-core12a-shared-partition.test.mjs.log: PASS 5 sha256=2a13351ee7d69bb2b12dddb6477d4e83f5e4be69723dff4bc188ad0a9f3d690d
+--- Log completo de prueba nueva ---
+✔ 12A conformidad: 8192 mandatos desde constitución y rechazo de 8193 (193.751236ms)
+✔ 12A conformidad: puerto conserva 8192 mandatos y no trunca titulares (72.786114ms)
+✔ 12A conformidad: trayectoria común, grupo indivisible, compromiso compartido, revocación y retorno (20.075251ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 368.503128
+
+--- Fin ---
