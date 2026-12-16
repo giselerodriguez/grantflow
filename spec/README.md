@@ -2,6 +2,12 @@
 
 Esta carpeta contiene la intención técnica del protocolo, sus invariantes, las decisiones de arquitectura y la evidencia experimental. Los documentos no se ejecutan ni se compilan. Si la implementación contradice una especificación vigente, debe investigarse la discrepancia antes de dar por válido el cambio.
 
+## Base arquitectónica vigente
+
+- [GF-ARQ-002: protocolo universal con infraestructuras de ejecución desacoplables](GF-ARQ-002.md): alcance prospectivo, primera etapa de producción institucional y calificación posterior de nuevas infraestructuras.
+- [GF-ARQ-001: independencia tecnológica y conformidad multientorno](GF-ARQ-001.md): requisito histórico de tres SP, incumplido; se conserva su criterio original.
+- [GF-CORE-11B: cierre experimental negativo](GF-CORE-11B-cierre-negativo.md): dictamen y límites del candidato Cardano; CORE-11C bloqueado.
+
 ## Núcleos y contratos
 
 - [GF-ECON-002: frontera económica agnóstica y modalidades](GF-ECON-002.md): suplemento objetivo de ECON-001 para el desarrollo independiente de infraestructura; no modifica perfiles históricos. [Caso de aceptación GF-CORE-01](acceptance/GF-CORE-01-acceptance.md).

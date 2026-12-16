@@ -12,6 +12,12 @@ El [modelo económico cooperativo GF-ECON-001](spec/GF-ECON-001.md) establece el
 
 > **Estado de investigación (15/12/2026): CORE-11B cerrado con resultado experimental negativo.** La familia candidata de SP-Cardano no es publicable bajo los parámetros Preprod registrados (4 de 6 scripts exceden 16.384 B). No se declara una imposibilidad general de Cardano, ni aceptación funcional de CORE-11B ni cumplimiento de RF-ARQ-001; CORE-11C queda bloqueado. Las evidencias históricas permanecen intactas. Consultar el [dictamen de cierre](spec/GF-CORE-11B-cierre-negativo.md) y su [manifiesto](spec/GF-CORE-11B-cierre-negativo.json). Se revisará el alcance futuro por separado. Las descripciones históricas siguientes no constituyen un aval de despliegue de la familia 11B.
 
+## Base vigente del proyecto
+
+**[GF-ARQ-002 — Protocolo universal con infraestructuras de ejecución desacoplables](spec/GF-ARQ-002.md).** Primero se consolida GrantFlow como protocolo y producto institucional apto para producción, con AE/GM independientes, SP-Reference y SP-PostgreSQL conformes a un perfil común. PostgreSQL es la primera implementación institucional, no la definición del protocolo. Las futuras infraestructuras se califican después, sin modificar las garantías económicas para adaptarlas a una tecnología. RF-ARQ-001 permanece históricamente incumplido; CORE-11C bloqueado. CORE-12 y CORE-13 se rigen prospectivamente por GF-ARQ-002. No se inicia otra investigación blockchain ahora.
+
+Las descripciones de arquitectura y avances históricos siguientes conservan el contexto de sus entregas; no sustituyen el alcance vigente ni acreditan preparación para producción.
+
 ## Arquitectura
 
 | Componente | Responsabilidad | Estado actual |
@@ -141,7 +147,11 @@ spec/                         Especificaciones, informes y evidencias
 - [Arquitectura Cardano](spec/cardano-architecture.md).
 - [Índice de documentación](spec/README.md).
 
-## Próximos pasos
+## Próximos pasos vigentes
+
+CORE-12A: consolidación económica y conformidad Reference/PostgreSQL; CORE-12B: integración institucional, seguridad y rendimiento; CORE-12C: aplicación integrada. CORE-13: evaluación experimental comparativa y evidencia de preparación para producción según el alcance de GF-ARQ-002. La investigación de otras infraestructuras queda para una etapa posterior.
+
+### Roadmap histórico (conservado, no vigente)
 
 Seguir el roadmap de [GF-ECON-001](spec/GF-ECON-001.md): correcciones verticales de elegibilidad y límites, adaptación, recuperación, cierre, ejecutabilidad y concurrencia; auditoría de regresión; GM e integración. Investigar ContractsLibrary desde el comienzo y completar Devnet, Preprod, frontend y entrega. El AE inicial ya cuenta con benchmark y auditoría; los nuevos perfiles y la integración no están implementados.
 
