@@ -1,0 +1,16 @@
+✔ 12A autoridades: titular estable, mandato cerrado, sustitución sin consentimiento saliente (8.485465ms)
+✔ 12A autoridades: valoración, autorización y liquidación son facultades separadas y por necesidad (6.786579ms)
+✔ 12A autoridades: regla y cotización preservan titular, cotitulares y evidencia histórica (3.969165ms)
+✔ 12A autoridades: revocación y reotorgamiento no reactivan consentimiento; recuperación independiente (4.948731ms)
+✔ 12A autoridades: expiración no restaura automáticamente la vía directa; revocación posterior (1.972256ms)
+✔ 12A autoridades: Partitionable valida cada hijo y no revive un consentimiento tras sustitución (7.323497ms)
+✔ 12A autoridades: puerto cerrado y propuesta institucional identifican representantes sin conceder facultades (6.609839ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 111.134577
+EXIT_CODE=0

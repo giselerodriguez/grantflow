@@ -1,5 +1,6 @@
 // Aplicación, no SP. Proyecta una lectura SQL autorizada al contrato puro de AE/GM.
 // El tag Hypothetical es sólo el tipo interno de una propuesta sin efecto.
+import {authorityKey,authorityActor,indexAuthorityMandates} from '../economic-contracts/authority-mandates.mjs';
 import {indexJointObligations,jointPartitionOK} from '../economic-contracts/joint-obligations.mjs';
 import {planAllocation} from './allocation-projection-v3.mjs';
 import {ADAPTIVE_PROFILE} from '../economic-contracts/adaptive-profile-v2.mjs';
@@ -34,7 +35,7 @@ function request(r){
 function prepare(observation,req,partitionGroups){
  try{
   const r=request(req),o=decode(observation);
-  if(!shape(o,['workspaceId','projectId','profile','unitId','assetId','Q','head','lastAt','phase','validFrom','validUntil','rate','commitments','agreements','categories','relations','needs','rules',...(Object.hasOwn(o??{},'eligibilityRestrictions')?['eligibilityRestrictions']:[]),...(Object.hasOwn(o??{},'jointObligations')?['jointObligations']:[])])||o.workspaceId!==r.workspaceId||o.projectId!==r.projectId||o.profile!==ADAPTIVE_PROFILE||!id(o.assetId)||!id(o.unitId)||!uint(o.head,U64)||!uint(o.lastAt,U64)||r.at<o.lastAt)return fail('observation_scope_or_time');
+  if(!shape(o,['workspaceId','projectId','profile','unitId','assetId','Q','head','lastAt','phase','validFrom','validUntil','rate','commitments','agreements','categories','relations','needs','rules',...(Object.hasOwn(o??{},'eligibilityRestrictions')?['eligibilityRestrictions']:[]),...(Object.hasOwn(o??{},'jointObligations')?['jointObligations']:[]),...(Object.hasOwn(o??{},'authorityMandates')?['authorityMandates']:[])])||o.workspaceId!==r.workspaceId||o.projectId!==r.projectId||o.profile!==ADAPTIVE_PROFILE||!id(o.assetId)||!id(o.unitId)||!uint(o.head,U64)||!uint(o.lastAt,U64)||r.at<o.lastAt)return fail('observation_scope_or_time');
   for(const [xs,limit] of [[o.agreements,512],[o.commitments,512],[o.needs,512],[o.categories,8192],[o.relations,8192],[o.rules,512]])if(!Array.isArray(xs)||xs.length>limit)return fail('observation_cardinality');
   if(o.phase!=='Open'||!contains(o,r.at,r.validUntil)||!o.rate||!contains(o.rate,r.at,r.validUntil))return fail('project_or_rate_window');
   const scope={scenarioId:r.workspaceId,projectId:r.projectId,unitId:o.unitId};const context={...scope,at:r.at};const mode='Hypothetical';
@@ -53,11 +54,13 @@ function prepare(observation,req,partitionGroups){
   const rulesByScope=new Map();for(const {rule} of o.rules)if(rule.effect==='AuthorizationMaximum'){
    const z=key(rule.agreementId,rule.scopeKind,rule.scopeId);if(!rulesByScope.has(z))rulesByScope.set(z,[]);rulesByScope.get(z).push(rule);
   }
+  const mandates=indexAuthorityMandates(o.authorityMandates??[]);if(!mandates)return fail('authority_mandates');
+  const settlementActor=n=>authorityActor(mandates.get(authorityKey('AuthorizeSettlement',n.needId)),n.authorizationAuthorityId,r.at,r.validUntil);
   const actors=new Set(),lines=[];
   for(const l of plan.solution.allocations){const c=cs.get(l.sourceId),a=agreements.get(c.agreementId),n=ns.get(l.demandId);
    if(![c,a,n.valuation,n.authorization].every(x=>contains(x,r.at,r.validUntil)))return fail('line_window');
    for(const z of [key(a.agreementId,'Agreement',a.agreementId),key(a.agreementId,'Category',n.categoryId),key(a.agreementId,'Need',n.needId)])if((rulesByScope.get(z)??[]).some(x=>!contains(x,r.at,r.validUntil)))return fail('rule_window');
-   actors.add(a.funderId);actors.add(n.authorizationAuthorityId);
+   const actor=settlementActor(n);if(!actor)return fail('authority_mandate_window');actors.add(a.funderId);actors.add(actor);
    lines.push({commitmentId:c.commitmentId,needId:n.needId,recipientId:n.recipientId,amount:l.amount,recognizedQuanta:l.amount*k,commitmentVersion:c.version,agreementVersion:a.version,agreementEvidenceId:a.evidenceId,valuationVersion:n.valuation.version,valuationEvidenceId:n.valuation.evidenceId,authorizationVersion:n.authorization.version,authorizationEvidenceId:n.authorization.evidenceId});
   }
   if(partitionGroups!==null){
@@ -66,7 +69,7 @@ function prepare(observation,req,partitionGroups){
    if([...counts.values()].some(n=>n>DUAL_LIMITS.lines))return {status:'Unsupported',reason:'joint_atomic_line_limit',plan,effectiveAuthorization:false};
    const manifest=createPartitionPlan({profile:o.profile,scopeId:r.workspaceId,projectId:r.projectId,unitId:o.unitId,assetId:o.assetId,at:String(r.at),validUntil:String(r.validUntil),rateVersion:String(o.rate.version),rateEvidenceId:o.rate.evidenceId},lines,partitionGroups),descriptor=inspectPartitionPlan(manifest);
    if(!jointPartitionOK(joint,manifest.lines))return fail('joint_partition_split');
-   const partitions=descriptor.children.map(c=>({index:c.index,orderId:c.orderId,consentActors:[...new Set(c.lines.flatMap(l=>[agreements.get(cs.get(l.commitmentId).agreementId).funderId,ns.get(l.needId).authorizationAuthorityId]))].sort()}));
+   const partitions=descriptor.children.map(c=>({index:c.index,orderId:c.orderId,consentActors:[...new Set(c.lines.flatMap(l=>[agreements.get(cs.get(l.commitmentId).agreementId).funderId,settlementActor(ns.get(l.needId))]))].sort()}));
    return {status:'PreparedPartitionableProposal',effectiveAuthorization:false,externalTransfer:false,plan,manifest,planId:descriptor.planId,expectedHead:o.head,partitions};
   }
   return {status:'PreparedFinancialProposal',effectiveAuthorization:false,externalTransfer:false,consentActors:[...actors].sort(),plan,command:{workspaceId:r.workspaceId,projectId:r.projectId,requestId:r.requestId,executorId:r.executorId,expectedHead:o.head,at:r.at,operation:'Settle',validUntil:r.validUntil,atomicity:'Atomic',orderId:r.orderId,rateVersion:o.rate.version,rateEvidenceId:o.rate.evidenceId,lines}};

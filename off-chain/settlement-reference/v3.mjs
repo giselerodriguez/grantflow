@@ -4,6 +4,7 @@ import {deriveRate,recognize,MAX_U64} from '../coordination/dual-arithmetic.mjs'
 import {DUAL_LIMITS,rateFactor,contains,evaluateProfileRules,profileMaximum} from '../economic-contracts/dual-profile.mjs';
 import {ADAPTIVE_PROFILE,ELIGIBILITY_CONSENT_KIND,eligibilityDigest,ELIGIBILITY_STATUS_CONSENT_KIND,eligibilityStatusDigest,validateEligibilityStatus,indexEligibilityRestrictions,DIRECT_MAXIMUM_CONSENT_KIND,directMaximumDigest,validAgreementMandate,activeAgreementMandate,validateMandateSuccessor,mandateDigest,MANDATE_CONSENT_KIND,ownMandateRevocationParty} from '../economic-contracts/adaptive-profile-v2.mjs';
 
+import {authorityKey,authorityActor,indexAuthorityMandates,validateAuthoritySuccessor} from '../economic-contracts/authority-mandates.mjs';
 import {indexJointObligations,jointSettlementOK,jointPartitionOK} from '../economic-contracts/joint-obligations.mjs';
 import {inspectPartitionPlan,referencePartitionOrder,reservedPartitionId} from '../economic-contracts/partition-plan.mjs';
 
@@ -103,7 +104,7 @@ function evidenceIds(r) {
   for(const row of r.snapshot.financialRules??[])ids.add(row.rule.evidenceId);
   for(const o of history(r)) for(const e of o.evidence) ids.add(e.id);
   for(const v of revisions(r)){ids.add(v.bundleId);for(const e of v.evidence)ids.add(e.evidenceId??e.id);}
-  for(const v of lifecycle(r)) for(const e of v.evidence??[]) ids.add(e.id);
+  for(const v of lifecycle(r)){if(v.bundleId)ids.add(v.bundleId);for(const e of v.evidence??[])ids.add(e.id);}
   return ids;
 }
 // El saldo y los consumos se revalidan, no son cláusulas consentidas.
@@ -129,6 +130,7 @@ function validateSettlement(r,x,partition=null) {
   const restricted=indexEligibilityRestrictions(snap.agreements,snap.eligibilityRestrictions);if(!restricted)return rejected('eligibility_status_state');
   const scopes=new Map(), debit=new Map(), credit=new Map(), charges=new Map(), categoryCharges=new Map(), needCharges=new Map(), recipients=new Map();
   const pairs=new Map(), actors=new Set(), lines=[],recognized=new Map(),rowAgreement=new Map();
+  const mandates=indexAuthorityMandates(r.authorityMandates??[]),usedMandates=new Map();
   for(const l of x.lines) {
     if(!shape(l,['commitmentId','needId','recipientId','amount','recognizedQuanta','commitmentVersion','agreementVersion','agreementEvidenceId','valuationVersion','valuationEvidenceId','authorizationVersion','authorizationEvidenceId']) || ![l.commitmentId,l.needId,l.recipientId].every(id) || !pos(l.amount)) return rejected('line_shape_or_amount');
     const i=cs.get(l.commitmentId), n=ns.get(l.needId), a=i&&as.get(i.agreementId);
@@ -146,7 +148,9 @@ function validateSettlement(r,x,partition=null) {
     rowAgreement.set(cat,a);rowAgreement.set(need,a);
     add(debit,i,l.amount); add(credit,n,b); add(charges,a,b); add(categoryCharges,cat,b); add(needCharges,need,b); add(recognized,i,b); add(recipients,n.recipientId,l.amount);
     // Política hipotética explícita de este perfil: financiador y autoridad de gasto de cada necesidad.
-    actors.add(a.funderId); actors.add(n.authorizationAuthorityId);
+    const mandate=mandates.get(authorityKey('AuthorizeSettlement',n.needId));
+    const actor=authorityActor(mandate,n.authorizationAuthorityId,x.at,x.validUntil);if(!actor)return rejected('authority_mandate_window');
+    if(mandate)usedMandates.set(n.needId,mandate);actors.add(a.funderId);actors.add(actor);
     lines.push({...l});
   }
   if(actors.size>SETTLEMENT_LIMITS.authorities || (r.historicalEvidence??0)+actors.size>SETTLEMENT_LIMITS.historicalEvidence) return rejected('authority_history_cardinality');
@@ -169,9 +173,10 @@ function validateSettlement(r,x,partition=null) {
   const contributions=new Map(r.hypotheses.filter(h=>h.kind==='HypotheticalContribution').map(h=>[h.commitmentId,h.digest]));
   const chargedAgreements=new Set([...charges.keys()].map(a=>a.agreementId));
   const jointTerms=[...new Set([...credit.keys()].map(n=>joint.byNeed.get(n.needId)).filter(Boolean))].sort((a,b)=>cmp(a.groupId,b.groupId)).map(g=>({...g,terms:g.needIds.map(k=>needTerms(ns.get(k)))}));
-  const intentDigest=digest(r.hypotheses[0].digest,SETTLEMENT_INTENT_VERSION,{order:{...order,lines},profile:snap.profile,project:p,denomination:r.denomination,commitments:sortRows(debit,'commitmentId').map(i=>({terms:commitmentTerms(partition?{...i,recognized:i.recognized-(partition.recognized.get(i.commitmentId)??0n)}:i),origin:contributions.get(i.commitmentId)})),agreements:sortRows(charges,'agreementId').map(agreementTerms),needs:sortRows(credit,'needId').map(needTerms),requiredActors,rate:snap.rate,...(jointTerms.length?{jointObligations:jointTerms}:{}),financialRules:snap.financialRules.filter(z=>chargedAgreements.has(z.rule.agreementId))});
+  const authorityMandates=[...usedMandates.values()].sort((a,b)=>cmp(a.targetId,b.targetId));
+  const intentDigest=digest(r.hypotheses[0].digest,SETTLEMENT_INTENT_VERSION,{order:{...order,lines},profile:snap.profile,project:p,denomination:r.denomination,commitments:sortRows(debit,'commitmentId').map(i=>({terms:commitmentTerms(partition?{...i,recognized:i.recognized-(partition.recognized.get(i.commitmentId)??0n)}:i),origin:contributions.get(i.commitmentId)})),agreements:sortRows(charges,'agreementId').map(agreementTerms),needs:sortRows(credit,'needId').map(needTerms),requiredActors,rate:snap.rate,...(authorityMandates.length?{authorityMandates}:{}),...(jointTerms.length?{jointObligations:jointTerms}:{}),financialRules:snap.financialRules.filter(z=>chargedAgreements.has(z.rule.agreementId))});
   const total=[...debit.values()].reduce((a,b)=>a+b,0n);
-  return {status:'Prepared',intentDigest,requiredActors,total,lines,debit,credit,charges,categoryCharges,needCharges,recipients,recognized,recognizedTotal:k*total,k,jointTerms};
+  return {status:'Prepared',intentDigest,requiredActors,total,lines,debit,credit,charges,categoryCharges,needCharges,recipients,recognized,recognizedTotal:k*total,k,jointTerms,authorityMandates};
 }
 function validateEvidence(r,prepared,evidence) {
   if(!dense(evidence,SETTLEMENT_LIMITS.authorities) || evidence.length!==prepared.requiredActors.length) return null;
@@ -254,14 +259,16 @@ function validateRevision(r,x){
       if(!shape(after,authorizationKeys)||!same(after,c)||after.needId!==before.needId||!uint(after.limit)||!revisionSuccessor(old,after,x.at)||!active(before.valuation,x.at)||after.valuationVersion!==before.valuation.version||after.valuationEvidenceId!==before.valuation.evidenceId)return rejected('authorization_revision');
     }
   }
+  let authorityMandate;
+  if(!policy){authorityMandate=(r.authorityMandates??[]).find(m=>m.faculty===`Revise${x.kind}`&&m.targetId===x.targetId);actor=authorityActor(authorityMandate,actor,x.at,x.at+1n);if(!actor)return rejected('authority_mandate_window');}
   const seen=versionEvidenceIds(r);
   if(snap.profile===ADAPTIVE_PROFILE&&(after.validUntil>MAX_U64||after.version>MAX_U64))return rejected('dual_revision_limit');
   if(after.evidenceId===old.evidenceId||seen.has(after.evidenceId))return rejected('revision_bundle_replay');
   const count=policy?policy.requiredParties.length:1;
   if((r.revisionEvidence??0)+count>REVISION_LIMITS.evidence)return rejected('revision_evidence_cardinality');
   // Para acuerdos, contrato de intercambio exacto de GM-03B, comprobado independientemente.
-  const intentDigest=policy?createHash('sha256').update(JSON.stringify(['grantflow/hypothetical/agreement-revision/v1',snap.snapshotId,policyTuple(policy),agreementTuple(before),agreementTuple(after)],(_,v)=>typeof v==='bigint'?v.toString():v)).digest('hex'):digest(snap.snapshotId,'hypothetical-need-revision/v1',{command:x,before,actor});
-  return {status:'Prepared',intentDigest,bundleId:after.evidenceId,before,policy,actor,seen};
+  const intentDigest=policy?createHash('sha256').update(JSON.stringify(['grantflow/hypothetical/agreement-revision/v1',snap.snapshotId,policyTuple(policy),agreementTuple(before),agreementTuple(after)],(_,v)=>typeof v==='bigint'?v.toString():v)).digest('hex'):digest(snap.snapshotId,'hypothetical-need-revision/v1',{command:x,before,actor,...(authorityMandate?{authorityMandate}:{})});
+  return {status:'Prepared',intentDigest,bundleId:after.evidenceId,before,policy,actor,seen,authorityMandate};
 }
 function revisionConsents(v,x,evidence){
   const required=new Set(v.policy?v.policy.requiredParties:[v.actor]);
@@ -340,15 +347,23 @@ function validateAdaptiveRevision(r,x){
  if(!agreement||!active(agreement,x.at))return rejected('agreement_window');
  const oldPolicy=r.agreementRevisionPolicies.find(z=>z.agreementId===agreement.agreementId);
  let requiredActors=revokingParty?[revokingParty]:[...new Set([agreement.funderId,...(oldPolicy?.requiredParties??[])])].sort(cmp);
+ let authorityMandate;
+ if(x.kind==='Rule'){
+  authorityMandate=(r.authorityMandates??[]).find(m=>m.faculty==='ReviseRule'&&m.targetId===x.targetId);
+  const actor=authorityActor(authorityMandate,before.rule.authorityId,x.at,x.at+1n);if(!actor)return rejected('authority_mandate_window');
+  // Se sustituye únicamente la facultad del titular de la regla. Los cotitulares siguen consintiendo.
+  if(actor!==before.rule.authorityId&&requiredActors.includes(actor))return rejected('authority_mandate_cotitular_collision');
+  requiredActors=requiredActors.map(a=>a===before.rule.authorityId?actor:a).sort(cmp);
+ }
  const delegatedAction=x.kind==='EligibilityDelegated'?'ReviseAgreementEligibility':x.kind==='EligibilityStatusDelegated'?'ReviseAgreementEligibilityStatus':null;
  if(delegatedAction){const selected=activeAgreementMandate(oldPolicy,agreement,delegatedAction,x.at);if(!selected)return rejected('eligibility_mandate');requiredActors=selected.grants.map(g=>g.actorId).sort(cmp);}
  const seen=versionEvidenceIds(r);
  const isStatus=['EligibilityStatus','EligibilityStatusDelegated'].includes(x.kind),isEligibility=['Eligibility','EligibilityDelegated'].includes(x.kind);
  const mandateRevision=['Delegation','RevokeDelegation'].includes(x.kind);
- const intentDigest=mandateRevision?mandateDigest({assetId:r.denomination.assetId,command:x,agreement,before,requiredActors}):x.kind==='AgreementDirect'?directMaximumDigest({assetId:r.denomination.assetId,command:x,before,policy:oldPolicy??null,requiredActors}):isStatus?eligibilityStatusDigest({assetId:r.denomination.assetId,command:x,before,policy:oldPolicy??null,current,requiredActors}):isEligibility?eligibilityDigest({assetId:r.denomination.assetId,command:x,before,policy:oldPolicy??null,requiredActors}):digest(s.snapshotId,'hypothetical-adaptive-revision/v1',{command:x,before,requiredActors});
+ const intentDigest=mandateRevision?mandateDigest({assetId:r.denomination.assetId,command:x,agreement,before,requiredActors}):x.kind==='AgreementDirect'?directMaximumDigest({assetId:r.denomination.assetId,command:x,before,policy:oldPolicy??null,requiredActors}):isStatus?eligibilityStatusDigest({assetId:r.denomination.assetId,command:x,before,policy:oldPolicy??null,current,requiredActors}):isEligibility?eligibilityDigest({assetId:r.denomination.assetId,command:x,before,policy:oldPolicy??null,requiredActors}):digest(s.snapshotId,'hypothetical-adaptive-revision/v1',{command:x,before,requiredActors,...(authorityMandate?{authorityMandate}:{})});
  if(mandateRevision)bundleId=`mandate-${intentDigest}`;
  if(!id(bundleId)||seen.has(bundleId)||(r.revisionEvidence??0)+requiredActors.length>REVISION_LIMITS.evidence)return rejected('adaptive_revision_replay_or_limit');
- return {status:'Prepared',intentDigest,bundleId,requiredActors,seen,before,changes,policy,current,consentKind:mandateRevision?MANDATE_CONSENT_KIND:x.kind==='AgreementDirect'?DIRECT_MAXIMUM_CONSENT_KIND:isStatus?ELIGIBILITY_STATUS_CONSENT_KIND:isEligibility?ELIGIBILITY_CONSENT_KIND:'HypotheticalAdaptiveRevisionConsent',effectiveAuthorization:false};
+ return {status:'Prepared',intentDigest,bundleId,requiredActors,seen,before,changes,policy,current,authorityMandate,consentKind:mandateRevision?MANDATE_CONSENT_KIND:x.kind==='AgreementDirect'?DIRECT_MAXIMUM_CONSENT_KIND:isStatus?ELIGIBILITY_STATUS_CONSENT_KIND:isEligibility?ELIGIBILITY_CONSENT_KIND:'HypotheticalAdaptiveRevisionConsent',effectiveAuthorization:false};
 }
 function adaptiveConsents(v,evidence){
  if(!dense(evidence,REVISION_LIMITS.parties)||evidence.length!==v.requiredActors.length)return null;
@@ -425,6 +440,7 @@ class ReferenceState {
     const receipt={kind:'HypotheticalSettlement',mode:'Hypothetical',profile:snap.profile,scenarioId:x.scenarioId,projectId:x.projectId,unitId:x.unitId,assetId:r.denomination.assetId,atomicity:x.atomicity,orderId:x.orderId,at:x.at,previousSnapshotId:snap.snapshotId,snapshotId,intentDigest:v.intentDigest,lines:v.lines,evidence:consents,total:v.total,recognizedTotal:v.recognizedTotal,k:v.k,Q:snap.Q,rate:structuredClone(snap.rate),validUntil:x.validUntil,payments:[...v.recipients].sort(([a],[b])=>cmp(a,b)).map(([recipientId,amount])=>({recipientId,amount})),effectiveAuthorization:false};
     const next={...snap,snapshotId,context:{...snap.context,at:x.at},commitments,agreements,needs};
     if(v.jointTerms.length)receipt.jointObligations=structuredClone(v.jointTerms);
+    if(v.authorityMandates.length)receipt.authorityMandates=structuredClone(v.authorityMandates);
     if(partition){
       Object.assign(receipt,{partitionPlanId:partition.planId,partitionIndex:partition.index});
       // Conservar la versión consentida de las líneas y la realmente consumida.
@@ -493,7 +509,7 @@ class ReferenceState {
     const agreements=x.kind==='Agreement'?snap.agreements.map(a=>a===v.before?after:a):snap.agreements;
     const needs=x.kind==='Agreement'?snap.needs:snap.needs.map(n=>n===v.before?{...n,[x.kind==='Valuation'?'valuation':'authorization']:after}:n);
     const snapshotId=`spref-${digest(snap.snapshotId,'reviseFinancialTerms',{command:x,evidence:consents,intentDigest:v.intentDigest})}`;
-    const receipt={kind:x.kind,targetId:x.targetId,mode:'Hypothetical',context:{...snap.context,at:x.at},previousSnapshotId:snap.snapshotId,snapshotId,intentDigest:v.intentDigest,bundleId:v.bundleId,before:v.before,after,evidence:consents,effectiveAuthorization:false};
+    const receipt={kind:x.kind,targetId:x.targetId,mode:'Hypothetical',context:{...snap.context,at:x.at},previousSnapshotId:snap.snapshotId,snapshotId,intentDigest:v.intentDigest,bundleId:v.bundleId,before:v.before,after,evidence:consents,...(v.authorityMandate?{authorityMandate:structuredClone(v.authorityMandate)}:{}),effectiveAuthorization:false};
     const next={...snap,snapshotId,context:{...snap.context,at:x.at},agreements,needs};
     return {...applied(new ReferenceState(token,{...r,snapshot:next,revisions:[...revisions(r),receipt],revisionEvidence:(r.revisionEvidence??0)+consents.length}),snapshotId),receipt:structuredClone(receipt)};
   }
@@ -507,16 +523,35 @@ class ReferenceState {
     const r=s.#record,snap=r.snapshot,v=validateAdaptiveRevision(r,x);if(v.status==='Rejected')return v;
     const consents=adaptiveConsents(v,evidence);if(!consents)return rejected('adaptive_revision_consent');
     const snapshotId=`spref-${digest(snap.snapshotId,'reviseAdaptiveTerms',{command:x,evidence:consents,intentDigest:v.intentDigest})}`;
-    const receipt={kind:x.kind,targetId:x.targetId,mode:'Hypothetical',context:{...snap.context,at:x.at},previousSnapshotId:snap.snapshotId,snapshotId,intentDigest:v.intentDigest,bundleId:v.bundleId,before:structuredClone(v.before),after:structuredClone(x.after),...(['EligibilityStatus','EligibilityStatusDelegated'].includes(x.kind)?{previousRestrictions:structuredClone(v.current)}:{}),evidence:consents,effectiveAuthorization:false};
+    const receipt={kind:x.kind,targetId:x.targetId,mode:'Hypothetical',context:{...snap.context,at:x.at},previousSnapshotId:snap.snapshotId,snapshotId,intentDigest:v.intentDigest,bundleId:v.bundleId,before:structuredClone(v.before),after:structuredClone(x.after),...(v.authorityMandate?{authorityMandate:structuredClone(v.authorityMandate)}:{}),...(['EligibilityStatus','EligibilityStatusDelegated'].includes(x.kind)?{previousRestrictions:structuredClone(v.current)}:{}),evidence:consents,effectiveAuthorization:false};
     const next={...snap,...structuredClone(v.changes),snapshotId,context:{...snap.context,at:x.at}};
     const policies=v.policy?[...r.agreementRevisionPolicies.filter(p=>p.agreementId!==v.policy.agreementId),structuredClone(v.policy)].sort((a,b)=>cmp(a.agreementId,b.agreementId)):r.agreementRevisionPolicies;
     return {...applied(new ReferenceState(token,{...r,snapshot:next,agreementRevisionPolicies:policies,revisions:[...revisions(r),receipt],revisionEvidence:(r.revisionEvidence??0)+consents.length}),snapshotId),receipt:structuredClone(receipt)};
+  }
+  static readAuthorityMandates(s){if(!ReferenceState.valid(s))throw new TypeError('reference_state_required');return structuredClone(s.#record.authorityMandates??[]);}
+  static #authority(s,x){
+    if(!ReferenceState.valid(s))return rejected('reference_state_required');
+    const r=s.#record,snap=r.snapshot;
+    if(!lifecycleCommand(r,x,['targetId','after'])||(x.after?.representativeId!==null&&(revisions(r).length>=REVISION_LIMITS.revisions||(r.revisionEvidence??0)>=REVISION_LIMITS.evidence)))return rejected('authority_mandate_scope');
+    const v=validateAuthoritySuccessor(snap,r.authorityMandates??[],x.targetId,x.after,x.at),seen=versionEvidenceIds(r);
+    if(!v||seen.has(x.after.evidenceId))return rejected('authority_mandate');
+    return {...v,status:'Prepared',intentDigest:digest(snap.snapshotId,'hypothetical-authority-mandate/v1',{command:x,before:v.before}),bundleId:x.after.evidenceId,requiredActors:[v.holderId],seen,consentKind:'HypotheticalAuthorityMandateConsent'};
+  }
+  static prepareAuthority(s,x){const v=ReferenceState.#authority(s,x);return v.status==='Rejected'?v:{status:'Prepared',requiredActors:v.requiredActors,intentDigest:v.intentDigest,effectiveAuthorization:false};}
+  static reviseAuthority(s,x,evidence){
+    const v=ReferenceState.#authority(s,x);if(v.status==='Rejected')return v;
+    const consents=adaptiveConsents(v,evidence);if(!consents)return rejected('authority_mandate_consent');
+    const r=s.#record,snap=r.snapshot,snapshotId=`spref-${digest(snap.snapshotId,'reviseAuthorityMandate',{command:x,evidence:consents})}`;
+    const receipt={kind:'AuthorityMandate',targetId:x.targetId,mode:'Hypothetical',context:{...snap.context,at:x.at},previousSnapshotId:snap.snapshotId,snapshotId,intentDigest:v.intentDigest,bundleId:v.bundleId,before:structuredClone(v.before),after:structuredClone(v.after),evidence:consents,effectiveAuthorization:false};
+    const mandates=[...(r.authorityMandates??[]).filter(m=>authorityKey(m.faculty,m.targetId)!==authorityKey(v.after.faculty,x.targetId)),structuredClone(v.after)].sort((a,b)=>cmp(a.faculty,b.faculty)||cmp(a.targetId,b.targetId));
+    return {...applied(new ReferenceState(token,{...r,snapshot:{...snap,snapshotId,context:{...snap.context,at:x.at}},authorityMandates:mandates,...(v.after.representativeId===null?{lifecycle:[...lifecycle(r),receipt]}:{revisions:[...revisions(r),receipt],revisionEvidence:(r.revisionEvidence??0)+consents.length})}),snapshotId),receipt:structuredClone(receipt)};
   }
   static prepareRate(s,x){
     if(!ReferenceState.valid(s))return rejected('reference_state_required');
     const r=s.#record,snap=r.snapshot,b=snap.rate,a=Object.getOwnPropertyDescriptor(x??{},'after')?.value;
     if(snap.profile!==ADAPTIVE_PROFILE||!lifecycleCommand(r,x,['after'])||snap.project.phase!=='Open'||!active(snap.project,x.at)||r.rates.length>=REVISION_LIMITS.revisions||rateFactor(a,snap.Q)===null||a.rateId!==b.rateId||a.authorityId!==b.authorityId||b.version===MAX_U64||a.version!==b.version+1n||a.validFrom!==x.at||a.validUntil>snap.project.validUntil||versionEvidenceIds(r).has(a.evidenceId))return rejected('rate_revision');
-    return {status:'Prepared',requiredActors:[b.authorityId],intentDigest:digest(snap.snapshotId,'hypothetical-rate-revision/v1',{command:x,before:b}),effectiveAuthorization:false};
+    const authorityMandate=(r.authorityMandates??[]).find(m=>m.faculty==='ReviseRate'&&m.targetId===b.rateId);const actor=authorityActor(authorityMandate,b.authorityId,x.at,x.at+1n);if(!actor)return rejected('authority_mandate_window');
+    return {status:'Prepared',requiredActors:[actor],intentDigest:digest(snap.snapshotId,'hypothetical-rate-revision/v1',{command:x,before:b,...(authorityMandate?{authorityMandate}:{})}),...(authorityMandate?{authorityMandate:structuredClone(authorityMandate)}:{}),effectiveAuthorization:false};
   }
   static reviseRate(s,x,evidence){
     const v=ReferenceState.prepareRate(s,x);if(v.status==='Rejected')return v;
@@ -524,7 +559,7 @@ class ReferenceState {
     if(!dense(evidence,1)||evidence.length!==1)return rejected('rate_consent');
     const e=evidence[0];if(!shape(e,['kind','id','actorId','intentDigest'])||e.kind!=='HypotheticalRateConsent'||!id(e.id)||e.id===x.after.evidenceId||versionEvidenceIds(r).has(e.id)||e.actorId!==v.requiredActors[0]||e.intentDigest!==v.intentDigest)return rejected('rate_consent');
     const after=structuredClone(x.after),snapshotId=`spref-${digest(snap.snapshotId,'reviseRate',{command:x,evidence})}`;
-    const receipt={kind:'HypotheticalRateRevision',mode:'Hypothetical',...Object.fromEntries(scope.map(k=>[k,x[k]])),at:x.at,previousSnapshotId:snap.snapshotId,snapshotId,before:structuredClone(snap.rate),after,evidence:structuredClone(evidence),effectiveAuthorization:false};
+    const receipt={kind:'HypotheticalRateRevision',mode:'Hypothetical',...Object.fromEntries(scope.map(k=>[k,x[k]])),at:x.at,previousSnapshotId:snap.snapshotId,snapshotId,before:structuredClone(snap.rate),after,evidence:structuredClone(evidence),...(v.authorityMandate?{authorityMandate:v.authorityMandate}:{}),effectiveAuthorization:false};
     return {...applied(new ReferenceState(token,{...r,snapshot:{...snap,rate:after,snapshotId,context:{...snap.context,at:x.at}},rates:[...r.rates,after],lifecycle:[...lifecycle(r),receipt]}),snapshotId),receipt:structuredClone(receipt)};
   }
   static prepareClosing(s,x){
@@ -628,3 +663,7 @@ export const reviseAdaptiveTerms=(state,command,evidence)=>ReferenceState.revise
 export const preparePartition=(state,manifest,index,head)=>ReferenceState.preparePartition(state,manifest,index,head);
 export const settlePartition=(state,manifest,index,head,evidence)=>ReferenceState.settlePartition(state,manifest,index,head,evidence);
 export const readPartitionProgress=(state,planId)=>ReferenceState.partitionProgress(state,planId);
+
+export const readAuthorityMandates=s=>ReferenceState.readAuthorityMandates(s);
+export const prepareAuthorityMandate=(s,x)=>ReferenceState.prepareAuthority(s,x);
+export const reviseAuthorityMandate=(s,x,e)=>ReferenceState.reviseAuthority(s,x,e);
