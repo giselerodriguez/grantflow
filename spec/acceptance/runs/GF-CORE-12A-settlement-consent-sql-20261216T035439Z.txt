@@ -1,0 +1,9 @@
+PG_VERSION=17.12 (Debian 17.12-1.pgdg13+1)
+PASS 12A SQL 1 evidencia anterior sin promoción retroactiva
+PASS 12A SQL 2 cambio ajeno, rebase exclusivo, vigencia, revocación, replay y checkpoint
+PASS 12A SQL 3 regla pertinente modificada exige nuevo consentimiento
+PASS 12A SQL 4 valoración pertinente sustituida
+PASS 12A SQL 5 perfil histórico mantiene cabeza consentida exacta
+PASS 10C contenedor y volumen descartables eliminados
+PASS 12A SQL 5/5 grupos consentimiento; no aceptación de producción
+EXIT_CODE=0

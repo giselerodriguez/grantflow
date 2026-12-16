@@ -1,0 +1,13 @@
+✔ 12A: cambio ajeno de valoración conserva intención y consentimiento, pero no la cabeza de ejecución (12.312522ms)
+✔ 12A: regla pertinente revisada exige consentimiento nuevo aunque el importe aún sea admisible (4.287287ms)
+✔ 12A: valoración pertinente sustituida no queda revalidada por actualizar cabeza (2.009786ms)
+✔ 12A: importe o ventana modificados requieren consentimiento nuevo aun con cabeza correcta (6.061268ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 94.706039
+EXIT_CODE=0
