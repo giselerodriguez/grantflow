@@ -1,0 +1,31 @@
+{
+  "economic_sources_modified": false,
+  "head_checkout_verified": false,
+  "inspected_git_base": "610e57195ea5082f5d2f9ac7c94e010712c8e5e7",
+  "new_files_sha256": {
+    "spec/acceptance/audit/GF-CORE-12A-entry-probe-container.txt": "26b019047552cb44d55ca3efb7927feb9af3994964db2f10c7a810b7c41c48ea",
+    "spec/acceptance/audit/GF-CORE-12A-entry-probe.mjs": "83ccb1c0461f661b3f721a0eed56e0ac62959d1105bc0b03c9c1b177e638de5a",
+    "spec/acceptance/audit/GF-CORE-12A-entry.md": "d11ca76e1ae596f541fab6d956e84779ad97da7735e97df33cc7454d0be1b9cf"
+  },
+  "prior_campaigns_repeated": false,
+  "reported_head": "3ccd7ecdbf927891bd6cb3947b9016144a6e351e",
+  "source_sha256": {
+    "infra/financial-postgres/002_transitions.sql": "dfeffd860bb2ddc153e005cbfe57cb33be02657e50c16deaf24d54275874a45c",
+    "infra/financial-postgres/004_runtime.sql": "e5cfaba0ee3066b9d6415f65d49a4a7bbdb6867a1baf0a46d16b768d145b54a5",
+    "off-chain/conformance/dual-vector.mjs": "51e5f87466587427d0d926abc51d510b324e12e5bf0848666a37b5b0a31927f4",
+    "off-chain/conformance/postgres-vector.mjs": "aa18129ab6b6c415c1ec66d57da908396ba5a544ea3a61782f68c0597d6ed593",
+    "off-chain/governance-model/index.mjs": "0b7b08eedea5f9320eb58ea39bb24fb7332f12befa0f049c12cf167d9fa50c8b",
+    "off-chain/governance-model/revision-consent.mjs": "6d5af04f747f8bdcfda8306ac76125d33ce1fb35bec396f194add8a2e88f560a",
+    "off-chain/settlement-postgres/institutional-gateway.mjs": "f656bac5acc26985e38c428a8573dfa7018ba2bba9de7f3ea3f3c25be8cb339c",
+    "off-chain/settlement-postgres/transition-port.mjs": "fd0f51ef72579cf90ccfc69025006205695eff0611f58d50289b235d6ef05e71",
+    "off-chain/settlement-reference/v2.mjs": "006e2472f49cb38c2206c6447785bbc3885f22554b87eb6f75a07de0daca2ee0",
+    "spec/GF-ARQ-001.md": "339acbc8a10752e9a9a9d2f56853b396a811e58274d9640ba377e9d82ba33764",
+    "spec/GF-CORE-09C-profile.json": "fea3ed38fb33891fd9bb4201c4ed9a7860e6274f2db44e65cc59d0aff7eee8ef",
+    "spec/GF-CORE-10C-financial-integration.md": "066bbffa8c77ed817eb5c776a71c6551ad7d859af2a4666487236cb10bd36a5e",
+    "spec/GF-ECON-001.md": "b56c860e2c4f0aeec0fd4e5738233e9a785f601875610fe6cfcbb9293ac89c23",
+    "spec/GF-ECON-002.md": "85fc778548e769fe71837e6ce649c4e6654db8020fc8bd468ad0cbde6ec74396",
+    "spec/acceptance/runs/GF-CORE-10C-local-summary.json": "e9aee4c57ceef6895698a95c1e263d87ca874dbda547931926eb9e02c6e3c173"
+  },
+  "sql_runtime_executed": false,
+  "status": "ENTRY_AUDIT_NOT_ACCEPTANCE"
+}

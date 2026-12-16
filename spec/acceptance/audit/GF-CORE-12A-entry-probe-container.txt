@@ -1,0 +1,7 @@
+v22.16.0
+BASE eligibility: Rejected ineligible_line
+GM scope expansion under limits grant: PreparedHypothetical
+OBSERVED DEFECT: eligibility extended by limits delegates; settlement after separate consents applied: 5 lovelace, 30 quanta.
+Partitionable: rejected by Reference and PostgreSQL port before SQL.
+RESULT=BASELINE_DEFECT_REPRODUCED; SQL_RUNTIME_NOT_EXECUTED; NOT_ACCEPTANCE
+EXIT_CODE=0
