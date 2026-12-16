@@ -25,11 +25,17 @@ jobs:
   check:
     name: Aiken / ${{ matrix.suite }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: ${{ (matrix.suite == 'cost' || matrix.suite == 'saturation') && 20 || 30 }}
     strategy:
       fail-fast: false
       matrix:
-        suite: [functional, cost, saturation]
+        suite:
+          - functional-library
+          - functional-dual
+          - functional-validators
+          - experimental-11b
+          - cost
+          - saturation
     defaults:
       run:
         shell: bash
@@ -50,7 +56,7 @@ jobs:
 
       # Diagnóstico inicial: no reformatear código del hito experimental.
       - name: Revisar formato Aiken (informativo)
-        if: matrix.suite == 'functional'
+        if: matrix.suite == 'functional-library'
         continue-on-error: true
         run: aiken fmt --check lib validators
 
@@ -58,8 +64,9 @@ jobs:
         env:
           SUITE: ${{ matrix.suite }}
         run: |
-          # Descubrir módulos con tests; los nuevos módulos funcionales
-          # se incorporan automáticamente. No recorrer dependencias en build/.
+          # Descubrir módulos con tests sin recorrer dependencias en build/.
+          # Separar las suites funcionales para evitar agotar el tiempo del job.
+          # CORE-11B conserva regresiones históricas, no aceptación funcional.
           selectors=()
           while IFS= read -r -d '' source; do
             if ! grep -Eq '^[[:space:]]*test([[:space:]]|$)' "$source"; then
@@ -71,7 +78,15 @@ jobs:
             case "$module" in
               *saturation*) category=saturation ;;
               *cost*|*scale*) category=cost ;;
-              *) category=functional ;;
+              gf_core11b_*) category=experimental-11b ;;
+              project_dual_*) category=functional-dual ;;
+              *)
+                if [[ "$source" == lib/* ]]; then
+                  category=functional-library
+                else
+                  category=functional-validators
+                fi
+                ;;
             esac
 
             if [[ "$category" == "$SUITE" ]]; then
