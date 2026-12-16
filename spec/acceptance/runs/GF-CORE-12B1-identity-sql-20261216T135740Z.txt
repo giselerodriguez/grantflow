@@ -1,0 +1,10 @@
+PG_VERSION=17.12 (Debian 17.12-1.pgdg13+1)
+PASS 12B.1 SQL 1 cuarentena conservadora, membresía sin permiso, historia y Logical preservados
+PASS 12B.1 SQL 2 organizaciones y workspaces N:M, procedencia única, baja de membresía y no replay
+PASS 12B.1 SQL 3 baja global, recibo y replay con permiso vigente, no restauración implícita
+PASS 12B.1 SQL 4 desvinculación acotada y revocación puntual, sin herencia de permisos
+PASS 12B.1 SQL 5 dos órdenes de carrera global y consumo; altas concurrentes con bajas de fuente
+PASS 12B.1 SQL 6 ACL de administración, auditoría de bajas y altas, sin acceso directo
+PASS 10C contenedor y volumen descartables eliminados
+PASS 12B.1 SQL 6/6 grupos identidad financiera; no aceptación productiva
+EXIT_CODE=0

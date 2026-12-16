@@ -78,3 +78,6 @@ jobs:
       - name: Autorización institucional sobre el perfil consolidado
         shell: bash
         run: python3 infra/financial-postgres/test-institutional-evidence-guard.py
+      - name: Directorio financiero y revocación global
+        shell: bash
+        run: python3 infra/financial-postgres/test-institutional-identity.py

@@ -1,0 +1,10 @@
+GF-CORE-12B1 identidad financiera persistente - autoría
+Base declarada por terminal WSL: 5a65605346b6b73816ddbdee63f65aa24223582c, staging exacto y estado limpio.
+PASS ZIP original e7ce69f: comentario de commit, CRC, 2248 hashes contra manifiesto.
+PASS 8 archivos de la entrega 016 (7 hashes + manifiesto definitivo) contra paquete corregido.
+PASS log exitoso 016 reconstruido en memoria de la transcripción; SHA-256 exacto. No se distribuye una copia de este log.
+OBS log fallido 016: digest acreditado por terminal y staging WSL; no hay adjunto de bytes en autoría. Se exige hash exacto en WSL; no se reemplaza ni se reconstruye como evidencia.
+PASS sintaxis Python (compile), YAML (parse), inspección estática de migración y caminos de autorización 004/015/016.
+OBS PostgreSQL real, pruebas de concurrencia y CI remoto: NOT_EXECUTED en autoría. No hay PostgreSQL ni Docker instalados.
+OBS Núcleo económico y migraciones 001–016 no modificados. Nuevo 017 fuera de servicio, procedencia explícita y cuarentena conservadora.
+OBS No se acredita RLS financiero, revocación de sesión, revocación entre bases, p95/p99 ni ausencia de deadlocks. CORE-12B.1 IN_PROGRESS.
