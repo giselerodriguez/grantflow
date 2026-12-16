@@ -1,0 +1,28 @@
+GF-CORE-12A mandatos — transcripción de salida real del contenedor (no es log WSL ni SQL).
+Base declarada c72b8d064b2e7cec04360f90cd1247f06a1b1bda
+node --test --test-reporter=spec off-chain/tests/gf-core12a-agreement-mandates.test.mjs
+✔ 12A mandatos: creación sin política previa por titular, sin introducir cotitulares (17.54745ms)
+✔ 12A mandatos: ampliación y restricción requieren facultades distintas, sin escalamiento de máximos (24.254182ms)
+✔ 12A mandatos: renovación exige todos los titulares directos; se rechazan facultades desconocidas, identidad alterada y duplicados (6.320109ms)
+✔ 12A mandatos: revocación unilateral sólo sustrae grants propios; reotorgar no revive evidencia antigua (10.059251ms)
+✔ 12A mandatos: revocación total conserva cotitulares, permite vía directa y recuperación (3.948217ms)
+✔ 12A mandatos: vigencia semiabierta y concesión parcial no autorizan; revocar tras vencimiento no renueva (3.81731ms)
+✔ 12A mandatos: las ramas y la contabilidad no se mutan por gestionar delegaciones (1.813842ms)
+✔ 12A mandatos: puerto parametrizado y DTO cerrado para revisión y revocación (1.253428ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 194.625276
+EXIT_CODE=0
+
+Regresión local de suites directamente afectadas, resumen de salida real (sin sumar casos nuevos):
+gf-core12a-eligibility.test.mjs: tests 9; pass 9; fail 0; duration_ms 131.947011
+gf-core12a-settlement-consent.test.mjs: tests 4; pass 4; fail 0; duration_ms 93.013762
+gf-core12a-eligibility-status.test.mjs: tests 8; pass 8; fail 0; duration_ms 144.680798
+Regresión local: 21/21; no nueva acreditación.
+Python py_compile test-agreement-mandates.py: exit 0.
+SQL: no ejecutado; pendiente PostgreSQL real en WSL.

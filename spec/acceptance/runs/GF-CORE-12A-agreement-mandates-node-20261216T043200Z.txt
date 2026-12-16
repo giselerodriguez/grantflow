@@ -1,0 +1,17 @@
+✔ 12A mandatos: creación sin política previa por titular, sin introducir cotitulares (11.434959ms)
+✔ 12A mandatos: ampliación y restricción requieren facultades distintas, sin escalamiento de máximos (9.615297ms)
+✔ 12A mandatos: renovación exige todos los titulares directos; se rechazan facultades desconocidas, identidad alterada y duplicados (3.213291ms)
+✔ 12A mandatos: revocación unilateral sólo sustrae grants propios; reotorgar no revive evidencia antigua (5.903772ms)
+✔ 12A mandatos: revocación total conserva cotitulares, permite vía directa y recuperación (2.661038ms)
+✔ 12A mandatos: vigencia semiabierta y concesión parcial no autorizan; revocar tras vencimiento no renueva (3.659871ms)
+✔ 12A mandatos: las ramas y la contabilidad no se mutan por gestionar delegaciones (1.799992ms)
+✔ 12A mandatos: puerto parametrizado y DTO cerrado para revisión y revocación (1.34668ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 115.586916
+EXIT_CODE=0

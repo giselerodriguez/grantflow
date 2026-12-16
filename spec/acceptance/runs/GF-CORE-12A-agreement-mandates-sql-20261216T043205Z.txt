@@ -1,0 +1,10 @@
+PG_VERSION=17.12 (Debian 17.12-1.pgdg13+1)
+PASS 12A SQL 1 migración preserva mandatos anteriores y permisos
+PASS 12A SQL 2 política consentida; titulares, facultades, identidades y ventanas
+PASS 12A SQL 3 separación de facultades, rehabilitación y liquidación independiente
+PASS 12A SQL 4 revocación unilateral; reotorgar no revive evidencia anterior
+PASS 12A SQL 5 constitución, ausencia de delegación, vía directa y recuperación
+PASS 12A SQL 6 vigencias, concesión parcial y rechazo de nuevas facultades en perfil histórico
+PASS 10C contenedor y volumen descartables eliminados
+PASS 12A SQL 6/6 grupos mandatos; no aceptación de producción
+EXIT_CODE=0

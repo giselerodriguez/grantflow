@@ -2,7 +2,7 @@
 import { createHash } from 'node:crypto';
 import {deriveRate,recognize,MAX_U64} from '../coordination/dual-arithmetic.mjs';
 import {DUAL_LIMITS,rateFactor,contains,evaluateProfileRules,profileMaximum} from '../economic-contracts/dual-profile.mjs';
-import {ADAPTIVE_PROFILE,ELIGIBILITY_CONSENT_KIND,eligibilityDigest,ELIGIBILITY_STATUS_CONSENT_KIND,eligibilityStatusDigest,validateEligibilityStatus,indexEligibilityRestrictions,DIRECT_MAXIMUM_CONSENT_KIND,directMaximumDigest} from '../economic-contracts/adaptive-profile-v2.mjs';
+import {ADAPTIVE_PROFILE,ELIGIBILITY_CONSENT_KIND,eligibilityDigest,ELIGIBILITY_STATUS_CONSENT_KIND,eligibilityStatusDigest,validateEligibilityStatus,indexEligibilityRestrictions,DIRECT_MAXIMUM_CONSENT_KIND,directMaximumDigest,validAgreementMandate,activeAgreementMandate,validateMandateSuccessor,mandateDigest,MANDATE_CONSENT_KIND,ownMandateRevocationParty} from '../economic-contracts/adaptive-profile-v2.mjs';
 
 export const SP_REFERENCE_API_VERSION = 'hypothetical-settlement-reference/v3';
 export const OPERATING_LIMITS = Object.freeze({ agreements:512, commitments:512, needs:512, categories:8192, relations:8192, quantityBits:256, idLength:128 });
@@ -194,7 +194,7 @@ function validPolicies(policies,agreements,c) {
       if(!shape(g,['grantId','partyId','actorId','action','validFrom','validUntil'])||![g.grantId,g.partyId,g.actorId].every(id)||g.action!=='ReviseAgreementLimits'||!required.has(g.partyId)||!window(g)||!inside(g,p)||grants.has(g.grantId))return false;
       grants.add(g.grantId);represented.add(g.partyId);
     }
-    if(represented.size!==required.size)return false;
+    if(represented.size!==required.size||!validAgreementMandate(p,a))return false;
     seen.add(p.agreementId);ids.add(p.policyId);
   }
   return true;
@@ -235,6 +235,7 @@ function validateRevision(r,x){
     before=snap.agreements.find(a=>a.agreementId===x.targetId);
     policy=(r.agreementRevisionPolicies??[]).find(p=>p.agreementId===x.targetId);
     if(!before||!policy||!active(before,x.at)||!active(policy,x.at)||!validateAgreementAfter(snap,before,after))return rejected('agreement_revision_or_policy');
+    policy=activeAgreementMandate(policy,before,'ReviseAgreementLimits',x.at);if(!policy)return rejected('agreement_revision_or_policy');
     // Una delegación de máximos no concede nuevos destinos.
     if(after.categories.length!==before.categories.length||after.needs.length!==before.needs.length)return rejected('eligibility_requires_direct_consent');
     old=before;
@@ -281,9 +282,9 @@ function revisionConsents(v,x,evidence){
 // No concede facultades efectivas. Conserva base, mandato y consumos históricos.
 function validateAdaptiveRevision(r,x){
  const s=r.snapshot,c=s.context;
- if(!shape(x,[...scope,'mode','expectedSnapshotId','at','kind','targetId','after'])||!lifecycleCommand(r,x,['kind','targetId','after'])||!['Rule','Delegation','Eligibility','EligibilityStatus','AgreementDirect'].includes(x.kind)||!id(x.targetId)||s.project.phase!=='Open'||!active(s.project,x.at)||revisions(r).length>=REVISION_LIMITS.revisions)return rejected('adaptive_revision_scope');
- let before,agreement,policy,after=x.after,changes={},bundleId,current;
- if(x.kind==='EligibilityStatus'){
+ if(!shape(x,[...scope,'mode','expectedSnapshotId','at','kind','targetId','after'])||!lifecycleCommand(r,x,['kind','targetId','after'])||!['Rule','Delegation','RevokeDelegation','Eligibility','EligibilityStatus','AgreementDirect','EligibilityDelegated','EligibilityStatusDelegated'].includes(x.kind)||!id(x.targetId)||s.project.phase!=='Open'||!active(s.project,x.at)||revisions(r).length>=REVISION_LIMITS.revisions)return rejected('adaptive_revision_scope');
+ let before,agreement,policy,after=x.after,changes={},bundleId,current,revokingParty;
+ if(['EligibilityStatus','EligibilityStatusDelegated'].includes(x.kind)){
   agreement=s.agreements.find(z=>z.agreementId===x.targetId);if(!agreement)return rejected('eligibility_status_agreement');
   const restrictions=s.eligibilityRestrictions,previous=restrictions.find(z=>z.agreementId===x.targetId);
   current={disabledCategories:previous?.disabledCategories??[],disabledNeeds:previous?.disabledNeeds??[]};
@@ -297,7 +298,7 @@ function validateAdaptiveRevision(r,x){
   before=s.agreements.find(z=>z.agreementId===x.targetId);agreement=before;
   if(!before||!validateAgreementAfter(s,before,after)||after.version>MAX_U64||after.categories.length!==before.categories.length||after.needs.length!==before.needs.length)return rejected('direct_maximum_structure');
   bundleId=after.evidenceId;changes={agreements:s.agreements.map(z=>z===before?after:z)};
- }else if(x.kind==='Eligibility'){
+ }else if(['Eligibility','EligibilityDelegated'].includes(x.kind)){
   before=s.agreements.find(z=>z.agreementId===x.targetId);
   agreement=before;
   if(!before||!validateAgreementAfter(s,before,after)||after.version>MAX_U64)return rejected('eligibility_successor');
@@ -323,18 +324,27 @@ function validateAdaptiveRevision(r,x){
   if(!evaluateProfileRules(rows,s.agreements,{...c,at:x.at}))return rejected('rule_invalid');
   bundleId=a.evidenceId;changes={financialRules:rows};
  }else{
-  before=r.agreementRevisionPolicies.find(z=>z.agreementId===x.targetId);
+  before=r.agreementRevisionPolicies.find(z=>z.agreementId===x.targetId)??null;
   agreement=s.agreements.find(z=>z.agreementId===x.targetId);
-  if(!before||!shape(after,policyKeys)||!eq(before,after,[...scope,'agreementId','policyId'])||!uint(after.version)||after.version!==before.version+1n||after.validFrom!==x.at||!window(after)||after.validUntil>s.project.validUntil||!dense(after.requiredParties,REVISION_LIMITS.parties)||!dense(after.grants,REVISION_LIMITS.parties)||after.requiredParties.length!==before.requiredParties.length||!before.requiredParties.every(k=>after.requiredParties.includes(k))||after.grants.length!==after.requiredParties.length)return rejected('policy_successor');
-  if(!validPolicies([after],s.agreements,{...c,at:x.at})||new Set(after.grants.map(g=>g.partyId)).size!==after.grants.length||new Set(after.grants.map(g=>g.actorId)).size!==after.grants.length)return rejected('policy_grants');
-  bundleId=`delegation-${digest(s.snapshotId,'policy-revision',x)}`;policy=after;
+  if(!agreement)return rejected('policy_successor');
+  if(x.kind==='RevokeDelegation'){revokingParty=ownMandateRevocationParty(agreement,before,after);if(!revokingParty)return rejected('mandate_revocation');}
+  else if(!validateMandateSuccessor(agreement,before,after,x.at,s.project.validUntil))return rejected('policy_successor');
+  const otherCount=r.agreementRevisionPolicies.reduce((n,p)=>n+(p.agreementId===x.targetId?0:p.grants.length),0);
+  if(r.agreementRevisionPolicies.some(p=>p.agreementId!==x.targetId&&p.policyId===after.policyId)||otherCount+after.grants.length>REVISION_LIMITS.grantsTotal)return rejected('policy_grants');
+  policy=after;
  }
  if(!agreement||!active(agreement,x.at))return rejected('agreement_window');
  const oldPolicy=r.agreementRevisionPolicies.find(z=>z.agreementId===agreement.agreementId);
- const requiredActors=[...new Set([agreement.funderId,...(oldPolicy?.requiredParties??[])])].sort(cmp),seen=versionEvidenceIds(r);
+ let requiredActors=revokingParty?[revokingParty]:[...new Set([agreement.funderId,...(oldPolicy?.requiredParties??[])])].sort(cmp);
+ const delegatedAction=x.kind==='EligibilityDelegated'?'ReviseAgreementEligibility':x.kind==='EligibilityStatusDelegated'?'ReviseAgreementEligibilityStatus':null;
+ if(delegatedAction){const selected=activeAgreementMandate(oldPolicy,agreement,delegatedAction,x.at);if(!selected)return rejected('eligibility_mandate');requiredActors=selected.grants.map(g=>g.actorId).sort(cmp);}
+ const seen=versionEvidenceIds(r);
+ const isStatus=['EligibilityStatus','EligibilityStatusDelegated'].includes(x.kind),isEligibility=['Eligibility','EligibilityDelegated'].includes(x.kind);
+ const mandateRevision=['Delegation','RevokeDelegation'].includes(x.kind);
+ const intentDigest=mandateRevision?mandateDigest({assetId:r.denomination.assetId,command:x,agreement,before,requiredActors}):x.kind==='AgreementDirect'?directMaximumDigest({assetId:r.denomination.assetId,command:x,before,policy:oldPolicy??null,requiredActors}):isStatus?eligibilityStatusDigest({assetId:r.denomination.assetId,command:x,before,policy:oldPolicy??null,current,requiredActors}):isEligibility?eligibilityDigest({assetId:r.denomination.assetId,command:x,before,policy:oldPolicy??null,requiredActors}):digest(s.snapshotId,'hypothetical-adaptive-revision/v1',{command:x,before,requiredActors});
+ if(mandateRevision)bundleId=`mandate-${intentDigest}`;
  if(!id(bundleId)||seen.has(bundleId)||(r.revisionEvidence??0)+requiredActors.length>REVISION_LIMITS.evidence)return rejected('adaptive_revision_replay_or_limit');
- const intentDigest=x.kind==='AgreementDirect'?directMaximumDigest({assetId:r.denomination.assetId,command:x,before,policy:oldPolicy??null,requiredActors}):x.kind==='EligibilityStatus'?eligibilityStatusDigest({assetId:r.denomination.assetId,command:x,before,policy:oldPolicy??null,current,requiredActors}):x.kind==='Eligibility'?eligibilityDigest({assetId:r.denomination.assetId,command:x,before,policy:oldPolicy??null,requiredActors}):digest(s.snapshotId,'hypothetical-adaptive-revision/v1',{command:x,before,requiredActors});
- return {status:'Prepared',intentDigest,bundleId,requiredActors,seen,before,changes,policy,current,consentKind:x.kind==='AgreementDirect'?DIRECT_MAXIMUM_CONSENT_KIND:x.kind==='EligibilityStatus'?ELIGIBILITY_STATUS_CONSENT_KIND:x.kind==='Eligibility'?ELIGIBILITY_CONSENT_KIND:'HypotheticalAdaptiveRevisionConsent',effectiveAuthorization:false};
+ return {status:'Prepared',intentDigest,bundleId,requiredActors,seen,before,changes,policy,current,consentKind:mandateRevision?MANDATE_CONSENT_KIND:x.kind==='AgreementDirect'?DIRECT_MAXIMUM_CONSENT_KIND:isStatus?ELIGIBILITY_STATUS_CONSENT_KIND:isEligibility?ELIGIBILITY_CONSENT_KIND:'HypotheticalAdaptiveRevisionConsent',effectiveAuthorization:false};
 }
 function adaptiveConsents(v,evidence){
  if(!dense(evidence,REVISION_LIMITS.parties)||evidence.length!==v.requiredActors.length)return null;
@@ -451,9 +461,9 @@ class ReferenceState {
     const r=s.#record,snap=r.snapshot,v=validateAdaptiveRevision(r,x);if(v.status==='Rejected')return v;
     const consents=adaptiveConsents(v,evidence);if(!consents)return rejected('adaptive_revision_consent');
     const snapshotId=`spref-${digest(snap.snapshotId,'reviseAdaptiveTerms',{command:x,evidence:consents,intentDigest:v.intentDigest})}`;
-    const receipt={kind:x.kind,targetId:x.targetId,mode:'Hypothetical',context:{...snap.context,at:x.at},previousSnapshotId:snap.snapshotId,snapshotId,intentDigest:v.intentDigest,bundleId:v.bundleId,before:structuredClone(v.before),after:structuredClone(x.after),...(x.kind==='EligibilityStatus'?{previousRestrictions:structuredClone(v.current)}:{}),evidence:consents,effectiveAuthorization:false};
+    const receipt={kind:x.kind,targetId:x.targetId,mode:'Hypothetical',context:{...snap.context,at:x.at},previousSnapshotId:snap.snapshotId,snapshotId,intentDigest:v.intentDigest,bundleId:v.bundleId,before:structuredClone(v.before),after:structuredClone(x.after),...(['EligibilityStatus','EligibilityStatusDelegated'].includes(x.kind)?{previousRestrictions:structuredClone(v.current)}:{}),evidence:consents,effectiveAuthorization:false};
     const next={...snap,...structuredClone(v.changes),snapshotId,context:{...snap.context,at:x.at}};
-    const policies=v.policy?r.agreementRevisionPolicies.map(p=>p.agreementId===v.policy.agreementId?structuredClone(v.policy):p):r.agreementRevisionPolicies;
+    const policies=v.policy?[...r.agreementRevisionPolicies.filter(p=>p.agreementId!==v.policy.agreementId),structuredClone(v.policy)].sort((a,b)=>cmp(a.agreementId,b.agreementId)):r.agreementRevisionPolicies;
     return {...applied(new ReferenceState(token,{...r,snapshot:next,agreementRevisionPolicies:policies,revisions:[...revisions(r),receipt],revisionEvidence:(r.revisionEvidence??0)+consents.length}),snapshotId),receipt:structuredClone(receipt)};
   }
   static prepareRate(s,x){
