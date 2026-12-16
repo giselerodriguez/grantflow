@@ -1,0 +1,21 @@
+GF-CORE-12A | pruebas dirigidas de elegibilidad
+NODE=v22.16.0
+✔ 12A: nuevo perfil y activo explícito; estado e historial anteriores no se reinterpretan (17.169189ms)
+✔ 12A: la delegación de máximos no concede nuevas categorías ni relaciones (6.769163ms)
+✔ 12A: titulares directos amplían elegibilidad; AE y liquidación posterior conservan histórico (12.023538ms)
+✔ 12A: rechazo independiente de delegados, consentimiento parcial, contenido adulterado, replay y evidencia de ingreso (7.541125ms)
+✔ 12A: no borra ámbitos ni consumos, no cambia máximos previos ni acepta destino inexistente (1.741771ms)
+✔ 12A: revisión ordinaria de máximos conserva delegación y acumulados (2.424337ms)
+✔ 12A: ausencia de política no crea delegación; titular directo único (1.995822ms)
+✔ 12A: puertos SQL sucesores parametrizados y exactos; sin ejecución ante forma inválida (2.111076ms)
+✔ 12A: lectura contable simulada al planificador sucesor, sin confundir propuesta con ejecución (2.357266ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 177.990871
+EXIT_CODE=0
+PostgreSQL/Docker no disponibles; SQL pendiente.

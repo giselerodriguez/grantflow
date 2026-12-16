@@ -1,0 +1,8 @@
+PG_VERSION=17.12 (Debian 17.12-1.pgdg13+1)
+PASS 12A SQL 1 activo genérico y conservación inicial
+PASS 12A SQL 2 facultades separadas, consentimiento directo, replay y acumulados
+PASS 12A SQL 3 AE/GM/SP, FULL_REQUIRED y checkpoint económico común
+PASS 12A SQL 4 rechazo de nueva transición en perfil histórico
+PASS 10C contenedor y volumen descartables eliminados
+PASS 12A SQL 4/4 grupos dirigidos; no aceptación de producción
+EXIT_CODE=0

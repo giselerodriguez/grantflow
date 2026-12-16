@@ -1,0 +1,18 @@
+✔ 12A: nuevo perfil y activo explícito; estado e historial anteriores no se reinterpretan (15.726565ms)
+✔ 12A: la delegación de máximos no concede nuevas categorías ni relaciones (5.734822ms)
+✔ 12A: titulares directos amplían elegibilidad; AE y liquidación posterior conservan histórico (6.239141ms)
+✔ 12A: rechazo independiente de delegados, consentimiento parcial, contenido adulterado, replay y evidencia de ingreso (5.185491ms)
+✔ 12A: no borra ámbitos ni consumos, no cambia máximos previos ni acepta destino inexistente (1.57127ms)
+✔ 12A: revisión ordinaria de máximos conserva delegación y acumulados (2.227174ms)
+✔ 12A: ausencia de política no crea delegación; titular directo único (2.050422ms)
+✔ 12A: puertos SQL sucesores parametrizados y exactos; sin ejecución ante forma inválida (2.180155ms)
+✔ 12A: lectura contable simulada al planificador sucesor, sin confundir propuesta con ejecución (2.456003ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 134.638704
+EXIT_CODE=0
