@@ -1,0 +1,17 @@
+GF-CORE-12B3 — regresión dirigida de orquestación, autoría
+Sin Docker, SQL ni Node reales: dobles de infraestructura. Se preserva el harness Node acreditado.
+Primer intento de la prueba nueva: 4/6; dos errores por expectativa incorrecta SystemExit, require() realmente lanza RuntimeError. Se corrigió sólo la expectativa de la prueba, no require() ni el runner.
+Python 3.13.5
+test_dense (__main__.RunnerTest.test_dense) ... ok
+test_global_dependencies (__main__.RunnerTest.test_global_dependencies)
+Incluye nombres globales usados en funciones, no sólo compilación. ... ok
+test_history (__main__.RunnerTest.test_history) ... ok
+test_node_failure_is_not_pass (__main__.RunnerTest.test_node_failure_is_not_pass) ... ok
+test_non_loopback_fails_closed (__main__.RunnerTest.test_non_loopback_fails_closed) ... ok
+test_partition (__main__.RunnerTest.test_partition) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.076s
+
+OK
+EXIT_CODE=0

@@ -1,0 +1,29 @@
+GF-CORE-12B3 — ampliación experimental, autoría
+Base declarada por WSL: ab2341615485b0120557995e88d8b424ddba7369
+Base: 2333 rutas; 2325 verificadas por SHA-256; 8 logs no disponibles, hash histórico preservado y comprobación WSL obligatoria.
+No se ejecutó Docker/PostgreSQL ni CI. Pruebas locales del instrumento, no benchmark.
+Node v22.16.0
+✔ 12B.3 ampliación: densidad real, financiadores distintos, fondos y total independiente (84.925135ms)
+✔ 12B.3 ampliación: Partitionable 64/256, hijos explícitos y codecs de todos los efectos (188.018145ms)
+✔ 12B.3 ampliación: probes programados acotados, latencia desde slot y descarte explícito (556.132289ms)
+✔ 12B.3 ampliación: historial de comandos distintos (doble HTTP), cada cancelación refiere a su registro (189.206908ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1144.007061
+EXIT_CODE=0
+PASS AST Python (2 archivos), node --check (4 archivos), CLI --help.
+PASS transporte local máximo ensayado: 3842503 bytes de pasos de 256 líneas, 216645 bytes de respuesta de planificación; codec real. Tamaños sintéticos, no medición de red.
+Rutas no disponibles:
+spec/acceptance/runs/GF-CORE-12B1-evidence-guard-sql-20261216T130312Z.txt
+spec/acceptance/runs/GF-CORE-12B1-rls-sql-20261216T145426Z.txt
+spec/acceptance/runs/GF-CORE-12B1-session-node-20261216T175219Z.txt
+spec/acceptance/runs/GF-CORE-12B1-session-sql-20261216T175259Z.txt
+spec/acceptance/runs/GF-CORE-12B2-operational-node-20261216T190553Z.txt
+spec/acceptance/runs/GF-CORE-12B2-operational-sql-20261216T190601Z.txt
+spec/acceptance/runs/GF-CORE-12B2-reconciliation-node-20261216T184843Z.txt
+spec/acceptance/runs/GF-CORE-12B2-reconciliation-sql-20261216T184851Z.txt

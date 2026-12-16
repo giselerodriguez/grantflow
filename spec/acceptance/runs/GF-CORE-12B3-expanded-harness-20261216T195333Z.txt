@@ -1,0 +1,13 @@
+✔ 12B.3 ampliación: densidad real, financiadores distintos, fondos y total independiente (94.342775ms)
+✔ 12B.3 ampliación: Partitionable 64/256, hijos explícitos y codecs de todos los efectos (164.03231ms)
+✔ 12B.3 ampliación: probes programados acotados, latencia desde slot y descarte explícito (547.157456ms)
+✔ 12B.3 ampliación: historial de comandos distintos (doble HTTP), cada cancelación refiere a su registro (142.21964ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1057.162928
+EXIT_CODE=0
