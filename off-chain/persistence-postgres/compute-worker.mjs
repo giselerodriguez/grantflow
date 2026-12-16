@@ -1,7 +1,18 @@
 // Same trusted executable, no SQL module, credentials, session or callbacks.
-import {parentPort} from 'node:worker_threads';
+import {parentPort,workerData} from 'node:worker_threads';
 import {serialize,deserialize} from 'node:v8';
-import {computeTask} from './scenario-compute.mjs';
+// Perfiles cerrados: no aceptar módulos ni acciones arbitrarias desde el llamador.
+let computeTask;
+if(workerData?.profile==='scenario'){({computeTask}=await import('./scenario-compute.mjs'));}
+else if(workerData?.profile==='financial'){
+  const {prepareFinancialAllocation,preparePartitionedFinancialAllocation}=await import('../application/financial-planning-v2.mjs');
+  computeTask=(kind,input)=>{
+    if(!Array.isArray(input))throw Error('compute_action');
+    if(kind==='prepareAllocation'&&input.length===2)return prepareFinancialAllocation(...input);
+    if(kind==='preparePartitionedAllocation'&&input.length===3)return preparePartitionedFinancialAllocation(...input);
+    throw Error('compute_action');
+  };
+}else throw Error('compute_profile');
 const MAX=64*1024*1024;
 parentPort.on('message',({kind,bytes})=>{
   try{

@@ -14,8 +14,11 @@ import {createFinancialSessionGateway,financialRoutes} from '../../settlement-po
 import {validateFinancialPool} from '../../settlement-postgres/session-transaction.mjs';
 import {institutionalPrincipal} from '../institutional-gateway.mjs';
 import {encodeCanonical} from '../codec.mjs';
+import {createComputeExecutor} from '../compute-executor.mjs';
 import {funding,checkFixture} from './gf12b3-baseline-fixture.mjs';
 import {denseFixture,denseFunding,actor,subject,fixture,op,planningRequest,partitionGroups,partitionSteps} from './gf12b3-expanded-fixture.mjs';
+const computeMode=process.env.GF_BENCH_FINANCIAL_COMPUTE??'direct';
+assert(['direct','worker'].includes(computeMode),'benchmark compute mode');
 const input=JSON.parse(readFileSync(0,'utf8'));
 assert(/^grantflow-fin10c-[0-9a-f]{32}$/.test(input.container));
 assert(['dense','partition','history'].includes(input.mode));
@@ -44,7 +47,7 @@ function runClient(c){return new Promise((resolve,reject)=>{
  child.stdin.end(encodeCanonical(c));
 });}
 const WARM=10,N=200,PROBE=20;
-let p,app,telemetry=null,step='start',origin,cookies={};
+let p,app,compute,telemetry=null,step='start',origin,cookies={};
 const now=async()=>BigInt((await pools.reader.query('SELECT floor(extract(epoch FROM clock_timestamp())*1000)::text AS now')).rows[0].now);
 const call=async(who,action,args)=>{const r=await fetch(origin+`/api/financial/v2/workspaces/W/${action}`,{method:'POST',signal:AbortSignal.timeout(20000),headers:{Cookie:cookies[who],Origin:origin,'Content-Type':'application/json'},body:encodeCanonical(args)});const v=await read(r);assert.equal(r.status,200);return v;};
 const operational=(who,kind,command)=>call(who,'executeOperational',op(kind,command));
@@ -111,7 +114,8 @@ try{
  // No se usa configuración de producción, ni se abre el admin al servidor HTTP.
  step='preflight';await validateFinancialPool(pools.reader,'reader');await validateFinancialPool(pools.writer,'writer',{recovery:true,operational:true});p=await provider();origin=`http://127.0.0.1:${await freePort()}`;const oidc=await p.adapter(origin);
  await provision('user-a',[['Configure','promoter'],['Read','workspace'],['Execute','executor'],['OwnReceipt','workspace'],['Accredit','source']]);await provision('user-funder',[['Write','uni'],['Consent','uni']]);await provision('user-approver',[['Consent','auth']]);
- app=createInstitutionalServer({origin,oidc,financial:createFinancialSessionGateway({issuer:p.issuer,readerPool:pools.reader,writerPool:pools.writer,recovery:true,operational:true}),telemetry:{begin:()=>telemetry?.begin()}});await app.listen();await refresh();
- emit('GF_EXPANDED_RUNTIME',{mode:input.mode,node:process.version,poolMax:cfg.max,heavyAdmission:1,lightAdmission:8,samples:N,warm:WARM,clientModel:'closed-loop financial; scheduled public/session probes 50/s each, cap 4 pending per route, drops explicit',utilityTracked:false});
+ if(computeMode==='worker')compute=createComputeExecutor({profile:'financial',size:1});
+ app=createInstitutionalServer({origin,oidc,financial:createFinancialSessionGateway({issuer:p.issuer,readerPool:pools.reader,writerPool:pools.writer,recovery:true,operational:true,compute:compute??null}),telemetry:{begin:()=>telemetry?.begin()}});await app.listen();await refresh();
+ emit('GF_EXPANDED_RUNTIME',{mode:input.mode,computeMode,node:process.version,poolMax:cfg.max,heavyAdmission:1,lightAdmission:8,samples:N,warm:WARM,clientModel:'closed-loop financial; scheduled public/session probes 50/s each, cap 4 pending per route, drops explicit',utilityTracked:false});
  await ({dense,partition,history})[input.mode]();console.log('PASS 12B.3 EXPANDED '+input.mode+'; medición local, no aceptación productiva');
-}catch(e){const sub=e.message?.match(/client phase [A-Za-z-]+ (?:assertion|runtime)/)?.[0]??'';console.error('FAIL EXPANDED '+step+' '+(e.name==='AssertionError'?'assertion':'runtime')+' '+sub);process.exitCode=1;}finally{await app?.close();await p?.close();await Promise.allSettled(Object.values(pools).map(x=>x.end()));}
+}catch(e){const sub=e.message?.match(/client phase [A-Za-z-]+ (?:assertion|runtime)/)?.[0]??'';console.error('FAIL EXPANDED '+step+' '+(e.name==='AssertionError'?'assertion':'runtime')+' '+sub);process.exitCode=1;}finally{try{await app?.close();}finally{await compute?.close();await p?.close();await Promise.allSettled(Object.values(pools).map(x=>x.end()));}}

@@ -15,7 +15,7 @@ import {createFinancialSessionGateway,financialRoutes} from '../settlement-postg
 import {validateFinancialPool} from '../settlement-postgres/session-transaction.mjs';
 function privateFile(path,min,max){if(typeof path!=='string'||!isAbsolute(path))throw Error('secret_path');const fd=openSync(path,constants.O_RDONLY|constants.O_NOFOLLOW|constants.O_NONBLOCK);try{const s=fstatSync(fd);if(!s.isFile()||s.uid!==process.getuid()||(s.mode&0o777)!==0o600||s.size<min||s.size>max)throw Error('secret_permissions');return readFileSync(fd);}finally{closeSync(fd);}}
 let reader,writer,compute,app,closing,metricsTimer,loop;
-async function close(){if(closing)return closing;closing=(async()=>{clearInterval(metricsTimer);loop?.disable();await app?.close();await Promise.allSettled([reader?.end(),writer?.end(),compute?.close()]);})();return closing;}
+async function close(){if(closing)return closing;closing=(async()=>{clearInterval(metricsTimer);loop?.disable();try{await app?.close();}finally{await Promise.allSettled([reader?.end(),writer?.end(),compute?.close()]);}})();return closing;}
 try{
  const origin=process.env.GF_INSTITUTIONAL_ORIGIN??'http://127.0.0.1:8787',issuer=process.env.GF_OIDC_ISSUER;
  const secure=new URL(origin).protocol==='https:';
@@ -25,12 +25,12 @@ try{
  const financialMode=process.env.GF_INSTITUTIONAL_PROFILE==='financial-v2';
  if(process.env.GF_INSTITUTIONAL_PROFILE&&!financialMode)throw Error('institutional_profile');
  if(financialMode&&process.env.GF_INSTITUTIONAL_UI==='1')throw Error('financial_ui_pending');
- reader=financialMode?await openFinancialPool('reader'):await openReaderPool();writer=financialMode?await openFinancialPool('writer'):await openWriterPool();if(financialMode){await validateFinancialPool(reader,'reader');await validateFinancialPool(writer,'writer',{recovery:true,operational:true});}else compute=createComputeExecutor({size:1});
+ reader=financialMode?await openFinancialPool('reader'):await openReaderPool();writer=financialMode?await openFinancialPool('writer'):await openWriterPool();if(financialMode){await validateFinancialPool(reader,'reader');await validateFinancialPool(writer,'writer',{recovery:true,operational:true});}compute=createComputeExecutor({size:1,profile:financialMode?'financial':'scenario'});
  const staticFiles=process.env.GF_INSTITUTIONAL_UI==='1'?loadBuiltAssets(fileURLToPath(new URL('../frontend-vue/build/institutional/',import.meta.url))):undefined;
  const metricsFlag=process.env.GF_FINANCIAL_METRICS;
  if(metricsFlag!==undefined&&(!financialMode||!['0','1'].includes(metricsFlag)))throw Error('financial_metrics_configuration');
  const telemetry=metricsFlag==='1'?createFinancialTelemetry(Object.keys(financialRoutes)):null;
- app=createInstitutionalServer({origin,oidc,telemetry,...(tls?{tls}:{}),...(staticFiles?{staticFiles}:{}),...(financialMode?{financial:createFinancialSessionGateway({issuer,readerPool:reader,writerPool:writer,recovery:true,operational:true})}:{execute:createSessionGateway({issuer,readerPool:reader,writerPool:writer,compute})})});
+ app=createInstitutionalServer({origin,oidc,telemetry,...(tls?{tls}:{}),...(staticFiles?{staticFiles}:{}),...(financialMode?{financial:createFinancialSessionGateway({issuer,readerPool:reader,writerPool:writer,recovery:true,operational:true,compute})}:{execute:createSessionGateway({issuer,readerPool:reader,writerPool:writer,compute})})});
  await app.listen();
  if(telemetry){
   loop=monitorEventLoopDelay({resolution:20});loop.enable();let elu=performance.eventLoopUtilization();

@@ -1,0 +1,84 @@
+GF-CORE-12B3 aislamiento computacional — evidencia de autoría local, no WSL
+Base reconstruida: 4de7d561876a22b9aa9c46ee7e7aed340abd6831 (terminal de Gisele; no .git local)
+Node v22.16.0
+Python Python 3.13.5
+=== gf-opt-test-final ===
+✔ worker financiero: paridad canónica de Atomic, densos, Partitionable y rechazos (346.379624ms)
+✔ worker financiero: perfiles cerrados y acción histórica no accesible (106.112435ms)
+✔ worker financiero: un slot, cero cola y reutilización después de liberar (54.017216ms)
+✔ worker financiero: timeout cerrado y cierre idempotente sin fallback (13.732454ms)
+✔ gateway: COMMIT y release antes del cálculo, DTO sin sesión ni cliente, siete llamadas (81.866481ms)
+✔ gateway: rechazo por scope, epoch, SQL o COMMIT impide despachar; no retry (2.035186ms)
+✔ gateway: slot saturado no abre SQL; lectura capturada puede terminar tras revocación, nueva no (58.895248ms)
+✔ HTTP/OIDC local: pública y sesión progresan durante trabajo pendiente, worker ocupado responde 503 (296.116588ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1071.727274
+EXIT_CODE=0
+=== gf-opt-executor ===
+✔ E3 worker returns exact archive DTO, legacy private handle stays valid (80.065986ms)
+✔ E3 worker mutation preparation preserves BigInt, Buffer, archive and deterministic outcome (104.223593ms)
+✔ E3 saturation rejects before acquiring SQL; no queue or implicit retry (66.312435ms)
+✔ E3 failed read COMMIT never dispatches task; corruption fails closed after release (117.902761ms)
+✔ E3 timeout discards work without retry and executor close is idempotent (9.458272ms)
+✔ E3 bounded executor rejects invalid configuration and expired or repeated lease (56.577539ms)
+✔ E3 closing an active worker rejects the job and does not reopen executor (5.7474ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 524.224513
+EXIT_CODE=0
+=== gf-opt-f2 ===
+✔ F2 authorized query uses original core; one snapshot and release before worker (128.918839ms)
+✔ F2 denied, stale or failed COMMIT cannot dispatch computation (1.110441ms)
+✔ F2 example and draft are read-authorized and never persist (99.326726ms)
+✔ F2 HTTP new routes validate fixed version targets and changed session before gateway (171.072612ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 584.128619
+EXIT_CODE=0
+=== gf-opt-b2 ===
+✔ 12B.2 consolidación: única aritmética pura y API histórica idéntica (2.82307ms)
+✔ 12B.2 consolidación: instrumentación conserva SQL, resultados y liberación previa a planificación (11.402139ms)
+✔ 12B.2 consolidación: errores, descarte, cardinalidad fija y ausencia de datos privados (16.482679ms)
+✔ 12B.2 consolidación: HTTP/OIDC real, rutas activas, telemetría acotada y reconciliación (231.692756ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 415.196349
+EXIT_CODE=0
+=== gf-opt-b1 ===
+✔ 12B.1 sesión: puerto v2, pools separados, scope y contexto por solicitud (10.315641ms)
+✔ 12B.1 sesión: baja y reactivación no rehabilitan cookie anterior (1.891567ms)
+✔ 12B.1 conexión: contexto sucio, rol adicional, transacción residual y expiración rechazan antes de operación (1.818288ms)
+✔ 12B.1 conexión: commit incierto, rollback confirmado y socket se descartan sin retry (2.073185ms)
+✔ 12B.1 HTTP real con proveedor OIDC local: sesión ligada a epoch, rutas cerradas y baja (293.195183ms)
+✔ 12B.1 preflight del login: privilegios directos y funciones adicionales rechazados (1.012126ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 526.565581
+EXIT_CODE=0
+Las ejecuciones Node fueron individuales; sin PostgreSQL/Docker, sin CI remoto.

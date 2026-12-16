@@ -63,6 +63,8 @@ jobs:
       - name: Consolidación de aritmética y telemetría financiera
         shell: bash
         run: node --test --test-reporter=spec --test-timeout=60000 off-chain/tests/gf-core12b2-consolidation.test.mjs
+      - name: Aislamiento computacional financiero
+        run: node --test --test-reporter=spec --test-timeout=60000 off-chain/tests/gf-core12b3-financial-compute.test.mjs
   postgres:
     name: PostgreSQL / conformidad y autorización
     runs-on: ubuntu-24.04

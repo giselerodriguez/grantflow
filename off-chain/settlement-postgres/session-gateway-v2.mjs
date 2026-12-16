@@ -8,18 +8,20 @@ import {createFinancialPlanningReader} from './planning-port.mjs';
 import {prepareFinancialAllocation,preparePartitionedFinancialAllocation} from '../application/financial-planning-v2.mjs';
 import {createOperationalPort,isOperationalAction} from './operational-port.mjs';
 import {createFinancialRecoveryReader} from './recovery-port.mjs';
-import {measureSync} from '../observability/financial-telemetry.mjs';
+import {measure,measureSync} from '../observability/financial-telemetry.mjs';
+import {ComputeUnavailable} from '../persistence-postgres/compute-executor.mjs';
 import {withFinancialSession,validEpoch} from './session-transaction.mjs';
 const deny=()=>new AuthorityDenied();
 const actions={executeOperational:[createOperationalPort,4,'operational'],reconcileOperational:[createOperationalPort,4,'operationalRecovery'],openProject:[cap.createCapitalConfigurator,1,'write'],accreditIncome:[cap.createIncomeAttestor,1,'write'],applyIncome:[cap.createCapitalWriter,1,'write'],configureTerms:[fin.createFinancialConfigurator,1,'write'],registerConsent:[fin.createFinancialConsenter,1,'write'],registerPartitionConsent:[fin.createFinancialConsenter,1,'write'],cancelConsent:[fin.createFinancialConsenter,1,'write'],expireConsents:[fin.createFinancialWriter,1,'write'],applyTransition:[fin.createFinancialWriter,2,'write'],applyPartition:[fin.createFinancialWriter,2,'write'],readReceipt:[fin.createFinancialWriter,3,'receipt'],reconcileMutation:[createFinancialRecoveryReader,3,'recovery'],readCapital:[cap.createCapitalReader,2,'read'],readIncome:[cap.createCapitalReader,3,'read'],readObservation:[fin.createFinancialReader,2,'read'],readGenesis:[fin.createFinancialReader,2,'read'],readTransition:[fin.createFinancialReader,3,'read'],readPartitionProgress:[fin.createFinancialReader,3,'read'],readAuthorityMandates:[fin.createFinancialReader,2,'read'],readConsentUsage:[fin.createFinancialReader,2,'read'],readPlanning:[createFinancialPlanningReader,2,'read'],prepareAllocation:[createFinancialPlanningReader,1,'prepare'],preparePartitionedAllocation:[createFinancialPlanningReader,2,'prepare']};
 export const financialRoutes=Object.freeze(Object.fromEntries(Object.entries(actions).map(([k,[,n,m]])=>[k,Object.freeze({count:n,heavy:m==='operational'||m==='operationalRecovery'||m==='write'||m==='prepare'||m==='recovery'||['readPlanning','readObservation','readGenesis','readAuthorityMandates','readCapital','readPartitionProgress'].includes(k)})])));
 const enabled=(action,mode,recovery,operational)=>!(mode==='recovery'&&!recovery)&&!(operational&&isOperationalAction(action))&&!(!operational&&['operational','operationalRecovery'].includes(mode));
 function scopeOf(action,args,mode){if(mode==='prepare')return args[0]?.workspaceId;if(mode!=='write')return args[0];if(action==='registerConsent')return args[0]?.command?.workspaceId;if(action==='registerPartitionConsent')return args[0]?.selection?.manifest?.scopeId;if(action==='applyPartition')return args[0]?.manifest?.scopeId;return args[0]?.workspaceId;}
-export function createFinancialSessionGateway({issuer,readerPool,writerPool,recovery=false,operational=false,clock=()=>Math.floor(Date.now()/1000)}){
+export function createFinancialSessionGateway({issuer,readerPool,writerPool,recovery=false,operational=false,compute=null,clock=()=>Math.floor(Date.now()/1000)}){
+ if(compute!==null&&typeof compute?.withSlot!=='function')throw new TypeError('financial_compute');
  if(operational&&!recovery)throw new TypeError('financial_operational_version');
  if(!readerPool||!writerPool||readerPool===writerPool)throw new TypeError('financial_pools');
  const identity=who=>{if(!who||who.principal!==institutionalPrincipal(issuer,who.subject)||!Number.isSafeInteger(who.expires)||who.expires<=clock())throw deny();return who.principal;};
- const checked=async fn=>{try{return await fn();}catch(e){if(e instanceof CommitOutcomeUnknown)throw e;if(e instanceof AuthorityDenied||e?.code==='42501')throw deny();throw new Error('financial_request_failed');}};
+ const checked=async fn=>{try{return await fn();}catch(e){if(e instanceof CommitOutcomeUnknown||e instanceof ComputeUnavailable)throw e;if(e instanceof AuthorityDenied||e?.code==='42501')throw deny();throw new Error('financial_request_failed');}};
  const routes=Object.freeze(Object.fromEntries(Object.entries(financialRoutes).filter(([action])=>enabled(action,actions[action][2],recovery,operational))));
  return Object.freeze({routes,
   bindPrincipal:(principal,trace)=>checked(()=>withFinancialSession(readerPool,{principal,workspace:'session',mode:'login',trace},(_c,e)=>e)),
@@ -28,10 +30,17 @@ export function createFinancialSessionGateway({issuer,readerPool,writerPool,reco
    const principal=identity(who),epoch=who.epoch,expires=who.expires;if(!validEpoch(epoch)||!Object.hasOwn(routes,action)||!Array.isArray(raw))throw deny();
    // Only canonical HTTP decoded data crosses this internal boundary. Copy before await.
    const args=measureSync(trace,'gatewayInput',()=>structuredClone(raw)),[factory,n,mode]=actions[action];if(args.length!==n||scopeOf(action,args,mode)!==workspace)throw deny();
-   const result=await withFinancialSession(['write','receipt','recovery','operational','operationalRecovery'].includes(mode)?writerPool:readerPool,{principal,workspace,epoch,mode:mode==='prepare'?'read':mode==='operational'?'write':['recovery','operationalRecovery'].includes(mode)?'receipt':mode,expires,clock,trace},c=>mode==='prepare'?factory(c).readPlanning(workspace,args[0].projectId):factory(c)[action](...args));
-   // No connection or institutional lock during AE.
-   if(mode==='prepare')return measureSync(trace,'planningCpu',()=>action==='prepareAllocation'?prepareFinancialAllocation(result,args[0]):preparePartitionedFinancialAllocation(result,args[0],args[1]));
-   return result;
+   const capture=()=>withFinancialSession(['write','receipt','recovery','operational','operationalRecovery'].includes(mode)?writerPool:readerPool,{principal,workspace,epoch,mode:mode==='prepare'?'read':mode==='operational'?'write':['recovery','operationalRecovery'].includes(mode)?'receipt':mode,expires,clock,trace},c=>mode==='prepare'?factory(c).readPlanning(workspace,args[0].projectId):factory(c)[action](...args));
+   if(mode!=='prepare')return capture();
+   // Reserva acotada antes de SQL. El await de capture incluye COMMIT y release.
+   // No se envían principal, sesión, cliente ni pool al worker. No fallback ni retry.
+   if(compute)return compute.withSlot(async task=>{
+    const observation=await capture();
+    return measure(trace,'planningWorker',()=>task(action,[observation,...args]));
+   });
+   // Sólo llamadores internos históricos/control experimental; start usa worker.
+   const result=await capture();
+   return measureSync(trace,'planningCpu',()=>action==='prepareAllocation'?prepareFinancialAllocation(result,args[0]):preparePartitionedFinancialAllocation(result,args[0],args[1]));
   })
  });
 }

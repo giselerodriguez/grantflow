@@ -1,0 +1,17 @@
+✔ worker financiero: paridad canónica de Atomic, densos, Partitionable y rechazos (491.383836ms)
+✔ worker financiero: perfiles cerrados y acción histórica no accesible (97.142123ms)
+✔ worker financiero: un slot, cero cola y reutilización después de liberar (52.190314ms)
+✔ worker financiero: timeout cerrado y cierre idempotente sin fallback (7.612554ms)
+✔ gateway: COMMIT y release antes del cálculo, DTO sin sesión ni cliente, siete llamadas (77.547327ms)
+✔ gateway: rechazo por scope, epoch, SQL o COMMIT impide despachar; no retry (2.055414ms)
+✔ gateway: slot saturado no abre SQL; lectura capturada puede terminar tras revocación, nueva no (79.68615ms)
+✔ HTTP/OIDC local: pública y sesión progresan durante trabajo pendiente, worker ocupado responde 503 (156.501393ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1121.317121
+EXIT_CODE=0

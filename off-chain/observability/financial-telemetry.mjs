@@ -1,6 +1,6 @@
 // Métricas agregadas de proceso. Sin parámetros SQL, identidades, cuerpos ni errores crudos.
 import {performance} from 'node:perf_hooks';
-const stages=Object.freeze(['total','oidc','sessionLookup','body','bodyDecode','gateway','gatewayInput','pool','checkout','transaction','sqlGuard','sqlDiscard','sqlBegin','sqlContext','sqlEpoch','port','sqlPort','sqlCommit','sqlRollback','release','planningCpu','responseEncode','responseSend']);
+const stages=Object.freeze(['total','oidc','sessionLookup','body','bodyDecode','gateway','gatewayInput','pool','checkout','transaction','sqlGuard','sqlDiscard','sqlBegin','sqlContext','sqlEpoch','port','sqlPort','sqlCommit','sqlRollback','release','planningCpu','planningWorker','responseEncode','responseSend']);
 const bounds=Object.freeze([0.1,0.25,0.5,1,2,5,10,20,50,100,250,500,1000,2500,5000,10000,30000,60000]);
 const outcomes=Object.freeze(['other','Confirmed','Conflict','NotObserved','commitUnknown','denied','busy']);
 const statuses=Object.freeze(['noResponse','2xx','3xx','4xx','5xx','other']);

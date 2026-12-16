@@ -1,14 +1,15 @@
 import {Worker} from 'node:worker_threads';
 import {serialize,deserialize} from 'node:v8';
 const MAX=64*1024*1024;
-const kinds=new Set(['restore','inspect','history','mutation','query']);
+const profiles=Object.freeze({scenario:new Set(['restore','inspect','history','mutation','query']),financial:new Set(['prepareAllocation','preparePartitionedAllocation'])});
 export class ComputeUnavailable extends Error{constructor(code='compute_busy'){super(code);this.name='ComputeUnavailable';}}
 // Operador confiable, una instancia por proceso. No cola, sin fallback/reintento.
-export function createComputeExecutor({size=1,timeoutMs=60000}={}){
-  if(!Number.isInteger(size)||size<1||size>2||!Number.isInteger(timeoutMs)||timeoutMs<1||timeoutMs>60000)throw Error('compute_configuration');
+export function createComputeExecutor({size=1,timeoutMs=60000,profile='scenario'}={}){
+  if(!Object.hasOwn(profiles,profile)||!Number.isInteger(size)||size<1||size>2||!Number.isInteger(timeoutMs)||timeoutMs<1||timeoutMs>60000)throw Error('compute_configuration');
+  const kinds=profiles[profile];
   const slots=Array.from({length:size},()=>({busy:false,worker:null,pending:null}));let closed=false,closing=null;
   function spawn(slot){
-    const worker=new Worker(new URL('./compute-worker.mjs',import.meta.url),{env:{},execArgv:[],resourceLimits:{maxOldGenerationSizeMb:768}});slot.worker=worker;
+    const worker=new Worker(new URL('./compute-worker.mjs',import.meta.url),{workerData:{profile},env:{},execArgv:[],resourceLimits:{maxOldGenerationSizeMb:768}});slot.worker=worker;
     worker.on('message',msg=>slot.worker===worker&&slot.pending?.receive(msg));
     worker.on('error',()=>{if(slot.worker===worker)slot.pending?.fail(new ComputeUnavailable('compute_worker_failed'));});
     worker.on('exit',()=>{if(slot.worker===worker){slot.worker=null;slot.pending?.fail(new ComputeUnavailable('compute_worker_failed'));}});
