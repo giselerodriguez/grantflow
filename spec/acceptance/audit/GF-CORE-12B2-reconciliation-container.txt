@@ -1,0 +1,37 @@
+Autoría CORE-12B.2 — reconciliación. Node v22.16.0.
+Base informada por la responsable: 9de818347af1b7f1ced4b249b899e607db563418.
+2282/2286 rutas declaradas contrastadas byte a byte antes de cambios; 4 logs ausentes sólo con hashes informados, pendientes de verificar en WSL.
+No se dispone de Docker ni psql. SQL y driver real no ejecutados aquí.
+Python AST, node --check y YAML parseados. No se afirma compilación SQL ni CI remoto.
+
+gf12b2-reconciliation-node.log SHA256=cef105fe8b93e4e6c39d999bab617e9d5ee9035bbac99dacfb2615d46e5df2a4
+✔ 12B.2 reconciliación: mismos bytes de puerto para ingreso, transición y partición; sin escritura (4.867736ms)
+✔ 12B.2 reconciliación: estados explícitos, alcance y rutas no soportadas (0.851883ms)
+✔ 12B.2 frontera: ACL exacta por versión, lectura en pool escritor sin lock de mutación ni retry (2.147284ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 116.402714
+EXIT_CODE=0
+
+gf12b2-reconciliation-regression.log SHA256=d0ce3b83bde6aa99728a6994bb2541575447e03dbf5f3ef4743f207a0a8768f0
+✔ 12B.1 sesión: puerto v2, pools separados, scope y contexto por solicitud (4.181486ms)
+✔ 12B.1 sesión: baja y reactivación no rehabilitan cookie anterior (1.242791ms)
+✔ 12B.1 conexión: contexto sucio, rol adicional, transacción residual y expiración rechazan antes de operación (1.934516ms)
+✔ 12B.1 conexión: commit incierto, rollback confirmado y socket se descartan sin retry (1.630076ms)
+✔ 12B.1 HTTP real con proveedor OIDC local: sesión ligada a epoch, rutas cerradas y baja (417.802546ms)
+✔ 12B.1 preflight del login: privilegios directos y funciones adicionales rechazados (0.491568ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 544.133672
+
+La regresión de sesiones fue ejecutada antes de restringir adicionalmente la sintaxis de workspace del nuevo puerto. Sus 6 PASS se conservan; la suite nueva se volvió a ejecutar después de ese ajuste.

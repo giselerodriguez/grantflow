@@ -54,6 +54,9 @@ jobs:
           set -euo pipefail
           node --test --test-reporter=spec --test-timeout=60000 off-chain/tests/gf-core12b1-financial-session.test.mjs
           node --test --test-reporter=spec --test-timeout=60000 off-chain/institutional-http/tests/http.test.mjs
+      - name: Reconciliación financiera por comando exacto
+        shell: bash
+        run: node --test --test-reporter=spec --test-timeout=60000 off-chain/tests/gf-core12b2-reconciliation.test.mjs
   postgres:
     name: PostgreSQL / conformidad y autorización
     runs-on: ubuntu-24.04
@@ -99,3 +102,6 @@ jobs:
       - name: Frontera financiera HTTP/OIDC y PostgreSQL real
         shell: bash
         run: python3 infra/financial-postgres/test-financial-session.py
+      - name: Reconciliación SQL y HTTP con COMMIT real
+        shell: bash
+        run: python3 infra/financial-postgres/test-mutation-reconciliation.py

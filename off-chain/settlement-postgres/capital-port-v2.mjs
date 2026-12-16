@@ -19,8 +19,10 @@ function encode(kind,command){
  }
  return JSON.stringify(out);
 }
+// Mismo wire para ejecutar y reconciliar; no se reconstruye el comando desde el recibo.
+export const encodeIncomeMutation=command=>encode('apply',command);
 function query(client){if(!client||typeof client.query!=='function')throw new TypeError('SQL client');return async (sql,args)=>{const r=await client.query(sql,args);if(r?.rows?.length!==1||!Object.hasOwn(r.rows[0],'result'))throw new Error('SQL result unknown');return r.rows[0].result;};}
 export function createCapitalConfigurator(client){const q=query(client);return Object.freeze({openProject:command=>q('SELECT gf_fin.open_capital_project_v2($1::jsonb) AS result',[encode('open',command)])});}
 export function createIncomeAttestor(client){const q=query(client);return Object.freeze({accreditIncome:command=>q('SELECT gf_fin.accredit_income($1::jsonb) AS result',[encode('accredit',command)])});}
-export function createCapitalWriter(client){const q=query(client);return Object.freeze({applyIncome:command=>q('SELECT gf_fin.apply_income($1::jsonb) AS result',[encode('apply',command)]),readReceipt:(workspace,project,request)=>q('SELECT gf_fin.read_receipt($1::gf_fin.ident,$2::gf_fin.ident,$3::gf_fin.ident) AS result',[identifier(workspace),identifier(project),identifier(request)])});}
+export function createCapitalWriter(client){const q=query(client);return Object.freeze({applyIncome:command=>q('SELECT gf_fin.apply_income($1::jsonb) AS result',[encodeIncomeMutation(command)]),readReceipt:(workspace,project,request)=>q('SELECT gf_fin.read_receipt($1::gf_fin.ident,$2::gf_fin.ident,$3::gf_fin.ident) AS result',[identifier(workspace),identifier(project),identifier(request)])});}
 export function createCapitalReader(client){const q=query(client);return Object.freeze({readCapital:(workspace,project)=>q('SELECT gf_fin.read_capital($1::gf_fin.ident,$2::gf_fin.ident) AS result',[identifier(workspace),identifier(project)]),readIncome:(workspace,project,evidence)=>q('SELECT gf_fin.read_income($1::gf_fin.ident,$2::gf_fin.ident,$3::gf_fin.ident) AS result',[identifier(workspace),identifier(project),identifier(evidence)])});}

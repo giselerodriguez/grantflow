@@ -1,0 +1,12 @@
+✔ 12B.2 reconciliación: mismos bytes de puerto para ingreso, transición y partición; sin escritura (3.052863ms)
+✔ 12B.2 reconciliación: estados explícitos, alcance y rutas no soportadas (0.779662ms)
+✔ 12B.2 frontera: ACL exacta por versión, lectura en pool escritor sin lock de mutación ni retry (1.721326ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 100.297504
+EXIT_CODE=0

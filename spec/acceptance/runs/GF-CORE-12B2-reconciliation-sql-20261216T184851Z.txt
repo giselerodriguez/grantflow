@@ -1,0 +1,8 @@
+PG_VERSION=17.12 (Debian 17.12-1.pgdg13+1)
+PASS 12B.2 SQL 1 migración aditiva, ACL exactas y contabilidad preservada
+PASS 12B.2 SQL 2 confirmación exacta, en vuelo/rollback, conflicto, ámbito y permiso vigente
+PASS 12B.2 SQL 3 ingreso y partición reales, coincidencia completa y sin efectos adicionales
+PASS 12B.2 SQL 4 HTTP/OIDC/pg real, COMMIT confirmado con respuesta perdida, reconciliación sin reintento y revocación
+PASS 10C contenedor y volumen descartables eliminados
+PASS 12B.2 reconciliación 4/4 grupos SQL/HTTP/pg; no aceptación productiva
+EXIT_CODE=0

@@ -23,9 +23,9 @@ try{
  const financialMode=process.env.GF_INSTITUTIONAL_PROFILE==='financial-v2';
  if(process.env.GF_INSTITUTIONAL_PROFILE&&!financialMode)throw Error('institutional_profile');
  if(financialMode&&process.env.GF_INSTITUTIONAL_UI==='1')throw Error('financial_ui_pending');
- reader=financialMode?await openFinancialPool('reader'):await openReaderPool();writer=financialMode?await openFinancialPool('writer'):await openWriterPool();if(financialMode){await validateFinancialPool(reader,'reader');await validateFinancialPool(writer,'writer');}else compute=createComputeExecutor({size:1});
+ reader=financialMode?await openFinancialPool('reader'):await openReaderPool();writer=financialMode?await openFinancialPool('writer'):await openWriterPool();if(financialMode){await validateFinancialPool(reader,'reader');await validateFinancialPool(writer,'writer',{recovery:true});}else compute=createComputeExecutor({size:1});
  const staticFiles=process.env.GF_INSTITUTIONAL_UI==='1'?loadBuiltAssets(fileURLToPath(new URL('../frontend-vue/build/institutional/',import.meta.url))):undefined;
- app=createInstitutionalServer({origin,oidc,...(tls?{tls}:{}),...(staticFiles?{staticFiles}:{}),...(financialMode?{financial:createFinancialSessionGateway({issuer,readerPool:reader,writerPool:writer})}:{execute:createSessionGateway({issuer,readerPool:reader,writerPool:writer,compute})})});
+ app=createInstitutionalServer({origin,oidc,...(tls?{tls}:{}),...(staticFiles?{staticFiles}:{}),...(financialMode?{financial:createFinancialSessionGateway({issuer,readerPool:reader,writerPool:writer,recovery:true})}:{execute:createSessionGateway({issuer,readerPool:reader,writerPool:writer,compute})})});
  await app.listen();console.log('GrantFlow institucional ('+(financialMode?'contabilidad financiera':'laboratorio')+' loopback): '+origin);
  for(const signal of ['SIGINT','SIGTERM'])process.once(signal,()=>{void close().catch(()=>{process.exitCode=1;});});
 }catch{console.error('GF institutional: startup_failed');await close();process.exitCode=1;}
