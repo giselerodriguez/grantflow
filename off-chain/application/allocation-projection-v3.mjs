@@ -1,4 +1,5 @@
 // GF-CORE-03D: proyección nominal hipotética. No autoriza ni ejecuta efectos.
+import {evaluateJointSelection} from '../governance-model/joint-selection.mjs';
 import { evaluateAgreement } from '../governance-model/index.mjs';
 import {rateFactor,evaluateProfileRules,profileMaximum} from '../economic-contracts/dual-profile.mjs';
 import {ADAPTIVE_PROFILE,indexEligibilityRestrictions} from '../economic-contracts/adaptive-profile-v2.mjs';
@@ -26,7 +27,7 @@ const bump = (map,key,n) => map.set(key,(map.get(key)??0n)+n);
 // son hipotéticos suministrados por la aplicación, no evidencia autenticada.
 export function projectAllocation(snapshot, selection=[]) {
   const dual=Object.getOwnPropertyDescriptor(snapshot??{},'profile')?.value===ADAPTIVE_PROFILE;
-  if (!shape(snapshot,['profile','assetId','mode','snapshotId','context','project','agreements','commitments','needs','rate','Q','financialRules',...(Object.hasOwn(snapshot??{},'eligibilityRestrictions')?['eligibilityRestrictions']:[])])) return invalid('snapshot_shape');
+  if (!shape(snapshot,['profile','assetId','mode','snapshotId','context','project','agreements','commitments','needs','rate','Q','financialRules',...(Object.hasOwn(snapshot??{},'eligibilityRestrictions')?['eligibilityRestrictions']:[]),...(Object.hasOwn(snapshot??{},'jointObligations')?['jointObligations']:[])])) return invalid('snapshot_shape');
   if (!dual || snapshot.mode!=='Hypothetical'||!id(snapshot.assetId)) return unsupported('profile_or_mode');
   const {context:c,project:p,agreements:as,commitments:cs,needs:ns}=snapshot;
   if (!id(snapshot.snapshotId) || !shape(c,[...scope,'at']) || !scope.every(k=>id(c[k])) || !uint(c.at) || !shape(p,[...scope,'phase','validFrom','validUntil']) || !same(p,c) || !window(p) || !['Open','Closing','Closed'].includes(p.phase)) return invalid('context_or_project');
@@ -49,6 +50,8 @@ export function projectAllocation(snapshot, selection=[]) {
     needs.set(g.needId,g);
   }
   for (const k of selected) if (needs.get(k)?.coverage!=='FULL_REQUIRED' || needs.get(k).demand===0n) return invalid('selection_need');
+  const joint=evaluateJointSelection(Object.hasOwn(snapshot,'jointObligations')?snapshot.jointObligations:[],ns,needs,selected);
+  if(joint.status!=='Evaluated')return invalid(joint.reason);
   let categoryCount=0, relationCount=0;
   const aRows=[];
   for (const a of as) {

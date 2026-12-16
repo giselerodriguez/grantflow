@@ -4,6 +4,7 @@ import {deriveRate,recognize,MAX_U64} from '../coordination/dual-arithmetic.mjs'
 import {DUAL_LIMITS,rateFactor,contains,evaluateProfileRules,profileMaximum} from '../economic-contracts/dual-profile.mjs';
 import {ADAPTIVE_PROFILE,ELIGIBILITY_CONSENT_KIND,eligibilityDigest,ELIGIBILITY_STATUS_CONSENT_KIND,eligibilityStatusDigest,validateEligibilityStatus,indexEligibilityRestrictions,DIRECT_MAXIMUM_CONSENT_KIND,directMaximumDigest,validAgreementMandate,activeAgreementMandate,validateMandateSuccessor,mandateDigest,MANDATE_CONSENT_KIND,ownMandateRevocationParty} from '../economic-contracts/adaptive-profile-v2.mjs';
 
+import {indexJointObligations,jointSettlementOK,jointPartitionOK} from '../economic-contracts/joint-obligations.mjs';
 import {inspectPartitionPlan,referencePartitionOrder,reservedPartitionId} from '../economic-contracts/partition-plan.mjs';
 
 export const SP_REFERENCE_API_VERSION = 'hypothetical-settlement-reference/v3';
@@ -59,7 +60,7 @@ function initialState(g) {
   const dual=Object.getOwnPropertyDescriptor(g??{},'profile')?.value===ADAPTIVE_PROFILE;
   const withPolicies=g!==null&&typeof g==='object'&&Object.hasOwn(g,'agreementRevisionPolicies');
   const withClosing=g!==null&&typeof g==='object'&&Object.hasOwn(g,'closingAuthorities');
-  if (!shape(g,[...keys,...(withPolicies?['agreementRevisionPolicies']:[]),...(withClosing?['closingAuthorities']:[]),'rate','financialRules'])) return rejected('genesis_shape');
+  if (!shape(g,[...keys,...(withPolicies?['agreementRevisionPolicies']:[]),...(withClosing?['closingAuthorities']:[]),...(Object.hasOwn(g??{},'jointObligations')?['jointObligations']:[]),'rate','financialRules'])) return rejected('genesis_shape');
   if (!dual || g.mode!=='Hypothetical') return rejected('profile_or_mode');
   const c=g.context,p=g.project,u=g.denomination;
   if (!context(c) || !id(g.originSnapshotId) || !id(g.openerId) || !assumption(g.hypothesis,'HypotheticalGenesis',g.openerId) || !shape(p,[...scope,'phase','validFrom','validUntil']) || !same(p,c) || p.phase!=='Open' || !window(p) || !active(p,c.at)) return rejected('project_or_hypothesis');
@@ -70,6 +71,7 @@ function initialState(g) {
     if (!initialNeed(n,c) || needs.has(n.needId)) return rejected('need_or_duplicate');
     needs.set(n.needId,n);
   }
+  if(!indexJointObligations(Object.hasOwn(g,'jointObligations')?g.jointObligations:[],g.needs))return rejected('joint_obligations');
   let categories=0, relations=0;
   for(const a of g.agreements) {
     // Verificar la forma antes de leer subestructuras y acotar el total antes de recorrerlas.
@@ -84,7 +86,7 @@ function initialState(g) {
   if(c.at>MAX_U64||p.validUntil>MAX_U64||rateFactor(g.rate,u.Q)===null||g.rate.version!==1n||g.rate.p!==u.p||g.rate.q!==u.q||!active(g.rate,c.at)||g.rate.validUntil>p.validUntil||g.agreements.some(a=>a.validUntil>MAX_U64)||g.needs.some(n=>n.valuation.validUntil>MAX_U64||n.authorization.validUntil>MAX_U64)||(g.agreementRevisionPolicies??[]).some(p=>p.validUntil>MAX_U64)||!evaluateProfileRules(g.financialRules,g.agreements,c)||g.financialRules.some(x=>x.rule.version!==1n))return rejected('dual_genesis_rate_or_rules');
   {const ids=[g.hypothesis.id,g.rate.evidenceId,...g.agreements.map(a=>a.evidenceId),...g.needs.flatMap(n=>[n.valuation.evidenceId,n.authorization.evidenceId]),...g.financialRules.map(x=>x.rule.evidenceId)];if(new Set(ids).size!==ids.length)return rejected('dual_genesis_evidence');}
   const hash=digest(g.originSnapshotId,'openProject',g), snapshotId=`spref-${hash}`;
-  const snapshot=structuredClone({profile:g.profile,assetId:u.assetId,mode:g.mode,snapshotId,context:c,project:p,agreements:g.agreements,commitments:[],needs:g.needs,rate:g.rate,Q:u.Q,financialRules:g.financialRules,eligibilityRestrictions:[]});
+  const snapshot=structuredClone({profile:g.profile,assetId:u.assetId,mode:g.mode,snapshotId,context:c,project:p,agreements:g.agreements,commitments:[],needs:g.needs,rate:g.rate,Q:u.Q,financialRules:g.financialRules,eligibilityRestrictions:[],...(g.jointObligations?.length?{jointObligations:g.jointObligations}:{})});
   return {snapshot,originSnapshotId:g.originSnapshotId,denomination:structuredClone(u),openerId:g.openerId,closingAuthorities:structuredClone(g.closingAuthorities??[]),agreementRevisionPolicies:structuredClone(g.agreementRevisionPolicies??[]),initialVersionEvidenceIds:[...g.agreements.map(a=>a.evidenceId),...g.needs.flatMap(n=>[n.valuation.evidenceId,n.authorization.evidenceId]),...g.financialRules.map(x=>x.rule.evidenceId)],hypotheses:[{...g.hypothesis,at:c.at,digest:hash,snapshotId}],rates:[structuredClone(g.rate)]};
 }
 // Validación de una orden sobre el registro privado, sin aceptar resultados AE/GM.
@@ -154,6 +156,8 @@ function validateSettlement(r,x,partition=null) {
     if(q>d || q>residual(n.authorization.limit,n.paid)) return rejected('need_aggregate_limit');
     if(n.coverage==='FULL_REQUIRED' && q!==d) return rejected('full_required');
   }
+  const joint=indexJointObligations(snap.jointObligations??[],snap.needs);
+  if(!joint||!jointSettlementOK(joint,ns,new Map([...credit].map(([n,b])=>[n.needId,b]))))return rejected('joint_obligation_incomplete');
   for(const [i,b] of recognized)if(!uint(i.recognized+b))return rejected('dual_recognition_overflow');
   for(const [a,q] of charges) if(q>residual(maximum(a.agreementId,'Agreement',a.agreementId,a.totalLimit),a.spent)) return rejected('agreement_aggregate_limit');
   for(const [row,q] of categoryCharges)if(q>residual(maximum(rowAgreement.get(row).agreementId,'Category',row.categoryId,row.limit),row.spent))return rejected('category_aggregate_limit');
@@ -164,9 +168,10 @@ function validateSettlement(r,x,partition=null) {
   const {expectedSnapshotId,...order}=x;
   const contributions=new Map(r.hypotheses.filter(h=>h.kind==='HypotheticalContribution').map(h=>[h.commitmentId,h.digest]));
   const chargedAgreements=new Set([...charges.keys()].map(a=>a.agreementId));
-  const intentDigest=digest(r.hypotheses[0].digest,SETTLEMENT_INTENT_VERSION,{order:{...order,lines},profile:snap.profile,project:p,denomination:r.denomination,commitments:sortRows(debit,'commitmentId').map(i=>({terms:commitmentTerms(partition?{...i,recognized:i.recognized-(partition.recognized.get(i.commitmentId)??0n)}:i),origin:contributions.get(i.commitmentId)})),agreements:sortRows(charges,'agreementId').map(agreementTerms),needs:sortRows(credit,'needId').map(needTerms),requiredActors,rate:snap.rate,financialRules:snap.financialRules.filter(z=>chargedAgreements.has(z.rule.agreementId))});
+  const jointTerms=[...new Set([...credit.keys()].map(n=>joint.byNeed.get(n.needId)).filter(Boolean))].sort((a,b)=>cmp(a.groupId,b.groupId)).map(g=>({...g,terms:g.needIds.map(k=>needTerms(ns.get(k)))}));
+  const intentDigest=digest(r.hypotheses[0].digest,SETTLEMENT_INTENT_VERSION,{order:{...order,lines},profile:snap.profile,project:p,denomination:r.denomination,commitments:sortRows(debit,'commitmentId').map(i=>({terms:commitmentTerms(partition?{...i,recognized:i.recognized-(partition.recognized.get(i.commitmentId)??0n)}:i),origin:contributions.get(i.commitmentId)})),agreements:sortRows(charges,'agreementId').map(agreementTerms),needs:sortRows(credit,'needId').map(needTerms),requiredActors,rate:snap.rate,...(jointTerms.length?{jointObligations:jointTerms}:{}),financialRules:snap.financialRules.filter(z=>chargedAgreements.has(z.rule.agreementId))});
   const total=[...debit.values()].reduce((a,b)=>a+b,0n);
-  return {status:'Prepared',intentDigest,requiredActors,total,lines,debit,credit,charges,categoryCharges,needCharges,recipients,recognized,recognizedTotal:k*total,k};
+  return {status:'Prepared',intentDigest,requiredActors,total,lines,debit,credit,charges,categoryCharges,needCharges,recipients,recognized,recognizedTotal:k*total,k,jointTerms};
 }
 function validateEvidence(r,prepared,evidence) {
   if(!dense(evidence,SETTLEMENT_LIMITS.authorities) || evidence.length!==prepared.requiredActors.length) return null;
@@ -419,6 +424,7 @@ class ReferenceState {
     const snapshotId=`spref-${hash}`;
     const receipt={kind:'HypotheticalSettlement',mode:'Hypothetical',profile:snap.profile,scenarioId:x.scenarioId,projectId:x.projectId,unitId:x.unitId,assetId:r.denomination.assetId,atomicity:x.atomicity,orderId:x.orderId,at:x.at,previousSnapshotId:snap.snapshotId,snapshotId,intentDigest:v.intentDigest,lines:v.lines,evidence:consents,total:v.total,recognizedTotal:v.recognizedTotal,k:v.k,Q:snap.Q,rate:structuredClone(snap.rate),validUntil:x.validUntil,payments:[...v.recipients].sort(([a],[b])=>cmp(a,b)).map(([recipientId,amount])=>({recipientId,amount})),effectiveAuthorization:false};
     const next={...snap,snapshotId,context:{...snap.context,at:x.at},commitments,agreements,needs};
+    if(v.jointTerms.length)receipt.jointObligations=structuredClone(v.jointTerms);
     if(partition){
       Object.assign(receipt,{partitionPlanId:partition.planId,partitionIndex:partition.index});
       // Conservar la versión consentida de las líneas y la realmente consumida.
@@ -433,6 +439,7 @@ class ReferenceState {
     if(!ReferenceState.valid(s))return null;
     const snap=s.#record.snapshot;
     try{const p=inspectPartitionPlan(m);if(m.assetId!==snap.assetId||m.profile!==snap.profile||m.scopeId!==snap.context.scenarioId||m.projectId!==snap.context.projectId||m.unitId!==snap.context.unitId)return null;
+      const joint=indexJointObligations(snap.jointObligations??[],snap.needs);if(!joint||!jointPartitionOK(joint,m.lines))return null;
       const order=referencePartitionOrder(m,index,snap.snapshotId);
       // Sólo cuentan efectos aplicados del mismo plan; cada hijo incrementa una vez
       // cada compromiso tocado. Ninguna modificación ajena queda absorbida.

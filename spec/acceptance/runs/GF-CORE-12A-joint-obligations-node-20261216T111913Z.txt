@@ -1,0 +1,17 @@
+✔ 12A grupos: constitución cerrada, identidad, pertenencia exclusiva y cobertura íntegra (6.316263ms)
+✔ 12A grupos: selección explícita conjunta, insuficiencia y distinción de capacidad económica (7.631043ms)
+✔ 12A grupos: SP rechaza orden parcial directa incluso sin AE, y aplica íntegra con recibo (4.226904ms)
+✔ 12A grupos: Partitionable rechaza división y omisión; hijo conjunto e independiente aplicables (9.403048ms)
+✔ 12A grupos: 17 miembros factibles pero no ejecutables en 16 líneas; no degradación (11.93252ms)
+✔ 12A grupos: lectura institucional conserva relación y propuesta no admite dividirla (7.058325ms)
+✔ 12A grupos: puerto parametrizado conserva definición; no afecta recuperación (2.950942ms)
+✔ 12A grupos: residual cero conserva pertenencia y términos; revisión invalida consentimiento (3.969032ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 142.922632
+EXIT_CODE=0

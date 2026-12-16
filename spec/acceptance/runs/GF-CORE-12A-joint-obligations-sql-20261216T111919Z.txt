@@ -1,0 +1,11 @@
+PG_VERSION=17.12 (Debian 17.12-1.pgdg13+1)
+PASS 12A SQL 1 migración, consentimiento anterior y permisos privados
+PASS 12A SQL 2 constitución, alcance, solapamiento, rollback y perfil histórico
+PASS 12A SQL 3 selección conjunta y liquidación Atomic; omisión rechazada sin efectos
+PASS 12A SQL 4 Partitionable: división y omisión rechazadas; hijo conjunto y capital compartido
+PASS 12A SQL 5 factibilidad de 17 miembros, capacidad Atomic, recuperación sin veto
+PASS 12A SQL 6 residual cero, términos vinculados y consentimiento anterior inválido
+PASS 12A SQL 7 carrera de órdenes conjuntas, un ganador y conservación
+PASS 10C contenedor y volumen descartables eliminados
+PASS 12A SQL 7/7 grupos obligaciones conjuntas; no aceptación de producción
+EXIT_CODE=0
