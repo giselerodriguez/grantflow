@@ -30,10 +30,10 @@ test('12A Partitionable: manifiesto canónico conserva cada línea, importes y a
  for(const mut of [x=>x.atomicity='Atomic',x=>x.lines[1].partition='2',x=>x.lines[1].line=x.lines[0].line,x=>x.lines.reverse(),x=>x.lines[0].line.amount='05',x=>x.lines[0].line.amount='5\n',x=>x.lines[0].line.amount='18446744073709551616',x=>x.lines[0].line.extra=true]){const bad=structuredClone(m);mut(bad);assert.throws(()=>inspectPartitionPlan(bad),TypeError);}
  const changed=structuredClone(m);changed.lines[1].line.amount='4';changed.lines[1].line.recognizedQuanta='24';assert.notEqual(inspectPartitionPlan(changed).planId,d.planId);
 });
-test('12A Partitionable: 17 líneas explícitas; no se divide por debajo de una necesidad ni compromiso',()=>{
+test('12A Partitionable: 17 líneas explícitas; necesidad indivisible y versión base común del compromiso',()=>{
  const s=funded(),base=line(s,'C','N'),ls=Array.from({length:17},(_,i)=>({...base,commitmentId:`C${String(i).padStart(2,'0')}`,needId:`N${i}`}));
  const m=plan(s,ls,[ls.slice(0,16).map(pair),ls.slice(16).map(pair)]);assert.deepEqual(inspectPartitionPlan(m).children.map(x=>x.lines.length),[16,1]);
- const sharedNeed=[base,{...base,commitmentId:'D'}],sharedCapital=[base,{...base,needId:'E'}];assert.throws(()=>plan(s,sharedNeed),TypeError);assert.throws(()=>plan(s,sharedCapital),TypeError);
+ const sharedNeed=[base,{...base,commitmentId:'D'}],sharedCapital=[base,{...base,needId:'E'}];assert.throws(()=>plan(s,sharedNeed),TypeError);assert.equal(inspectPartitionPlan(plan(s,sharedCapital)).children.length,2);assert.throws(()=>plan(s,[base,{...sharedCapital[1],commitmentVersion:2n}]),TypeError);
  const many=Array.from({length:257},(_,i)=>({...base,commitmentId:`Z${i}`,needId:`Z${i}`}));assert.throws(()=>plan(s,many),TypeError);
 });
 test('12A Partitionable: dos hijos consentidos, orden independiente, FULL_REQUIRED y conservación; no ejecución Atomic encubierta',()=>{

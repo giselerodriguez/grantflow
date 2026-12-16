@@ -1,0 +1,10 @@
+PG_VERSION=17.12 (Debian 17.12-1.pgdg13+1)
+PASS 12A SQL 1 migración conserva consentimientos y manifiestos anteriores; helper privado
+PASS 12A SQL 2 compromiso compartido, ambos órdenes, consentimiento previo y posterior, trazabilidad y retry
+PASS 12A SQL 3 saldo, máximo compartido y recuperación sin reserva global
+PASS 12A SQL 4 gasto ajeno, ampliación, versiones mixtas/futuras y elusión Atomic rechazados
+PASS 12A SQL 5 carrera de hijos sobre el mismo compromiso y rebase
+PASS 12A SQL 6 liquidación 17 líneas, un compromiso, versión por hijo y checkpoint
+PASS 10C contenedor y volumen descartables eliminados
+PASS 12A SQL 6/6 grupos compromiso compartido; no aceptación de producción
+EXIT_CODE=0

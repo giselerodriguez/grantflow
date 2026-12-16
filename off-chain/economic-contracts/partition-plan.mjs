@@ -18,14 +18,17 @@ export const reservedPartitionId=x=>typeof x==='string'&&x.startsWith(PARTITION_
 // El manifiesto contiene las líneas originales una vez; cada índice pertenece a un único hijo.
 export function inspectPartitionPlan(m){
  if(!shape(m,[...header,'atomicity','lines'])||m.profile!=='dual-adaptive/v2'||m.atomicity!=='Partitionable'||!['scopeId','projectId','unitId','assetId','rateEvidenceId'].every(k=>id(m[k]))||!['at','validUntil','rateVersion'].every(k=>dec(m[k],U64,k==='rateVersion'?1n:0n))||BigInt(m.at)>=BigInt(m.validUntil)||!dense(m.lines,PARTITION_LIMITS.lines)||m.lines.length<2)fail();
- const children=[],commitmentGroup=new Map(),needGroup=new Map(),rows=[];let previous=null;
+ const children=[],commitmentBase=new Map(),needGroup=new Map(),rows=[];let previous=null;
  for(const x of m.lines){
   if(!shape(x,['partition','line'])||!dec(x.partition,255n)||!shape(x.line,fields))fail();
   const l=x.line;for(const k of fields){if(integers.has(k)?!dec(l[k],k==='amount'?U64:U256,1n):!id(l[k]))fail();}
   if(previous&&pairCmp(previous,l)>=0)fail();previous=l;
   const i=Number(x.partition);if(i>children.length)fail();if(i===children.length)children.push([]);
   const c=children[i];if(c.length>=PARTITION_LIMITS.childLines)fail();
-  for(const [map,key] of [[commitmentGroup,l.commitmentId],[needGroup,l.needId]]){if(map.has(key)&&map.get(key)!==i)fail();map.set(key,i);}
+  // Una necesidad completa permanece en un hijo. Un compromiso puede compartirse,
+  // pero todas sus líneas deben vincular la misma versión inicial consentida.
+  if(needGroup.has(l.needId)&&needGroup.get(l.needId)!==i)fail();needGroup.set(l.needId,i);
+  if(commitmentBase.has(l.commitmentId)&&commitmentBase.get(l.commitmentId)!==l.commitmentVersion)fail();commitmentBase.set(l.commitmentId,l.commitmentVersion);
   c.push(Object.fromEntries(fields.map(k=>[k,l[k]])));rows.push([x.partition,...fields.map(k=>l[k])].join('|'));
  }
  if(children.length<2||children.length>PARTITION_LIMITS.children)fail();

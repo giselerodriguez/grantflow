@@ -1,0 +1,14 @@
+✔ 12A compromiso compartido: ambos órdenes y consentimiento original, versión efectiva trazable (13.83856ms)
+✔ 12A compromiso compartido: 17 necesidades, 16+1, incremento por hijo no por línea (8.414311ms)
+✔ 12A compromiso compartido: gasto ajeno y ampliación invalidan versión aunque exista saldo (5.830943ms)
+✔ 12A compromiso compartido: saldo y máximos no reservados, rechazo conserva primer hijo (5.789076ms)
+✔ 12A compromiso compartido: versiones incoherentes, futuras, alteración del plan y ruta Atomic (2.304665ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 114.528587
+EXIT_CODE=0

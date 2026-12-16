@@ -108,7 +108,7 @@ function evidenceIds(r) {
 const commitmentTerms = ({version,disbursed,returned,remaining,...terms}) => terms;
 const agreementTerms = ({spent,categories,needs,...terms}) => ({...terms,categories:categories.map(({spent,...row})=>row),needs:needs.map(({spent,...row})=>row)});
 const needTerms = ({paid,...terms}) => terms;
-function validateSettlement(r,x) {
+function validateSettlement(r,x,partition=null) {
   const snap=r.snapshot,c=snap.context,p=snap.project;
   if(!shape(x,[...scope,'mode','expectedSnapshotId','at','orderId','atomicity','lines','rateVersion','rateEvidenceId','validUntil']) || !same(x,c) || x.mode!=='Hypothetical' || x.atomicity!=='Atomic' || x.expectedSnapshotId!==snap.snapshotId || !id(x.orderId) || !uint(x.at) || x.at<c.at || !dense(x.lines,DUAL_LIMITS.lines) || !x.lines.length) return rejected('order_shape_scope_or_head');
   if(p.phase!=='Open' || !active(p,x.at)) return rejected('project_window');
@@ -134,7 +134,7 @@ function validateSettlement(r,x) {
     const v=n.valuation,u=n.authorization;
     if(!valid(v) || !valid(u) || u.valuationVersion!==v.version || u.valuationEvidenceId!==v.evidenceId) return rejected('valuation_or_authorization_window_binding');
     const b=recognize(k,l.amount);
-    if(b===null||b!==l.recognizedQuanta||l.commitmentVersion!==i.version||l.agreementVersion!==a.version||l.agreementEvidenceId!==a.evidenceId||l.valuationVersion!==v.version||l.valuationEvidenceId!==v.evidenceId||l.authorizationVersion!==u.version||l.authorizationEvidenceId!==u.evidenceId)return rejected('dual_line_binding_or_conversion');
+    if(b===null||b!==l.recognizedQuanta||(partition?partition.versions.get(l.commitmentId):l.commitmentVersion)!==i.version||l.agreementVersion!==a.version||l.agreementEvidenceId!==a.evidenceId||l.valuationVersion!==v.version||l.valuationEvidenceId!==v.evidenceId||l.authorizationVersion!==u.version||l.authorizationEvidenceId!==u.evidenceId)return rejected('dual_line_binding_or_conversion');
     if(!scopes.has(a)) scopes.set(a,{categories:new Map(a.categories.map(k=>[k.categoryId,k])),needs:new Map(a.needs.map(k=>[k.needId,k]))});
     const rows=scopes.get(a), cat=rows.categories.get(n.categoryId), need=rows.needs.get(n.needId);
     if(!cat || !need || need.categoryId!==n.categoryId || restricted.get(a.agreementId)?.categories.has(n.categoryId) || restricted.get(a.agreementId)?.needs.has(n.needId)) return rejected('ineligible_line');
@@ -164,7 +164,7 @@ function validateSettlement(r,x) {
   const {expectedSnapshotId,...order}=x;
   const contributions=new Map(r.hypotheses.filter(h=>h.kind==='HypotheticalContribution').map(h=>[h.commitmentId,h.digest]));
   const chargedAgreements=new Set([...charges.keys()].map(a=>a.agreementId));
-  const intentDigest=digest(r.hypotheses[0].digest,SETTLEMENT_INTENT_VERSION,{order:{...order,lines},profile:snap.profile,project:p,denomination:r.denomination,commitments:sortRows(debit,'commitmentId').map(i=>({terms:commitmentTerms(i),origin:contributions.get(i.commitmentId)})),agreements:sortRows(charges,'agreementId').map(agreementTerms),needs:sortRows(credit,'needId').map(needTerms),requiredActors,rate:snap.rate,financialRules:snap.financialRules.filter(z=>chargedAgreements.has(z.rule.agreementId))});
+  const intentDigest=digest(r.hypotheses[0].digest,SETTLEMENT_INTENT_VERSION,{order:{...order,lines},profile:snap.profile,project:p,denomination:r.denomination,commitments:sortRows(debit,'commitmentId').map(i=>({terms:commitmentTerms(partition?{...i,recognized:i.recognized-(partition.recognized.get(i.commitmentId)??0n)}:i),origin:contributions.get(i.commitmentId)})),agreements:sortRows(charges,'agreementId').map(agreementTerms),needs:sortRows(credit,'needId').map(needTerms),requiredActors,rate:snap.rate,financialRules:snap.financialRules.filter(z=>chargedAgreements.has(z.rule.agreementId))});
   const total=[...debit.values()].reduce((a,b)=>a+b,0n);
   return {status:'Prepared',intentDigest,requiredActors,total,lines,debit,credit,charges,categoryCharges,needCharges,recipients,recognized,recognizedTotal:k*total,k};
 }
@@ -399,7 +399,7 @@ class ReferenceState {
   static #prepare(s,x,partition) {
     if(!ReferenceState.valid(s)) return rejected('reference_state_required');
     if(reservedPartitionId(x?.orderId)&&partition===null)return rejected('partition_manifest_required');
-    const v=validateSettlement(s.#record,x);
+    const v=validateSettlement(s.#record,x,partition);
     if(v.status==='Rejected') return v;
     return {status:'Prepared',intentDigest:v.intentDigest,requiredActors:v.requiredActors,total:v.total,recognizedTotal:v.recognizedTotal,k:v.k,effectiveAuthorization:false};
   }
@@ -407,7 +407,7 @@ class ReferenceState {
   static #settle(s,x,evidence,partition) {
     if(!ReferenceState.valid(s)) return rejected('reference_state_required');
     if(reservedPartitionId(x?.orderId)&&partition===null)return rejected('partition_manifest_required');
-    const r=s.#record,snap=r.snapshot,v=validateSettlement(r,x);
+    const r=s.#record,snap=r.snapshot,v=validateSettlement(r,x,partition);
     if(v.status==='Rejected') return v;
     const consents=validateEvidence(r,v,evidence);
     if(!consents) return rejected('settlement_consent');
@@ -419,7 +419,12 @@ class ReferenceState {
     const snapshotId=`spref-${hash}`;
     const receipt={kind:'HypotheticalSettlement',mode:'Hypothetical',profile:snap.profile,scenarioId:x.scenarioId,projectId:x.projectId,unitId:x.unitId,assetId:r.denomination.assetId,atomicity:x.atomicity,orderId:x.orderId,at:x.at,previousSnapshotId:snap.snapshotId,snapshotId,intentDigest:v.intentDigest,lines:v.lines,evidence:consents,total:v.total,recognizedTotal:v.recognizedTotal,k:v.k,Q:snap.Q,rate:structuredClone(snap.rate),validUntil:x.validUntil,payments:[...v.recipients].sort(([a],[b])=>cmp(a,b)).map(([recipientId,amount])=>({recipientId,amount})),effectiveAuthorization:false};
     const next={...snap,snapshotId,context:{...snap.context,at:x.at},commitments,agreements,needs};
-    if(partition)Object.assign(receipt,{partitionPlanId:partition.planId,partitionIndex:partition.index});
+    if(partition){
+      Object.assign(receipt,{partitionPlanId:partition.planId,partitionIndex:partition.index});
+      // Conservar la versión consentida de las líneas y la realmente consumida.
+      if(v.lines.some(l=>partition.versions.get(l.commitmentId)!==l.commitmentVersion))
+        receipt.commitmentExecutionVersions=[...partition.versions].map(([commitmentId,version])=>({commitmentId,version}));
+    }
     const plans=partition&&!r.partitionPlans?.some(p=>p.planId===partition.planId)?[...(r.partitionPlans??[]),{planId:partition.planId,manifest:structuredClone(partition.manifest)}]:(r.partitionPlans??[]);
     const successor=new ReferenceState(token,{...r,partitionPlans:plans,snapshot:next,settlements:[...history(r),receipt],historicalLines:(r.historicalLines??0)+v.lines.length,historicalEvidence:(r.historicalEvidence??0)+consents.length});
     return {...applied(successor,snapshotId),receipt:structuredClone(receipt)};
@@ -428,7 +433,15 @@ class ReferenceState {
     if(!ReferenceState.valid(s))return null;
     const snap=s.#record.snapshot;
     try{const p=inspectPartitionPlan(m);if(m.assetId!==snap.assetId||m.profile!==snap.profile||m.scopeId!==snap.context.scenarioId||m.projectId!==snap.context.projectId||m.unitId!==snap.context.unitId)return null;
-      return {planId:p.planId,index,manifest:m,order:referencePartitionOrder(m,index,snap.snapshotId)};
+      const order=referencePartitionOrder(m,index,snap.snapshotId);
+      // Sólo cuentan efectos aplicados del mismo plan; cada hijo incrementa una vez
+      // cada compromiso tocado. Ninguna modificación ajena queda absorbida.
+      const versions=new Map(order.lines.map(l=>[l.commitmentId,l.commitmentVersion])),recognized=new Map();
+      for(const receipt of history(s.#record))if(receipt.partitionPlanId===p.planId){
+        for(const cid of new Set(receipt.lines.map(l=>l.commitmentId)))if(versions.has(cid))versions.set(cid,versions.get(cid)+1n);
+        for(const l of receipt.lines)if(versions.has(l.commitmentId))add(recognized,l.commitmentId,l.recognizedQuanta);
+      }
+      return {planId:p.planId,index,manifest:m,order,versions,recognized};
     }catch(e){if(e instanceof TypeError)return null;throw e;}
   }
   static preparePartition(s,m,index,expectedSnapshotId){

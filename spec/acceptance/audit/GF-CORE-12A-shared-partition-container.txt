@@ -1,0 +1,136 @@
+BASE_COMMIT_DECLARED=88e07f987b00901daef2febd8bab2b48f840a0e7
+NODE_VERSION=v22.16.0
+NEW CASES
+✔ 12A compromiso compartido: ambos órdenes y consentimiento original, versión efectiva trazable (20.54779ms)
+✔ 12A compromiso compartido: 17 necesidades, 16+1, incremento por hijo no por línea (20.490383ms)
+✔ 12A compromiso compartido: gasto ajeno y ampliación invalidan versión aunque exista saldo (7.007465ms)
+✔ 12A compromiso compartido: saldo y máximos no reservados, rechazo conserva primer hijo (5.887919ms)
+✔ 12A compromiso compartido: versiones incoherentes, futuras, alteración del plan y ruta Atomic (3.069633ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 189.58046
+
+REGRESSION_NOT_NEW=eligibility
+✔ 12A: nuevo perfil y activo explícito; estado e historial anteriores no se reinterpretan (19.171909ms)
+✔ 12A: la delegación de máximos no concede nuevas categorías ni relaciones (7.575981ms)
+✔ 12A: titulares directos amplían elegibilidad; AE y liquidación posterior conservan histórico (12.980223ms)
+✔ 12A: rechazo independiente de delegados, consentimiento parcial, contenido adulterado, replay y evidencia de ingreso (6.264957ms)
+✔ 12A: no borra ámbitos ni consumos, no cambia máximos previos ni acepta destino inexistente (1.843277ms)
+✔ 12A: revisión ordinaria de máximos conserva delegación y acumulados (2.683171ms)
+✔ 12A: ausencia de política no crea delegación; titular directo único (2.123499ms)
+✔ 12A: puertos SQL sucesores parametrizados y exactos; sin ejecución ante forma inválida (2.19091ms)
+✔ 12A: lectura contable simulada al planificador sucesor, sin confundir propuesta con ejecución (2.815191ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 166.180678
+
+REGRESSION_NOT_NEW=settlement-consent
+✔ 12A: cambio ajeno de valoración conserva intención y consentimiento, pero no la cabeza de ejecución (11.034562ms)
+✔ 12A: regla pertinente revisada exige consentimiento nuevo aunque el importe aún sea admisible (4.555192ms)
+✔ 12A: valoración pertinente sustituida no queda revalidada por actualizar cabeza (1.793922ms)
+✔ 12A: importe o ventana modificados requieren consentimiento nuevo aun con cabeza correcta (3.222134ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 95.682244
+
+REGRESSION_NOT_NEW=eligibility-status
+✔ 12A: restricción explícita de categoría conserva máximos, consumo e histórico; AE y SP excluyen destino (22.14028ms)
+✔ 12A: delegado de máximos no habilita destinos y rehabilitar categoría no rehabilita necesidad bloqueada (15.981803ms)
+✔ 12A: restricción rechaza facultades insuficientes, alcance adulterado, duplicados, replay y no-op (5.346523ms)
+✔ 12A: el consentimiento previo no revive tras restringir y rehabilitar (3.889419ms)
+✔ 12A: titulares directos pueden revisar máximos sin delegación vigente; ausencia no concede facultades a terceros (6.83164ms)
+✔ 12A: ninguna restricción bloquea retiro vencido ni crea saldo; ramas aisladas (2.863023ms)
+✔ 12A: proyección rechaza observaciones de restricciones inválidas; puerto acepta sólo DTO explícito parametrizado (6.932732ms)
+✔ 12A: planificador institucional interpreta restricciones sin confundirlas con máximos ni transferencias (2.959838ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 154.162621
+
+REGRESSION_NOT_NEW=agreement-mandates
+✔ 12A mandatos: creación sin política previa por titular, sin introducir cotitulares (18.750353ms)
+✔ 12A mandatos: ampliación y restricción requieren facultades distintas, sin escalamiento de máximos (13.429018ms)
+✔ 12A mandatos: renovación exige todos los titulares directos; se rechazan facultades desconocidas, identidad alterada y duplicados (5.155706ms)
+✔ 12A mandatos: revocación unilateral sólo sustrae grants propios; reotorgar no revive evidencia antigua (6.469876ms)
+✔ 12A mandatos: revocación total conserva cotitulares, permite vía directa y recuperación (4.141929ms)
+✔ 12A mandatos: vigencia semiabierta y concesión parcial no autorizan; revocar tras vencimiento no renueva (3.829408ms)
+✔ 12A mandatos: las ramas y la contabilidad no se mutan por gestionar delegaciones (1.669745ms)
+✔ 12A mandatos: puerto parametrizado y DTO cerrado para revisión y revocación (1.268261ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 133.328359
+
+REGRESSION_NOT_NEW=consent-lifecycle
+✔ 12A ciclo: preparar sin ejecutar no agrega recibos ni consume capacidad económica (97.529316ms)
+✔ 12A ciclo: evidencia aplicada no se reutiliza entre familias de operaciones (1.67242ms)
+✔ 12A ciclo: puertos de cancelación, expiración y observación estrictamente parametrizados (1.083562ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 167.883038
+
+REGRESSION_NOT_NEW=partitionable
+✔ 12A Partitionable: manifiesto canónico conserva cada línea, importes y asignación; sin omisiones ni duplicados (12.150162ms)
+✔ 12A Partitionable: 17 líneas explícitas; necesidad indivisible y versión base común del compromiso (7.973621ms)
+✔ 12A Partitionable: dos hijos consentidos, orden independiente, FULL_REQUIRED y conservación; no ejecución Atomic encubierta (11.435985ms)
+✔ 12A Partitionable: evidencia ajena, plan alterado, ámbito y fragmento FULL_REQUIRED rechazados (6.01467ms)
+✔ 12A Partitionable: no reserva global; máximo compartido vuelve a comprobarse y el hijo anterior no se revierte (4.543564ms)
+✔ 12A Partitionable: cierre y devolución siguen disponibles tras ejecución parcial (3.322184ms)
+✔ 12A Partitionable: puerto cerrado y parametrizado, sin ejecutar ante selección inválida (2.611704ms)
+✔ 12A Partitionable: propuesta AE explícita preserva todas las líneas, nunca degrada Atomic (18.160315ms)
+✔ 12A Partitionable: liquidación real hipotética de 17 líneas en hijos 16+1, checkpoint independiente (13.952386ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 174.539344
+
+REGRESSION_NOT_NEW=initial-mandates
+✔ 12A constitución: dos titulares sin mandatos, vía directa sin revisión ficticia (7.26357ms)
+✔ 12A constitución: concesión parcial no autoriza; múltiples facultades explícitas sí (3.548185ms)
+✔ 12A constitución: versión inicial 1 y rechazo de actores o facultades inválidos (3.156906ms)
+✔ 12A constitución: identidad de política única por proyecto (0.516017ms)
+✔ 12A constitución: puerto parametrizado conserva titulares y facultades explícitos (3.598571ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 91.558852
+
+SQL_RUNNER_SYNTAX_AND_FIXTURE_IMPORT=PASS
+SQL_REAL=NOT_EXECUTED
+EXIT_CODE=0
