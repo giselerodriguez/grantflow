@@ -1,0 +1,45 @@
+CORE-12B.1 frontera de sesión — autoría
+Base: 0259f4188fbd20356c1d4802b5897209a6a51eb7
+2273 rutas declaradas; 2271 bytes contrastados (incluye 4 versiones anteriores). Log exitoso 016 reconstruido con hash exacto. Dos logs fallidos no disponibles localmente, hashes acreditados por terminal y verificación obligatoria WSL:
+spec/acceptance/runs/GF-CORE-12B1-evidence-guard-sql-20261216T130312Z.txt
+spec/acceptance/runs/GF-CORE-12B1-rls-sql-20261216T145426Z.txt
+
+Node nuevo (pool simulado, HTTP/OIDC local real):
+✔ 12B.1 sesión: puerto v2, pools separados, scope y contexto por solicitud (5.465945ms)
+✔ 12B.1 sesión: baja y reactivación no rehabilitan cookie anterior (1.357105ms)
+✔ 12B.1 conexión: contexto sucio, rol adicional, transacción residual y expiración rechazan antes de operación (2.399272ms)
+✔ 12B.1 conexión: commit incierto, rollback confirmado y socket se descartan sin retry (1.541759ms)
+✔ 12B.1 HTTP real con proveedor OIDC local: sesión ligada a epoch, rutas cerradas y baja (286.45098ms)
+✔ 12B.1 preflight del login: privilegios directos y funciones adicionales rechazados (3.906995ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 437.207226
+
+Regresión HTTP laboratorio por archivo:
+✔ F1 discovery rejects issuer mismatch, unsafe endpoints and missing S256 (128.077486ms)
+✔ F1 OIDC code PKCE, signed claims, stable principal, no tokens and session rotation (363.735526ms)
+✔ F1 rejects forged signature, nonce, issuer, audience, azp, expiration and alg (309.836181ms)
+✔ F1 one-use browser-bound state and callback issuer are required (208.610672ms)
+✔ F1 session expires, logout needs exact Origin and cannot use bearer identity (227.134564ms)
+✔ F1 strict route, scope, canonical arguments, content type and Origin before gateway (310.551603ms)
+✔ F1 mapping distinguishes authorization, saturation and uncertain commit; no implicit retry (155.496233ms)
+✔ F1 heavy admission has no queue and preserves light requests (118.739374ms)
+✔ F1 raw archive input/output preserves full byte boundary and digest (643.648202ms)
+✔ F1 disconnect does not release mutation admission early or abandon in-flight work (1510.672451ms)
+✔ F1 login/session capacities and cancellation are bounded without eviction (1.966023ms)
+✔ F1 HTTP signed session bridge preserves stable issuer/subject, fixed capability and five SQL trips (97.651201ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4179.431642
+
+Sintaxis JS, Python y YAML comprobadas. PostgreSQL, driver pg real y CI NO ejecutados en autoría. Sin aceptación productiva.

@@ -5,6 +5,7 @@ import {AuthorityDenied} from '../persistence-postgres/authority-transaction.mjs
 import {ComputeUnavailable} from '../persistence-postgres/compute-executor.mjs';
 import {CommitOutcomeUnknown} from '../persistence-postgres/writer-connection.mjs';
 import {HTTPError,createSessions} from './session.mjs';
+import {financialRoutes} from '../settlement-postgres/session-gateway-v2.mjs';
 const MAX=16*1024*1024;
 const uuid=s=>typeof s==='string'&&/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/.test(s);
 const hash=s=>typeof s==='string'&&/^[a-f0-9]{64}$/.test(s);
@@ -54,13 +55,14 @@ const security={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','X
 const landing=Buffer.from('<!doctype html><html lang="es"><meta charset="utf-8"><title>GrantFlow institucional</title><h1>GrantFlow — laboratorio institucional</h1><p>Sin liquidación financiera efectiva.</p><p><a href="/auth/login">Iniciar sesión</a> · <a href="/api/institutional/v1/session">Consultar sesión</a></p></html>');
 // Perfil exclusivamente loopback. TLS directo opcional; no confianza en cabeceras de proxy.
 export const INSTITUTIONAL_ADMISSION_LIMITS=Object.freeze({light:8,page:4,heavy:1});
-export function createInstitutionalServer({origin,oidc,execute,staticFiles=new Map([['/',{bytes:landing,type:'text/html; charset=utf-8'}]]),limits=INSTITUTIONAL_ADMISSION_LIMITS,clock,tls}){
+export function createInstitutionalServer({origin,oidc,execute,staticFiles=new Map([['/',{bytes:landing,type:'text/html; charset=utf-8'}]]),limits=INSTITUTIONAL_ADMISSION_LIMITS,clock,tls,financial=null}){
  const url=new URL(origin),secure=url.protocol==='https:';if(url.origin!==origin||url.hostname!=='127.0.0.1'||!url.port||(!secure&&url.protocol!=='http:')||secure!==!!tls)throw Error('institutional_loopback_required');
  if(secure&&(!shape(tls,['key','cert'])||!Buffer.isBuffer(tls.key)||!Buffer.isBuffer(tls.cert)))throw Error('institutional_tls_configuration');
  const prefix=secure?'__Host-':'',sessionName=prefix+'gf_institutional_session',pendingName=prefix+'gf_institutional_login';
  const cookieValue=(name,value,maxAge)=>`${name}=${value}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${maxAge}${secure?'; Secure':''}`;
  for(const k of ['light','page','heavy'])if(!Number.isInteger(limits[k])||limits[k]<1||limits[k]>INSTITUTIONAL_ADMISSION_LIMITS[k])throw Error('admission_configuration');
- const session=createSessions({oidc,...(clock?{clock}:{})}),active={light:0,page:0,heavy:0},jobs=new Set();let closing=false;
+ if(financial&&(!financial.bindPrincipal||!financial.validateSession||!financial.execute))throw Error('financial_gateway_required');
+ const session=createSessions({oidc,...(clock?{clock}:{}),...(financial?{bindPrincipal:financial.bindPrincipal}:{})}),active={light:0,page:0,heavy:0},jobs=new Set();let closing=false;
  function send(res,status,bytes,headers={}){if(res.destroyed)return Promise.resolve();return new Promise(resolve=>{res.once('finish',resolve);res.once('close',resolve);res.writeHead(status,{...security,'Content-Length':bytes.length,...headers});res.end(bytes);});}
  const json=(res,status,value,headers={})=>send(res,status,encodeCanonical(value),{'Content-Type':'application/json; charset=utf-8',...headers});
  const redirect=(res,target,cookies)=>send(res,303,Buffer.alloc(0),{Location:target,'Set-Cookie':cookies});
@@ -83,8 +85,23 @@ export function createInstitutionalServer({origin,oidc,execute,staticFiles=new M
    }
    if(target.search)fail(400,'unexpected_query');
    if(method==='POST'&&path==='/auth/logout'){if(req.headers['x-gf-principal']!==undefined&&session.get(sid)?.principal!==req.headers['x-gf-principal'])fail(409,'session_changed');if(req.headers['transfer-encoding']||Number(req.headers['content-length']??0)!==0)fail(400,'unexpected_body');session.logout(sid,pid);return await json(res,200,{status:'logged_out'},{'Set-Cookie':[cookieValue(sessionName,'',0),cookieValue(pendingName,'',0)]});}
-   if(method==='GET'&&staticFiles.has(path)){const file=staticFiles.get(path);return await send(res,200,file.bytes,{'Content-Type':file.type});}
-   if(method==='GET'&&path==='/api/institutional/v1/session'){const who=session.get(sid);if(!who)fail(401,'authentication_required');return await json(res,200,{principal:who.principal,expires:who.expires,mode:'Hypothetical',effectiveAuthorization:false});}
+   if(method==='GET'&&staticFiles.has(path)){const file=financial&&path==='/'?{bytes:Buffer.from('<!doctype html><html lang="es"><meta charset="utf-8"><title>GrantFlow financiero</title><h1>GrantFlow — contabilidad institucional</h1><p>Sin prueba de transferencia externa.</p><p><a href="/auth/login">Iniciar sesión</a> · <a href="/api/institutional/v1/session">Consultar sesión</a></p></html>'),type:'text/html; charset=utf-8'}:staticFiles.get(path);return await send(res,200,file.bytes,{'Content-Type':file.type});}
+   if(method==='GET'&&path==='/api/institutional/v1/session'){const who=session.get(sid);if(!who)fail(401,'authentication_required');if(financial){if(active.light>=limits.light)fail(503,'admission_busy');active.light++;kind='light';try{await financial.validateSession(who);}catch(e){if(e instanceof AuthorityDenied){session.logout(sid,pid);fail(401,'authentication_required');}throw e;}if(session.get(sid)!==who)fail(401,'authentication_required');}return await json(res,200,{principal:who.principal,expires:who.expires,mode:financial?'InstitutionalAccounting':'Hypothetical',effectiveAuthorization:false});}
+   if(financial){
+     const match=/^\/api\/financial\/v2\/workspaces\/([A-Za-z0-9._:-]{1,128})\/([A-Za-z]+)$/.exec(path);
+     if(!match||!Object.hasOwn(financialRoutes,match[2]))fail(404,'route_not_found');
+     if(method!=='POST')fail(405,'method_not_allowed');
+     const who=session.get(sid);if(!who)fail(401,'authentication_required');
+     if(req.headers['x-gf-principal']!==undefined&&req.headers['x-gf-principal']!==who.principal)fail(409,'session_changed');
+     const [,workspace,action]=match,route=financialRoutes[action],k=route.heavy?'heavy':'light';
+     if(active[k]>=limits[k])fail(503,'admission_busy');active[k]++;kind=k;
+     let args;try{args=decodeCanonical(await boundedBody(req,route.heavy?MAX:4096,'application/json'));}catch(e){if(e instanceof HTTPError)throw e;fail(400,'invalid_body');}
+     if(!Array.isArray(args)||args.length!==route.count)fail(400,'invalid_request');
+     if(session.get(sid)!==who)fail(401,'authentication_required');
+     if(req.aborted||res.destroyed)fail(400,'request_aborted');
+     const result=await financial.execute(who,workspace,action,args);
+     return await json(res,result===null?404:200,result===null?{error:'not_found'}:result);
+   }
    const match=/^\/api\/institutional\/v1\/workspaces\/([a-f0-9-]{36})\/([A-Za-z]+)$/.exec(path);
    if(!match||!uuid(match[1])||!Object.hasOwn(routes,match[2]))fail(404,'route_not_found');
    if(method!=='POST')fail(405,'method_not_allowed');

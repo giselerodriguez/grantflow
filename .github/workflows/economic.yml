@@ -48,6 +48,12 @@ jobs:
             node --test --test-reporter=spec --test-timeout=60000 "$file"
             echo '::endgroup::'
           done
+      - name: Sesión financiera y regresión HTTP por archivo
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --test --test-reporter=spec --test-timeout=60000 off-chain/tests/gf-core12b1-financial-session.test.mjs
+          node --test --test-reporter=spec --test-timeout=60000 off-chain/institutional-http/tests/http.test.mjs
   postgres:
     name: PostgreSQL / conformidad y autorización
     runs-on: ubuntu-24.04
@@ -84,3 +90,12 @@ jobs:
       - name: Aislamiento financiero RLS y privilegios efectivos
         shell: bash
         run: python3 infra/financial-postgres/test-financial-rls.py
+      - name: Driver PostgreSQL fijado por lockfile existente
+        shell: bash
+        run: |
+          corepack enable pnpm
+          pnpm --dir off-chain/persistence-postgres install --frozen-lockfile
+          git diff --exit-code -- off-chain/persistence-postgres/pnpm-lock.yaml
+      - name: Frontera financiera HTTP/OIDC y PostgreSQL real
+        shell: bash
+        run: python3 infra/financial-postgres/test-financial-session.py

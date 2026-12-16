@@ -1,0 +1,15 @@
+✔ 12B.1 sesión: puerto v2, pools separados, scope y contexto por solicitud (5.228228ms)
+✔ 12B.1 sesión: baja y reactivación no rehabilitan cookie anterior (2.420313ms)
+✔ 12B.1 conexión: contexto sucio, rol adicional, transacción residual y expiración rechazan antes de operación (0.912009ms)
+✔ 12B.1 conexión: commit incierto, rollback confirmado y socket se descartan sin retry (1.215399ms)
+✔ 12B.1 HTTP real con proveedor OIDC local: sesión ligada a epoch, rutas cerradas y baja (136.815612ms)
+✔ 12B.1 preflight del login: privilegios directos y funciones adicionales rechazados (0.473382ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 269.800357
+EXIT_CODE=0

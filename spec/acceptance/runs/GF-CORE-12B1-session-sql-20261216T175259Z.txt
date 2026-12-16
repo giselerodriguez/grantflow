@@ -1,0 +1,8 @@
+PG_VERSION=17.12 (Debian 17.12-1.pgdg13+1)
+PASS 12B.1 sesión SQL 1 migración, generación propia, ACL y preservación
+PASS 12B.1 sesión SQL 2 baja/reactivación no revive generación; otorgamiento explícito
+PASS 12B.1 sesión SQL 3 ambos órdenes de carrera baja/mutación con lock observado
+PASS 12B.1 sesión SQL 4 HTTP/OIDC/pg real, v2, recibo, contexto contaminado descartado y cookie antigua rechazada
+PASS 10C contenedor y volumen descartables eliminados
+PASS 12B.1 sesión 4/4 grupos SQL/HTTP/pg; no aceptación productiva
+EXIT_CODE=0
