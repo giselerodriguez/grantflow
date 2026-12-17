@@ -24,9 +24,10 @@ assert(['object','text'].includes(planningObservation),'benchmark observation fo
 assert(computeMode==='worker'||planningObservation==='object','text requires worker');
 const input=JSON.parse(readFileSync(0,'utf8'));
 assert(/^grantflow-fin10c-[0-9a-f]{32}$/.test(input.container));
-assert(['dense','partition','history'].includes(input.mode));
+assert(['dense','partition','history','integrated'].includes(input.mode));
 assert(Number.isInteger(input.port)&&input.port>0&&input.port<=65535);
 assert.equal(input.database,'grantflow_fin_test');
+if(input.mode==='integrated'){assert(['control','final'].includes(input.variant));assert.equal(computeMode,input.variant==='final'?'worker':'direct');assert.equal(planningObservation,'object');}
 assert.equal(input.reader,'b1_shared_reader');assert.equal(input.writer,'b1_shared_writer');assert.equal(input.admin,'b1_identity_admin');
 const cfg={host:'127.0.0.1',port:input.port,database:input.database,max:4,connectionTimeoutMillis:3000,statement_timeout:15000,lock_timeout:3000,idle_in_transaction_session_timeout:10000};
 const pools=Object.fromEntries(['reader','writer','admin'].map(k=>[k,new pg.Pool({...cfg,user:input[k],password:input.passwords[k],application_name:'gf-bench-'+k,options:`-c search_path=pg_catalog -c row_security=on -c default_transaction_read_only=${k==='reader'?'on':'off'}`})]));
@@ -52,8 +53,16 @@ function runClient(c){return new Promise((resolve,reject)=>{
 const WARM=10,N=200,PROBE=20;
 let p,app,compute,telemetry=null,step='start',origin,cookies={};
 const now=async()=>BigInt((await pools.reader.query('SELECT floor(extract(epoch FROM clock_timestamp())*1000)::text AS now')).rows[0].now);
-const call=async(who,action,args)=>{const r=await fetch(origin+`/api/financial/v2/workspaces/W/${action}`,{method:'POST',signal:AbortSignal.timeout(20000),headers:{Cookie:cookies[who],Origin:origin,'Content-Type':'application/json'},body:encodeCanonical(args)});const v=await read(r);assert.equal(r.status,200);return v;};
+const call=async(who,action,args,status=200,scope='W')=>{const r=await fetch(origin+`/api/financial/v2/workspaces/${scope}/${action}`,{method:'POST',signal:AbortSignal.timeout(20000),headers:{Cookie:cookies[who],Origin:origin,'Content-Type':'application/json'},body:encodeCanonical(args)});const v=await read(r);assert.equal(r.status,status);return v;};
 const operational=(who,kind,command)=>call(who,'executeOperational',op(kind,command));
+// Sólo final integrado: pérdida de respuesta DESPUÉS de COMMIT real, activación dirigida.
+let recoveryTracking=false,faultArmed=false,faultLost=0,faultDiscarded=0,faultMutations=0;
+const faultWriter={async connect(){const c=await pools.writer.connect();if(!recoveryTracking)return c;let target=false;return {
+ on:(...a)=>c.on(...a),removeListener:(...a)=>c.removeListener(...a),release:destroy=>{if(target&&destroy)faultDiscarded++;c.release(destroy);},
+ async query(q,args){if(q.includes('gf_fin.apply_partition(')){const x=JSON.parse(args[0]);if(x.manifest.projectId==='BENCH-RECOVERY-32'&&x.index==='0'){faultMutations++;target=faultArmed;}}
+  const r=await c.query(q,args);if(target&&q==='COMMIT'){assert(faultArmed);faultArmed=false;faultLost++;throw Error('injected_lost_commit_response');}return r;}
+};}};
+
 const admin=(name,args)=>pools.admin.query(`SELECT gf_fin.admin_${name}(${args.map((_,i)=>'$'+(i+1)).join(',')})`,args);
 async function provision(subject,grants){const principal=institutionalPrincipal(p.issuer,subject);await admin('set_principal',[principal,true]);await admin('set_membership',[principal,'U1',true]);for(const [c,a] of grants)await admin('issue_grant',[principal,'U1','W',c,a]);}
 async function login(subject,old=''){const a=await fetch(origin+'/auth/login',{redirect:'manual',headers:{Cookie:old}});assert.equal(a.status,303);const pending=a.headers.getSetCookie()[0].split(';')[0];const b=await fetch(p.authorize(a.headers.get('location'),subject),{redirect:'manual',headers:{Cookie:[pending,old].filter(Boolean).join('; ')}});assert.equal(b.status,303);return b.headers.getSetCookie()[1].split(';')[0];}
@@ -74,16 +83,21 @@ async function phase(name,c,{metrics=true}={}){
  const stat=pgStats();
  emit('GF_EXPANDED_HTTP',{name,metrics,client:result,eventLoop:ev,server:snap?{boundsMs:snap.boundsMs,routes:Object.fromEntries(Object.entries(snap.routes).map(([k,r])=>[k,{...r,stages:Object.fromEntries(Object.entries(r.stages).map(([s,h])=>[s,stageSummary(h)]))}]))}:null});
  emit('GF_EXPANDED_SQL',{name,requests:result.requests,...stat});
+ return result;
+}
+async function seedDense(n,m,project){
+ const f=denseFixture(n,m,project,await now()-1000n);step='dense-seed-'+n;
+  assert.equal((await operational('main','openProject',f.opening)).status,'Configured');assert.equal((await operational('main','configureTerms',f.config)).status,'Configured');
+  for(let i=0;i<m;i++){
+   const who=i?'funder-'+i:'funder';if(i){if(n===64||i>=4||input.mode==='integrated')await provision(subject(i),[['Write',actor(i)],['Consent',actor(i)]]);cookies[who]=await login(subject(i));}
+   const {proof,command}=denseFunding(f,i,await now());assert.equal((await operational('main','accreditIncome',proof)).status,'Accredited');assert.equal((await call(who,'applyIncome',[command])).status,'Accounted');
+  }
+ return f;
 }
 async function dense(){
  await phase('rate-idle-control',{mode:'rate-idle',rate:true,durationMs:6000});
  for(const [n,m] of [[64,4],[128,16]]){
-  const project=`BENCH-DENSE-${n}-${m}`,f=denseFixture(n,m,project,await now()-1000n);step='dense-seed-'+n;
-  assert.equal((await operational('main','openProject',f.opening)).status,'Configured');assert.equal((await operational('main','configureTerms',f.config)).status,'Configured');
-  for(let i=0;i<m;i++){
-   const who=i?'funder-'+i:'funder';if(i){if(n===64||i>=4)await provision(subject(i),[['Write',actor(i)],['Consent',actor(i)]]);cookies[who]=await login(subject(i));}
-   const {proof,command}=denseFunding(f,i,await now());assert.equal((await operational('main','accreditIncome',proof)).status,'Accredited');assert.equal((await call(who,'applyIncome',[command])).status,'Accounted');
-  }
+  const project=`BENCH-DENSE-${n}-${m}`,f=await seedDense(n,m,project);
   const r={mode:'fixed',name:'readPlanning',action:'readPlanning',args:['W',project],expectedNeeds:n,expectedFunders:m,count:N};await warm(r);await phase(`dense-read-${n}-${m}`,r);
   const q=planningRequest(f,await now()),p={mode:'fixed',name:'prepareAllocation',action:'prepareAllocation',args:[q],expectedStatus:'Unsupported',expectedReason:'atomic_line_limit',expectedTotal:BigInt(n),expectedPairs:n*m,count:N};await warm(p);await phase(`dense-prepare-${n}-${m}`,{...p,rate:true});
   const end=await call('main','readCapital',['W',project]);assert.equal(end.head,String(m));assert.equal(end.remaining,String(n));assert.equal(end.disbursed,'0');emit('GF_EXPANDED_ORACLE',{project,needs:n,funders:m,eligiblePairs:n*m,capital:end.capital,head:end.head,remaining:end.remaining});
@@ -113,12 +127,72 @@ async function history(){
  }
 }
 
+async function integrated(){
+ const dense=await seedDense(128,16,'BENCH-DENSE-128-16');
+ const hist=await seed(1,'BENCH-HISTORY',1),hp=hist.opening.projectId;
+ const part=await seed(256,'BENCH-PART-256'),pp=part.opening.projectId;
+ const expire={workspaceId:'W',projectId:hp,executorId:'executor'};
+ const expired={status:'ExpiredBatch',expired:0,pending:0,externalTransfer:false};
+ // 512 registros y cancelaciones reales, excluidos de los tiempos medidos.
+ const dbNow=await now();await runClient({...baseConfig(),mode:'history',fixture:hist,start:0,count:512,clockOffset:Number(dbNow)-Date.now(),minAt:dbNow});
+ const historyRows=JSON.parse(sql("SELECT jsonb_build_object('consents',count(*),'cancelled',count(*) FILTER (WHERE retired_reason='Cancelled'),'pending',count(*) FILTER (WHERE retired_reason IS NULL AND used_at IS NULL)) FROM gf_fin.consent WHERE workspace_id='W' AND project_id='BENCH-HISTORY';"));
+ assert.deepEqual(historyRows,{consents:512,cancelled:512,pending:0});
+ emit('GF_INTEGRATED_HISTORY',historyRows);
+ await phase('integrated-idle',{mode:'rate-idle',rate:true,durationMs:6000});
+ // Calentamiento idéntico, separado de la medición. Nuevas identidades por expiración.
+ const denseSpec={name:'prepareAllocation',action:'prepareAllocation',args:[planningRequest(dense,await now())],who:'main',expectedStatus:'Unsupported',expectedReason:'atomic_line_limit',expectedTotal:128n,expectedPairs:2048};
+ await warm({...denseSpec,mode:'fixed'});
+ const proposal=await call('main','preparePartitionedAllocation',[planningRequest(part,await now()),partitionGroups(part)]);
+ assert.equal(proposal.status,'PreparedPartitionableProposal');assert.equal(proposal.plan.total,256n);assert.equal(proposal.partitions.length,16);
+ const childSteps=partitionSteps(proposal.manifest,1);
+ await phase('integrated-partition',{mode:'steps',rate:true,steps:childSteps});
+ const progress=await call('main','readPartitionProgress',['W',pp,proposal.planId]);assert.equal(progress.planId,proposal.planId);assert.deepEqual(progress.manifest,proposal.manifest);assert.deepEqual(progress.applied.map(x=>x.index),Array.from({length:16},(_,i)=>String(i)));
+ const partCapital=await call('main','readCapital',['W',pp]);assert.equal(partCapital.capital,'256');assert.equal(partCapital.disbursed,'256');assert.equal(partCapital.recognized,'1536');assert.equal(partCapital.remaining,'0');assert.equal(partCapital.head,'17');assert.equal(partCapital.returned,'0');
+ emit('GF_INTEGRATED_PARTITION',{children:16,capital:'256',disbursed:'256',recognized:'1536',remaining:'0',head:'17'});
+ const last=childSteps.at(-1);const recovered=await call('main','reconcileMutation',['W','applyPartition',last.args]);assert.equal(recovered.status,'Confirmed');assert.equal(recovered.receipt.successor,'17');assert.equal(recovered.receipt.externalTransfer,false);
+ // 200 ciclos mixtos: una solicitud pesada admitida por vez, probes a tasa abierta.
+ denseSpec.args=[planningRequest(dense,await now())];const steps=[];
+ for(let i=0;i<N;i++){const key=op('expireConsents',expire);steps.push(denseSpec,{name:'expireConsents',action:'executeOperational',args:key,who:'main',expectedStatus:'ExpiredBatch',expectedExpired:0},{name:'reconcileOperational',action:'reconcileOperational',args:key,who:'main',expectedStatus:'Confirmed',expectedReceipt:expired});}
+ await phase('integrated-mixed',{mode:'steps',rate:true,steps});
+ // Saturación con operaciones de identidad única. Sin reenviar ninguna solicitud.
+ const waveSteps=Array.from({length:N},()=>({name:'expireConsents',action:'executeOperational',args:op('expireConsents',expire),who:'main',expectedStatus:'ExpiredBatch',expectedExpired:0}));
+ const wave=await phase('integrated-saturation',{mode:'waves',rate:true,width:4,steps:waveSteps});
+ assert.equal(wave.dispositions.length,N);assert(wave.dispositions.every(x=>x===200||x===503));const admitted=wave.dispositions.filter(x=>x===200).length;assert(admitted>0&&admitted<N);
+ for(let i=0;i<N;i++){const v=await call('main','reconcileOperational',waveSteps[i].args);assert.deepEqual(v,wave.dispositions[i]===200?{status:'Confirmed',receipt:expired}:{status:'NotObserved'});}
+ const h=await call('main','readCapital',['W',hp]),d=await call('main','readCapital',['W',dense.opening.projectId]);assert.equal(h.head,'1');assert.equal(h.remaining,'1');assert.equal(h.disbursed,'0');assert.equal(d.head,'16');assert.equal(d.remaining,'128');assert.equal(d.disbursed,'0');
+ emit('GF_INTEGRATED_ORACLE',{admitted,busy:N-admitted,confirmed:admitted,notObserved:N-admitted,historyRemaining:h.remaining,denseRemaining:d.remaining,historyHead:h.head,denseHead:d.head});
+ if(input.variant==='final')await integratedRecovery();
+}
+async function integratedRecovery(){
+ step='integrated-recovery';
+ const f=await seed(32,'BENCH-RECOVERY-32'),project=f.opening.projectId;
+ const proposal=await call('main','preparePartitionedAllocation',[planningRequest(f,await now()),partitionGroups(f)]);assert.equal(proposal.status,'PreparedPartitionableProposal');assert.equal(proposal.partitions.length,2);
+ const steps=partitionSteps(proposal.manifest,1),first=steps[2];
+ for(const s of steps.slice(0,2))assert.equal((await call(s.who,s.action,s.args)).status,'Consented');
+ const lookup=['W','applyPartition',first.args];assert.deepEqual(await call('main','reconcileMutation',lookup),{status:'NotObserved'});
+ recoveryTracking=true;faultArmed=true;assert.equal((await call('main',first.action,first.args,503)).error,'commit_outcome_unknown');assert.equal(faultLost,1);assert.equal(faultDiscarded,1);assert.equal(faultMutations,1);assert(!faultArmed);
+ const result=await call('main','reconcileMutation',lookup);assert.equal(result.status,'Confirmed');assert.equal(result.receipt.successor,'2');assert.equal(result.receipt.externalTransfer,false);
+ assert.deepEqual(await call('main','reconcileMutation',['W','applyPartition',[{...first.args[0],expectedHead:2n},first.args[1]]]),{status:'Conflict'});
+ assert.equal((await call('main','reconcileMutation',lookup,403,'W2')).error,'authority_denied');
+ for(const s of steps.slice(3))assert.equal((await call(s.who,s.action,s.args)).status,s.expectedStatus);
+ const c=await call('main','readCapital',['W',project]);assert.equal(c.head,'3');assert.equal(c.remaining,'0');assert.equal(c.disbursed,'32');assert.equal(c.recognized,'192');
+ const principal=institutionalPrincipal(p.issuer,'user-a');await admin('revoke_grant',[principal,'W','OwnReceipt','workspace']);await call('main','reconcileMutation',lookup,403);
+ await admin('set_principal',[principal,false]);await provision('user-a',[['Configure','promoter'],['Read','workspace'],['Execute','executor'],['OwnReceipt','workspace'],['Accredit','source']]);await call('main','reconcileMutation',lookup,403);cookies.main=await login('user-a');assert.deepEqual(await call('main','reconcileMutation',lookup),result);assert.equal(faultMutations,1);
+ emit('GF_INTEGRATED_RECOVERY',{commitLost:faultLost,discarded:faultDiscarded,mutationCalls:faultMutations,confirmed:true,conflict:true,wrongScopeDenied:true,revocationDenied:true,oldEpochDenied:true,restoredReceipt:true,head:c.head,disbursed:c.disbursed,recognized:c.recognized});
+}
+
 try{
  // No se usa configuración de producción, ni se abre el admin al servidor HTTP.
- step='preflight';await validateFinancialPool(pools.reader,'reader');await validateFinancialPool(pools.writer,'writer',{recovery:true,operational:true});p=await provider();origin=`http://127.0.0.1:${await freePort()}`;const oidc=await p.adapter(origin);
+ step='preflight';
+ if(input.mode==='integrated'&&input.variant==='final'){
+  sql('GRANT SELECT ON gf_fin.project TO b1_shared_reader;');
+  try{await assert.rejects(()=>validateFinancialPool(pools.reader,'reader'),e=>e?.constructor?.name==='AuthorityDenied');}finally{sql('REVOKE SELECT ON gf_fin.project FROM b1_shared_reader;');}
+  emit('GF_INTEGRATED_PREFLIGHT_NEGATIVE',{directTableGrantDenied:true});
+ }
+ await validateFinancialPool(pools.reader,'reader');await validateFinancialPool(pools.writer,'writer',{recovery:true,operational:true});if(input.mode==='integrated')emit('GF_INTEGRATED_PREFLIGHT',{reader:true,writer:true,recovery:true,operational:true});p=await provider();origin=`http://127.0.0.1:${await freePort()}`;const oidc=await p.adapter(origin);
  await provision('user-a',[['Configure','promoter'],['Read','workspace'],['Execute','executor'],['OwnReceipt','workspace'],['Accredit','source']]);await provision('user-funder',[['Write','uni'],['Consent','uni']]);await provision('user-approver',[['Consent','auth']]);
  if(computeMode==='worker')compute=createComputeExecutor({profile:'financial',size:1});
- app=createInstitutionalServer({origin,oidc,financial:createFinancialSessionGateway({issuer:p.issuer,readerPool:pools.reader,writerPool:pools.writer,recovery:true,operational:true,compute:compute??null,planningObservation}),telemetry:{begin:()=>telemetry?.begin()}});await app.listen();await refresh();
- emit('GF_EXPANDED_RUNTIME',{mode:input.mode,computeMode,planningObservation,node:process.version,poolMax:cfg.max,heavyAdmission:1,lightAdmission:8,samples:N,warm:WARM,clientModel:'closed-loop financial; scheduled public/session probes 50/s each, cap 4 pending per route, drops explicit',utilityTracked:false});
- await ({dense,partition,history})[input.mode]();console.log('PASS 12B.3 EXPANDED '+input.mode+'; medición local, no aceptación productiva');
+ app=createInstitutionalServer({origin,oidc,financial:createFinancialSessionGateway({issuer:p.issuer,readerPool:pools.reader,writerPool:input.mode==='integrated'&&input.variant==='final'?faultWriter:pools.writer,recovery:true,operational:true,compute:compute??null,planningObservation}),telemetry:{begin:()=>telemetry?.begin()}});await app.listen();await refresh();
+ emit('GF_EXPANDED_RUNTIME',{mode:input.mode,computeMode,planningObservation,node:process.version,poolMax:cfg.max,heavyAdmission:1,lightAdmission:8,samples:N,warm:WARM,clientModel:'closed-loop financial; scheduled public/session probes 50/s each, cap 4 pending per route, drops explicit',utilityTracked:false,...(input.mode==='integrated'?{variant:input.variant}: {})});
+ await ({dense,partition,history,integrated})[input.mode]();console.log('PASS 12B.3 EXPANDED '+input.mode+'; medición local, no aceptación productiva');
 }catch(e){const sub=e.message?.match(/client phase [A-Za-z-]+ (?:assertion|runtime)/)?.[0]??'';console.error('FAIL EXPANDED '+step+' '+(e.name==='AssertionError'?'assertion':'runtime')+' '+sub);process.exitCode=1;}finally{try{await app?.close();}finally{await compute?.close();await p?.close();await Promise.allSettled(Object.values(pools).map(x=>x.end()));}}

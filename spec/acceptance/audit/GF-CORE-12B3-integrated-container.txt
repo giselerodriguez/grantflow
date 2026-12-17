@@ -1,0 +1,15 @@
+Autoría del instrumento integrado, resumen de ejecuciones observadas (no log WSL).
+Base reconstruida 2408 rutas: 2405 exactas, 3 CSV CRLF históricos equivalentes a blobs.
+Documento cierre previo SHA256 843b51c8ad3504e2a90ec181ca42ee17a9c7ca6a278f5f0bfa0614cef7ed7a2e.
+Node v22.16.0.
+python3 infra/financial-postgres/test-12b3-integrated-runner.py: 9/9 OK.
+  Catálogo correcto, stale y RLS incorrecto; control/final; dependencia global;
+  inventario migraciones; puerto no loopback y fallo Node impiden PASS.
+node --test --test-reporter=spec --test-timeout=60000 off-chain/persistence-postgres/benchmarks/gf12b3-integrated-client.test.mjs: 4/4 PASS.
+  Identidad y recibo exactos, 200 muestras por ruta; olas 200 y correlación;
+  rechazo 503 fuera de saturación y recibo alterado; fixtures y envelope.
+python3 infra/financial-postgres/test-12b3-expanded-runner.py: 8/8 OK.
+node --check runtime/client: PASS. Python compile 4 archivos: PASS.
+Se restringió proxy de pérdida de COMMIT a fase de recuperación, fuera de medición.
+No hay PostgreSQL, Docker ni driver pg instalado en entorno de autoría.
+No se acredita ejecución integrada, seguridad real, ni rendimiento en autoría.

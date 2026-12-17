@@ -1,0 +1,13 @@
+✔ mixto: identidad única, secuencia y recibo exacto, 200 muestras por ruta (404.348ms)
+✔ olas: 200 identidades, 503 explícito, correlación por posición y sin reenvío (159.305978ms)
+✔ rechaza 503 no admitido y recibo alterado (7.237916ms)
+✔ fixtures integrados: densidad, manifiesto y sucesores; envelope canónico acotado (529.710079ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1199.122416
+EXIT_CODE=0

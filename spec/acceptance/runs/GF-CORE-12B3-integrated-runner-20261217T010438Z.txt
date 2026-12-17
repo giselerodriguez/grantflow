@@ -1,0 +1,15 @@
+test_catalog_acceptance (__main__.AuditTest.test_catalog_acceptance) ... ok
+test_catalog_rejects_rls (__main__.AuditTest.test_catalog_rejects_rls) ... ok
+test_catalog_rejects_stale (__main__.AuditTest.test_catalog_rejects_stale) ... ok
+test_control (__main__.AuditTest.test_control) ... ok
+test_failed_node (__main__.AuditTest.test_failed_node) ... ok
+test_final (__main__.AuditTest.test_final) ... ok
+test_globals (__main__.AuditTest.test_globals) ... ok
+test_migration_inventory (__main__.AuditTest.test_migration_inventory) ... ok
+test_non_loopback (__main__.AuditTest.test_non_loopback) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.046s
+
+OK
+EXIT_CODE=0

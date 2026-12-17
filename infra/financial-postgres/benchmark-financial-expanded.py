@@ -40,6 +40,7 @@ def plan_samples(mode):
         cases=[(g.PROJECT,'other_scope',0)]
         if mode=='dense':cases += [(f'BENCH-DENSE-{n}-{m}',k,1) for n,m in ((64,4),(128,16)) for k in ('project','need','need_limit')]
         elif mode=='partition':cases += [('BENCH-PART-'+str(n),k,1) for n in (64,256) for k in ('project','need','need_limit')]
+        elif mode=='integrated':cases += [('BENCH-DENSE-128-16',k,1) for k in ('project','need','need_limit')]+[('BENCH-PART-256',k,1) for k in ('project','need','need_limit')]+[('BENCH-HISTORY',k,0 if k=='pending' else 1) for k in ('project','consent','pending')]
         elif mode=='history':cases += [('BENCH-HISTORY',k,0 if k=='pending' else 1) for k in ('project','consent','pending')]
         for phase in ('as-loaded','after-analyze'):
             if phase=='after-analyze':sql('ANALYZE gf_fin.project; ANALYZE gf_fin.need; ANALYZE gf_fin.need_limit; ANALYZE gf_fin.consent;')
