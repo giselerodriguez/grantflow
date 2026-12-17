@@ -8,11 +8,11 @@ dist/
 # Dependencies
 node_modules/
 
-# Environment
-.env.local
-# The off-chain secrets file (MNEMONIC). The root .env is the shared
-# connection seam and is committed.
-off-chain/.env
+# Environment: configuración privada y secretos en cualquier directorio.
+# La raíz también es privada; sólo se versionan ejemplos sin credenciales.
+.env
+.env.*
+!.env.example
 
 # IDE
 .idea/
@@ -35,11 +35,6 @@ yaci-cli.history
 
 # Metadatos de seguridad de Windows
 *:Zone.Identifier
-
-# Configuración local y credenciales
-.env
-.env.*
-!.env.example
 
 # Metadatos de archivos descargados desde Windows
 *Zone.Identifier

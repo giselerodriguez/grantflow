@@ -1,0 +1,28 @@
+{
+  "after_sha256": {
+    ".gitignore": "d354c412881800573ccc84358438df6c93f5d0c5f532a0f44712cce01ecbdaba",
+    "AGENTS.md": "f86299a7c5704aacd95c61519010e56bc36893e06f84131c49d6ecee755a3815",
+    "README.md": "d224515dae92fd94e6cae7a1b9549d05d10dca912d0505d792c6053f661611e5",
+    "off-chain/package.json": "fde4d32860260c5dc30572c765b26ed5ada760726f4eb90c4193c9e16348891c",
+    "spec/GF-REPO-001.md": "cfc952c4f8da57e35a675b507804aa20a12bb999b07326a42da65a33ce9691bb"
+  },
+  "ancestor_commit": "55acbf1cb701d1e6eeaa283c1c1223d98f22c136",
+  "before_sha256": {
+    ".gitignore": "fc37d69da48e33eb1ed75a1adc9a1dbeb4cd72aedccce37da34239d78569d486",
+    "AGENTS.md": "db9d2c5168b2dbfe26b42933f667ea9fcf1ba34704719650dbc48031e873560d",
+    "README.md": "b54c9596227d5803961e6a066dfb55d5101a349d0a337ec1ad0d655fab2496ef",
+    "off-chain/package.json": "6ad2a770fa65c7e2ba8375054aba6211455633d180c472d1e3745c4ace314abf"
+  },
+  "checks": [
+    "README local links resolved (closure hash supplied by WSL)",
+    "package JSON only description changed",
+    "git check-ignore parity on nine paths",
+    "no active entry delta paths touched"
+  ],
+  "deleted_paths": [],
+  "new_paths": [
+    "spec/GF-REPO-001.md"
+  ],
+  "requires_entry_committed": true,
+  "status": "DOCUMENTATION_CANDIDATE_AFTER_ENTRY_COMMIT"
+}

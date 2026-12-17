@@ -1,7 +1,7 @@
 {
   "name": "grantflow-off-chain",
   "version": "0.0.0",
-  "description": "Off-chain GiftCard + contracts-library Settings bindings for grantflow — importable as a library",
+  "description": "GrantFlow — biblioteca histórica de integración Cardano y herramientas off-chain; no define el núcleo económico institucional.",
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",
