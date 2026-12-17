@@ -1,0 +1,6 @@
+PG_VERSION=17.12 (Debian 17.12-1.pgdg13+1)
+PASS 025 directorio: ACL, RLS, facultades propias, scope y overflow cerrado
+PASS 12C.1 operador separado, directorio HTTP, ámbito, altas, revocación, no resurrección y perfiles explícitos
+PASS 10C contenedor y volumen descartables eliminados
+PASS 12C.1 directorio y operador; no aceptación productiva
+EXIT_CODE=0

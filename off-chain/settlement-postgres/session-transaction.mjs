@@ -1,3 +1,4 @@
+import {createHash} from 'node:crypto';
 import {measure,measureSync} from '../observability/financial-telemetry.mjs';
 import {CommitOutcomeUnknown} from '../persistence-postgres/writer-connection.mjs';
 import {AuthorityDenied} from '../persistence-postgres/authority-transaction.mjs';
@@ -19,14 +20,15 @@ async function assertRole(c,roles){
 const readFunctions='read_capital read_income read_genesis read_terms read_transition read_planning read_consent_usage read_partition_progress read_authority_mandates read_session_epoch'.split(' ');
 const writeFunctions='open_capital_project open_capital_project_v2 accredit_income apply_income read_receipt configure_terms register_consent apply_transition cancel_consent expire_consents register_partition_consent apply_partition read_session_epoch lock_session_epoch'.split(' ');
 // Deployment preflight on the actual login. Do not add the catalog ACL scan to each request.
-export async function validateFinancialPool(pool,mode,{recovery=false,operational=false,catalog=false}={}){
- if((operational&&!recovery)||!['reader','writer'].includes(mode))throw deny();const c=await pool.connect();let ok=false,broken=false;const onError=()=>{broken=true;};c.on('error',onError);
+export async function validateFinancialPool(pool,mode,{recovery=false,operational=false,catalog=false,directory=false}={}){
+ if((operational&&!recovery)||(directory&&(mode!=='reader'||!catalog))||!['reader','writer'].includes(mode))throw deny();const c=await pool.connect();let ok=false,broken=false;const onError=()=>{broken=true;};c.on('error',onError);
  try{
   await assertRole(c,allowed[mode==='reader'?'read':'write']);
   const r=await c.query(`SELECT ARRAY(SELECT p.proname::text FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace WHERE n.nspname='gf_fin' AND has_function_privilege(session_user,p.oid,'EXECUTE')) AS functions,
  NOT has_schema_privilege(session_user,'gf_fin','CREATE') AND NOT EXISTS(SELECT 1 FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname='gf_fin' AND CASE WHEN c.relkind IN ('r','p') THEN (has_table_privilege(session_user,c.oid,'SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER') OR has_any_column_privilege(session_user,c.oid,'SELECT,INSERT,UPDATE,REFERENCES')) WHEN c.relkind='S' THEN has_sequence_privilege(session_user,c.oid,'USAGE,SELECT,UPDATE') ELSE false END) AS restricted`);
   const a=r.rows?.length===1?r.rows[0]:null,expected=mode==='reader'?[...readFunctions,...(catalog?['read_project_catalog']:[])]:[...writeFunctions,...(recovery?['reconcile_mutation']:[]),...(operational?['execute_operational','reconcile_operational']:[])];
   if(!a||a.restricted!==true||!Array.isArray(a.functions)||a.functions.length!==expected.length||!expected.every(x=>a.functions.includes(x)))throw deny();
+  if(directory){const installed=await c.query(`SELECT p.prosrc FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace WHERE n.nspname='gf_fin' AND p.proname='read_project_catalog' AND p.oid=to_regprocedure('gf_fin.read_project_catalog(gf_fin.ident,gf_fin.ident)')`);const src=installed.rows?.length===1?installed.rows[0].prosrc:null;if(typeof src!=='string'||createHash('sha256').update(src).digest('hex')!=='9fff9b1e75008a53db48fa287b9312ef5e6b13ce3875ea1e3384ca72afc5ac28')throw deny();}
   if(broken)throw new Error('financial_connection_lost');ok=true;
  }finally{c.removeListener('error',onError);c.release(!ok||broken);}
 }

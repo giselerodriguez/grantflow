@@ -1,7 +1,7 @@
 // Frontera UI financiera v2. Los datos de lectura y la selección no autorizan.
 import {canonicalWire} from '../../../frontend/archive-verification.mjs';
 import {object,isId,isDigest} from './contracts.ts';
-import type {Obj,WireAmount} from './contracts.ts';
+import type {Obj,WireAmount,Participant,ParticipantRole} from './contracts.ts';
 import type {Journal,Pending} from './institutional-journal.ts';
 const MAX64=(1n<<64n)-1n, MAX256=(1n<<256n)-1n;
 const encoder=new TextEncoder();
@@ -22,14 +22,22 @@ export async function financialSession(transport:typeof fetch=fetch):Promise<Fin
  return {principal:v.principal,expires:v.expires};
 }
 export type ProjectSummary={projectId:string;phase:string;head:string;termsReady:boolean;currencyId:string;unitId:string;assetId:string;validUntil:string};
-export type Catalog={items:ProjectSummary[];next:string|null;configureActors:{actorId:string;organizationId:string}[];configureOverflow:boolean;ownReceipt:boolean};
+export type OwnFaculty={capability:string;actorId:string;organizationId:string};
+export type Catalog={ownFaculties?:OwnFaculty[];facultiesOverflow?:boolean;items:ProjectSummary[];next:string|null;configureActors:{actorId:string;organizationId:string}[];configureOverflow:boolean;ownReceipt:boolean};
 function catalog(v:unknown,w:string,after:string|null):Catalog{
  const x=object(v);need(x.workspaceId===w&&x.profile==='dual-adaptive/v2'&&x.mode==='InstitutionalAccounting'&&typeof x.ownReceipt==='boolean'&&typeof x.configureOverflow==='boolean');
  const items=rows(x.items,50).map(p=>{need(typeof p.termsReady==='boolean');return {projectId:id(p.projectId),phase:phase(p.phase),head:natural(p.head,MAX64),termsReady:p.termsReady,currencyId:id(p.currencyId),unitId:id(p.unitId),assetId:id(p.assetId),validUntil:natural(p.validUntil,MAX64)};});
  need(items.every((p,i)=>(!after||p.projectId>after)&&(i===0||items[i-1].projectId<p.projectId))&&(x.next===null||items.length===50&&x.next===items.at(-1)?.projectId));
  const configureActors=rows(x.configureActors,50).map(a=>({actorId:id(a.actorId),organizationId:id(a.organizationId)}));
  need(configureActors.every((a,i)=>i===0||configureActors[i-1].actorId<a.actorId)&&(!x.configureOverflow||configureActors.length===0));
- return {items,next:x.next as string|null,configureActors,configureOverflow:x.configureOverflow,ownReceipt:x.ownReceipt};
+ const extended:Pick<Catalog,'ownFaculties'|'facultiesOverflow'>={};
+ if(Object.hasOwn(x,'ownFaculties')||Object.hasOwn(x,'facultiesOverflow')){
+  need(typeof x.facultiesOverflow==='boolean');const seen=new Set<string>();
+  extended.ownFaculties=rows(x.ownFaculties,256).map(g=>{need(typeof g.capability==='string'&&['Read','OwnReceipt','Configure','Accredit','Write','Consent','Execute'].includes(g.capability));const a=id(g.actorId),o=id(g.organizationId),key=g.capability+'/'+a;need(!seen.has(key));seen.add(key);return {capability:g.capability,actorId:a,organizationId:o};});
+  extended.facultiesOverflow=x.facultiesOverflow;need(!x.facultiesOverflow||extended.ownFaculties.length===0);
+  if(!x.facultiesOverflow){need(extended.ownFaculties.some(g=>g.capability==='Read'&&g.actorId==='workspace'));need(x.ownReceipt===extended.ownFaculties.some(g=>g.capability==='OwnReceipt'&&g.actorId==='workspace'));}
+ }
+ return {items,next:x.next as string|null,configureActors,configureOverflow:x.configureOverflow,ownReceipt:x.ownReceipt,...extended};
 }
 export type OpeningDraft={projectId:string;openerId:string;currencyId:string;unitId:string;assetId:string;Q:string;validUntil:string;agreementId:string;funderId:string;agreementEvidenceId:string;agreementValidUntil:string;totalLimit:string};
 // Fechas de la UI en hora local; se conservan milisegundos UTC enteros. SP valida su reloj.
@@ -39,13 +47,22 @@ export function openingCommand(workspace:string,d:OpeningDraft,at:number):Obj{
  return {workspaceId:id(workspace),projectId:id(d.projectId),openerId:id(d.openerId),currencyId:id(d.currencyId),unitId:id(d.unitId),assetId:id(d.assetId),Q:q,at:start,validFrom:start,validUntil:deadline(d.validUntil,at),agreementId:id(d.agreementId),funderId:id(d.funderId),agreementEvidenceId:id(d.agreementEvidenceId),agreementValidFrom:start,agreementValidUntil:deadline(d.agreementValidUntil,at),totalLimit:wire(d.totalLimit)};
 }
 export type FinancialObservation={capital:Obj;terms:Obj;agreements:Obj[];needs:Obj[];commitments:Obj[]};
+// Roles visibles del estado económico; no inferir membresía institucional ni facultad efectiva.
+export function financialParticipants(obs:FinancialObservation):Participant[]{
+ const people=new Map<string,Map<ParticipantRole,Set<string>>>();
+ function add(actor:unknown,role:ParticipantRole,scope:string){const key=id(actor);let roles=people.get(key);if(!roles){roles=new Map();people.set(key,roles);}let scopes=roles.get(role);if(!scopes){scopes=new Set();roles.set(role,scopes);}scopes.add(scope);}
+ for(const a of obs.agreements)add(a.funderId,'Financiador',`Acuerdo ${id(a.agreementId)}`);
+ for(const c of obs.commitments){const scope=`Compromiso ${id(c.commitmentId)}`;add(c.funderId,'Financiador',scope);add(c.refundOwnerId,'Titular de devolución',scope);}
+ for(const n of obs.needs){const scope=`Necesidad ${id(n.needId)}`;add(n.beneficiaryId,'Beneficiario',scope);add(n.recipientId,'Destinatario',scope);add(n.valuationAuthorityId,'Autoridad de valoración',scope);add(n.authorizationAuthorityId,'Autoridad de autorización',scope);}
+ return [...people].map(([id,roles])=>({id,roles:[...roles].map(([role,scopes])=>({role,scopes:[...scopes]}))}));
+}
 function observation(v:unknown,w:string,j:string):FinancialObservation{
  const x=object(v),c=object(x.capital),t=object(x.terms);
  need(c.workspaceId===w&&c.projectId===j&&c.profile==='dual-adaptive/v2'&&c.head===t.head&&c.phase===t.phase&&typeof t.termsReady==='boolean');
  phase(c.phase);natural(c.head,MAX64);for(const k of ['currencyId','unitId','assetId'])id(c[k]);for(const k of ['Q','capital','disbursed','returned','remaining','recognized'])natural(c[k]);
  const agreements=rows(t.agreements,512),needs=rows(t.needs,512),commitments=rows(c.commitments,512);
  for(const a of agreements){id(a.agreementId);id(a.funderId);natural(a.totalLimit);natural(a.spent);}
- for(const n of needs){id(n.needId);id(n.categoryId);id(n.beneficiaryId);id(n.recipientId);natural(n.paid);natural(object(n.valuation).amount);natural(object(n.authorization).limit);need(n.coverage==='FULL_REQUIRED'||n.coverage==='PARTIAL_ALLOWED');}
+ for(const n of needs){id(n.needId);id(n.categoryId);id(n.beneficiaryId);id(n.recipientId);id(n.valuationAuthorityId);id(n.authorizationAuthorityId);natural(n.paid);natural(object(n.valuation).amount);natural(object(n.authorization).limit);need(n.coverage==='FULL_REQUIRED'||n.coverage==='PARTIAL_ALLOWED');}
  for(const k of commitments){id(k.commitmentId);id(k.agreementId);id(k.funderId);id(k.refundOwnerId);for(const field of ['capital','disbursed','returned','remaining','recognized'])natural(k[field]);}
  return {capital:c,terms:t,agreements,needs,commitments};
 }

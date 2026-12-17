@@ -1,0 +1,16 @@
+PG_VERSION=17.12 (Debian 17.12-1.pgdg13+1)
+PASS 025 directorio: ACL, RLS, facultades propias, scope y overflow cerrado
+PASS 10C contenedor y volumen descartables eliminados
+Traceback (most recent call last):
+  File "/home/gisele/proyectos/grantflow/infra/financial-postgres/test-project-catalog.py", line 75, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/home/gisele/proyectos/grantflow/infra/financial-postgres/test-project-catalog.py", line 73, in main
+    require(proc.returncode==0,'integración catálogo HTTP/pg: '+err[:1000])
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/gisele/proyectos/grantflow/infra/financial-postgres/test-capital.py", line 18, in require
+    if not ok: raise RuntimeError(msg)
+               ^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: integración catálogo HTTP/pg: FAIL 12C.1 runtime directory-operator runtime
+
+EXIT_CODE=1

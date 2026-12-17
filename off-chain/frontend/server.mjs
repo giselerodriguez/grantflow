@@ -32,7 +32,8 @@ function draftDigest(draft,prepared){
   const canonical=x=>Array.isArray(x)?x.map(canonical):x!==null&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])])):x;
   return createHash('sha256').update(JSON.stringify(canonical({domain:'grantflow-local-draft-confirmation/v1',draft,identity:prepared.info.identity,root:prepared.info.root,head:prepared.info.head}))).digest('hex');
 }
-export function createLabServer({staticFiles=files}={}){
+export function createLabServer({staticFiles=files,hostLabel='127.0.0.1'}={}){
+  if(!['127.0.0.1','localhost'].includes(hostLabel))throw Error('lab_host');
   const scenarios=new Map();
   const get=k=>{if(!id(k)||!scenarios.has(k))bad('unknown_scenario');return scenarios.get(k).scenario;};
   const available=k=>{if(!id(k)||scenarios.has(k))bad('scenario_id');if(scenarios.size>=MAX_SCENARIOS)bad('catalog_limit');};
@@ -76,7 +77,7 @@ export function createLabServer({staticFiles=files}={}){
   const server=createServer({requestTimeout:15000,headersTimeout:5000,maxHeaderSize:8192},async(req,res)=>{
     res.setHeader('Cache-Control','no-store');res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Referrer-Policy','no-referrer');res.setHeader('Content-Security-Policy',"default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'");
     const json=(status,data)=>{res.writeHead(status,{'Content-Type':'application/json; charset=utf-8'});res.end(encode(data));};
-    const host=`127.0.0.1:${server.address()?.port}`;
+    const host=`${hostLabel}:${server.address()?.port}`;
     if(req.headers.host!==host){json(403,reject('host'));return;}
     if(req.method==='GET'&&staticFiles.has(req.url)){const f=staticFiles.get(req.url);res.writeHead(200,{'Content-Type':f.type});res.end(f.bytes);return;}
     if(req.method!=='POST'||req.url!=='/api'){json(404,reject('route'));return;}

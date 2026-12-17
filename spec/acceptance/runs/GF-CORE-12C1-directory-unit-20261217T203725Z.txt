@@ -1,0 +1,18 @@
+✔ operador: comandos cerrados, parámetros, cursores, booleanos y rechazo de SQL libre (2.037514ms)
+✔ operador: sólo rol exclusivo, ACL exacta, ninguna escritura ante permiso indebido (1.013426ms)
+✔ operador: incertidumbre de COMMIT no reintenta; rollback dirigido (0.378443ms)
+✔ catálogo: extensión compatible, no nueva llamada, scope y facultades cerradas (8.821623ms)
+✔ formularios: sólo financiadores y fuentes propios, sin cambio de contrato (0.655084ms)
+✔ selector: perfil explícito, sólo hostname aislado y recursos existentes (0.612108ms)
+✔ laboratorio aislado: host y Origin exactos, sin aceptar origen financiero (20.110845ms)
+✔ participantes económicos: roles múltiples y ámbitos deduplicados sin inferir identidad institucional (0.54028ms)
+✔ preflight 025: cuerpo instalado exacto, sólo lector y opción explícita (2.116319ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 162.157128
+EXIT_CODE=0

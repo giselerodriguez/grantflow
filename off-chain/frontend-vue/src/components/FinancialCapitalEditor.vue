@@ -5,11 +5,11 @@ import {blankRecord,inspectFields} from '../api/draft-form.ts';
 import type {DraftIssue} from '../api/draft-form.ts';
 import {capitalCommand,capitalFields} from '../api/financial-capital-form.ts';
 import type {CapitalMode} from '../api/financial-capital-form.ts';
-import type {FinancialObservation} from '../api/financial-institutional.ts';
+import type {FinancialObservation,OwnFaculty} from '../api/financial-institutional.ts';
 import type {Obj} from '../api/contracts.ts';
-const props=defineProps<{workspace:string;observation:FinancialObservation;mode:CapitalMode;busy:boolean;disabled:boolean}>();
+const props=defineProps<{workspace:string;observation:FinancialObservation;mode:CapitalMode;faculties:OwnFaculty[];busy:boolean;disabled:boolean}>();
 const emit=defineEmits<{submit:[command:Obj];cancel:[]}>();
-const fields=computed(()=>capitalFields(props.mode,props.observation)),draft=reactive(blankRecord(fields.value)),issue=ref<DraftIssue|null>(null),confirmed=ref(false),review=ref(false);
+const fields=computed(()=>capitalFields(props.mode,props.observation,props.faculties)),draft=reactive(blankRecord(fields.value)),issue=ref<DraftIssue|null>(null),confirmed=ref(false),review=ref(false);
 const denomination=computed(()=>({unitId:props.observation.capital.assetId}));
 function changed(){issue.value=null;confirmed.value=false;review.value=false;}
 watch(draft,changed,{flush:'sync'});

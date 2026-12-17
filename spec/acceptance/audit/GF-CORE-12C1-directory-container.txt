@@ -1,0 +1,163 @@
+GF-CORE-12C1 directorio y perfiles — autoría 2026-12-17
+Node v22.16.0; ejecución local dirigida; sin PostgreSQL, Docker ni dependencias Vue.
+70/70 Node. TypeScript estricto de módulos de cliente y capital PASS. Sintaxis Python/JavaScript PASS; YAML parse PASS.
+Primera verificación TypeScript detectó ampliación del literal choice en el spread condicional (TS2322); corregido con as const. No se conserva salida cruda inicial; se registra el defecto de autoría.
+La prueba real de SQL, el preflight real y los builds completos quedan pendientes en WSL.
+
+--- gf-core12c1-directory.test.mjs ---
+(node:5400) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ operador: comandos cerrados, parámetros, cursores, booleanos y rechazo de SQL libre (2.008256ms)
+✔ operador: sólo rol exclusivo, ACL exacta, ninguna escritura ante permiso indebido (1.422771ms)
+✔ operador: incertidumbre de COMMIT no reintenta; rollback dirigido (0.543543ms)
+✔ catálogo: extensión compatible, no nueva llamada, scope y facultades cerradas (9.022835ms)
+✔ formularios: sólo financiadores y fuentes propios, sin cambio de contrato (0.640936ms)
+✔ selector: perfil explícito, sólo hostname aislado y recursos existentes (0.53459ms)
+✔ laboratorio aislado: host y Origin exactos, sin aceptar origen financiero (24.956876ms)
+✔ participantes económicos: roles múltiples y ámbitos deduplicados sin inferir identidad institucional (0.603041ms)
+✔ preflight 025: cuerpo instalado exacto, sólo lector y opción explícita (4.593113ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 242.88886
+
+--- financial-institutional.test.mjs ---
+(node:5155) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ constitución: cantidades exactas, ventanas independientes, sin campos hipotéticos (1.703477ms)
+✔ sesión: modo explícito, no admite simulación ni ausencia (20.444422ms)
+✔ catálogo acotado y observación vinculada a ámbito y proyecto (4.421803ms)
+✔ apertura confirmada reserva primero y limpia sólo su identidad (13.656219ms)
+✔ pérdida tras confirmación: recupera bytes exactos sin reejecutar y tras nueva instancia cliente (3.626312ms)
+✔ NotObserved y Conflict conservan identidad; manipulación del registro no envía SQL (4.009493ms)
+✔ rechazos inequívocos liberan reserva; resultado mal formado no la libera (3.108172ms)
+✔ dos clientes del mismo ámbito no duplican escritura; clave separada de simulación (1.124381ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 184.85311
+
+--- financial-capital-form.test.mjs ---
+(node:5174) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ acreditar y constituir son comandos separados, con codec real e importes exactos (2.96479ms)
+✔ ampliación deriva identidad, versión y vigencia del compromiso observado (0.398569ms)
+✔ rechaza monto cero, fuera de u64, fechas, scope, referencia y evidencia inválidos (0.571845ms)
+✔ acreditación: reserva operativa y recuperación exacta sin reenviar (22.919258ms)
+✔ capital: reserva con requestId, reconciliación económica exacta tras respuesta perdida (13.141133ms)
+✔ sólo rechazos conocidos liberan reserva; respuesta ajena, Conflict y NotObserved se conservan (15.137562ms)
+✔ conversión decimal exacta sin redondeo; aviso localizado antes de avanzar (0.669179ms)
+✔ borradores explícitos: ámbito, revisión inicial, límite temporal, forma y sin confirmación (0.978736ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 213.674927
+
+--- gf-core12c1-catalog.test.mjs ---
+✔ catálogo: cursor y scope parametrizados, una llamada funcional (2.832224ms)
+✔ gateway: catálogo opt-in, siete llamadas, sólo lector, scope previo a SQL (2.366686ms)
+✔ preflight: 024 requerida sólo en variante de catálogo, sin ampliar lista implícitamente (0.811299ms)
+✔ servidor: interfaz financiera requiere catálogo y build de perfil explícito (0.823477ms)
+✔ demo: identidad de ensayo explícita, callback loopback exacto y sesión real (389.679141ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 533.221124
+
+--- gf-core12b1-financial-session.test.mjs ---
+✔ 12B.1 sesión: puerto v2, pools separados, scope y contexto por solicitud (5.513685ms)
+✔ 12B.1 sesión: baja y reactivación no rehabilitan cookie anterior (2.532542ms)
+✔ 12B.1 conexión: contexto sucio, rol adicional, transacción residual y expiración rechazan antes de operación (1.494708ms)
+✔ 12B.1 conexión: commit incierto, rollback confirmado y socket se descartan sin retry (1.615667ms)
+✔ 12B.1 HTTP real con proveedor OIDC local: sesión ligada a epoch, rutas cerradas y baja (224.389291ms)
+✔ 12B.1 preflight del login: privilegios directos y funciones adicionales rechazados (0.667516ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 350.586216
+
+--- gf-core07a-frontend.test.mjs ---
+✔ sirve HTML, JavaScript y CSS con política de contenido local (42.684286ms)
+✔ rechaza host, origen, encabezado y rutas no admitidos (30.133214ms)
+✔ rechaza JSON malformado, claves reservadas, enteros ambiguos y campos extra (20.40261ms)
+✔ ejemplo editable no crea capital ni escenarios (20.590487ms)
+✔ catálogo identifica ramas y rechaza IDs repetidos o desconocidos (21.87154ms)
+✔ cuatro aportes y primera liquidación a través de HTTP (47.963033ms)
+✔ evidencia ausente y cabeza obsoleta no cambian la rama (40.007221ms)
+✔ ramas, revisiones, comparación, O2 y cierre por API real (95.959697ms)
+✔ exporta, retira e importa exactamente el mismo escenario (34.538092ms)
+✔ modo efectivo y catálogo por encima de su cuota se rechazan (45.700592ms)
+✔ dos solicitudes con una misma cabeza solo aplican un sucesor del catálogo (28.396533ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 541.634744
+
+--- gf-core07b1-vue.test.mjs ---
+(node:5250) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ importes exactos sin Number y formato argentino (15.651807ms)
+✔ activos de build locales y mapa cerrado (3.8317ms)
+✔ rechaza activos externos, inline y enlaces inexistentes (4.139505ms)
+✔ rechaza symlinks, mapas fuente y archivos inesperados (2.504851ms)
+✔ servidor Vue conserva CSP, Host, Origin y rutas restringidas (56.018148ms)
+✔ frontend técnico 07A conserva su ruta y API por defecto (19.787752ms)
+✔ cliente tipado consulta escenario real y crea ejemplo sin capital (33.216053ms)
+✔ archivo reconstruido por CORE-06 conserva capital y bytes de exportación (48.113766ms)
+✔ cliente rechaza respuestas incompatibles y no infiere éxito (1.397604ms)
+✔ cliente no envía parámetros inválidos ni reintenta mutaciones (0.412159ms)
+✔ sistema de diseño local y dependencias fijadas sin CDN en las vistas (2.327484ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 368.261677
+
+--- http.test.mjs ---
+✔ F1 discovery rejects issuer mismatch, unsafe endpoints and missing S256 (207.449456ms)
+✔ F1 OIDC code PKCE, signed claims, stable principal, no tokens and session rotation (413.146053ms)
+✔ F1 rejects forged signature, nonce, issuer, audience, azp, expiration and alg (387.126962ms)
+✔ F1 one-use browser-bound state and callback issuer are required (133.424172ms)
+✔ F1 session expires, logout needs exact Origin and cannot use bearer identity (223.212302ms)
+✔ F1 strict route, scope, canonical arguments, content type and Origin before gateway (310.456985ms)
+✔ F1 mapping distinguishes authorization, saturation and uncertain commit; no implicit retry (81.100827ms)
+✔ F1 heavy admission has no queue and preserves light requests (307.901339ms)
+✔ F1 raw archive input/output preserves full byte boundary and digest (514.445573ms)
+✔ F1 disconnect does not release mutation admission early or abandon in-flight work (1128.63116ms)
+✔ F1 login/session capacities and cancellation are bounded without eviction (2.093283ms)
+✔ F1 HTTP signed session bridge preserves stable issuer/subject, fixed capability and five SQL trips (90.328751ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3914.27236

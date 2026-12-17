@@ -14,8 +14,8 @@ El protocolo económico es independiente de la infraestructura de ejecución. La
 | SP-Reference | Referencia ejecutable y simulación hipotética. No custodia activos. |
 | SP-PostgreSQL | Registro y ejecución contable institucional transaccional; seguridad, recuperación de confirmaciones inciertas y rendimiento acreditados experimentalmente en CORE-12B. |
 | Interfaz Vue nominal | Laboratorio hipotético `nominal-absolute/v1`, con escenarios, comparación y exportación/replay. |
-| Aplicación financiera Vue | CORE-12C.1 en integración: sesión, catálogo, constitución con acuerdo inicial, consulta y recuperación. Consultar la evidencia de aceptación de la versión ejecutada. |
-| Producto integrado | Pendientes configuración completa, simulación dual, ciclo financiero en interfaz, selección de perfil por proyecto y despliegue seguro. |
+| Aplicación financiera Vue | CORE-12C.1: sesión, catálogo, constitución, condiciones iniciales, capital y compromisos acreditados; directorio y selector en validación. Consultar la evidencia de aceptación de la versión ejecutada. |
+| Producto integrado | Pendientes acreditación final de entrada, simulación dual, planificación y ciclo financiero en interfaz, catálogo unificado de perfiles y despliegue seguro. |
 | SP-Cardano | Investigación histórica preservada; candidato CORE-11B bloqueado físicamente. No se ofrece como infraestructura operativa de esta primera etapa. |
 
 **No hay aceptación productiva.** El registro contable institucional no constituye por sí solo una transferencia externa de activos. La simulación persistida sigue siendo hipotética. El operador de PostgreSQL forma parte del modelo de confianza. CORE-13 debe acreditar la aceptación integral de la aplicación desplegada.
@@ -37,21 +37,24 @@ Abrir `http://127.0.0.1:8788/`. Los escenarios son temporales: exportarlos antes
 
 ### 2. Aplicación contable institucional (laboratorio 12C.1)
 
-Requiere que la versión del checkout incluya 12C.1 y la migración 024, Python 3 y Docker local operativo. Instala el driver en su paquete aislado y compila la interfaz financiera:
+Requiere que la versión del checkout incluya 12C.1 y las migraciones 024–025, Python 3 y Docker local operativo. Instala el driver en su paquete aislado y compila la interfaz financiera:
 
 ```bash
 pnpm --dir off-chain/persistence-postgres install --frozen-lockfile --ignore-scripts
 pnpm --dir off-chain/frontend-vue install --frozen-lockfile --ignore-scripts --strict-peer-dependencies
 pnpm --dir off-chain/frontend-vue run build:financial
+pnpm --dir off-chain/frontend-vue run build
 ```
 
 ```bash
 python3 infra/financial-postgres/test-project-catalog.py --demo
 ```
 
-Abrir la URL loopback que imprime el instrumento, iniciar sesión e ingresar el workspace `W`. El proveedor OIDC es ficticio, la base y los datos son descartables, no se usan credenciales humanas reales. No exponer este modo fuera de loopback. Terminar con Ctrl+C; si el proceso se interrumpe abruptamente, comprobar la limpieza del entorno de ensayo sin borrar otros contenedores ni volúmenes.
+Abrir la URL `/profiles` loopback que imprime el instrumento. Elegir contabilidad, iniciar sesión e ingresar el workspace `W`. El simulador nominal (si está compilado) se inicia en otro hostname, `localhost`, sin compartir el estado contable. El proveedor OIDC es ficticio, la base y los datos son descartables, no se usan credenciales humanas reales. No exponer este modo fuera de loopback. Terminar con Ctrl+C; si el proceso se interrumpe abruptamente, comprobar la limpieza del entorno de ensayo sin borrar otros contenedores ni volúmenes.
 
 La demo no es el arranque productivo ni una prueba de aceptación visual automatizada. Para la integración SQL/HTTP dirigida, ejecutar el mismo archivo sin `--demo`, después del build.
+
+La administración usa un instrumento separado, no la identidad financiera del navegador. Ver [directorio y operador](spec/GF-CORE-12C1-directorio-perfiles.md).
 
 ### 3. Pruebas dirigidas
 

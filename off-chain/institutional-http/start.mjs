@@ -2,6 +2,7 @@ import {createFinancialTelemetry} from '../observability/financial-telemetry.mjs
 import {monitorEventLoopDelay,performance} from 'node:perf_hooks';
 import {constants,openSync,fstatSync,readFileSync,closeSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
+import {addProfileEntry} from '../frontend-vue/profile-entry.mjs';
 import {loadBuiltAssets} from '../frontend-vue/assets.mjs';
 import {isAbsolute} from 'node:path';
 import {openReaderPool} from '../persistence-postgres/connection.mjs';
@@ -25,8 +26,9 @@ try{
  const financialMode=process.env.GF_INSTITUTIONAL_PROFILE==='financial-v2';
  if(process.env.GF_INSTITUTIONAL_PROFILE&&!financialMode)throw Error('institutional_profile');
  const financialUI=financialMode&&process.env.GF_INSTITUTIONAL_UI==='1';
- reader=financialMode?await openFinancialPool('reader'):await openReaderPool();writer=financialMode?await openFinancialPool('writer'):await openWriterPool();if(financialMode){await validateFinancialPool(reader,'reader',{catalog:financialUI});await validateFinancialPool(writer,'writer',{recovery:true,operational:true});}compute=createComputeExecutor({size:1,profile:financialMode?'financial':'scenario'});
- const staticFiles=process.env.GF_INSTITUTIONAL_UI==='1'?loadBuiltAssets(fileURLToPath(new URL(financialUI?'../frontend-vue/build/financial/':'../frontend-vue/build/institutional/',import.meta.url))):undefined;
+ reader=financialMode?await openFinancialPool('reader'):await openReaderPool();writer=financialMode?await openFinancialPool('writer'):await openWriterPool();if(financialMode){await validateFinancialPool(reader,'reader',{catalog:financialUI,directory:financialUI});await validateFinancialPool(writer,'writer',{recovery:true,operational:true});}compute=createComputeExecutor({size:1,profile:financialMode?'financial':'scenario'});
+ let staticFiles=process.env.GF_INSTITUTIONAL_UI==='1'?loadBuiltAssets(fileURLToPath(new URL(financialUI?'../frontend-vue/build/financial/':'../frontend-vue/build/institutional/',import.meta.url))):undefined;
+ if(financialUI)staticFiles=addProfileEntry(staticFiles,process.env.GF_NOMINAL_LAB_ORIGIN??null);
  const metricsFlag=process.env.GF_FINANCIAL_METRICS;
  if(metricsFlag!==undefined&&(!financialMode||!['0','1'].includes(metricsFlag)))throw Error('financial_metrics_configuration');
  const telemetry=metricsFlag==='1'?createFinancialTelemetry(Object.keys(financialRoutes)):null;

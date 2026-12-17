@@ -1,11 +1,14 @@
 // Recorrido de integración: Vue compilado + HTTP/OIDC + PostgreSQL real.
 // No inicia un despliegue ni un navegador; sólo recibe el fixture descartable por stdin.
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync,existsSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import pg from 'pg';
 import {provider,freePort} from '../../institutional-http/tests/provider-fixture.mjs';
 import {createInstitutionalServer} from '../../institutional-http/server.mjs';
+import {addProfileEntry} from '../../frontend-vue/profile-entry.mjs';
+import {createVueLabServer} from '../../frontend-vue/server.mjs';
+import {runIdentityOperator} from '../identity-operator.mjs';
 import {loadBuiltAssets} from '../../frontend-vue/assets.mjs';
 import {termsCommand} from '../../frontend-vue/src/api/financial-terms-form.ts';
 import {capitalCommand} from '../../frontend-vue/src/api/financial-capital-form.ts';
@@ -21,16 +24,18 @@ const cfg={host:'127.0.0.1',port:input.port,database:input.database,max:2,connec
 const pools=Object.fromEntries(['reader','writer','admin'].map(k=>[k,new pg.Pool({...cfg,user:input[k],password:input.passwords[k],options:`-c search_path=pg_catalog -c row_security=on -c default_transaction_read_only=${k==='reader'?'on':'off'}`})]));
 for(const pool of Object.values(pools))pool.on('error',()=>{});
 const rows=new Map(),journal={get:async s=>rows.get(s)??null,reserve:async p=>{assert(!rows.has(p.scope));rows.set(p.scope,structuredClone(p));},clear:async(s,k)=>{if(rows.get(s)?.key===k)rows.delete(s);}};
-let p,app,compute,stage='preflight';
+let p,app,compute,nominal,stage='preflight';
 try{
  await assert.rejects(validateFinancialPool(pools.reader,'reader')); // 024 must be explicitly enabled
- await validateFinancialPool(pools.reader,'reader',{catalog:true});await validateFinancialPool(pools.writer,'writer',{recovery:true,operational:true});
+ await validateFinancialPool(pools.reader,'reader',{catalog:true,directory:demo||input.directory===true});await validateFinancialPool(pools.writer,'writer',{recovery:true,operational:true});
  stage='identity';p=await provider(demo?{demoSubject:'gf-ui'}:{});const origin=`http://127.0.0.1:${await freePort()}`,oidc=await p.adapter(origin),principal=institutionalPrincipal(p.issuer,'gf-ui');
  const admin=(name,args)=>pools.admin.query(`SELECT gf_fin.admin_${name}(${args.map((_,i)=>'$'+(i+1)).join(',')})`,args);
  await admin('set_principal',[principal,true]);await admin('set_membership',[principal,'U1',true]);for(const [c,a] of [['Read','workspace'],['OwnReceipt','workspace'],['Configure','promoter']])await admin('issue_grant',[principal,'U1','W',c,a]);
  compute=createComputeExecutor({size:1,profile:'financial'});
  const financial=createFinancialSessionGateway({issuer:p.issuer,readerPool:pools.reader,writerPool:pools.writer,recovery:true,operational:true,catalog:true,compute});
- const staticFiles=loadBuiltAssets(fileURLToPath(new URL('../../frontend-vue/build/financial/',import.meta.url)));
+ let nominalOrigin=null;
+ if(demo&&existsSync(fileURLToPath(new URL('../../frontend-vue/dist/index.html',import.meta.url)))){nominal=createVueLabServer(undefined,'localhost');await new Promise((resolve,reject)=>{nominal.once('error',reject);nominal.listen(0,'127.0.0.1',resolve);});nominalOrigin=`http://localhost:${nominal.address().port}`;}
+ const staticFiles=addProfileEntry(loadBuiltAssets(fileURLToPath(new URL('../../frontend-vue/build/financial/',import.meta.url))),nominalOrigin);
  assert.throws(()=>createInstitutionalServer({origin,oidc,financial,financialUI:true,staticFiles:new Map([['/',{bytes:Buffer.from('wrong build'),type:'text/html'}]])}));
  app=createInstitutionalServer({origin,oidc,financial,financialUI:true,staticFiles});await app.listen();
  if(demo||input.capital===true){
@@ -59,7 +64,8 @@ try{
  }
  if(demo){
   console.log('LABORATORIO DESCARTABLE · identidad OIDC de ensayo, PostgreSQL real.');
-  console.log('Abrí '+origin+'/ en el navegador. Iniciá sesión y usá el workspace W.');
+  console.log('Abrí '+origin+'/profiles en el navegador. Elegí contabilidad, iniciá sesión y usá el workspace W.');
+  if(nominalOrigin)console.log('Simulación nominal aislada: '+nominalOrigin+'/');
   console.log('CONFIG-ENSAYO: condiciones configuradas, C1=15000, C2=10000, evidencia DEMO-EXTRA de 5000 acreditada por otra identidad para ampliar C1 (acuerdo A).');
   console.log('Ctrl+C termina el servidor y elimina el contenedor y volumen de ensayo.');
   await new Promise(resolve=>{process.once('SIGINT',resolve);process.once('SIGTERM',resolve);});
@@ -71,7 +77,29 @@ try{
  let lost=false,mutations=0,lastStatus=0,lastMutationBody='',lastReconcileBody='';
  const transport=async(path,init)=>{const r=await fetch(origin+path,{...init,headers:{...init?.headers,Cookie:cookie,Origin:origin}});lastStatus=r.status;if(path.endsWith('/reconcileOperational'))lastReconcileBody=init.body;if(path.endsWith('/executeOperational')){lastMutationBody=init.body;mutations++;if(lost&&r.ok){await r.arrayBuffer();throw Error('injected_lost_http_response');}}return r;};
  const user=await financialSession(transport);assert.equal(user.principal,principal);const client=createFinancialClient({principal,workspace:'W',journal,transport});
- if(input.terms===true){
+ if(input.directory===true){
+  stage='directory-operator';const operator=await pools.admin.connect();const denied=await pools.reader.connect();
+  try{
+   await assert.rejects(runIdentityOperator(denied,['directory','organizations']),/operator_role_denied/);
+   const run=async(...args)=>runIdentityOperator(operator,args);
+   stage='directory-profile';const profilePage=await fetch(origin+'/profiles');assert.equal(profilePage.status,200);const html=await profilePage.text();assert(html.includes('dual-adaptive/v2')&&html.includes('nominal-absolute/v1')&&!html.includes('href="http://'));
+   stage='directory-pagination';const orgPage=await run('directory','organizations');assert.equal(orgPage.result.items.length,50);assert.equal(orgPage.result.next,orgPage.result.items.at(-1).id);const orgNext=await run('directory','organizations',orgPage.result.next);assert.equal(orgNext.result.items.length,2);assert.equal(orgNext.result.next,null);assert.equal(new Set([...orgPage.result.items,...orgNext.result.items].map(x=>x.id)).size,52);
+   stage='directory-own-faculties';const baseline=await client.listProjects();assert.deepEqual(new Set(baseline.ownFaculties.map(f=>f.capability)),new Set(['Read','OwnReceipt','Configure']));
+   stage='directory-principal';const newcomer=institutionalPrincipal(p.issuer,'gf-newcomer');await run('set-principal',newcomer,'true');await run('set-principal',newcomer,'false');assert((await run('directory','principals')).result.items.some(x=>x.id===newcomer&&!x.active));
+   stage='directory-organization-workspace';await run('add-organization','DIR-ORG');await run('add-workspace','DIR-W');await run('set-membership',principal,'DIR-ORG','true');await run('set-workspace-org','DIR-W','DIR-ORG','true');
+   const scoped=createFinancialClient({principal,workspace:'DIR-W',journal,transport});await assert.rejects(scoped.listProjects());
+   stage='directory-grant';await run('issue-grant',principal,'DIR-ORG','DIR-W','Read','workspace');await run('issue-grant',principal,'DIR-ORG','DIR-W','Accredit','DIR-SOURCE');
+   const directory=await run('directory','grants',principal,'DIR-W','Accredit');assert.equal(directory.result.items[0].id,'DIR-SOURCE');
+   const members=await run('directory','memberships',principal);assert(members.result.items.some(x=>x.id==='DIR-ORG'&&x.active));
+   const links=await run('directory','workspaceOrganizations','DIR-W');assert.deepEqual(links.result.items,[{id:'DIR-ORG',active:true}]);
+   const read=await scoped.listProjects();assert.deepEqual(new Set(read.ownFaculties.map(f=>f.actorId)),new Set(['DIR-SOURCE','workspace']));assert.equal(read.items.length,0);assert.deepEqual((await client.listProjects()).ownFaculties,baseline.ownFaculties);
+   stage='directory-revoke';await run('revoke-grant',principal,'DIR-W','Accredit','DIR-SOURCE');assert.deepEqual((await run('directory','grants',principal,'DIR-W','Accredit')).result.items,[]);assert(!(await scoped.listProjects()).ownFaculties.some(f=>f.capability==='Accredit'));
+   stage='directory-membership-revoke';await run('set-membership',principal,'DIR-ORG','false');await assert.rejects(scoped.listProjects());
+   await run('set-membership',principal,'DIR-ORG','true');await assert.rejects(scoped.listProjects());
+   assert.deepEqual((await client.listProjects()).ownFaculties,baseline.ownFaculties);
+   console.log('PASS 12C.1 operador separado, directorio HTTP, ámbito, altas, revocación, no resurrección y perfiles explícitos');
+  }finally{operator.release(true);denied.release(true);}
+ }else if(input.terms===true){
   stage='terms-opening';const list=await client.listProjects();assert(list.ownReceipt&&list.configureActors[0].actorId==='promoter');
   const draft={projectId:'UI-TERMS',openerId:'promoter',currencyId:'ARS',unitId:'ARS-centavo',assetId:'institutional-unit',Q:'10',validUntil:new Date(Date.now()+86400000).toISOString(),agreementId:'A',funderId:'F',agreementEvidenceId:'AG-A',agreementValidUntil:new Date(Date.now()+3600000).toISOString(),totalLimit:'900719925474099301'};
   await client.open(draft);const before=await client.observe('UI-TERMS');assert.equal(before.terms.termsReady,false);assert.equal(before.capital.capital,'0');
@@ -96,4 +124,4 @@ try{
  }
  }
 }catch(e){console.error('FAIL 12C.1 runtime '+stage+' '+(e?.name==='AssertionError'?'assertion':'runtime'));process.exitCode=1;}
-finally{await app?.close();await compute?.close();await p?.close();await Promise.allSettled(Object.values(pools).map(pool=>pool.end()));}
+finally{if(nominal)await new Promise(resolve=>nominal.close(resolve));await app?.close();await compute?.close();await p?.close();await Promise.allSettled(Object.values(pools).map(pool=>pool.end()));}

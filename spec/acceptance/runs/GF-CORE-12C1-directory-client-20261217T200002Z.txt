@@ -1,0 +1,17 @@
+✔ constitución: cantidades exactas, ventanas independientes, sin campos hipotéticos (5.656202ms)
+✔ sesión: modo explícito, no admite simulación ni ausencia (83.196884ms)
+✔ catálogo acotado y observación vinculada a ámbito y proyecto (17.942659ms)
+✔ apertura confirmada reserva primero y limpia sólo su identidad (35.886006ms)
+✔ pérdida tras confirmación: recupera bytes exactos sin reejecutar y tras nueva instancia cliente (10.563844ms)
+✔ NotObserved y Conflict conservan identidad; manipulación del registro no envía SQL (11.083046ms)
+✔ rechazos inequívocos liberan reserva; resultado mal formado no la libera (20.206938ms)
+✔ dos clientes del mismo ámbito no duplican escritura; clave separada de simulación (10.316214ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 606.40339
+EXIT_CODE=0
