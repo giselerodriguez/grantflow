@@ -1,0 +1,5 @@
+PG_VERSION=17.12 (Debian 17.12-1.pgdg13+1)
+PASS 12C.1 configuración HTTP/pg: rollback 422, dos acuerdos, dos necesidades, reglas, representación, cobertura conjunta, recibo exacto sin reenvío, revocación y capital cero
+PASS 10C contenedor y volumen descartables eliminados
+PASS 12C.1 configuración inicial; no aceptación productiva
+EXIT_CODE=0

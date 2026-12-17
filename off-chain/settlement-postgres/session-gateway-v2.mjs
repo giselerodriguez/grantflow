@@ -13,6 +13,12 @@ import {measure,measureSync} from '../observability/financial-telemetry.mjs';
 import {ComputeUnavailable} from '../persistence-postgres/compute-executor.mjs';
 import {withFinancialSession,validEpoch} from './session-transaction.mjs';
 const deny=()=>new AuthorityDenied();
+// Rechazo semántico de configuración antes de COMMIT. Nunca incluye identidad
+// operativa reutilizada ni errores de conexión, protocolo o resultado incierto.
+export class FinancialConfigurationRejected extends Error {constructor(){super('configuration_rejected');this.name='FinancialConfigurationRejected';}}
+const configRejections=new Set(['configuration_bytes','configuration_state','rate_initial','rate_window','rate_fraction','agreement_window','need_initial','valuation','authorization','agreement_categories','rule_initial_version','rule_authority','rule_base','rule_scope','maximum_rule','obligation','rule_effect','formula','rounding','fraction','grant_cardinality','policy_initial','policy_agreement','policy_identity','party_change','funder_party','grant_change','grant_window','closing_actor','server_configuration_window','joint_profile','joint_group_order','joint_need_identity','joint_need_order','joint_need_scope_or_coverage','joint_overlap','evidence_identity']);
+const configRejected=e=>e?.code==='P0001'&&configRejections.has(e.message)||['23503','23505','23514','22003'].includes(e?.code);
+
 // Umbral de selección de representación, no un límite económico. Para una
 // observación excepcionalmente grande conservar la codificación V8 histórica.
 // 8 Mi unidades UTF-16 dejan margen al envelope de 64 MiB y argumentos válidos.
@@ -28,7 +34,7 @@ export function createFinancialSessionGateway({issuer,readerPool,writerPool,reco
  if(operational&&!recovery)throw new TypeError('financial_operational_version');
  if(!readerPool||!writerPool||readerPool===writerPool)throw new TypeError('financial_pools');
  const identity=who=>{if(!who||who.principal!==institutionalPrincipal(issuer,who.subject)||!Number.isSafeInteger(who.expires)||who.expires<=clock())throw deny();return who.principal;};
- const checked=async fn=>{try{return await fn();}catch(e){if(e instanceof CommitOutcomeUnknown||e instanceof ComputeUnavailable)throw e;if(e instanceof AuthorityDenied||e?.code==='42501')throw deny();throw new Error('financial_request_failed');}};
+ const checked=async fn=>{try{return await fn();}catch(e){if(e instanceof CommitOutcomeUnknown||e instanceof ComputeUnavailable||e instanceof FinancialConfigurationRejected)throw e;if(e instanceof AuthorityDenied||e?.code==='42501')throw deny();throw new Error('financial_request_failed');}};
  const routes=Object.freeze(Object.fromEntries(Object.entries(financialRoutes).filter(([action])=>(action!=='listProjects'||catalog)&&enabled(action,actions[action][2],recovery,operational))));
  return Object.freeze({routes,
   bindPrincipal:(principal,trace)=>checked(()=>withFinancialSession(readerPool,{principal,workspace:'session',mode:'login',trace},(_c,e)=>e)),
@@ -37,7 +43,8 @@ export function createFinancialSessionGateway({issuer,readerPool,writerPool,reco
    const principal=identity(who),epoch=who.epoch,expires=who.expires;if(!validEpoch(epoch)||!Object.hasOwn(routes,action)||!Array.isArray(raw))throw deny();
    // Only canonical HTTP decoded data crosses this internal boundary. Copy before await.
    const args=measureSync(trace,'gatewayInput',()=>structuredClone(raw)),[factory,n,mode]=actions[action];if(args.length!==n||scopeOf(action,args,mode)!==workspace)throw deny();
-   const capture=()=>withFinancialSession(['write','receipt','recovery','operational','operationalRecovery'].includes(mode)?writerPool:readerPool,{principal,workspace,epoch,mode:mode==='prepare'||mode==='catalog'?'read':mode==='operational'?'write':['recovery','operationalRecovery'].includes(mode)?'receipt':mode,expires,clock,trace},c=>mode==='prepare'?factory(c)[compute&&planningObservation==='text'?'readPlanningText':'readPlanning'](workspace,args[0].projectId):factory(c)[action](...args));
+   const work=mode==='operational'&&args[2]==='configureTerms'?async c=>{try{return await factory(c)[action](...args);}catch(e){if(configRejected(e))throw new FinancialConfigurationRejected();throw e;}}:c=>mode==='prepare'?factory(c)[compute&&planningObservation==='text'?'readPlanningText':'readPlanning'](workspace,args[0].projectId):factory(c)[action](...args);
+   const capture=()=>withFinancialSession(['write','receipt','recovery','operational','operationalRecovery'].includes(mode)?writerPool:readerPool,{principal,workspace,epoch,mode:mode==='prepare'||mode==='catalog'?'read':mode==='operational'?'write':['recovery','operationalRecovery'].includes(mode)?'receipt':mode,expires,clock,trace},work);
    if(mode!=='prepare')return capture();
    // Reserva acotada antes de SQL. El await de capture incluye COMMIT y release.
    // No se envían principal, sesión, cliente ni pool al worker. No fallback ni retry.

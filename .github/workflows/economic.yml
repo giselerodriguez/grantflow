@@ -71,6 +71,12 @@ jobs:
         run: node --experimental-strip-types --test --test-reporter=spec off-chain/frontend-vue/src/api/financial-institutional.test.mjs
       - name: Asistente financiero y presentación compartida
         run: node --experimental-strip-types --test --test-reporter=spec off-chain/frontend-vue/src/api/financial-opening-form.test.mjs
+      - name: Configuración inicial dual y recuperación de rechazos
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --experimental-strip-types --test --test-reporter=spec off-chain/frontend-vue/src/api/financial-terms-form.test.mjs
+          node --experimental-strip-types --test --test-reporter=spec off-chain/tests/gf-core12c1-config-rejection.test.mjs
   postgres:
     name: PostgreSQL / conformidad y autorización
     runs-on: ubuntu-24.04
@@ -141,3 +147,5 @@ jobs:
           git diff --exit-code -- off-chain/frontend-vue/pnpm-lock.yaml
       - name: Catálogo, constitución y recuperación HTTP con PostgreSQL real
         run: python3 infra/financial-postgres/test-project-catalog.py
+      - name: Configuración inicial completa HTTP con PostgreSQL real
+        run: python3 infra/financial-postgres/test-project-catalog.py --terms

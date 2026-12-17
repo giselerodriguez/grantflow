@@ -1,7 +1,7 @@
 // Esquema de edición, no motor de reglas financieras. El servidor decide la validez semántica.
 import type { Obj } from './contracts.ts';
 import type { DraftPreview } from './client.ts';
-type Base = { key: string; label: string; help?: string; reference?: 'needs' | 'agreements' | 'categories'; money?: boolean };
+type Base = { key: string; label: string; help?: string; reference?: 'needs' | 'agreements' | 'categories'; money?: boolean; optional?: boolean };
 export type DraftField = Base & (
   { kind: 'id' | 'label' | 'quantity' | 'datetime-local' } |
   { kind: 'choice'; options: { value: string; label: string }[] } |
@@ -45,6 +45,7 @@ export const MAX_DRAFT_QUANTITY=(1n<<256n)-1n;
 export type DraftIssue = {path:string;message:string};
 function scalarIssue(f:DraftField,value:unknown):string|null {
   if(typeof value!=='string')return 'Ingresá un valor de texto.';
+  if(f.optional&&value==='')return null;
   if(f.kind==='id'&&(!value.length||value.length>128||/[^A-Za-z0-9._:-]/.test(value)))return 'ID obligatorio: hasta 128 caracteres ASCII permitidos (letras, números, . _ : -).';
   if(f.kind==='label'&&(!value.length||value.length>128||value!==value.trim()||/[\u0000-\u001f\u007f]/.test(value)))return 'Nombre obligatorio, hasta 128 caracteres y sin espacios exteriores.';
   if(f.kind==='quantity'&&(!value.length||value.length>78||/[^0-9]/.test(value)||(value.length>1&&value[0]==='0')||BigInt(value)>MAX_DRAFT_QUANTITY))return 'Ingresá un entero decimal canónico entre 0 y 2^256−1.';

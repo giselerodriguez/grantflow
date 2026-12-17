@@ -7,6 +7,8 @@ import pg from 'pg';
 import {provider,freePort} from '../../institutional-http/tests/provider-fixture.mjs';
 import {createInstitutionalServer} from '../../institutional-http/server.mjs';
 import {loadBuiltAssets} from '../../frontend-vue/assets.mjs';
+import {termsCommand} from '../../frontend-vue/src/api/financial-terms-form.ts';
+import {termsFixture} from '../../frontend-vue/src/api/financial-terms-fixture.mjs';
 import {createFinancialClient,financialSession} from '../../frontend-vue/src/api/financial-institutional.ts';
 import {institutionalPrincipal} from '../institutional-gateway.mjs';
 import {validateFinancialPool} from '../../settlement-postgres/session-transaction.mjs';
@@ -40,9 +42,22 @@ try{
  for(const url of [...staticFiles.keys()].filter(k=>k!=='/'))assert.equal((await fetch(origin+url)).status,200);
  const path='/api/financial/v2/workspaces/W/listProjects';assert.equal((await fetch(origin+path,{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:'["W",null]'})).status,401);
  stage='login';const a=await fetch(origin+'/auth/login',{redirect:'manual'});const pending=a.headers.getSetCookie()[0].split(';')[0];const b=await fetch(p.authorize(a.headers.get('location'),'gf-ui'),{redirect:'manual',headers:{Cookie:pending}});assert.equal(b.status,303);const cookie=b.headers.getSetCookie()[1].split(';')[0];
- let lost=false,mutations=0;
- const transport=async(path,init)=>{const r=await fetch(origin+path,{...init,headers:{...init?.headers,Cookie:cookie,Origin:origin}});if(path.endsWith('/executeOperational')){mutations++;if(lost&&r.ok){await r.arrayBuffer();throw Error('injected_lost_http_response');}}return r;};
+ let lost=false,mutations=0,lastStatus=0,lastMutationBody='',lastReconcileBody='';
+ const transport=async(path,init)=>{const r=await fetch(origin+path,{...init,headers:{...init?.headers,Cookie:cookie,Origin:origin}});lastStatus=r.status;if(path.endsWith('/reconcileOperational'))lastReconcileBody=init.body;if(path.endsWith('/executeOperational')){lastMutationBody=init.body;mutations++;if(lost&&r.ok){await r.arrayBuffer();throw Error('injected_lost_http_response');}}return r;};
  const user=await financialSession(transport);assert.equal(user.principal,principal);const client=createFinancialClient({principal,workspace:'W',journal,transport});
+ if(input.terms===true){
+  stage='terms-opening';const list=await client.listProjects();assert(list.ownReceipt&&list.configureActors[0].actorId==='promoter');
+  const draft={projectId:'UI-TERMS',openerId:'promoter',currencyId:'ARS',unitId:'ARS-centavo',assetId:'institutional-unit',Q:'10',validUntil:new Date(Date.now()+86400000).toISOString(),agreementId:'A',funderId:'F',agreementEvidenceId:'AG-A',agreementValidUntil:new Date(Date.now()+3600000).toISOString(),totalLimit:'900719925474099301'};
+  await client.open(draft);const before=await client.observe('UI-TERMS');assert.equal(before.terms.termsReady,false);assert.equal(before.capital.capital,'0');
+  const now=Date.now(),command=termsCommand('W',before,termsFixture(now),list.configureActors,now);
+  stage='terms-rejection';const invalid=structuredClone(command);invalid.needs[1].valuation.evidenceId=invalid.needs[0].valuation.evidenceId;invalid.needs[1].authorization.valuationEvidenceId=invalid.needs[0].valuation.evidenceId;
+  await assert.rejects(client.configure(invalid));assert.equal(lastStatus,422);assert.equal(await client.pending(),null);assert.deepEqual(await client.observe('UI-TERMS'),before);assert.equal(mutations,2);
+  stage='terms-recovery';lost=true;await assert.rejects(client.configure(command),/injected_lost_http_response/);assert(await client.pending());assert.equal(mutations,3);const saved=lastMutationBody;
+  const restored=createFinancialClient({principal,workspace:'W',journal,transport});assert.equal((await restored.reconcile()).status,'Confirmed');assert.equal(lastReconcileBody,saved);assert.equal(mutations,3);assert.equal(await restored.pending(),null);
+  stage='terms-observation';const obs=await restored.observe('UI-TERMS');assert.equal(obs.capital.capital,'0');assert.equal(obs.capital.head,'0');assert.equal(obs.terms.termsReady,true);assert.deepEqual(obs.agreements.map(x=>x.agreementId),['A','B']);assert.equal(obs.needs.length,2);assert.equal(obs.needs[0].valuation.amount,'900719925474099301');assert.equal(obs.needs[0].authorization.limit,'900719925474099300');assert.equal(obs.commitments.length,0);assert.equal(obs.terms.rate.k,'15');assert.equal(obs.terms.rules.length,2);assert.deepEqual(obs.terms.jointObligations,[{groupId:'J',needIds:['N1','N2']}]);assert.equal(obs.terms.relations.length,4);assert.equal(obs.terms.policies.length,1);
+  stage='terms-revoke';await admin('revoke_grant',[principal,'W','Configure','promoter']);lost=false;await assert.rejects(restored.configure(command));assert.equal(lastStatus,403);assert.equal(await restored.pending(),null);assert.deepEqual(await restored.observe('UI-TERMS'),obs);assert.equal(mutations,4);
+  console.log('PASS 12C.1 configuración HTTP/pg: rollback 422, dos acuerdos, dos necesidades, reglas, representación, cobertura conjunta, recibo exacto sin reenvío, revocación y capital cero');
+ }else{
  stage='catalog';const list=await client.listProjects();assert(list.items.length===50&&list.next);const next=await client.listProjects(list.next);assert(next.items.length===2&&next.next===null);assert.equal(list.configureActors[0].actorId,'promoter');assert(list.ownReceipt);
  const other=createFinancialClient({principal,workspace:'W2',journal,transport});await assert.rejects(other.listProjects());
  const scoped=await client.observe('B1-SERVER');assert.equal(scoped.capital.projectId,'B1-SERVER');assert(scoped.terms.termsReady);
@@ -52,6 +67,7 @@ try{
  const obs=await restored.observe('UI-NEW');assert.equal(obs.capital.head,'0');assert.equal(obs.capital.capital,'0');assert.equal(obs.terms.termsReady,false);assert.equal(obs.agreements[0].totalLimit,draft.totalLimit);assert.equal(obs.agreements[0].funderId,'F');assert.equal(obs.commitments.length,0);
  stage='revoke';await admin('revoke_grant',[principal,'W','Read','workspace']);await assert.rejects(restored.listProjects());await assert.rejects(restored.observe('UI-NEW'));
  console.log('PASS 12C.1 HTTP/OIDC/pg: build financiero, catálogo 50+2, ámbito, apertura exacta, recuperación sin reenvío, revocación');
+ }
  }
 }catch(e){console.error('FAIL 12C.1 runtime '+stage+' '+(e?.name==='AssertionError'?'assertion':'runtime'));process.exitCode=1;}
 finally{await app?.close();await compute?.close();await p?.close();await Promise.allSettled(Object.values(pools).map(pool=>pool.end()));}

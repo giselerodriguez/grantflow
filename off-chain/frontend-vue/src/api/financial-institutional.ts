@@ -49,31 +49,39 @@ function observation(v:unknown,w:string,j:string):FinancialObservation{
  for(const k of commitments){id(k.commitmentId);id(k.agreementId);id(k.funderId);id(k.refundOwnerId);for(const field of ['capital','disbursed','returned','remaining','recognized'])natural(k[field]);}
  return {capital:c,terms:t,agreements,needs,commitments};
 }
+const CONFIG_LIMIT=8*1024*1024;
+type OperationalKind='openProject'|'configureTerms';
+function operationalKind(v:unknown):v is OperationalKind{return v==='openProject'||v==='configureTerms';}
+const bodyLimit=(kind:OperationalKind)=>kind==='configureTerms'?CONFIG_LIMIT:8192;
 function openingReceipt(v:unknown){const r=object(v);need(r.status==='Configured'&&r.head==='0'&&r.financialExecution===false);natural(r.acceptedAt,MAX64);return r;}
+function operationalReceipt(kind:OperationalKind,v:unknown){if(kind==='openProject')return openingReceipt(v);const r=object(v);need(r.status==='Configured'&&r.head==='0'&&r.externalTransfer===false&&Object.keys(r).length===3);return r;}
 // Sólo errores inequívocos del servidor anterior a una confirmación. Otros se conservan.
 const knownRejection=(status:number,code:unknown)=>({400:['invalid_body','invalid_request','request_aborted'],401:['authentication_required'],403:['origin_denied','authority_denied'],409:['session_changed'],503:['admission_busy']} as Record<number,string[]>)[status]?.includes(String(code))===true;
 export function createFinancialClient({principal,workspace,journal,transport=fetch}:{principal:string;workspace:string;journal:Journal;transport?:typeof fetch}){
  need(principalId(principal));id(workspace);
  const scope='financial-v2/'+principal+'/'+workspace,base='/api/financial/v2/workspaces/'+workspace+'/';
  const pending=()=>journal.get(scope);
- async function send(action:string,body:string){need(encoder.encode(body).byteLength<=8192,'Solicitud demasiado extensa.');return transport(base+action,{method:'POST',headers:{'Content-Type':'application/json','X-GF-Principal':principal},credentials:'same-origin',cache:'no-store',redirect:'error',body});}
- async function read(action:string,args:unknown[]){const r=await send(action,canonicalWire(args));need(r.ok,`Consulta no confirmada (HTTP ${r.status}).`);return r.json();}
+ async function send(action:string,body:string,limit=8192){need(encoder.encode(body).byteLength<=limit,'Solicitud demasiado extensa.');return transport(base+action,{method:'POST',headers:{'Content-Type':'application/json','X-GF-Principal':principal},credentials:'same-origin',cache:'no-store',redirect:'error',body});}
+ async function read(action:string,args:unknown[],limit=8192){const r=await send(action,canonicalWire(args),limit);need(r.ok,`Consulta no confirmada (HTTP ${r.status}).`);return r.json();}
  const hash=(body:string)=>digest(['grantflow/ui-financial-pending/v1',scope,body]);
- async function checked(p:Pending){need(p.scope===scope&&p.action==='openProject'&&uuid(p.key)&&p.archiveDigest===null&&isDigest(p.digest)&&typeof p.body==='string'&&encoder.encode(p.body).byteLength<=8192);const a=JSON.parse(p.body);need(Array.isArray(a)&&a.length===4&&a[0]===workspace&&a[1]===p.key&&a[2]==='openProject'&&object(a[3]).workspaceId===workspace&&canonicalWire(a)===p.body&&await hash(p.body)===p.digest,'Registro local inconsistente. No se envió ninguna operación.');return a;}
+ async function checked(p:Pending){need(p.scope===scope&&operationalKind(p.action)&&uuid(p.key)&&p.archiveDigest===null&&isDigest(p.digest)&&typeof p.body==='string'&&encoder.encode(p.body).byteLength<=bodyLimit(p.action));const a=JSON.parse(p.body);need(Array.isArray(a)&&a.length===4&&a[0]===workspace&&a[1]===p.key&&a[2]===p.action&&object(a[3]).workspaceId===workspace&&canonicalWire(a)===p.body&&await hash(p.body)===p.digest,'Registro local inconsistente. No se envió ninguna operación.');return a;}
+ async function execute(kind:OperationalKind,command:Obj){
+  need(command.workspaceId===workspace);id(command.projectId);
+  const key=crypto.randomUUID(),body=canonicalWire([workspace,key,kind,command]);
+  need(encoder.encode(body).byteLength<=bodyLimit(kind),'Solicitud demasiado extensa para esta interfaz. No se reservó ni envió.');
+  const p:Pending={scope,key,action:kind,body,digest:await hash(body),archiveDigest:null};
+  await checked(p);await journal.reserve(p);
+  const r=await send('executeOperational',body,bodyLimit(kind)),result=await r.json();
+  if(!r.ok){if(knownRejection(r.status,object(result).error)||(kind==='configureTerms'&&r.status===422&&object(result).error==='configuration_rejected')){await journal.clear(scope,key);throw Error(r.status===422?'Configuración rechazada sin confirmación. Revisá vigencias, referencias y condiciones. Si cambió el estado, cerrá el borrador y actualizá el proyecto.':'Operación rechazada (HTTP '+r.status+'). No se confirmó.');}throw Error('Resultado no confirmado. Consultá el recibo antes de continuar.');}
+  const receipt=operationalReceipt(kind,result);await journal.clear(scope,key);return receipt;
+ }
  return Object.freeze({pending,
   async listProjects(after:string|null=null){if(after!==null)id(after);return catalog(await read('listProjects',[workspace,after]),workspace,after);},
   async observe(project:string){id(project);return observation(await read('readObservation',[workspace,project]),workspace,project);},
-  async open(d:OpeningDraft){
-   // Sólo una escritura pendiente por principal/workspace; la reserva IndexedDB es atómica entre pestañas.
-   const command=openingCommand(workspace,d,Date.now()),key=crypto.randomUUID(),body=canonicalWire([workspace,key,'openProject',command]);
-   const p:Pending={scope,key,action:'openProject',body,digest:await hash(body),archiveDigest:null};
-   await journal.reserve(p);await checked(p);
-   const r=await send('executeOperational',body);const result=await r.json();
-   if(!r.ok){if(knownRejection(r.status,object(result).error)){await journal.clear(scope,key);throw Error('Operación rechazada (HTTP '+r.status+'). No se confirmó la apertura.');}throw Error('Resultado no confirmado. Consultá el recibo antes de continuar.');}
-   const receipt=openingReceipt(result);await journal.clear(scope,key);return receipt;
-  },
-  async reconcile(){const p=await pending();if(!p)return null;await checked(p);const r=object(await read('reconcileOperational',JSON.parse(p.body)));
-   if(r.status==='Confirmed'){const receipt=openingReceipt(r.receipt);await journal.clear(scope,p.key);return {status:'Confirmed',receipt};}
+  async open(d:OpeningDraft){return execute('openProject',openingCommand(workspace,d,Date.now()));},
+  async configure(command:Obj){return execute('configureTerms',command);},
+  async reconcile(){const p=await pending();if(!p)return null;const args=await checked(p);need(operationalKind(p.action));const r=object(await read('reconcileOperational',args,bodyLimit(p.action)));
+   if(r.status==='Confirmed'){const receipt=operationalReceipt(p.action,r.receipt);await journal.clear(scope,p.key);return {status:'Confirmed',receipt};}
    need(r.status==='NotObserved'||r.status==='Conflict');return {status:r.status};
   }
  });

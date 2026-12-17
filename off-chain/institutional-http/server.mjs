@@ -6,7 +6,7 @@ import {AuthorityDenied} from '../persistence-postgres/authority-transaction.mjs
 import {ComputeUnavailable} from '../persistence-postgres/compute-executor.mjs';
 import {CommitOutcomeUnknown} from '../persistence-postgres/writer-connection.mjs';
 import {HTTPError,createSessions} from './session.mjs';
-import {financialRoutes} from '../settlement-postgres/session-gateway-v2.mjs';
+import {financialRoutes,FinancialConfigurationRejected} from '../settlement-postgres/session-gateway-v2.mjs';
 const MAX=16*1024*1024;
 const uuid=s=>typeof s==='string'&&/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/.test(s);
 const hash=s=>typeof s==='string'&&/^[a-f0-9]{64}$/.test(s);
@@ -68,7 +68,7 @@ export function createInstitutionalServer({origin,oidc,execute,staticFiles=new M
  function send(res,status,bytes,headers={}){if(res.destroyed)return Promise.resolve();return new Promise(resolve=>{res.once('finish',resolve);res.once('close',resolve);res.writeHead(status,{...security,'Content-Length':bytes.length,...headers});res.end(bytes);});}
  const json=(res,status,value,headers={})=>send(res,status,encodeCanonical(value),{'Content-Type':'application/json; charset=utf-8',...headers});
  const redirect=(res,target,cookies)=>send(res,303,Buffer.alloc(0),{Location:target,'Set-Cookie':cookies});
- function error(res,e){const [status,code]=e instanceof HTTPError?[e.status,e.code]:e instanceof AuthorityDenied?[403,'authority_denied']:e instanceof ComputeUnavailable?[503,'compute_unavailable']:e instanceof CommitOutcomeUnknown?[503,'commit_outcome_unknown']:[500,'institutional_request_failed'];return json(res,status,{error:code},{Connection:'close'});}
+ function error(res,e){const [status,code]=e instanceof HTTPError?[e.status,e.code]:e instanceof AuthorityDenied?[403,'authority_denied']:e instanceof ComputeUnavailable?[503,'compute_unavailable']:e instanceof CommitOutcomeUnknown?[503,'commit_outcome_unknown']:e instanceof FinancialConfigurationRejected?[422,'configuration_rejected']:[500,'institutional_request_failed'];return json(res,status,{error:code},{Connection:'close'});}
  async function handle(req,res){let kind=null;const trace=financial?telemetry?.begin():undefined;let outcome='other';
   const respond=(status,value,headers)=>{const bytes=measureSync(trace,'responseEncode',()=>encodeCanonical(value));return measure(trace,'responseSend',()=>send(res,status,bytes,{'Content-Type':'application/json; charset=utf-8',...headers}));};
   try{
