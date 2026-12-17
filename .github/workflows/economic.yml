@@ -119,3 +119,6 @@ jobs:
       - name: Telemetría en frontera financiera con driver real
         shell: bash
         run: python3 infra/financial-postgres/test-financial-telemetry.py
+      - name: Reutilización exacta del descriptor Partitionable
+        shell: bash
+        run: python3 infra/financial-postgres/test-partition-descriptor-reuse.py

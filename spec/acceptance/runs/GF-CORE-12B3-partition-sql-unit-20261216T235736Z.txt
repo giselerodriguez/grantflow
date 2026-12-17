@@ -1,0 +1,14 @@
+PG_VERSION=17.12 (Debian 17.12-1.pgdg13+1)
+PASS 10C contenedor y volumen descartables eliminados
+Traceback (most recent call last):
+  File "/home/gisele/proyectos/grantflow/infra/financial-postgres/test-partition-descriptor-reuse.py", line 123, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/home/gisele/proyectos/grantflow/infra/financial-postgres/test-partition-descriptor-reuse.py", line 79, in main
+    require(plan[0]['Plan']['Actual Rows']==1,'lookup exacto')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/gisele/proyectos/grantflow/infra/financial-postgres/test-capital.py", line 18, in require
+    if not ok: raise RuntimeError(msg)
+               ^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: lookup exacto
+EXIT_CODE=1

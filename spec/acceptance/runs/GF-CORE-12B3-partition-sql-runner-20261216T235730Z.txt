@@ -1,0 +1,19 @@
+test_dense (__main__.RunnerTest.test_dense) ... ok
+test_global_dependencies (__main__.RunnerTest.test_global_dependencies)
+Incluye nombres globales usados en funciones, no sólo compilación. ... ok
+test_history (__main__.RunnerTest.test_history) ... ok
+test_node_failure_is_not_pass (__main__.RunnerTest.test_node_failure_is_not_pass) ... ok
+test_non_loopback_fails_closed (__main__.RunnerTest.test_non_loopback_fails_closed) ... ok
+test_optimized_only_partition (__main__.RunnerTest.test_optimized_only_partition) ... usage: benchmark-financial-expanded.py [-h]
+                                       [--partition-sql {baseline,optimized}]
+                                       {dense,partition,history}
+benchmark-financial-expanded.py: error: optimized sólo se admite en partition
+ok
+test_partition (__main__.RunnerTest.test_partition) ... ok
+test_partition_optimized (__main__.RunnerTest.test_partition_optimized) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.060s
+
+OK
+EXIT_CODE=0

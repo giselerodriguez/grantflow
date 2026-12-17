@@ -50,10 +50,13 @@ def plan_samples(mode):
     finally:sql('DROP SCHEMA gf_bench CASCADE;')
 
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('mode',choices=('dense','partition','history'));args=parser.parse_args()
+    parser=argparse.ArgumentParser();parser.add_argument('mode',choices=('dense','partition','history'));parser.add_argument('--partition-sql',choices=('baseline','optimized'),default='baseline');args=parser.parse_args()
+    if args.partition_sql=='optimized' and args.mode!='partition':parser.error('optimized sólo se admite en partition')
     # No se aceptan DSN, URLs, puertos ni credenciales del entorno del usuario.
     with f.isolated(perf=True,runtime=True):
         for n in range(5,22):sql(next((ROOT/'infra/financial-postgres').glob(f'{n:03d}_*.sql')).read_text())
+        if args.partition_sql=='optimized':sql((ROOT/'infra/financial-postgres/022_partition_descriptor_reuse.sql').read_text())
+        emit('GF_PARTITION_SQL',dict(variant=args.partition_sql,migrations=22 if args.partition_sql=='optimized' else 21))
         r.setup_server();settings();before=storage();emit('GF_EXPANDED_STORAGE_BEFORE',before)
         passwords={k:secrets.token_hex(32) for k in ('reader','writer','admin')}
         for k,role in [('reader',g.READER),('writer',g.WRITER),('admin',i.ADMIN)]:sql('ALTER ROLE '+role+' PASSWORD '+b.literal(passwords[k])+';')

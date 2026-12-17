@@ -34,7 +34,7 @@ class RunnerTest(unittest.TestCase):
         self.assertIs(runner.i, runner.baseline.i)
         self.assertEqual(runner.i.ADMIN, 'b1_identity_admin')
 
-    def exercise(self, mode, *, bad_port=False, bad_node=False):
+    def exercise(self, mode, *, bad_port=False, bad_node=False, optimized=False):
         before = {'walLsn': '0/100', 'deadlocks': 0}
         after = {'walLsn': '0/200', 'deadlocks': 0}
         isolated = MagicMock()
@@ -43,7 +43,7 @@ class RunnerTest(unittest.TestCase):
         with ExitStack() as stack:
             def mock(obj, name, **kw):
                 return stack.enter_context(patch.object(obj, name, **kw))
-            mock(sys, 'argv', new=[str(PATH), mode])
+            mock(sys, 'argv', new=[str(PATH), mode]+(['--partition-sql','optimized'] if optimized else []))
             isolate = mock(runner.f, 'isolated', return_value=isolated)
             sql = mock(runner, 'sql', return_value='256')
             setup = mock(runner.r, 'setup_server')
@@ -68,9 +68,12 @@ class RunnerTest(unittest.TestCase):
             port.assert_called_once_with(['docker', 'port', runner.cap.NAME, '5432/tcp'])
             # Migraciones reales leídas, pero nunca ejecutadas en este doble.
             migrations = [next((runner.ROOT/'infra/financial-postgres').glob(f'{n:03d}_*.sql')).read_text() for n in range(5,22)]
-            self.assertEqual([c.args[0] for c in sql.call_args_list[:17]], migrations)
+            if optimized:migrations.append((runner.ROOT/'infra/financial-postgres/022_partition_descriptor_reuse.sql').read_text())
+            n=len(migrations)
+            self.assertEqual([c.args[0] for c in sql.call_args_list[:n]], migrations)
+            self.assertIn('"variant":"'+('optimized' if optimized else 'baseline')+'"', output.getvalue().replace(' ',''))
             roles = {'reader': runner.g.READER, 'writer': runner.g.WRITER, 'admin': runner.baseline.i.ADMIN}
-            self.assertEqual([c.args[0] for c in sql.call_args_list[17:20]], [f'ALTER ROLE {role} PASSWORD {runner.b.literal(passwords[k])};' for k,role in roles.items()])
+            self.assertEqual([c.args[0] for c in sql.call_args_list[n:n+3]], [f'ALTER ROLE {role} PASSWORD {runner.b.literal(passwords[k])};' for k,role in roles.items()])
             if bad_port:
                 node.assert_not_called()
             else:
@@ -97,6 +100,11 @@ class RunnerTest(unittest.TestCase):
 
     def test_dense(self): self.exercise('dense')
     def test_partition(self): self.exercise('partition')
+    def test_partition_optimized(self): self.exercise('partition', optimized=True)
+    def test_optimized_only_partition(self):
+        with patch.object(sys,'argv',[str(PATH),'dense','--partition-sql','optimized']), patch.object(runner.f,'isolated') as isolate:
+            with self.assertRaises(SystemExit):runner.main()
+            isolate.assert_not_called()
     def test_history(self): self.exercise('history')
     def test_non_loopback_fails_closed(self): self.exercise('dense', bad_port=True)
     def test_node_failure_is_not_pass(self): self.exercise('dense', bad_node=True)

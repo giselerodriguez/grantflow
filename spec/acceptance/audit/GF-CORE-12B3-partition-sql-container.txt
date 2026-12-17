@@ -1,0 +1,31 @@
+GF-CORE-12B3 PARTITION_SQL_CANDIDATE autoría
+Base 176b4cb8865c6c11c17802c04c8cda2d43b77bf8; reconstrucción 2368 rutas
+test_dense (__main__.RunnerTest.test_dense) ... ok
+test_global_dependencies (__main__.RunnerTest.test_global_dependencies)
+Incluye nombres globales usados en funciones, no sólo compilación. ... ok
+test_history (__main__.RunnerTest.test_history) ... ok
+test_node_failure_is_not_pass (__main__.RunnerTest.test_node_failure_is_not_pass) ... ok
+test_non_loopback_fails_closed (__main__.RunnerTest.test_non_loopback_fails_closed) ... ok
+test_optimized_only_partition (__main__.RunnerTest.test_optimized_only_partition) ... usage: benchmark-financial-expanded.py [-h]
+                                       [--partition-sql {baseline,optimized}]
+                                       {dense,partition,history}
+benchmark-financial-expanded.py: error: optimized sólo se admite en partition
+ok
+test_partition (__main__.RunnerTest.test_partition) ... ok
+test_partition_optimized (__main__.RunnerTest.test_partition_optimized) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.099s
+
+OK
+RUNNER_EXIT_CODE=0
+PASS AST infra/financial-postgres/test-partition-descriptor-reuse.py
+PASS AST infra/financial-postgres/benchmark-financial-expanded.py
+PASS AST infra/financial-postgres/test-12b3-expanded-runner.py
+PASS AST infra/conformance/check-12b3-partition-sql.py
+PASS import y fixture conjunto
+PASS selección 013 idéntica salvo llamada al descriptor reutilizable
+PASS diferencia histórica exacta 010/012; predicado conservado en hit
+PASS base congelada: EXACT=2362 CRLF_HISTORICO=3
+SQL_REAL=NOT_RUN; Docker/psql no disponibles en autoría
+STATIC_EXIT_CODE=0

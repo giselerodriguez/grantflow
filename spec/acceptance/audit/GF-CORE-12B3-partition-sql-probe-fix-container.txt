@@ -1,0 +1,14 @@
+GF-CORE-12B3 PARTITION_SQL_CANDIDATE — corrección de sonda RLS
+Base 176b4cb8865c6c11c17802c04c8cda2d43b77bf8
+Manifiesto anterior SHA256 841d3a02eb1fb5d85c36ade27b625665eec443e86ea1c3d4f1a061a6ff428bf1
+Test anterior SHA256 0ac742c5fe3344679b3f5593028622e5c4f00aadc68856e9886df5f38acef653
+PASS base congelada reconstruida EXACT=2362 CRLF_HISTORICO=3
+PASS AST prueba/checker; cambios confinados a prueba, checker y documentación
+PASS migración 022, benchmark, runner y workflow byte a byte intactos
+PASS preservación exacta del test y manifiesto anteriores
+PASS cuatro hashes de logs anteriores y cierres (unit=1, otros=0)
+PASS 84 cuantiles del cliente, 3464 HTTP 200, 14060 invocaciones SQL externas, 2544 slots sin pérdida, oráculos positivos, cero deadlocks observados
+Diagnóstico estático: test original SET ROLE owner sin contexto; is_runtime usa session_user superusuario; política FORCE RLS exige GUC válidos.
+Prueba nueva: owner no bypass, contextos vacío/otro/exacto, plan registrado, P2222 hit y fallback bajo mismo rol; ejecución real pendiente.
+SQL_REAL=NOT_RUN_EN_AUTORIA; no hay psql/Docker; no se declara PASS de prueba corregida.
+STATIC_EXIT_CODE=0
