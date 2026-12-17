@@ -1,0 +1,15 @@
+✔ 10C proyección AE/GM de lectura financiera y 100/7 exacto, no autorización (6.219679ms)
+✔ 10C FULL_REQUIRED, representabilidad y autorización no intercambiables (4.454485ms)
+✔ 10C intervalo completo, regla y compromiso no admiten vencimiento dentro de orden (7.4848ms)
+✔ 10C lectura vinculada a ámbito, predecesor, representación y estado (2.107182ms)
+✔ 10C read port una consulta y comando exacto compatible con writer, sin ejecución implícita (1.482099ms)
+✔ 10C copia solicitud antes del await, entrada inválida y pérdida de lectura no ejecutan nada (1.783738ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 84.308517
+EXIT_CODE=0

@@ -1,0 +1,78 @@
+GF-CORE-12B3 — Autoría, expiración y transporte. Node v22.16.0; sin PostgreSQL/Docker.
+Base reconstruida 2383 rutas a partir de manifiesto anterior, logs y reporte; 2380 exactos y 3 CRLF históricos, antes de cambios.
+Historial 512: 162676 hits top-level, CTE 161414, 50 operaciones.
+AST/import/globales: PASS. Diferencial textual de lock/cutoff/selección/respuesta: PASS.
+Node --check de 6 fuentes JS: PASS.
+Ejecutor compartido: 7/7, EXIT_CODE=0, observado en ejecución local anterior a la última modificación del gateway (worker sin cambios posteriores).
+Microbenchmark: primer intento falló por assert.equal entre instancias Buffer distintas con misma estructura; se corrigió sólo el oráculo a assert.deepEqual. Traza completa no retenida como archivo; fallo registrado aquí como transcripción resumida.
+Ejecución corregida:
+GF_OBSERVATION_TRANSPORT {"label":"dense64","node":"v22.16.0","rawJsonBytes":56370,"encodedBytes":{"object":51564,"text":56926},"mainPreparation":{"object":{"n":100,"medianMs":0.9007210000000327,"meanMs":0.9659580299999994},"text":{"n":100,"medianMs":0.32896699999997736,"meanMs":0.3342602200000016}},"executorElapsed":{"object":{"n":30,"medianMs":5.0517019999999775,"meanMs":6.356757133333345},"text":{"n":30,"medianMs":4.454980000000091,"meanMs":6.007085366666676}},"oracle":"canonicalEqual"}
+GF_OBSERVATION_TRANSPORT {"label":"dense128","node":"v22.16.0","rawJsonBytes":252986,"encodedBytes":{"object":228339,"text":253931},"mainPreparation":{"object":{"n":100,"medianMs":2.2702100000001337,"meanMs":2.7964285500000003},"text":{"n":100,"medianMs":0.31448500000010426,"meanMs":0.6912332500000116}},"executorElapsed":{"object":{"n":30,"medianMs":21.22065399999974,"meanMs":21.715786033333348},"text":{"n":30,"medianMs":18.448541000000205,"meanMs":18.97554386666666}},"oracle":"canonicalEqual"}
+GF_OBSERVATION_TRANSPORT {"label":"partition256","node":"v22.16.0","rawJsonBytes":138868,"encodedBytes":{"object":136921,"text":149367},"mainPreparation":{"object":{"n":100,"medianMs":0.9442770000000564,"meanMs":1.0414871800000127},"text":{"n":100,"medianMs":0.0577370000000883,"meanMs":0.1661433000000261}},"executorElapsed":{"object":{"n":30,"medianMs":16.072798000000148,"meanMs":16.99990236666666},"text":{"n":30,"medianMs":15.074300000000221,"meanMs":16.15020740000006}},"oracle":"canonicalEqual"}
+GF_OBSERVATION_TRANSPORT {"label":"atomic512","node":"v22.16.0","rawJsonBytes":275830,"encodedBytes":{"object":254348,"text":279082},"mainPreparation":{"object":{"n":100,"medianMs":1.9200900000005277,"meanMs":2.058096260000002},"text":{"n":100,"medianMs":0.05255900000065594,"meanMs":0.2088838300000316}},"executorElapsed":{"object":{"n":30,"medianMs":22.610983999999917,"meanMs":23.922617900000084},"text":{"n":30,"medianMs":19.34538100000009,"meanMs":20.35379423333346}},"oracle":"canonicalEqual"}
+PASS observation transport 4/4 fixtures sintéticos; no medición SQL/HTTP
+Resultados de pruebas de fuentes finales:
+FILE off-chain/tests/gf-core12b3-financial-compute.test.mjs
+✔ worker financiero: paridad canónica de Atomic, densos, Partitionable y rechazos (513.405341ms)
+✔ worker financiero: perfiles cerrados y acción histórica no accesible (120.227559ms)
+✔ worker financiero: un slot, cero cola y reutilización después de liberar (56.525882ms)
+✔ worker financiero: timeout cerrado y cierre idempotente sin fallback (6.509267ms)
+✔ gateway: COMMIT y release antes del cálculo, DTO sin sesión ni cliente, siete llamadas (82.813219ms)
+✔ gateway: rechazo por scope, epoch, SQL o COMMIT impide despachar; no retry (2.159524ms)
+✔ gateway: slot saturado no abre SQL; lectura capturada puede terminar tras revocación, nueva no (56.253524ms)
+✔ HTTP/OIDC local: pública y sesión progresan durante trabajo pendiente, worker ocupado responde 503 (293.106984ms)
+✔ observación textual: mismo puerto autorizado, parámetros, nulo y rechazo de tipo (1.131935ms)
+✔ observación textual: JSON corrupto falla cerrado, control objeto y recuperación de slot (127.310119ms)
+✔ observación excepcionalmente grande conserva codificación objeto sin retry ni cálculo síncrono (24.516197ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1395.186925
+FILE off-chain/tests/gf-core12b2-consolidation.test.mjs
+✔ 12B.2 consolidación: única aritmética pura y API histórica idéntica (1.235271ms)
+✔ 12B.2 consolidación: instrumentación conserva SQL, resultados y liberación previa a planificación (4.730677ms)
+✔ 12B.2 consolidación: errores, descarte, cardinalidad fija y ausencia de datos privados (5.041937ms)
+✔ 12B.2 consolidación: HTTP/OIDC real, rutas activas, telemetría acotada y reconciliación (190.502764ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 315.543002
+FILE off-chain/tests/gf-core12b1-financial-session.test.mjs
+✔ 12B.1 sesión: puerto v2, pools separados, scope y contexto por solicitud (4.624179ms)
+✔ 12B.1 sesión: baja y reactivación no rehabilitan cookie anterior (1.999157ms)
+✔ 12B.1 conexión: contexto sucio, rol adicional, transacción residual y expiración rechazan antes de operación (1.083736ms)
+✔ 12B.1 conexión: commit incierto, rollback confirmado y socket se descartan sin retry (2.481515ms)
+✔ 12B.1 HTTP real con proveedor OIDC local: sesión ligada a epoch, rutas cerradas y baja (272.661525ms)
+✔ 12B.1 preflight del login: privilegios directos y funciones adicionales rechazados (0.596079ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 410.282829
+FILE off-chain/tests/gf-core10c-planning.test.mjs
+✔ 10C proyección AE/GM de lectura financiera y 100/7 exacto, no autorización (7.124803ms)
+✔ 10C FULL_REQUIRED, representabilidad y autorización no intercambiables (3.785273ms)
+✔ 10C intervalo completo, regla y compromiso no admiten vencimiento dentro de orden (3.378739ms)
+✔ 10C lectura vinculada a ámbito, predecesor, representación y estado (2.40565ms)
+✔ 10C read port una consulta y comando exacto compatible con writer, sin ejecución implícita (1.525091ms)
+✔ 10C copia solicitud antes del await, entrada inválida y pérdida de lectura no ejecutan nada (0.920399ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 90.633582
+Sin ejecución de migración 023 ni medición PostgreSQL real en autoría. Sin afirmación de equivalencia SQL ejecutada.

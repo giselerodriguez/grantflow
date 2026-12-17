@@ -8,8 +8,12 @@ else if(workerData?.profile==='financial'){
   const {prepareFinancialAllocation,preparePartitionedFinancialAllocation}=await import('../application/financial-planning-v2.mjs');
   computeTask=(kind,input)=>{
     if(!Array.isArray(input))throw Error('compute_action');
-    if(kind==='prepareAllocation'&&input.length===2)return prepareFinancialAllocation(...input);
-    if(kind==='preparePartitionedAllocation'&&input.length===3)return preparePartitionedFinancialAllocation(...input);
+    // Sólo el adaptador financiero envía la representación textual de SQL.
+    // El JSON se decodifica aquí, no en el hilo HTTP; el proyector puro valida
+    // exactamente la misma observación y las cantidades siguen como strings.
+    const observation=typeof input[0]==='string'?JSON.parse(input[0]):input[0];
+    if(kind==='prepareAllocation'&&input.length===2)return prepareFinancialAllocation(observation,input[1]);
+    if(kind==='preparePartitionedAllocation'&&input.length===3)return preparePartitionedFinancialAllocation(observation,input[1],input[2]);
     throw Error('compute_action');
   };
 }else throw Error('compute_profile');

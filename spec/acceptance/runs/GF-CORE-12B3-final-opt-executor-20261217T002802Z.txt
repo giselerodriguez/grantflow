@@ -1,0 +1,16 @@
+✔ E3 worker returns exact archive DTO, legacy private handle stays valid (70.942753ms)
+✔ E3 worker mutation preparation preserves BigInt, Buffer, archive and deterministic outcome (87.775496ms)
+✔ E3 saturation rejects before acquiring SQL; no queue or implicit retry (83.52376ms)
+✔ E3 failed read COMMIT never dispatches task; corruption fails closed after release (138.782719ms)
+✔ E3 timeout discards work without retry and executor close is idempotent (7.447748ms)
+✔ E3 bounded executor rejects invalid configuration and expired or repeated lease (61.755468ms)
+✔ E3 closing an active worker rejects the job and does not reopen executor (6.50113ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 545.87362
+EXIT_CODE=0

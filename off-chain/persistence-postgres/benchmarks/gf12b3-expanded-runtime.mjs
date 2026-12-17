@@ -19,6 +19,9 @@ import {funding,checkFixture} from './gf12b3-baseline-fixture.mjs';
 import {denseFixture,denseFunding,actor,subject,fixture,op,planningRequest,partitionGroups,partitionSteps} from './gf12b3-expanded-fixture.mjs';
 const computeMode=process.env.GF_BENCH_FINANCIAL_COMPUTE??'direct';
 assert(['direct','worker'].includes(computeMode),'benchmark compute mode');
+const planningObservation=process.env.GF_BENCH_FINANCIAL_OBSERVATION??'object';
+assert(['object','text'].includes(planningObservation),'benchmark observation format');
+assert(computeMode==='worker'||planningObservation==='object','text requires worker');
 const input=JSON.parse(readFileSync(0,'utf8'));
 assert(/^grantflow-fin10c-[0-9a-f]{32}$/.test(input.container));
 assert(['dense','partition','history'].includes(input.mode));
@@ -115,7 +118,7 @@ try{
  step='preflight';await validateFinancialPool(pools.reader,'reader');await validateFinancialPool(pools.writer,'writer',{recovery:true,operational:true});p=await provider();origin=`http://127.0.0.1:${await freePort()}`;const oidc=await p.adapter(origin);
  await provision('user-a',[['Configure','promoter'],['Read','workspace'],['Execute','executor'],['OwnReceipt','workspace'],['Accredit','source']]);await provision('user-funder',[['Write','uni'],['Consent','uni']]);await provision('user-approver',[['Consent','auth']]);
  if(computeMode==='worker')compute=createComputeExecutor({profile:'financial',size:1});
- app=createInstitutionalServer({origin,oidc,financial:createFinancialSessionGateway({issuer:p.issuer,readerPool:pools.reader,writerPool:pools.writer,recovery:true,operational:true,compute:compute??null}),telemetry:{begin:()=>telemetry?.begin()}});await app.listen();await refresh();
- emit('GF_EXPANDED_RUNTIME',{mode:input.mode,computeMode,node:process.version,poolMax:cfg.max,heavyAdmission:1,lightAdmission:8,samples:N,warm:WARM,clientModel:'closed-loop financial; scheduled public/session probes 50/s each, cap 4 pending per route, drops explicit',utilityTracked:false});
+ app=createInstitutionalServer({origin,oidc,financial:createFinancialSessionGateway({issuer:p.issuer,readerPool:pools.reader,writerPool:pools.writer,recovery:true,operational:true,compute:compute??null,planningObservation}),telemetry:{begin:()=>telemetry?.begin()}});await app.listen();await refresh();
+ emit('GF_EXPANDED_RUNTIME',{mode:input.mode,computeMode,planningObservation,node:process.version,poolMax:cfg.max,heavyAdmission:1,lightAdmission:8,samples:N,warm:WARM,clientModel:'closed-loop financial; scheduled public/session probes 50/s each, cap 4 pending per route, drops explicit',utilityTracked:false});
  await ({dense,partition,history})[input.mode]();console.log('PASS 12B.3 EXPANDED '+input.mode+'; medición local, no aceptación productiva');
 }catch(e){const sub=e.message?.match(/client phase [A-Za-z-]+ (?:assertion|runtime)/)?.[0]??'';console.error('FAIL EXPANDED '+step+' '+(e.name==='AssertionError'?'assertion':'runtime')+' '+sub);process.exitCode=1;}finally{try{await app?.close();}finally{await compute?.close();await p?.close();await Promise.allSettled(Object.values(pools).map(x=>x.end()));}}

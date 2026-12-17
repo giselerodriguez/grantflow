@@ -1,0 +1,22 @@
+Node v22.16.0
+node --test --test-reporter=spec --test-timeout=60000 off-chain/tests/gf-core12b3-financial-compute.test.mjs
+✔ worker financiero: paridad canónica de Atomic, densos, Partitionable y rechazos (586.949992ms)
+✔ worker financiero: perfiles cerrados y acción histórica no accesible (111.70715ms)
+✔ worker financiero: un slot, cero cola y reutilización después de liberar (57.896026ms)
+✔ worker financiero: timeout cerrado y cierre idempotente sin fallback (6.537439ms)
+✔ gateway: COMMIT y release antes del cálculo, DTO sin sesión ni cliente, siete llamadas (77.414296ms)
+✔ gateway: rechazo por scope, epoch, SQL o COMMIT impide despachar; no retry (1.686566ms)
+✔ gateway: slot saturado no abre SQL; lectura capturada puede terminar tras revocación, nueva no (56.200281ms)
+✔ HTTP/OIDC local: pública y sesión progresan durante trabajo pendiente, worker ocupado responde 503 (181.130379ms)
+✔ observación textual: mismo puerto autorizado, parámetros, nulo y rechazo de tipo (1.209616ms)
+✔ observación textual: JSON corrupto falla cerrado, control objeto y recuperación de slot (102.729392ms)
+✔ observación excepcionalmente grande conserva codificación objeto sin retry ni cálculo síncrono (9.070684ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1348.362431
+EXIT_CODE=0

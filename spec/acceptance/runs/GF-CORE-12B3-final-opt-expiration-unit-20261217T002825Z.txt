@@ -1,0 +1,7 @@
+PG_VERSION=17.12 (Debian 17.12-1.pgdg13+1)
+PASS 023 1 migración, ACL, scope, autoridad, observación textual y estado previo
+PASS 023 2 lote 256+2, protegido, rollback, duplicado bloqueado y recibos exactos
+PASS 023 3 vacío, futuro, consumido/cancelado, respuesta histórica y revocación
+PASS 10C contenedor y volumen descartables eliminados
+PASS 023 3/3 grupos SQL; no aceptación productiva
+EXIT_CODE=0

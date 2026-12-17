@@ -122,3 +122,6 @@ jobs:
       - name: Reutilización exacta del descriptor Partitionable
         shell: bash
         run: python3 infra/financial-postgres/test-partition-descriptor-reuse.py
+      - name: Lote de expiración acotado y equivalencia textual
+        shell: bash
+        run: python3 infra/financial-postgres/test-expiration-bounded-batch.py unit
