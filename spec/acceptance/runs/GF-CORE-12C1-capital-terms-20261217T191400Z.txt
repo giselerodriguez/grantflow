@@ -1,0 +1,16 @@
+✔ configuración completa: codec real, cantidades exactas, ventanas y evidencia independientes (6.138055ms)
+✔ formulario no presume autoridades ni inventa importes o evidencias (0.637222ms)
+✔ validación local: referencias, exactitud, autoridad, grupos, estado y vencimientos (5.346094ms)
+✔ confirmación y rechazo definitivo liberan sólo la reserva propia; rechazo desconocido no (40.513511ms)
+✔ recuperación de condiciones con bytes exactos y sin reenvío, incluso tras nueva instancia (8.650601ms)
+✔ envelope mayor que 8 KiB soportado; fuera de límite se rechaza antes de reservar (35.298352ms)
+✔ integración visual utiliza el editor y confirmación compartidos sin simulación (0.941252ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 235.504256
+EXIT_CODE=0

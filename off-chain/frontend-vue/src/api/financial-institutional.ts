@@ -50,11 +50,15 @@ function observation(v:unknown,w:string,j:string):FinancialObservation{
  return {capital:c,terms:t,agreements,needs,commitments};
 }
 const CONFIG_LIMIT=8*1024*1024;
-type OperationalKind='openProject'|'configureTerms';
-function operationalKind(v:unknown):v is OperationalKind{return v==='openProject'||v==='configureTerms';}
-const bodyLimit=(kind:OperationalKind)=>kind==='configureTerms'?CONFIG_LIMIT:8192;
+type OperationalKind='openProject'|'configureTerms'|'accreditIncome';
+type FinancialKind=OperationalKind|'applyIncome';
+function operationalKind(v:unknown):v is OperationalKind{return v==='openProject'||v==='configureTerms'||v==='accreditIncome';}
+const bodyLimit=(kind:FinancialKind)=>kind==='configureTerms'?CONFIG_LIMIT:8192;
 function openingReceipt(v:unknown){const r=object(v);need(r.status==='Configured'&&r.head==='0'&&r.financialExecution===false);natural(r.acceptedAt,MAX64);return r;}
-function operationalReceipt(kind:OperationalKind,v:unknown){if(kind==='openProject')return openingReceipt(v);const r=object(v);need(r.status==='Configured'&&r.head==='0'&&r.externalTransfer===false&&Object.keys(r).length===3);return r;}
+function operationalReceipt(kind:OperationalKind,v:unknown,command:Obj){if(kind==='openProject')return openingReceipt(v);if(kind==='accreditIncome'){const r=object(v);need(r.status==='Accredited'&&r.evidenceId===command.evidenceId&&r.financialExecution===false&&Object.keys(r).length===3);return r;}const r=object(v);need(r.status==='Configured'&&r.head==='0'&&r.externalTransfer===false&&Object.keys(r).length===3);return r;}
+function incomeReceipt(v:unknown,command:Obj){
+ const r=object(v);need(r.status==='Accounted'&&r.workspaceId===command.workspaceId&&r.projectId===command.projectId&&r.operation===command.operation&&r.evidenceId===command.evidenceId&&r.commitmentId===command.commitmentId&&r.amount===object(command.amount).$bigint&&r.predecessor===object(command.expectedHead).$bigint&&r.successor===String(BigInt(natural(r.predecessor))+1n)&&r.commitmentVersion===String(BigInt(natural(object(command.commitmentVersion).$bigint))+1n)&&r.institutionalAccounting===true&&r.externalTransfer===false);natural(r.acceptedAt,MAX64);return r;
+}
 // Sólo errores inequívocos del servidor anterior a una confirmación. Otros se conservan.
 const knownRejection=(status:number,code:unknown)=>({400:['invalid_body','invalid_request','request_aborted'],401:['authentication_required'],403:['origin_denied','authority_denied'],409:['session_changed'],503:['admission_busy']} as Record<number,string[]>)[status]?.includes(String(code))===true;
 export function createFinancialClient({principal,workspace,journal,transport=fetch}:{principal:string;workspace:string;journal:Journal;transport?:typeof fetch}){
@@ -64,24 +68,26 @@ export function createFinancialClient({principal,workspace,journal,transport=fet
  async function send(action:string,body:string,limit=8192){need(encoder.encode(body).byteLength<=limit,'Solicitud demasiado extensa.');return transport(base+action,{method:'POST',headers:{'Content-Type':'application/json','X-GF-Principal':principal},credentials:'same-origin',cache:'no-store',redirect:'error',body});}
  async function read(action:string,args:unknown[],limit=8192){const r=await send(action,canonicalWire(args),limit);need(r.ok,`Consulta no confirmada (HTTP ${r.status}).`);return r.json();}
  const hash=(body:string)=>digest(['grantflow/ui-financial-pending/v1',scope,body]);
- async function checked(p:Pending){need(p.scope===scope&&operationalKind(p.action)&&uuid(p.key)&&p.archiveDigest===null&&isDigest(p.digest)&&typeof p.body==='string'&&encoder.encode(p.body).byteLength<=bodyLimit(p.action));const a=JSON.parse(p.body);need(Array.isArray(a)&&a.length===4&&a[0]===workspace&&a[1]===p.key&&a[2]===p.action&&object(a[3]).workspaceId===workspace&&canonicalWire(a)===p.body&&await hash(p.body)===p.digest,'Registro local inconsistente. No se envió ninguna operación.');return a;}
- async function execute(kind:OperationalKind,command:Obj){
+ async function checked(p:Pending){need(p.scope===scope&&(operationalKind(p.action)||p.action==='applyIncome')&&uuid(p.key)&&p.archiveDigest===null&&isDigest(p.digest)&&typeof p.body==='string'&&encoder.encode(p.body).byteLength<=bodyLimit(p.action));const a=JSON.parse(p.body);need(Array.isArray(a)&&canonicalWire(a)===p.body&&await hash(p.body)===p.digest,'Registro local inconsistente. No se envió ninguna operación.');if(p.action==='applyIncome'){need(a.length===1&&object(a[0]).workspaceId===workspace&&object(a[0]).requestId===p.key);}else need(a.length===4&&a[0]===workspace&&a[1]===p.key&&a[2]===p.action&&object(a[3]).workspaceId===workspace);return a;}
+ async function execute(kind:FinancialKind,command:Obj){
   need(command.workspaceId===workspace);id(command.projectId);
-  const key=crypto.randomUUID(),body=canonicalWire([workspace,key,kind,command]);
+  const key=crypto.randomUUID();if(kind==='applyIncome')command={...command,requestId:key};const body=canonicalWire(kind==='applyIncome'?[command]:[workspace,key,kind,command]);
   need(encoder.encode(body).byteLength<=bodyLimit(kind),'Solicitud demasiado extensa para esta interfaz. No se reservó ni envió.');
   const p:Pending={scope,key,action:kind,body,digest:await hash(body),archiveDigest:null};
   await checked(p);await journal.reserve(p);
-  const r=await send('executeOperational',body,bodyLimit(kind)),result=await r.json();
-  if(!r.ok){if(knownRejection(r.status,object(result).error)||(kind==='configureTerms'&&r.status===422&&object(result).error==='configuration_rejected')){await journal.clear(scope,key);throw Error(r.status===422?'Configuración rechazada sin confirmación. Revisá vigencias, referencias y condiciones. Si cambió el estado, cerrá el borrador y actualizá el proyecto.':'Operación rechazada (HTTP '+r.status+'). No se confirmó.');}throw Error('Resultado no confirmado. Consultá el recibo antes de continuar.');}
-  const receipt=operationalReceipt(kind,result);await journal.clear(scope,key);return receipt;
+  const r=await send(kind==='applyIncome'?'applyIncome':'executeOperational',body,bodyLimit(kind)),result=await r.json();
+  if(!r.ok){if(knownRejection(r.status,object(result).error)||(kind==='configureTerms'&&r.status===422&&object(result).error==='configuration_rejected')||((kind==='accreditIncome'||kind==='applyIncome')&&r.status===422&&object(result).error==='capital_rejected')){await journal.clear(scope,key);throw Error(r.status===422?'Operación rechazada sin confirmación. Revisá vigencias, referencias, facultades, evidencia y estado actualizado del proyecto.':'Operación rechazada (HTTP '+r.status+'). No se confirmó.');}throw Error('Resultado no confirmado. Consultá el recibo antes de continuar.');}
+  const receipt=kind==='applyIncome'?incomeReceipt(result,command):operationalReceipt(kind,result,command);await journal.clear(scope,key);return receipt;
  }
  return Object.freeze({pending,
   async listProjects(after:string|null=null){if(after!==null)id(after);return catalog(await read('listProjects',[workspace,after]),workspace,after);},
   async observe(project:string){id(project);return observation(await read('readObservation',[workspace,project]),workspace,project);},
   async open(d:OpeningDraft){return execute('openProject',openingCommand(workspace,d,Date.now()));},
   async configure(command:Obj){return execute('configureTerms',command);},
-  async reconcile(){const p=await pending();if(!p)return null;const args=await checked(p);need(operationalKind(p.action));const r=object(await read('reconcileOperational',args,bodyLimit(p.action)));
-   if(r.status==='Confirmed'){const receipt=operationalReceipt(p.action,r.receipt);await journal.clear(scope,p.key);return {status:'Confirmed',receipt};}
+  async accredit(command:Obj){return execute('accreditIncome',command);},
+  async applyIncome(command:Obj){return execute('applyIncome',command);},
+  async reconcile(){const p=await pending();if(!p)return null;const args=await checked(p);need(operationalKind(p.action)||p.action==='applyIncome');const r=object(await read(p.action==='applyIncome'?'reconcileMutation':'reconcileOperational',p.action==='applyIncome'?[workspace,'applyIncome',args]:args,bodyLimit(p.action)));
+   if(r.status==='Confirmed'){const receipt=p.action==='applyIncome'?incomeReceipt(r.receipt,object(args[0])):operationalReceipt(p.action,r.receipt,object(args[3]));await journal.clear(scope,p.key);return {status:'Confirmed',receipt};}
    need(r.status==='NotObserved'||r.status==='Conflict');return {status:r.status};
   }
  });

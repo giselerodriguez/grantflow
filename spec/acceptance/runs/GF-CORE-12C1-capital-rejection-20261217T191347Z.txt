@@ -1,0 +1,14 @@
+✔ rechazo conocido del puerto de condiciones no inicia COMMIT y descarta conexión (6.529165ms)
+✔ identidad reutilizada y otros fallos no se clasifican como rechazo conocido (2.755454ms)
+✔ mismo error en COMMIT permanece incierto; camino feliz conserva siete llamadas (1.810872ms)
+✔ capital: sólo rechazos del puerto conocidos y previos al COMMIT se clasifican como definitivos (1.956078ms)
+✔ capital: identidad conflictiva, conexión y restricciones no clasificadas conservan incertidumbre (0.881748ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 156.505516
+EXIT_CODE=0

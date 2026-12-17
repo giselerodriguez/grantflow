@@ -1,0 +1,2 @@
+$ vue-tsc --noEmit -p tsconfig.json
+EXIT_CODE=0

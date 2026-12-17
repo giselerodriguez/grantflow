@@ -32,7 +32,7 @@ onMounted(()=>{void session();window.addEventListener('focus',focus);});onBefore
   <template #actions><button class="theme-button" type="button" :disabled="checking||loggingOut" @click="logout">Cerrar sesión</button></template>
   <template #session>
    <section class="panel p-4 mb-5 grid gap-2" aria-label="Sesión institucional"><div class="flex items-center flex-wrap gap-3"><span class="muted">Espacio: <strong>{{workspace}}</strong></span><button class="button-secondary" :disabled="blocked||loggingOut" @click="workspace=''">Cambiar espacio</button><button class="button-secondary" :disabled="checking||loggingOut" @click="session">Comprobar sesión</button></div>
-    <p class="muted text-sm" role="status">Sesión válida hasta {{new Date(identity.expires*1000).toLocaleTimeString('es-AR')}}. {{expiresSoon?'Quedan menos de dos minutos; al vencer se descarta el formulario no enviado.':''}}</p><p v-if="error" class="notice notice-error" role="alert">{{error}}</p>
+    <p class="muted text-sm" role="status">Sesión válida hasta {{new Date(identity.expires*1000).toLocaleTimeString('es-AR')}}. {{expiresSoon?'Quedan menos de dos minutos; guardá explícitamente el borrador de apertura o condiciones si querés recuperarlo después de iniciar sesión.':''}}</p><p v-if="error" class="notice notice-error" role="alert">{{error}}</p>
     <p class="muted text-xs">Laboratorio · Registro institucional, no transferencia externa de activos. No habilitado para producción.</p>
    </section>
   </template>

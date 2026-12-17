@@ -1,0 +1,17 @@
+✔ acreditar y constituir son comandos separados, con codec real e importes exactos (3.292573ms)
+✔ ampliación deriva identidad, versión y vigencia del compromiso observado (0.384833ms)
+✔ rechaza monto cero, fuera de u64, fechas, scope, referencia y evidencia inválidos (0.402878ms)
+✔ acreditación: reserva operativa y recuperación exacta sin reenviar (38.442249ms)
+✔ capital: reserva con requestId, reconciliación económica exacta tras respuesta perdida (10.84967ms)
+✔ sólo rechazos conocidos liberan reserva; respuesta ajena, Conflict y NotObserved se conservan (12.469639ms)
+✔ conversión decimal exacta sin redondeo; aviso localizado antes de avanzar (0.844844ms)
+✔ borradores explícitos: ámbito, revisión inicial, límite temporal, forma y sin confirmación (1.939536ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 263.00184
+EXIT_CODE=0

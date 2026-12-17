@@ -77,6 +77,8 @@ jobs:
           set -euo pipefail
           node --experimental-strip-types --test --test-reporter=spec off-chain/frontend-vue/src/api/financial-terms-form.test.mjs
           node --experimental-strip-types --test --test-reporter=spec off-chain/tests/gf-core12c1-config-rejection.test.mjs
+      - name: Capital, reconciliación y borradores de aplicación
+        run: node --experimental-strip-types --test --test-reporter=spec off-chain/frontend-vue/src/api/financial-capital-form.test.mjs
   postgres:
     name: PostgreSQL / conformidad y autorización
     runs-on: ubuntu-24.04
@@ -149,3 +151,5 @@ jobs:
         run: python3 infra/financial-postgres/test-project-catalog.py
       - name: Configuración inicial completa HTTP con PostgreSQL real
         run: python3 infra/financial-postgres/test-project-catalog.py --terms
+      - name: Capital y compromisos HTTP con PostgreSQL real
+        run: python3 infra/financial-postgres/test-project-catalog.py --capital

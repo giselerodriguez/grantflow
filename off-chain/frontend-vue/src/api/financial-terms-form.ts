@@ -34,6 +34,13 @@ function distinct(v:unknown[],message:string){require(new Set(v).size===v.length
 function dateValue(v:unknown){const n=typeof v==='string'?Date.parse(v):NaN;require(Number.isSafeInteger(n)&&n>=0,'Fecha inválida.');return BigInt(n);}
 const instant=(v:bigint)=>integer(String(v),MAX64);
 function gcd(a:bigint,b:bigint){while(b){[a,b]=[b,a%b];}return a;}
+// Entrada de equivalencia decimal exacta, sin redondeo ni Number.
+export function rateFromDecimal(input:string,Q:string){
+ const text=input.trim().replace(',','.');require(/^(0|[1-9][0-9]{0,19})(\.[0-9]{1,18})?$/.test(text),'Ingresá una equivalencia decimal positiva (hasta 18 decimales).');
+ const [whole,frac='']=text.split('.');let p=BigInt(whole+frac),q=10n**BigInt(frac.length);require(p>0n,'La equivalencia debe ser positiva.');const g=gcd(p,q);p/=g;q/=g;
+ const precision=BigInt(integer(Q,MAX64).$bigint);require(precision>0n&&p<=MAX64&&q<=MAX64&&precision%q===0n,'La equivalencia exacta no es compatible con la precisión del proyecto. No se redondeó.');return {p:String(p),q:String(q)};
+}
+export function initialRateIssue(rate:Obj,Q:string):DraftIssue|null{try{const p=BigInt(integer(rate.p,MAX64).$bigint),q=BigInt(integer(rate.q,MAX64).$bigint);const precision=BigInt(integer(Q,MAX64).$bigint);require(precision>0n&&p>0n&&q>0n&&gcd(p,q)===1n&&precision%q===0n,'La conversión no es compatible con la precisión del proyecto. Usá una equivalencia exacta.');return null;}catch(e){return {path:'$.rate',message:e instanceof Error?e.message:'Conversión inválida.'};}}
 function cloneId<K extends string>(o:Obj,ks:K[]):Record<K,unknown>{return Object.fromEntries(ks.map(k=>[k,o[k]])) as Record<K,unknown>;}
 export function termsCommand(w:string,obs:FinancialObservation,d:Obj,actors:Catalog['configureActors'],now:number):Obj{
  const issue=inspectFields(termsSteps(actors).flatMap(s=>s.fields),d,'$');require(!issue,issue?.message??'Datos incompletos.');
