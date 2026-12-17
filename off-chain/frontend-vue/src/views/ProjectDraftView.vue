@@ -2,6 +2,7 @@
 import { computed, nextTick, reactive, ref } from 'vue';
 import { RouterLink, onBeforeRouteLeave, useRouter } from 'vue-router';
 import { useLab } from '../composables/lab.ts';
+import DraftSteps from '../components/DraftSteps.vue';
 import DraftFields from '../components/DraftFields.vue';
 import DraftEconomicReview from '../components/DraftEconomicReview.vue';
 import { referenceChoices, firstReferenceIssue, pesosEnabled } from '../api/draft-presentation.ts';
@@ -48,8 +49,7 @@ onBeforeRouteLeave(()=>!working.value&&(!dirty.value||window.confirm('El borrado
 <template>
   <div class="page-head"><div><p class="eyebrow">Laboratorio / Nuevo proyecto</p><h1>Crear proyecto propio</h1><p class="muted mt-2">Simulación nominal. No constituye fondos ni autoriza operaciones efectivas.</p></div><RouterLink class="button-secondary" to="/">Volver al catálogo</RouterLink></div>
   <section class="panel p-4 md:p-6 mb-5">
-    <p class="muted text-sm mb-2">Paso {{ step+1 }} de {{ finalStep+1 }}</p>
-    <nav aria-label="Pasos de creación" class="flex flex-wrap gap-2 mb-4"><button v-for="(s,index) in draftSteps" :key="s.title" :class="step===index?'button-primary':'button-secondary'" type="button" :disabled="locked" :aria-current="step===index?'step':undefined" @click="go(index)">{{ index+1 }}. {{ s.title }}</button><button :class="step===finalStep?'button-primary':'button-secondary'" type="button" :disabled="locked" :aria-current="step===finalStep?'step':undefined" @click="go(finalStep)">6. Revisión</button></nav>
+    <DraftSteps :titles="[...draftSteps.map(s=>s.title),'Revisión']" :step="step" :locked="locked" @go="go" />
     <h2 ref="heading" tabindex="-1">{{ draftSteps[step]?.title??'Revisión integral' }}</h2>
     <p class="muted text-sm mt-2 mb-4">{{ draftSteps[step]?.help??'Revisá todos los datos y solicitá una preparación al servidor antes de confirmar.' }}</p>
     <p v-if="issue" role="alert" class="notice notice-error mb-4">{{ issue.path }}: {{ issue.message }}</p>

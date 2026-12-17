@@ -1,0 +1,141 @@
+name: CI Perfil económico e integración institucional
+
+on:
+  push:
+    branches: ['**']
+    paths:
+      - 'off-chain/**'
+      - 'infra/financial-postgres/**'
+      - '.github/workflows/economic.yml'
+      - '.gitattributes'
+  pull_request:
+    paths:
+      - 'off-chain/**'
+      - 'infra/financial-postgres/**'
+      - '.github/workflows/economic.yml'
+      - '.gitattributes'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  reference:
+    name: Contrato común / Node
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
+        with:
+          node-version: '24.16.0'
+          package-manager-cache: false
+      - name: Pruebas económicas por archivo
+        shell: bash
+        run: |
+          set -euo pipefail
+          families=(eligibility settlement-consent eligibility-status agreement-mandates consent-lifecycle partitionable initial-mandates shared-partition joint-obligations authority-continuity common-profile)
+          for family in "${families[@]}"; do
+            file="off-chain/tests/gf-core12a-${family}.test.mjs"
+            test -f "$file"
+            echo "::group::$file"
+            node --test --test-reporter=spec --test-timeout=60000 "$file"
+            echo '::endgroup::'
+          done
+      - name: Sesión financiera y regresión HTTP por archivo
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --test --test-reporter=spec --test-timeout=60000 off-chain/tests/gf-core12b1-financial-session.test.mjs
+          node --test --test-reporter=spec --test-timeout=60000 off-chain/institutional-http/tests/http.test.mjs
+      - name: Reconciliación financiera por comando exacto
+        shell: bash
+        run: node --test --test-reporter=spec --test-timeout=60000 off-chain/tests/gf-core12b2-reconciliation.test.mjs
+      - name: Recuperación de operaciones sin recibo económico
+        shell: bash
+        run: node --test --test-reporter=spec --test-timeout=60000 off-chain/tests/gf-core12b2-operational.test.mjs
+      - name: Consolidación de aritmética y telemetría financiera
+        shell: bash
+        run: node --test --test-reporter=spec --test-timeout=60000 off-chain/tests/gf-core12b2-consolidation.test.mjs
+      - name: Aislamiento computacional financiero
+        run: node --test --test-reporter=spec --test-timeout=60000 off-chain/tests/gf-core12b3-financial-compute.test.mjs
+      - name: Puerto de catálogo y configuración de interfaz
+        run: node --test --test-reporter=spec off-chain/tests/gf-core12c1-catalog.test.mjs
+      - name: Cliente de aplicación financiera
+        run: node --experimental-strip-types --test --test-reporter=spec off-chain/frontend-vue/src/api/financial-institutional.test.mjs
+  postgres:
+    name: PostgreSQL / conformidad y autorización
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
+        with:
+          node-version: '24.16.0'
+          package-manager-cache: false
+      - name: Imagen de pruebas fijada por digest
+        shell: bash
+        run: docker pull postgres@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9
+      - name: Pruebas económicas SQL por archivo y contenedor aislado
+        shell: bash
+        run: |
+          set -euo pipefail
+          families=(eligibility settlement-consent eligibility-status agreement-mandates consent-lifecycle partitionable initial-mandates shared-partition joint-obligations authority-continuity common-profile)
+          for family in "${families[@]}"; do
+            file="infra/financial-postgres/test-${family}.py"
+            test -f "$file"
+            echo "::group::$file"
+            python3 "$file"
+            echo '::endgroup::'
+          done
+      - name: Autorización institucional sobre el perfil consolidado
+        shell: bash
+        run: python3 infra/financial-postgres/test-institutional-evidence-guard.py
+      - name: Directorio financiero y revocación global
+        shell: bash
+        run: python3 infra/financial-postgres/test-institutional-identity.py
+      - name: Aislamiento financiero RLS y privilegios efectivos
+        shell: bash
+        run: python3 infra/financial-postgres/test-financial-rls.py
+      - name: Driver PostgreSQL fijado por lockfile existente
+        shell: bash
+        run: |
+          corepack enable pnpm
+          pnpm --dir off-chain/persistence-postgres install --frozen-lockfile
+          git diff --exit-code -- off-chain/persistence-postgres/pnpm-lock.yaml
+      - name: Frontera financiera HTTP/OIDC y PostgreSQL real
+        shell: bash
+        run: python3 infra/financial-postgres/test-financial-session.py
+      - name: Reconciliación SQL y HTTP con COMMIT real
+        shell: bash
+        run: python3 infra/financial-postgres/test-mutation-reconciliation.py
+      - name: Recibos operativos SQL y HTTP reales
+        shell: bash
+        run: python3 infra/financial-postgres/test-operational-receipts.py
+      - name: Telemetría en frontera financiera con driver real
+        shell: bash
+        run: python3 infra/financial-postgres/test-financial-telemetry.py
+      - name: Reutilización exacta del descriptor Partitionable
+        shell: bash
+        run: python3 infra/financial-postgres/test-partition-descriptor-reuse.py
+      - name: Lote de expiración acotado y equivalencia textual
+        shell: bash
+        run: python3 infra/financial-postgres/test-expiration-bounded-batch.py unit
+      - name: Compilación Vue financiera con lockfile existente
+        shell: bash
+        run: |
+          corepack enable pnpm
+          pnpm --dir off-chain/frontend-vue install --frozen-lockfile --ignore-scripts --strict-peer-dependencies
+          pnpm --dir off-chain/frontend-vue run check
+          pnpm --dir off-chain/frontend-vue run build:financial
+          git diff --exit-code -- off-chain/frontend-vue/pnpm-lock.yaml
+      - name: Catálogo, constitución y recuperación HTTP con PostgreSQL real
+        run: python3 infra/financial-postgres/test-project-catalog.py

@@ -1,0 +1,44 @@
+Corrección motivada por experiencia del navegador: flashes reportados y expiración durante borrador.
+Fuente: FinancialRoot oculta vista en cada comprobación de foco; proveedor demo anterior exp=t+300. No se acredita origen periódico exacto de 30 s.
+Demo 900 s, sin alterar límite del servidor. Comprobación exitosa no oculta vista ni extiende sesión; error no concluyente oculta/bloquea conservando borrador en memoria; 401/expiración/cambio de identidad descartan vista. Sin retry ni cambios a journal.
+Node v22.16.0.
+$ node --test --test-reporter=spec off-chain/tests/gf-core12c1-catalog.test.mjs
+✔ catálogo: cursor y scope parametrizados, una llamada funcional (1.575307ms)
+✔ gateway: catálogo opt-in, siete llamadas, sólo lector, scope previo a SQL (1.607016ms)
+✔ preflight: 024 requerida sólo en variante de catálogo, sin ampliar lista implícitamente (0.679756ms)
+✔ servidor: interfaz financiera requiere catálogo y build de perfil explícito (0.640357ms)
+✔ demo: identidad de ensayo explícita, callback loopback exacto y sesión real (259.563502ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 367.199697
+EXIT_CODE=0
+
+$ node --test --test-reporter=spec off-chain/institutional-http/tests/http.test.mjs
+✔ F1 discovery rejects issuer mismatch, unsafe endpoints and missing S256 (129.452239ms)
+✔ F1 OIDC code PKCE, signed claims, stable principal, no tokens and session rotation (361.048693ms)
+✔ F1 rejects forged signature, nonce, issuer, audience, azp, expiration and alg (293.756764ms)
+✔ F1 one-use browser-bound state and callback issuer are required (123.90078ms)
+✔ F1 session expires, logout needs exact Origin and cannot use bearer identity (101.768721ms)
+✔ F1 strict route, scope, canonical arguments, content type and Origin before gateway (183.839986ms)
+✔ F1 mapping distinguishes authorization, saturation and uncertain commit; no implicit retry (73.326448ms)
+✔ F1 heavy admission has no queue and preserves light requests (125.621077ms)
+✔ F1 raw archive input/output preserves full byte boundary and digest (837.630521ms)
+✔ F1 disconnect does not release mutation admission early or abandon in-flight work (1143.075128ms)
+✔ F1 login/session capacities and cancellation are bounded without eviction (1.554596ms)
+✔ F1 HTTP signed session bridge preserves stable issuer/subject, fixed capability and five SQL trips (213.743513ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3700.486025
+EXIT_CODE=0
+
+No se ejecutó Vue ni navegador en autoría. WSL: hashes de siete logs informados por responsable, no bytes originales recibidos; checker exige hashes.

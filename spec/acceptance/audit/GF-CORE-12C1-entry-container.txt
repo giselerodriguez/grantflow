@@ -1,0 +1,181 @@
+$ node --experimental-strip-types --test --test-reporter=spec off-chain/frontend-vue/src/api/financial-institutional.test.mjs
+(node:5328) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ constitución: cantidades exactas, ventanas independientes, sin campos hipotéticos (2.046966ms)
+✔ sesión: modo explícito, no admite simulación ni ausencia (26.552009ms)
+✔ catálogo acotado y observación vinculada a ámbito y proyecto (4.034322ms)
+✔ apertura confirmada reserva primero y limpia sólo su identidad (9.730416ms)
+✔ pérdida tras confirmación: recupera bytes exactos sin reejecutar y tras nueva instancia cliente (3.204567ms)
+✔ NotObserved y Conflict conservan identidad; manipulación del registro no envía SQL (6.058854ms)
+✔ rechazos inequívocos liberan reserva; resultado mal formado no la libera (2.943072ms)
+✔ dos clientes del mismo ámbito no duplican escritura; clave separada de simulación (1.683916ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 361.067453
+EXIT_CODE=0
+
+$ node --test --test-reporter=spec off-chain/tests/gf-core12c1-catalog.test.mjs
+✔ catálogo: cursor y scope parametrizados, una llamada funcional (1.462142ms)
+✔ gateway: catálogo opt-in, siete llamadas, sólo lector, scope previo a SQL (1.655674ms)
+✔ preflight: 024 requerida sólo en variante de catálogo, sin ampliar lista implícitamente (0.566667ms)
+✔ servidor: interfaz financiera requiere catálogo y build de perfil explícito (0.690495ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 132.153103
+EXIT_CODE=0
+
+$ node --test --test-reporter=spec off-chain/tests/gf-core12b1-financial-session.test.mjs
+✔ 12B.1 sesión: puerto v2, pools separados, scope y contexto por solicitud (5.832311ms)
+✔ 12B.1 sesión: baja y reactivación no rehabilitan cookie anterior (1.260246ms)
+✔ 12B.1 conexión: contexto sucio, rol adicional, transacción residual y expiración rechazan antes de operación (1.085081ms)
+✔ 12B.1 conexión: commit incierto, rollback confirmado y socket se descartan sin retry (1.298955ms)
+✔ 12B.1 HTTP real con proveedor OIDC local: sesión ligada a epoch, rutas cerradas y baja (159.081877ms)
+✔ 12B.1 preflight del login: privilegios directos y funciones adicionales rechazados (0.690495ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 313.497615
+EXIT_CODE=0
+
+$ node --test --test-reporter=spec off-chain/institutional-http/tests/http.test.mjs
+✔ F1 discovery rejects issuer mismatch, unsafe endpoints and missing S256 (126.02652ms)
+✔ F1 OIDC code PKCE, signed claims, stable principal, no tokens and session rotation (296.905391ms)
+✔ F1 rejects forged signature, nonce, issuer, audience, azp, expiration and alg (172.352637ms)
+✔ F1 one-use browser-bound state and callback issuer are required (123.807215ms)
+✔ F1 session expires, logout needs exact Origin and cannot use bearer identity (234.004914ms)
+✔ F1 strict route, scope, canonical arguments, content type and Origin before gateway (147.957321ms)
+✔ F1 mapping distinguishes authorization, saturation and uncertain commit; no implicit retry (364.102043ms)
+✔ F1 heavy admission has no queue and preserves light requests (376.471111ms)
+✔ F1 raw archive input/output preserves full byte boundary and digest (541.255184ms)
+✔ F1 disconnect does not release mutation admission early or abandon in-flight work (1130.505169ms)
+✔ F1 login/session capacities and cancellation are bounded without eviction (1.604935ms)
+✔ F1 HTTP signed session bridge preserves stable issuer/subject, fixed capability and five SQL trips (159.149001ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3796.047245
+EXIT_CODE=0
+
+$ node --test --test-reporter=spec off-chain/tests/gf-core12b3-financial-compute.test.mjs
+✔ worker financiero: paridad canónica de Atomic, densos, Partitionable y rechazos (717.784574ms)
+✔ worker financiero: perfiles cerrados y acción histórica no accesible (170.360735ms)
+✔ worker financiero: un slot, cero cola y reutilización después de liberar (58.205314ms)
+✔ worker financiero: timeout cerrado y cierre idempotente sin fallback (6.787197ms)
+✔ gateway: COMMIT y release antes del cálculo, DTO sin sesión ni cliente, siete llamadas (92.02841ms)
+✔ gateway: rechazo por scope, epoch, SQL o COMMIT impide despachar; no retry (2.148296ms)
+✔ gateway: slot saturado no abre SQL; lectura capturada puede terminar tras revocación, nueva no (63.008243ms)
+✔ HTTP/OIDC local: pública y sesión progresan durante trabajo pendiente, worker ocupado responde 503 (283.263692ms)
+✔ observación textual: mismo puerto autorizado, parámetros, nulo y rechazo de tipo (1.465195ms)
+✔ observación textual: JSON corrupto falla cerrado, control objeto y recuperación de slot (124.940177ms)
+✔ observación excepcionalmente grande conserva codificación objeto sin retry ni cálculo síncrono (33.936815ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1669.584851
+EXIT_CODE=0
+
+$ node --test --test-reporter=spec off-chain/tests/gf-core12b2-operational.test.mjs
+✔ 12B.2 operaciones: siete codecs idénticos entre ejecución histórica, nueva y reconciliación (6.771743ms)
+✔ 12B.2 operaciones: UUID estable, scope, estados cerrados y sin llamada por entrada inválida (1.512636ms)
+✔ 12B.2 frontera operativa: ACL por versión, siete viajes, lectura sin lock, no rutas de escritura antiguas (3.464947ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 115.226587
+EXIT_CODE=0
+
+$ node --test --test-reporter=spec off-chain/tests/gf-core12b2-consolidation.test.mjs
+✔ 12B.2 consolidación: única aritmética pura y API histórica idéntica (1.292083ms)
+✔ 12B.2 consolidación: instrumentación conserva SQL, resultados y liberación previa a planificación (5.165937ms)
+✔ 12B.2 consolidación: errores, descarte, cardinalidad fija y ausencia de datos privados (5.934739ms)
+✔ 12B.2 consolidación: HTTP/OIDC real, rutas activas, telemetría acotada y reconciliación (323.307358ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 468.118147
+EXIT_CODE=0
+
+$ tsc --noEmit --strict --target ES2022 --module ESNext --moduleResolution Bundler --allowImportingTsExtensions --skipLibCheck --lib ES2022,DOM off-chain/frontend-vue/src/api/financial-institutional.ts
+EXIT_CODE=0
+
+$ python3 -m py_compile infra/financial-postgres/test-project-catalog.py
+EXIT_CODE=0
+
+$ node --check off-chain/persistence-postgres/tests/gf12c1-financial-catalog-runtime.mjs
+EXIT_CODE=0
+
+$ node --check off-chain/institutional-http/start.mjs
+EXIT_CODE=0
+
+NODE v22.16.0. No pnpm instalado; corepack no pudo acceder al registro (EAI_AGAIN). Sin build Vue ni PostgreSQL/Docker real. No aceptación productiva.
+$ node --test --test-reporter=spec off-chain/tests/gf-core12c1-catalog.test.mjs
+✔ catálogo: cursor y scope parametrizados, una llamada funcional (2.396181ms)
+✔ gateway: catálogo opt-in, siete llamadas, sólo lector, scope previo a SQL (2.100054ms)
+✔ preflight: 024 requerida sólo en variante de catálogo, sin ampliar lista implícitamente (0.797652ms)
+✔ servidor: interfaz financiera requiere catálogo y build de perfil explícito (0.853096ms)
+✔ demo: identidad de ensayo explícita, callback loopback exacto y sesión real (544.297597ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 702.712032
+EXIT_CODE=0
+$ node --test --test-reporter=spec off-chain/institutional-http/tests/http.test.mjs
+✔ F1 discovery rejects issuer mismatch, unsafe endpoints and missing S256 (247.899008ms)
+✔ F1 OIDC code PKCE, signed claims, stable principal, no tokens and session rotation (602.823048ms)
+✔ F1 rejects forged signature, nonce, issuer, audience, azp, expiration and alg (186.779517ms)
+✔ F1 one-use browser-bound state and callback issuer are required (110.968856ms)
+✔ F1 session expires, logout needs exact Origin and cannot use bearer identity (89.475535ms)
+✔ F1 strict route, scope, canonical arguments, content type and Origin before gateway (116.455765ms)
+✔ F1 mapping distinguishes authorization, saturation and uncertain commit; no implicit retry (139.825365ms)
+✔ F1 heavy admission has no queue and preserves light requests (78.99483ms)
+✔ F1 raw archive input/output preserves full byte boundary and digest (785.857992ms)
+✔ F1 disconnect does not release mutation admission early or abandon in-flight work (1165.488934ms)
+✔ F1 login/session capacities and cancellation are bounded without eviction (1.687284ms)
+✔ F1 HTTP signed session bridge preserves stable issuer/subject, fixed capability and five SQL trips (118.396558ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3771.718973
+EXIT_CODE=0
+$ python3 -m py_compile infra/financial-postgres/test-project-catalog.py
+EXIT_CODE=0
+$ node --check off-chain/persistence-postgres/tests/gf12c1-financial-catalog-runtime.mjs
+EXIT_CODE=0

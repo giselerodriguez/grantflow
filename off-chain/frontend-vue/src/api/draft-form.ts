@@ -3,7 +3,7 @@ import type { Obj } from './contracts.ts';
 import type { DraftPreview } from './client.ts';
 type Base = { key: string; label: string; help?: string; reference?: 'needs' | 'agreements' | 'categories'; money?: boolean };
 export type DraftField = Base & (
-  { kind: 'id' | 'label' | 'quantity' } |
+  { kind: 'id' | 'label' | 'quantity' | 'datetime-local' } |
   { kind: 'choice'; options: { value: string; label: string }[] } |
   { kind: 'group'; fields: DraftField[] } |
   { kind: 'rows'; fields: DraftField[]; max: number; min?: number } |
@@ -48,10 +48,11 @@ function scalarIssue(f:DraftField,value:unknown):string|null {
   if(f.kind==='id'&&(!value.length||value.length>128||/[^A-Za-z0-9._:-]/.test(value)))return 'ID obligatorio: hasta 128 caracteres ASCII permitidos (letras, números, . _ : -).';
   if(f.kind==='label'&&(!value.length||value.length>128||value!==value.trim()||/[\u0000-\u001f\u007f]/.test(value)))return 'Nombre obligatorio, hasta 128 caracteres y sin espacios exteriores.';
   if(f.kind==='quantity'&&(!value.length||value.length>78||/[^0-9]/.test(value)||(value.length>1&&value[0]==='0')||BigInt(value)>MAX_DRAFT_QUANTITY))return 'Ingresá un entero decimal canónico entre 0 y 2^256−1.';
+  if(f.kind==='datetime-local'&&(!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d{1,3})?)?$/.test(value)||!Number.isSafeInteger(Date.parse(value))))return 'Ingresá una fecha y hora local válidas.';
   if(f.kind==='choice'&&!f.options.some(o=>o.value===value))return 'Elegí una opción explícitamente.';
   return null;
 }
-function inspectFields(fields:DraftField[],data:Obj,prefix:string):DraftIssue|null {
+export function inspectFields(fields:DraftField[],data:Obj,prefix:string):DraftIssue|null {
   for(const f of fields){
     const path=`${prefix}.${f.key}`,v=data[f.key];
     if(f.kind==='group'){const issue=inspectFields(f.fields,childRecord(v),path);if(issue)return issue;}

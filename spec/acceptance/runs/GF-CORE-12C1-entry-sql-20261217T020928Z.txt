@@ -1,0 +1,6 @@
+PG_VERSION=17.12 (Debian 17.12-1.pgdg13+1)
+PASS 024 catálogo: ACL/RLS, 50+2, scope, facultades propias, revocación y estado preservado
+PASS 12C.1 HTTP/OIDC/pg: build financiero, catálogo 50+2, ámbito, apertura exacta, recuperación sin reenvío, revocación
+PASS 10C contenedor y volumen descartables eliminados
+PASS 12C.1 recorrido de constitución/lectura/recuperación; no aceptación productiva
+EXIT_CODE=0

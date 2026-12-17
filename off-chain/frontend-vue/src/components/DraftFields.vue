@@ -54,7 +54,7 @@ function described(p:string){return invalid(p)?`${fieldId(p)}-error`:undefined;}
         <DraftMoneyField v-else-if="f.money" :id="fieldId(path(f.key))" :owner="data"
           :model-value="value(f.key)" :pesos="pesos" :unit="String(denomination.unitId??'')"
           :invalid="invalid(path(f.key))" :described="described(path(f.key))" @update="updateValue(f.key,$event)" />
-        <input v-else :list="f.reference ? `draft-ref-${f.reference}` : undefined" :id="fieldId(path(f.key))" :value="value(f.key)" class="field w-full" type="text" :inputmode="f.kind==='quantity'?'numeric':'text'" :maxlength="f.kind==='quantity'?78:128" :aria-invalid="invalid(path(f.key))" :aria-describedby="described(path(f.key))" @input="update(f.key,$event)" />
+        <input v-else :list="f.reference ? `draft-ref-${f.reference}` : undefined" :id="fieldId(path(f.key))" :value="value(f.key)" class="field w-full" :type="f.kind==='datetime-local'?'datetime-local':'text'" :inputmode="f.kind==='quantity'?'numeric':'text'" :maxlength="f.kind==='quantity'?78:128" :aria-invalid="invalid(path(f.key))" :aria-describedby="described(path(f.key))" @input="update(f.key,$event)" />
         <p v-if="f.reference&&!readonly" class="muted text-xs mt-1">
           {{ f.reference==='categories' ? 'Elegí una categoría sugerida o ingresá una nueva.' : 'Elegí una referencia declarada. Si fue renombrada o eliminada, actualizá este campo.' }}
         </p>

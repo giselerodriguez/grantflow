@@ -24,13 +24,13 @@ try{
  const oidc=await createOIDC({issuer,clientId:process.env.GF_OIDC_CLIENT_ID??'grantflow-institutional',clientSecret:privateFile(process.env.GF_OIDC_CLIENT_SECRET_FILE,32,512).toString('utf8'),redirectURI:origin+'/auth/callback',local:!secure});
  const financialMode=process.env.GF_INSTITUTIONAL_PROFILE==='financial-v2';
  if(process.env.GF_INSTITUTIONAL_PROFILE&&!financialMode)throw Error('institutional_profile');
- if(financialMode&&process.env.GF_INSTITUTIONAL_UI==='1')throw Error('financial_ui_pending');
- reader=financialMode?await openFinancialPool('reader'):await openReaderPool();writer=financialMode?await openFinancialPool('writer'):await openWriterPool();if(financialMode){await validateFinancialPool(reader,'reader');await validateFinancialPool(writer,'writer',{recovery:true,operational:true});}compute=createComputeExecutor({size:1,profile:financialMode?'financial':'scenario'});
- const staticFiles=process.env.GF_INSTITUTIONAL_UI==='1'?loadBuiltAssets(fileURLToPath(new URL('../frontend-vue/build/institutional/',import.meta.url))):undefined;
+ const financialUI=financialMode&&process.env.GF_INSTITUTIONAL_UI==='1';
+ reader=financialMode?await openFinancialPool('reader'):await openReaderPool();writer=financialMode?await openFinancialPool('writer'):await openWriterPool();if(financialMode){await validateFinancialPool(reader,'reader',{catalog:financialUI});await validateFinancialPool(writer,'writer',{recovery:true,operational:true});}compute=createComputeExecutor({size:1,profile:financialMode?'financial':'scenario'});
+ const staticFiles=process.env.GF_INSTITUTIONAL_UI==='1'?loadBuiltAssets(fileURLToPath(new URL(financialUI?'../frontend-vue/build/financial/':'../frontend-vue/build/institutional/',import.meta.url))):undefined;
  const metricsFlag=process.env.GF_FINANCIAL_METRICS;
  if(metricsFlag!==undefined&&(!financialMode||!['0','1'].includes(metricsFlag)))throw Error('financial_metrics_configuration');
  const telemetry=metricsFlag==='1'?createFinancialTelemetry(Object.keys(financialRoutes)):null;
- app=createInstitutionalServer({origin,oidc,telemetry,...(tls?{tls}:{}),...(staticFiles?{staticFiles}:{}),...(financialMode?{financial:createFinancialSessionGateway({issuer,readerPool:reader,writerPool:writer,recovery:true,operational:true,compute})}:{execute:createSessionGateway({issuer,readerPool:reader,writerPool:writer,compute})})});
+ app=createInstitutionalServer({origin,oidc,telemetry,financialUI,...(tls?{tls}:{}),...(staticFiles?{staticFiles}:{}),...(financialMode?{financial:createFinancialSessionGateway({issuer,readerPool:reader,writerPool:writer,recovery:true,operational:true,catalog:financialUI,compute})}:{execute:createSessionGateway({issuer,readerPool:reader,writerPool:writer,compute})})});
  await app.listen();
  if(telemetry){
   loop=monitorEventLoopDelay({resolution:20});loop.enable();let elu=performance.eventLoopUtilization();

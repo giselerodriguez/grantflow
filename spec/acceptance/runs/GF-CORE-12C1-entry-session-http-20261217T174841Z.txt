@@ -1,0 +1,21 @@
+✔ F1 discovery rejects issuer mismatch, unsafe endpoints and missing S256 (123.993609ms)
+✔ F1 OIDC code PKCE, signed claims, stable principal, no tokens and session rotation (137.191944ms)
+✔ F1 rejects forged signature, nonce, issuer, audience, azp, expiration and alg (78.722623ms)
+✔ F1 one-use browser-bound state and callback issuer are required (53.524563ms)
+✔ F1 session expires, logout needs exact Origin and cannot use bearer identity (71.477644ms)
+✔ F1 strict route, scope, canonical arguments, content type and Origin before gateway (153.671217ms)
+✔ F1 mapping distinguishes authorization, saturation and uncertain commit; no implicit retry (87.44034ms)
+✔ F1 heavy admission has no queue and preserves light requests (45.406893ms)
+✔ F1 raw archive input/output preserves full byte boundary and digest (427.768865ms)
+✔ F1 disconnect does not release mutation admission early or abandon in-flight work (1087.728123ms)
+✔ F1 login/session capacities and cancellation are bounded without eviction (1.762233ms)
+✔ F1 HTTP signed session bridge preserves stable issuer/subject, fixed capability and five SQL trips (39.493388ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2426.893795
+EXIT_CODE=0

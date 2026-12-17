@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import { formatAmount } from '../api/contracts.ts';
+import { amount, formatAmount } from '../api/contracts.ts';
 import type { WireAmount } from '../api/contracts.ts';
-const props = defineProps<{ label: string; amount: WireAmount; unit: string }>();
-const formatted = computed(() => formatAmount(props.amount, props.unit));
+const props = defineProps<{ label: string; amount: WireAmount; unit: string; rawUnits?: boolean }>();
+const formatted = computed(() => props.rawUnits ? `${BigInt(amount(props.amount).$bigint).toLocaleString('es-AR')} ${props.unit}` : formatAmount(props.amount, props.unit));
 </script>
 <template>
   <article class="panel metric p-4 min-w-0">

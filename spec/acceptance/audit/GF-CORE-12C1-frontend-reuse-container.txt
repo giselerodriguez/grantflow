@@ -1,0 +1,148 @@
+CORE-12C.1 — reutilización de presentación. Node 22.16.0.
+Sin pnpm ni compilador SFC Vue disponible en autoría; no se ejecuta navegador ni PostgreSQL.
+TypeScript estricto: esquema de apertura y cliente financiero, EXIT_CODE=0.
+Los siete hashes WSL anteriores permanecen en el manifiesto. No se recibieron bytes de session-check/build.
+La prueba manual previa observa proyecto COOP-ENSAYO, A01, capital cero, no demuestra regresión final del foco.
+
+financial-opening-form
+(node:7346) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ asistente usa todos y sólo los campos de apertura ya acreditados (3.248065ms)
+✔ revisión rechaza campos incompletos, facultad ajena, cantidad y vigencia inválidas (0.748513ms)
+✔ cableado compartido de presentación, revisión explícita y frontera financiera separada (1.088577ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 197.238537
+
+gf-core08c3b-draft-form
+(node:7252) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ formulario inicial cerrado no crea autoridades ni cantidades por defecto (2.77697ms)
+✔ cada fila editable tiene exactamente la forma del constructor incluido el contrato de politicas (13.942506ms)
+✔ validacion local conserva cantidades de 256 bits y rutas de campos anidados (0.621322ms)
+✔ validacion local exige cobertura y autoridades explicitas y distingue genesis vacia (0.377713ms)
+✔ edicion durante preparacion invalida respuesta tardia aun si se deshace el cambio (4.03722ms)
+✔ respuestas fuera de orden no sustituyen la revision mas reciente (5.569363ms)
+✔ confirmacion consume una copia exacta de la revision y rechaza cambios sin notificacion (2.793364ms)
+✔ rechazo de preparacion no habilita confirmacion ni conserva huella previa (2.556646ms)
+✔ formulario completo prepara y confirma con HTTP real sin capital implicito (61.482531ms)
+✔ ruta y formulario usan componentes locales y no exponen escritura durable ni HTML arbitrario (1.830956ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 372.695178
+
+gf-core08c4a-draft-ux
+(node:7270) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ referencias compartidas excluyen IDs inválidos y duplicados sin modificar el borrador (3.064165ms)
+✔ renombrar o quitar necesidad deja referencia obsoleta explícita y no la sustituye (0.433167ms)
+✔ renombrar acuerdo no reasigna política ni sus representaciones (0.555863ms)
+✔ categoría adicional válida no se restringe a necesidades existentes (8.110214ms)
+✔ conversión exacta de pesos admite coma y punto decimal sin separador de miles (2.330914ms)
+✔ conversión rechaza formatos ambiguos, cantidades negativas y redondeos (0.239493ms)
+✔ conversión conserva frontera exacta de 256 bits y rechaza su sucesor (0.174635ms)
+✔ conversión y símbolo monetario requieren par explícito ARS y ARS-centavo (27.779611ms)
+✔ solo cantidades monetarias usan conversión; instantes permanecen enteros explícitos (1.12138ms)
+✔ rechazo HTTP real explica categoría no cubierta y conserva código y ruta (51.9427ms)
+✔ rechazo nuevo sin traducción conocida conserva diagnóstico sin asumir aceptación (1.496949ms)
+✔ previsualización usa copia preparada y conserva exactamente importes convertidos (23.911787ms)
+✔ cableado estático: listas únicas, revisión desde snapshot, edición exacta y sin HTML arbitrario (1.701669ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 338.745896
+
+gf-core07b1-vue
+(node:7288) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ importes exactos sin Number y formato argentino (12.825051ms)
+✔ activos de build locales y mapa cerrado (3.855114ms)
+✔ rechaza activos externos, inline y enlaces inexistentes (4.840427ms)
+✔ rechaza symlinks, mapas fuente y archivos inesperados (2.12406ms)
+✔ servidor Vue conserva CSP, Host, Origin y rutas restringidas (49.567639ms)
+✔ frontend técnico 07A conserva su ruta y API por defecto (22.800814ms)
+✔ cliente tipado consulta escenario real y crea ejemplo sin capital (34.646645ms)
+✔ archivo reconstruido por CORE-06 conserva capital y bytes de exportación (51.752471ms)
+✔ cliente rechaza respuestas incompatibles y no infiere éxito (2.042095ms)
+✔ cliente no envía parámetros inválidos ni reintenta mutaciones (0.706331ms)
+✔ sistema de diseño local y dependencias fijadas sin CDN en las vistas (1.738801ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 448.955215
+
+gf-core07b6b-catalogue
+(node:7306) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ creación aplicada con acuse perdido no se reintenta (52.526995ms)
+✔ bifurcación aplicada con acuse perdido conserva el origen (31.448583ms)
+✔ retiro aplicado con acuse perdido no implica recuperación ni reintento (17.278878ms)
+✔ importación aplicada con acuse perdido conserva el archivo original (48.73701ms)
+✔ lectura previa fallida y rechazo explícito no se confunden con escritura indeterminada (21.740647ms)
+✔ acuses de catálogo inconsistentes se clasifican como indeterminados (29.081865ms)
+✔ rechazo contradictorio o respuesta de operación con procedencia alterada no confirma escritura (18.236846ms)
+✔ entradas hostiles no alteran catálogo ni contaminan prototipos (15.934249ms)
+✔ contraste de pares declarados y regiones desplazables accesibles por teclado (2.578399ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 421.30112
+
+gf-core12c1-catalog
+✔ catálogo: cursor y scope parametrizados, una llamada funcional (2.155612ms)
+✔ gateway: catálogo opt-in, siete llamadas, sólo lector, scope previo a SQL (3.427567ms)
+✔ preflight: 024 requerida sólo en variante de catálogo, sin ampliar lista implícitamente (0.569612ms)
+✔ servidor: interfaz financiera requiere catálogo y build de perfil explícito (1.040845ms)
+✔ demo: identidad de ensayo explícita, callback loopback exacto y sesión real (326.771193ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 473.167776
+
+institutional-http/http
+✔ F1 discovery rejects issuer mismatch, unsafe endpoints and missing S256 (160.126652ms)
+✔ F1 OIDC code PKCE, signed claims, stable principal, no tokens and session rotation (261.505724ms)
+✔ F1 rejects forged signature, nonce, issuer, audience, azp, expiration and alg (276.670849ms)
+✔ F1 one-use browser-bound state and callback issuer are required (111.612168ms)
+✔ F1 session expires, logout needs exact Origin and cannot use bearer identity (108.550579ms)
+✔ F1 strict route, scope, canonical arguments, content type and Origin before gateway (219.386007ms)
+✔ F1 mapping distinguishes authorization, saturation and uncertain commit; no implicit retry (83.467075ms)
+✔ F1 heavy admission has no queue and preserves light requests (323.587562ms)
+✔ F1 raw archive input/output preserves full byte boundary and digest (782.17875ms)
+✔ F1 disconnect does not release mutation admission early or abandon in-flight work (1141.520663ms)
+✔ F1 login/session capacities and cancellation are bounded without eviction (2.201275ms)
+✔ F1 HTTP signed session bridge preserves stable issuer/subject, fixed capability and five SQL trips (254.154957ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3864.676379

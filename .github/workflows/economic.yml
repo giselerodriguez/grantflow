@@ -65,6 +65,12 @@ jobs:
         run: node --test --test-reporter=spec --test-timeout=60000 off-chain/tests/gf-core12b2-consolidation.test.mjs
       - name: Aislamiento computacional financiero
         run: node --test --test-reporter=spec --test-timeout=60000 off-chain/tests/gf-core12b3-financial-compute.test.mjs
+      - name: Puerto de catálogo y configuración de interfaz
+        run: node --test --test-reporter=spec off-chain/tests/gf-core12c1-catalog.test.mjs
+      - name: Cliente de aplicación financiera
+        run: node --experimental-strip-types --test --test-reporter=spec off-chain/frontend-vue/src/api/financial-institutional.test.mjs
+      - name: Asistente financiero y presentación compartida
+        run: node --experimental-strip-types --test --test-reporter=spec off-chain/frontend-vue/src/api/financial-opening-form.test.mjs
   postgres:
     name: PostgreSQL / conformidad y autorización
     runs-on: ubuntu-24.04
@@ -125,3 +131,13 @@ jobs:
       - name: Lote de expiración acotado y equivalencia textual
         shell: bash
         run: python3 infra/financial-postgres/test-expiration-bounded-batch.py unit
+      - name: Compilación Vue financiera con lockfile existente
+        shell: bash
+        run: |
+          corepack enable pnpm
+          pnpm --dir off-chain/frontend-vue install --frozen-lockfile --ignore-scripts --strict-peer-dependencies
+          pnpm --dir off-chain/frontend-vue run check
+          pnpm --dir off-chain/frontend-vue run build:financial
+          git diff --exit-code -- off-chain/frontend-vue/pnpm-lock.yaml
+      - name: Catálogo, constitución y recuperación HTTP con PostgreSQL real
+        run: python3 infra/financial-postgres/test-project-catalog.py

@@ -4,6 +4,7 @@ import ClosingView from './views/ClosingView.vue';
 import { createApp } from 'vue';
 import { createRouter, createWebHashHistory } from 'vue-router';
 import App from './App.vue';
+import FinancialRoot from './FinancialRoot.vue';
 import InstitutionalRoot from './InstitutionalRoot.vue';
 import SimulationView from './views/SimulationView.vue';
 import ProjectsView from './views/ProjectsView.vue';
@@ -32,6 +33,8 @@ const router = createRouter({ history: createWebHashHistory(), routes: [
   { path: '/:pathMatch(.*)*', redirect: '/' },
 ] });
 const institutional=import.meta.env.MODE==='institutional';
-const app=createApp(institutional?InstitutionalRoot:App);
-if(!institutional)app.provide(labKey,createLab());
-app.use(router).mount('#app');
+const financial=import.meta.env.MODE==='financial';
+const app=createApp(financial?FinancialRoot:institutional?InstitutionalRoot:App);
+if(!institutional&&!financial)app.provide(labKey,createLab());
+if(!financial)app.use(router);
+app.mount('#app');

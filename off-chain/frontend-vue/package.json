@@ -7,6 +7,8 @@
   "scripts": {
     "check": "vue-tsc --noEmit -p tsconfig.json",
     "build": "vite build && node verify-build.mjs",
+    "build:financial": "vite build --mode financial && node verify-financial-build.mjs",
+    "test:financial": "node --experimental-strip-types --test --test-reporter=spec src/api/financial-institutional.test.mjs",
     "dev": "pnpm run build && node server.mjs",
     "serve": "node server.mjs",
     "test": "node --experimental-strip-types --test --test-reporter=tap ../tests/gf-core07b1-vue.test.mjs"

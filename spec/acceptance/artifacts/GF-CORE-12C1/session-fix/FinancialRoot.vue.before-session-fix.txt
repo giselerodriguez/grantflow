@@ -1,0 +1,28 @@
+<script setup lang="ts">
+import {onMounted,onBeforeUnmount,ref,shallowRef} from 'vue';
+import FinancialWorkspace from './FinancialWorkspace.vue';
+import {financialSession} from './api/financial-institutional.ts';
+import type {FinancialIdentity} from './api/financial-institutional.ts';
+import {isId} from './api/contracts.ts';
+const identity=shallowRef<FinancialIdentity|null>(null),loading=ref(true),error=ref(''),entry=ref(''),workspace=ref('');
+let timer:ReturnType<typeof setTimeout>|undefined,checking=false,epoch=0,disposed=false;
+function expire(){epoch++;identity.value=null;workspace.value='';error.value='La sesión venció. Volvé a iniciar sesión.';}
+function arm(){clearTimeout(timer);if(identity.value)timer=setTimeout(expire,Math.max(0,identity.value.expires*1000-Date.now()));}
+async function session(){if(checking||disposed)return;checking=true;const started=epoch;loading.value=true;error.value='';try{const current=await financialSession();if(started!==epoch||disposed)return;if(identity.value?.principal!==current?.principal)workspace.value='';identity.value=current;arm();}catch(e){if(started===epoch&&!disposed){identity.value=null;workspace.value='';error.value=e instanceof Error?e.message:'No se pudo comprobar la sesión.';}}finally{checking=false;loading.value=false;}}
+function focus(){if(!document.hidden)void session();}
+async function logout(){if(!identity.value||loading.value)return;loading.value=true;try{const r=await fetch('/auth/logout',{method:'POST',credentials:'same-origin',cache:'no-store',redirect:'error',headers:{'X-GF-Principal':identity.value.principal}});if(!r.ok)throw Error();epoch++;clearTimeout(timer);identity.value=null;workspace.value='';entry.value='';}catch{error.value='No se confirmó el cierre de sesión. Comprobá la sesión.';}finally{loading.value=false;}}
+function enter(){if(isId(entry.value.trim())){workspace.value=entry.value.trim();error.value='';}else error.value='Ingresá el identificador del espacio asignado por tu institución.';}
+onMounted(()=>{void session();window.addEventListener('focus',focus);});onBeforeUnmount(()=>{disposed=true;epoch++;clearTimeout(timer);window.removeEventListener('focus',focus);});
+</script>
+<template>
+ <main class="max-w-7xl mx-auto p-4 md:p-8 grid gap-5">
+  <header class="flex flex-wrap items-center justify-between gap-4"><div><p class="text-xs font-semibold uppercase tracking-widest muted">Financiación cooperativa</p><h1 class="text-3xl font-bold">GrantFlow</h1></div><div class="flex flex-wrap gap-2"><span class="pill">Contabilidad institucional · SP-PostgreSQL</span><button v-if="identity" class="button-secondary" :disabled="loading" @click="logout">Cerrar sesión</button></div></header>
+  <section class="panel p-4 grid gap-2"><p class="font-semibold">Registro institucional, no transferencia externa de activos</p><p class="muted text-sm">Este perfil no es una simulación. Las operaciones confirmadas modifican el registro financiero. La simulación hipotética conserva su propio entorno; no se convierten escenarios en fondos efectivos.</p><p class="muted text-sm">Versión de integración en laboratorio. No habilitada para producción.</p></section>
+  <p v-if="error" class="notice notice-error" role="alert">{{error}}</p>
+  <p v-if="loading" role="status">Comprobando sesión…</p>
+  <section v-if="!loading&&!identity" class="panel p-5"><a class="button-primary" href="/auth/login">Iniciar sesión institucional</a><button class="button-secondary ml-2" @click="session">Comprobar sesión</button></section>
+  <form v-if="identity&&!workspace&&!loading" class="panel p-5 grid gap-3" @submit.prevent="enter"><h2 class="text-lg font-semibold">Ingresá a tu espacio de trabajo</h2><label for="finance-workspace">Identificador del espacio asignado por la institución</label><input id="finance-workspace" v-model="entry" class="field" maxlength="128" required autocomplete="off"/><p class="muted text-sm">El identificador no concede acceso. Sólo se muestran proyectos y facultades vigentes del ámbito autorizado.</p><button type="submit" class="button-primary justify-self-start">Ver proyectos</button></form>
+  <div v-if="identity&&workspace&&!loading" class="flex items-center flex-wrap gap-3"><span class="muted">Espacio: <strong>{{workspace}}</strong></span><button class="button-secondary" @click="workspace=''">Cambiar espacio</button><button class="button-secondary" @click="session">Comprobar sesión</button></div>
+  <div v-if="identity&&workspace" v-show="!loading" :inert="loading"><FinancialWorkspace :key="identity.principal+'/'+workspace" :principal="identity.principal" :workspace="workspace"/></div>
+ </main>
+</template>

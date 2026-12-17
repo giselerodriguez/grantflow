@@ -1,0 +1,14 @@
+✔ catálogo: cursor y scope parametrizados, una llamada funcional (2.170104ms)
+✔ gateway: catálogo opt-in, siete llamadas, sólo lector, scope previo a SQL (1.502264ms)
+✔ preflight: 024 requerida sólo en variante de catálogo, sin ampliar lista implícitamente (0.458568ms)
+✔ servidor: interfaz financiera requiere catálogo y build de perfil explícito (1.721431ms)
+✔ demo: identidad de ensayo explícita, callback loopback exacto y sesión real (194.097572ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 296.054751
+EXIT_CODE=0
